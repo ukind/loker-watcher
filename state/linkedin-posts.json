@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "writtenAt": "2026-11-30T09:49:09.097Z",
+  "writtenAt": "2026-11-30T10:25:05.255Z",
   "posts": [
     {
       "platform": "linkedin",
@@ -23,20 +23,6 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7532783764314365953",
       "timestamp": "2026-11-29T12:33:22.023Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "react jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7532738624237465600",
-      "text": "Startup Founders, CTOs & Product Builders?\n\nWhat happens when a mobile game acts like the sun—warming your steps, guiding you offline, and securing your path in real time?\n\nWe didn’t reveal everything we were building when we started. Today, we’re launching the Warm40 App Engine—the world’s first earth-and-event navigation game engineered to turn your daily movement into measurable warmth, real-world rewards, and offline personal security.\n\nUnlike traditional screen-locked games, spending 40 minutes on Warm40 bridges the gap between standing still and moving from place to place:\n\n• Move-to-Earn Warmth: Activate the walk-tour toggle to track every 100 steps—converting physical movement into visible rewards.\n\n• Offline Map40 Hub & Smart Compass: Navigate crowded streets or isolated areas without mobile data using our built-in offline compass and pin-drop location guide.\n\n• Real-Time Security Rescue: Share up to 1 hour of tracked step telemetry directly to your Map40 security profile whenever you feel unsafe, enabling real-time rescue coordination.\n\n• Progmutable Dual-Mode Play: Seamlessly transition between interactive game worlds and real-world utility—100% functional offline once installed.\n\n🛠️ Technologies Used to Build This App\n\nFor founders, engineers, and product leaders curious about how we achieved offline-first resilience, 3D spatial rendering, and secure payment rails inside a lightweight Progressive Web App (PWA):\n\n• Core Frontend & Styling: React 19, TypeScript, Tailwind CSS v4, Motion (animations + reduced-motion support), Lucide React icons, Google Fonts (Fraunces, Plus Jakarta Sans, JetBrains Mono)\n\n• 3D World, Audio & Voice: Three.js (WebGL2, EffectComposer, UnrealBloomPass, OrbitControls, RoomEnvironment), Web Audio API (procedural ambient soundscape & feedback tones), Web Speech API (SpeechSynthesis voice-over & SpeechRecognition voice commands)\n\n• Maps, Sensors & Offline Intelligence: Google Maps Platform (@vis.gl/react-google-maps) & Google Geocoding API, OpenStreetMap Overpass API, Browser Geolocation / DeviceOrientation / DeviceMotion sensors (real-time compass & step pedometer), local EXIF GPS parser & client-side 4-D offline image analyzer, QR sharing & localStorage offline snapshots\n\n• PWA & Build Pipeline: Vite 8, vite-plugin-pwa + Workbox (sw.js, Web App Manifest, offline caching), esbuild, tsx, autoprefixer\n\n• Backend Runtime, Security & Persistence: Node.js (http, crypto, fs, zlib), Express 4, dotenv, atomic JSON file storage (.data/), scrypt password hashing + HMAC-SHA256 bearer sessions, IP rate limiters, URL/SSRF/XSS validation\n\n• AI, Payments & Automation Integrations: @google/genai SDK (gemini-4-hydrogen), Flutterwave v3 Checkout & Webhook verification, MKAI Base44 Hooks & Agents API (mkai.base44.app)\n\n🚀 Get Started & Build With Us\n\n1. Try Warm40 Today: Click the Play Game button at the top right of https://lnkd.in/dEkeRkHJ, complete the quick player interest form, and tap your browser's install icon. Once installed, turn off your data to experience the full offline app.\n\n2. Need Custom Software Built? If you want a custom web, mobile, AI, or offline-first PWA built using any of the technologies listed above, our engineering team (PSETS · Power40 Systems Engineering Technology Solutions) builds from concept to launch at a fixed $5/hour milestone rate. Visit https://lnkd.in/dEkeRkHJ and select the exact project type you want built from our project tabs to lock in your build window.\n\n#Warm40 #Power40 #CloudHive #SoftwareEngineering #PWA #React19 #ThreeJS #OfflineFirst #StartupFounders #TechInnovation #CustomSoftware #AppDevelopment",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7532738623079813120",
-      "timestamp": "2026-11-29T09:33:59.534Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -116,6 +102,62 @@
     },
     {
       "platform": "linkedin",
+      "id": "urn:li:activity:7533106143536193536",
+      "text": "The AI calendar across Southeast Asia is filling up. Here are the events worth penciling in over the next two weeks.\r\n\r\n🇸🇬 SINGAPORE\r\n\r\nDo Different Models Learn the Same World?\r\nTue, Dec 1, 3:00 PM GMT+8 · 69 Ayer Rajah Cres., Vidacity, Singapore\r\nIf models trained on different data and modalities can learn similar representations, what does that tell us about how AI systems understand the world—for ideas that deserve slightly more scrutiny than a confident slide.\nhttps://luma.com/4l1jvkqn\n\nMeetup - Open Weight AI Models by Practitioners for Real Business Tasks (Kimi, GLM, DeepSeek, MiniMax, etc) + Timelocks…\r\nTue, Dec 1, 6:00 PM GMT+8 · Singapore\r\nWelcome back to our meetup in October—where unfinished work gets the rare privilege of witnesses.\nhttps://luma.com/oldmvewn\n\n🇲🇾 MALAYSIA\r\n\r\nMida Meetup | Kuala Lumpur Edition\r\nTue, Dec 1, 7:00 PM GMT+8 · Kuala Lumpur, Malaysia\r\nQ4 is almost a wrap—because ‘we should compare notes’ has finally acquired a calendar invite.\nhttps://luma.com/h0yg26tk\n\nWeekly Show & Tell @TheMalaysian.ai Residency: Enterprise AI Edition\r\nThu, Dec 3, 1:00 PM GMT+8 · Kuala Lumpur, Malaysia\r\nEvery Thursday, a group of builders, creators and AI enthusiasts gather at 500 Global's office (in AICB) and have a Show & Tell session—where unfinished work gets the rare privilege of witnesses.\nhttps://luma.com/v94423iy\n\n🇮🇩 INDONESIA\r\n\r\nBuilding Apps from Technology First: AR to a Stand-up Game\r\nSat, Dec 5, 11:00 AM GMT+8 · Kecamatan Kuta Utara, Indonesia\r\nGreat apps can start with a simple idea—and grow into something unexpected Join Swift Bali × Swift Batam for an onsite session with Brent Deverman, Founder of ProjOps.io and a learner at Apple Developer Academy Bali—with enough practical work to inconvenience a pristine notebook.\nhttps://luma.com/36l4l9qv\n\nAUSTRALIA\r\n\r\nNeurIPS Yacht Party by Abaka AI x Veeda AI\r\nWed, Dec 9, 6:45 PM GMT+11 · Sydney, NSW\r\nWe are taking NeurIPS out on the water for a sunset cruise on Sydney Harbour aboard a 122-foot superyacht—for ideas that deserve slightly more scrutiny than a confident slide.\nhttps://lnkd.in/gFpwTh9Y\n\nAI Disrupt Summit 2026\r\nSat, Dec 12, 10:00 AM GMT+8 · 213, Bentley\r\nAI Disrupt Summit 2026: The Ultimate AI Builder & Founder Gathering Welcome to the AI Disrupt Summit 2026—the premier destination for passionate AI builders, product and software engineers, and founders—where unfinished work gets the rare privilege of witnesses.\nhttps://luma.com/50dna1ry\n\nFull AISEA calendar: https://lnkd.in/gC552M5g",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533106142483304448",
+      "timestamp": "2026-11-30T09:54:22.963Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533104957026381824",
+      "text": "🚀 WE ARE HIRING – MULTIPLE IT POSITIONS (Indonesia Citizen Only)\n\n1. SENIOR iOS DEVELOPER\n- Bachelor's Degree (S1) with a minimum GPA of 3.00.\n- Experienced as a Senior iOS Developer.\n- Strong knowledge of Swift and understanding of Objective-C for legacy code maintenance.\n- Experience with cross-platform frameworks such as Flutter or React Native.\n- Familiar with CI/CD processes and repository management.\n- Experience in developing, maintaining, and integrating applications is preferred.\n\n2. LIFERAY DEVELOPER\n- Bachelor's Degree (S1) with a minimum GPA of 3.50.\n- Strong understanding of Java 8 or above.\n- Familiar with Spring Framework, especially Spring MVC and Spring Security.\n- Experienced with Git and Gitflow.\n- Familiar with Eclipse or IntelliJ IDEA.\n- Strong computer science fundamentals and logical thinking skills.\n- Good interpersonal and communication skills.\n- Collaborative, eager to learn, and a strong team player.\n\n3. IT PRODUCT SUPPORT\n- Bachelor's Degree (S1) with a minimum GPA of 3.00.\n- Experience in IT Production Support for banking or financial applications.\n- Understanding of core banking products and services, including CASA, deposits, loans, teller operations, and journal entries.\n- Understanding of payment mechanisms such as BI-SKN, BI-RTGS, BI-Fast, Switching, and SWIFT.\n- Understanding of digital banking channels, including ATM, Mobile Banking, and Internet Banking.\n- Strong troubleshooting, analytical, and problem-solving skills.\n\n📩Interested candidates?\nPlease send your updated CV via DM or email to niken.amara@sigma-tech.co.id or submit our talent poolhttps://lnkd.in/grEGsQMy\n.\n.\n.\n.\n#Hiring #iOSDeveloper #SwiftDeveloper #LiferayDeveloper #JavaDeveloper #ProductSupport #TechJobs",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533104956254560256",
+      "timestamp": "2026-11-30T09:49:40.077Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533102911657238529",
+      "text": "🚀 WE ARE HIRING!\nIT STAFF – FULL STACK DEVELOPER\n📍 Location: PIK 1 (Pantai Indah Kapuk 1), Jakarta Utara\nPT NEW ARRIVAL LOGISTIK INDONESIA is looking for an experienced and talented Full Stack Developer to join our team!\nWe are looking for candidates who have experience in developing web-based systems and mobile applications for Android and iOS.\nQUALIFICATIONS:\n1. Minimum Diploma (D3) or Bachelor's Degree (S1) in Informatics Engineering, Information Systems, or related fields.\n2. Proven work experience as a Full Stack Developer.\n3. Strong knowledge of Frontend and Backend development.\n4. Proficient in HTML, CSS, JavaScript, and related frameworks.\n5. Experience with MySQL, PostgreSQL, or other database systems.\n6. Understanding of REST API and system integration.\n7. Experienced in developing mobile applications for Android and iOS.\n8. Familiar with Flutter, React Native, or other mobile development frameworks.\n9. Experience publishing applications on Google Play Store and Apple App Store.\n10. Familiar with Git and version control.\n11. Able to perform troubleshooting, system maintenance, and application development.\n12. Good analytical, problem-solving, and communication skills.\nJOB DESCRIPTIONS:\n1. Develop and maintain the company's internal systems and applications.\n2. Build and develop web-based and mobile applications (Android & iOS).\n3. Handle Frontend and Backend development.\n4. Manage databases and API integrations.\n5. Perform system troubleshooting and maintenance.\n6. Ensure application performance, security, and reliability.\n7. Provide technical support to other departments.\n📩 HOW TO APPLY:\nPlease send your updated CV and portfolio to:\nEmail: hrdrecruitment.newarrival@gmail.com\nEmail Subject: IT Staff – Full Stack Developer\nJoin our team and grow your career with PT New Arrival Logistik Indonesia!\n\n#Hiring #WeAreHiring #ITStaff #FullStackDeveloper #MobileDeveloper #AndroidDeveloper #iOSDeveloper #FlutterDeveloper #ReactNative #JakartaJobs #PIK1 #JobVacancy",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533102910101065728",
+      "timestamp": "2026-11-30T09:41:32.423Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533098804917547008",
+      "text": "Japanese developers have long set the bar for craft. Now, teams from Japan are winning new fans across Asia-Pacific and beyond.\n\nRecently I had the privilege of handing trophies to 15 developers in Tokyo as they graduated from our first ever Google Play Accelerator Japan programme. \n\nIn just 10 weeks, they turned local experiences into global growth:\n\n• Bunpo: This solo-founded AI language app localised its campaigns and tripled new users, jumping from #118 to #20 in Education on the Google Play store in Taiwan.\n•althi: A 25-year Fukuoka studio tailored its store listing and pricing for Indonesia, growing new players 4x and more-than-doubling their revenue.\n•R&SGames: A husband-and-wife duo soft-launched their RPG in six overseas markets and turned profitable in two and plan to launch soon in South Korea.\n\nCongratulations to all 15 graduates. We’re so proud to back your global ambitions!\n\n#GooglePlay",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533098803881746432",
+      "timestamp": "2026-11-30T09:25:13.300Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
       "id": "urn:li:activity:7533095522929283072",
       "text": "🚀 HIRING SOFTWARE DEVELOPERS – REMOTE\n\n🌍 Work Location: Remote\n💼 Employment Type: Full-Time, Long-Term\n💰 Compensation: $50–$90 per hour, based on skills and experience\n\nOpen Positions:\n• Blockchain / Web3 / DeFi Developers\n• Full-Stack / Frontend / Backend Developers\n• React.js / Node.js / MERN Developers\n• JavaScript / TypeScript / Java Developers\n• Solidity / Smart Contract Developers\n\n📩 Apply via email: ihub33910@gmail.com\nNote: Do not send resume if you are from India Pakistan Bangladesh Saudi Arabia Indonesia Sri Lanka \nPlease send your CV/Resume, GitHub profile, LinkedIn profile, years of experience, and portfolio (if available).\n\nWe’re looking to build long-term working relationships with experienced, responsible developers.",
       "author": "linkedin-member",
@@ -186,109 +228,81 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533085302739943424",
-      "text": "𝗨𝗦 𝗖𝗵𝗶𝗽 𝗖𝘂𝗿𝗯𝘀 𝗣𝘂𝘁 𝗖𝗵𝗶𝗻𝗮’𝘀 𝗔𝗜 𝗦𝗲𝗺𝗶𝗰𝗼𝗻𝗱𝘂𝗰𝘁𝗼𝗿 𝗦𝘂𝗽𝗽𝗹𝘆 𝗖𝗵𝗮𝗶𝗻 𝗨𝗻𝗱𝗲𝗿 𝗣𝗿𝗲𝘀𝘀𝘂𝗿𝗲\n\nNew US licensing requirements for access to advanced computing power are creating fresh uncertainty for China’s AI developers. The rules, effective November 19, cover certain overseas data-centre arrangements using advanced US chips, while tighter anti-distillation safeguards could further constrain model development.\n\n𝗪𝗵𝗮𝘁’𝘀 𝗦𝗵𝗮𝗽𝗶𝗻𝗴 𝘁𝗵𝗲 𝗜𝗻𝗱𝘂𝘀𝘁𝗿𝘆?\n\nThe licensing threshold is roughly equivalent to 750 Nvidia H100 chips. Existing covered operators have 90 days to obtain licences, and licensing requirements also extend to shipments of advanced chips to Malaysia, Singapore, Indonesia, Thailand and Brazil, subject to exceptions.\nReuters reports that Z.AI’s GLM-5.5 release could move to Q1 2027 or later. Moonshot AI may face a longer release cycle for Kimi K4 if overseas computing access tightens. The company is reportedly exploring capacity in Europe and engagement with Chinese chipmakers.\n\n𝗧𝗲𝗰𝗵𝗻𝗼𝗹𝗼𝗴𝘆 & 𝗦𝘂𝗽𝗽𝗹𝘆 𝗖𝗵𝗮𝗶𝗻 𝗜𝗺𝗽𝗮𝗰𝘁\n\nAI workloads continue to depend on specialised processors, including GPUs and TPUs, and the data-centre capacity needed to run them. The restrictions highlight the strategic importance of cross-border compute access, alternative capacity and supply-chain resilience. The next 90 days will help clarify how operators respond.\nNext Move Strategy Consulting values the global Semiconductor Market at USD 639.10 billion in 2023 and projects USD 1,209.35 billion by 2030, at a 9.57% CAGR (2024–2030).\n\n𝗞𝗲𝘆 𝗣𝗹𝗮𝘆𝗲𝗿𝘀 𝘁𝗼 𝗪𝗮𝘁𝗰𝗵\n\n• NVIDIA Taiwan\n• Z.ai\n• Kimi (Moonshot AI)\n• OpenAI Forum France\n• Anthropic\n• TSMC\n• Intel\n• Samsung Electronics\n• AMD\n• SMIC\n\n𝗩𝗶𝗲𝘄 𝗢𝘂𝗿 𝗜𝗻𝘀𝗶𝗴𝗵𝘁𝘀:https://lnkd.in/gbsr3KXt\n\n𝗗𝗼𝘄𝗻𝗹𝗼𝗮𝗱 𝗙𝗥𝗘𝗘 𝗦𝗮𝗺𝗽𝗹𝗲 𝗥𝗶𝗴𝗵𝘁 𝗡𝗼𝘄:https://lnkd.in/gz68TZFe\n\n#Semiconductors #AIChips #ArtificialIntelligence #GPU #TPU #ChipManufacturing #SupplyChain #ExportControls #ChinaTech #NextMSC",
+      "id": "urn:li:activity:7533106478400876544",
+      "text": "Internship Journey at PT Wilmar Nabati Gresik | SBE Extraction Plant\n\nI am pleased to share that I have successfully completed my internship at PT Wilmar Nabati Indonesia, Gresik.\n\nDuring this internship, alongside my partner, Daffa Rahmatullah , we carried out a technical study on evaporator performance, focusing on heat transfer from steam to miscella in the oil-hexane separation process. Our analysis involved evaluating the overall heat transfer coefficient (U) and thermal efficiency to assess the evaporator’s heat transfer performance.\n\nThroughout this experience, we also had the opportunity to broaden our understanding of several other industrial operations, including:\n\n• Palm Kernel Solvent & Crushing Plant\n• Flour Mill\n• CPO & CPKO Refinery\n• Costumer Packing\n\nThis internship provided valuable insights into industrial-scale processing operations, particularly in process engineering, heat transfer, and separation processes. It also allowed us to connect theoretical knowledge gained during our Chemical Engineering studies with real-world industrial applications.\n\nI would like to express my sincere gratitude to Ms.Nesia  R Imaselfi and Mr.Fransisco Udjan for their guidance, support, and valuable insights throughout this internship.\n\nSpecial thanks to the entire SBE Extraction Plant team and everyone at PT Wilmar Nabati Indonesia who made this learning experience meaningful.\n\nAn insightful journey, valuable lessons, and another step forward in my professional development as a Chemical Engineer.\n\n#wilmar #internship #spentbleachingearth",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533085301385121792",
-      "timestamp": "2026-11-30T08:31:34.130Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533106476186337280",
+      "timestamp": "2026-11-30T09:55:42.801Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "developer indonesia"
+          "value": "engineer indonesia"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533085403910877184",
-      "text": "𝗨𝗦 𝗖𝗵𝗶𝗽 𝗖𝘂𝗿𝗯𝘀 𝗣𝘂𝘁 𝗖𝗵𝗶𝗻𝗮’𝘀 𝗔𝗜 𝗦𝗲𝗺𝗶𝗰𝗼𝗻𝗱𝘂𝗰𝘁𝗼𝗿 𝗦𝘂𝗽𝗽𝗹𝘆 𝗖𝗵𝗮𝗶𝗻 𝗨𝗻𝗱𝗲𝗿 𝗣𝗿𝗲𝘀𝘀𝘂𝗿𝗲\n\nNew US licensing requirements for access to advanced computing power are creating fresh uncertainty for China’s AI developers. The rules, effective November 19, cover certain overseas data-centre arrangements using advanced US chips, while tighter anti-distillation safeguards could further constrain model development.\n\n𝗪𝗵𝗮𝘁’𝘀 𝗦𝗵𝗮𝗽𝗶𝗻𝗴 𝘁𝗵𝗲 𝗜𝗻𝗱𝘂𝘀𝘁𝗿𝘆?\n\nThe licensing threshold is roughly equivalent to 750 Nvidia H100 chips. Existing covered operators have 90 days to obtain licences, and licensing requirements also extend to shipments of advanced chips to Malaysia, Singapore, Indonesia, Thailand and Brazil, subject to exceptions.\nReuters reports that Z.AI’s GLM-5.5 release could move to Q1 2027 or later. Moonshot AI may face a longer release cycle for Kimi K4 if overseas computing access tightens. The company is reportedly exploring capacity in Europe and engagement with Chinese chipmakers.\n\n𝗧𝗲𝗰𝗵𝗻𝗼𝗹𝗼𝗴𝘆 & 𝗦𝘂𝗽𝗽𝗹𝘆 𝗖𝗵𝗮𝗶𝗻 𝗜𝗺𝗽𝗮𝗰𝘁\n\nAI workloads continue to depend on specialised processors, including GPUs and TPUs, and the data-centre capacity needed to run them. The restrictions highlight the strategic importance of cross-border compute access, alternative capacity and supply-chain resilience. The next 90 days will help clarify how operators respond.\nNext Move Strategy Consulting values the global Semiconductor Market at USD 639.10 billion in 2023 and projects USD 1,209.35 billion by 2030, at a 9.57% CAGR (2024–2030).\n\n𝗞𝗲𝘆 𝗣𝗹𝗮𝘆𝗲𝗿𝘀 𝘁𝗼 𝗪𝗮𝘁𝗰𝗵\n\n• NVIDIA Taiwan\n• Z.ai\n• Kimi (Moonshot AI)\n• OpenAI Forum France\n• Anthropic\n• TSMC\n• Intel\n• Samsung Electronics\n• AMD\n• SMIC\n\n𝗩𝗶𝗲𝘄 𝗢𝘂𝗿 𝗜𝗻𝘀𝗶𝗴𝗵𝘁𝘀:https://lnkd.in/gDyUPXzW\n\n𝗗𝗼𝘄𝗻𝗹𝗼𝗮𝗱𝗙𝗥𝗘𝗘𝗦𝗮𝗺𝗽𝗹𝗲𝗥𝗶𝗴𝗵𝘁𝗡𝗼𝘄:https://lnkd.in/gJktuvFM\n\n#Semiconductors #AIChips #ArtificialIntelligence #GPU #TPU #ChipManufacturing #SupplyChain #ExportControls #ChinaTech #NextMSC",
+      "id": "urn:li:activity:7533106143536193536",
+      "text": "The AI calendar across Southeast Asia is filling up. Here are the events worth penciling in over the next two weeks.\r\n\r\n🇸🇬 SINGAPORE\r\n\r\nDo Different Models Learn the Same World?\r\nTue, Dec 1, 3:00 PM GMT+8 · 69 Ayer Rajah Cres., Vidacity, Singapore\r\nIf models trained on different data and modalities can learn similar representations, what does that tell us about how AI systems understand the world—for ideas that deserve slightly more scrutiny than a confident slide.\nhttps://luma.com/4l1jvkqn\n\nMeetup - Open Weight AI Models by Practitioners for Real Business Tasks (Kimi, GLM, DeepSeek, MiniMax, etc) + Timelocks…\r\nTue, Dec 1, 6:00 PM GMT+8 · Singapore\r\nWelcome back to our meetup in October—where unfinished work gets the rare privilege of witnesses.\nhttps://luma.com/oldmvewn\n\n🇲🇾 MALAYSIA\r\n\r\nMida Meetup | Kuala Lumpur Edition\r\nTue, Dec 1, 7:00 PM GMT+8 · Kuala Lumpur, Malaysia\r\nQ4 is almost a wrap—because ‘we should compare notes’ has finally acquired a calendar invite.\nhttps://luma.com/h0yg26tk\n\nWeekly Show & Tell @TheMalaysian.ai Residency: Enterprise AI Edition\r\nThu, Dec 3, 1:00 PM GMT+8 · Kuala Lumpur, Malaysia\r\nEvery Thursday, a group of builders, creators and AI enthusiasts gather at 500 Global's office (in AICB) and have a Show & Tell session—where unfinished work gets the rare privilege of witnesses.\nhttps://luma.com/v94423iy\n\n🇮🇩 INDONESIA\r\n\r\nBuilding Apps from Technology First: AR to a Stand-up Game\r\nSat, Dec 5, 11:00 AM GMT+8 · Kecamatan Kuta Utara, Indonesia\r\nGreat apps can start with a simple idea—and grow into something unexpected Join Swift Bali × Swift Batam for an onsite session with Brent Deverman, Founder of ProjOps.io and a learner at Apple Developer Academy Bali—with enough practical work to inconvenience a pristine notebook.\nhttps://luma.com/36l4l9qv\n\nAUSTRALIA\r\n\r\nNeurIPS Yacht Party by Abaka AI x Veeda AI\r\nWed, Dec 9, 6:45 PM GMT+11 · Sydney, NSW\r\nWe are taking NeurIPS out on the water for a sunset cruise on Sydney Harbour aboard a 122-foot superyacht—for ideas that deserve slightly more scrutiny than a confident slide.\nhttps://lnkd.in/gFpwTh9Y\n\nAI Disrupt Summit 2026\r\nSat, Dec 12, 10:00 AM GMT+8 · 213, Bentley\r\nAI Disrupt Summit 2026: The Ultimate AI Builder & Founder Gathering Welcome to the AI Disrupt Summit 2026—the premier destination for passionate AI builders, product and software engineers, and founders—where unfinished work gets the rare privilege of witnesses.\nhttps://luma.com/50dna1ry\n\nFull AISEA calendar: https://lnkd.in/gC552M5g",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533085402551984128",
-      "timestamp": "2026-11-30T08:31:58.251Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533106142483304448",
+      "timestamp": "2026-11-30T09:54:22.963Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "developer indonesia"
+          "value": "engineer indonesia"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533085505899479040",
-      "text": "𝗨𝗦 𝗖𝗵𝗶𝗽 𝗖𝘂𝗿𝗯𝘀 𝗣𝘂𝘁 𝗖𝗵𝗶𝗻𝗮’𝘀 𝗔𝗜 𝗦𝗲𝗺𝗶𝗰𝗼𝗻𝗱𝘂𝗰𝘁𝗼𝗿 𝗦𝘂𝗽𝗽𝗹𝘆 𝗖𝗵𝗮𝗶𝗻 𝗨𝗻𝗱𝗲𝗿 𝗣𝗿𝗲𝘀𝘀𝘂𝗿𝗲\n\nNew US licensing requirements for access to advanced computing power are creating fresh uncertainty for China’s AI developers. The rules, effective November 19, cover certain overseas data-centre arrangements using advanced US chips, while tighter anti-distillation safeguards could further constrain model development.\n\n𝗪𝗵𝗮𝘁’𝘀 𝗦𝗵𝗮𝗽𝗶𝗻𝗴 𝘁𝗵𝗲 𝗜𝗻𝗱𝘂𝘀𝘁𝗿𝘆?\n\nThe licensing threshold is roughly equivalent to 750 Nvidia H100 chips. Existing covered operators have 90 days to obtain licences, and licensing requirements also extend to shipments of advanced chips to Malaysia, Singapore, Indonesia, Thailand and Brazil, subject to exceptions.\nReuters reports that Z.AI’s GLM-5.5 release could move to Q1 2027 or later. Moonshot AI may face a longer release cycle for Kimi K4 if overseas computing access tightens. The company is reportedly exploring capacity in Europe and engagement with Chinese chipmakers.\n\n𝗧𝗲𝗰𝗵𝗻𝗼𝗹𝗼𝗴𝘆 & 𝗦𝘂𝗽𝗽𝗹𝘆 𝗖𝗵𝗮𝗶𝗻 𝗜𝗺𝗽𝗮𝗰𝘁\n\nAI workloads continue to depend on specialised processors, including GPUs and TPUs, and the data-centre capacity needed to run them. The restrictions highlight the strategic importance of cross-border compute access, alternative capacity and supply-chain resilience. The next 90 days will help clarify how operators respond.\nNext Move Strategy Consulting values the global Semiconductor Market at USD 639.10 billion in 2023 and projects USD 1,209.35 billion by 2030, at a 9.57% CAGR (2024–2030).\n\n𝗞𝗲𝘆 𝗣𝗹𝗮𝘆𝗲𝗿𝘀 𝘁𝗼 𝗪𝗮𝘁𝗰𝗵\n\n• NVIDIA Taiwan\n• Z.ai\n• Kimi (Moonshot AI)\n• OpenAI Forum France\n• Anthropic\n• TSMC\n• Intel\n• Samsung Electronics\n• AMD\n• SMIC\n\n𝗩𝗶𝗲𝘄 𝗢𝘂𝗿 𝗜𝗻𝘀𝗶𝗴𝗵𝘁𝘀:https://lnkd.in/gDyUPXzW\n\n𝗗𝗼𝘄𝗻𝗹𝗼𝗮𝗱𝗙𝗥𝗘𝗘𝗦𝗮𝗺𝗽𝗹𝗲𝗥𝗶𝗴𝗵𝘁𝗡𝗼𝘄:https://lnkd.in/gJktuvFM\n\n#Semiconductors #AIChips #ArtificialIntelligence #GPU #TPU #ChipManufacturing #SupplyChain #ExportControls #ChinaTech #NextMSC",
+      "id": "urn:li:activity:7533106358166958080",
+      "text": "Hello Job Seekers! 👋\n\nIDX Solusi Teknologi Informasi is currently looking for a active and passionate talent to join our team.\n\nWhat we looking for:\n1. SOC Engineer L1\nhttps://lnkd.in/gNQzsP3t\n\nIf you have a strong interest in the capital market and IT industries, we’d love to connect with you!\n\nWe wait for your applications!🙌\n\nDon’t miss this opportunity to be part of Indonesia’s capital market technology ecosystem. Apply now and grow with us! 🚀",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533085504548913152",
-      "timestamp": "2026-11-30T08:32:22.567Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533106357424566272",
+      "timestamp": "2026-11-30T09:55:14.135Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "developer indonesia"
+          "value": "engineer indonesia"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533085218539233280",
-      "text": "We are delighted to announce Ms. Monica Koesnovagril, Director | Advisory Services at Colliers, as one of the distinguished speakers joining the 10th Hospitality Indonesia Conference #HIC2027!\n\nMonica will be speaking at the Hotel Revenue Summit, bringing her experience and perspective to the conversations shaping the future of Indonesia’s hospitality industry.\n\nMonica Koesnovagril is the Head of Advisory Services at Colliers Indonesia, bringing more than 34 years of experience in real estate research, advisory, and strategic consulting. She specializes in delivering data-driven insights and advisory services that support investors, developers, occupiers, and property owners in making informed real estate and investment decisions.\n\nHer insights will be part of an exciting programme bringing together leading hotel owners, investors, developers, operators, and hospitality professionals from across Indonesia and beyond.\n\nSave the date!\n📅 27–28 January 2027\n 📍 Le Méridien Jakarta\n\n🎟️ Ready to join us?\n Register your delegate pass and be part of the conversation at #HIC2027.\n👉 Register here: https://bit.ly/HIC2027Reg\n🌐 Learn more about the event: https://bit.ly/HIC2027\n\n🤝 Interested in sponsorship or partnership opportunities?\n 📩 Contact Gloria Wong, Managing Director\ngloria@hospitality-asia.com\n\n🎟️ For delegate registration enquiries:\n 📩 Contact Jewel Solano, Head of Administration\njewel@hospitality-asia.com\n\nWe look forward to welcoming you to #HIC2027 and introducing more of our industry-leading speakers in the weeks ahead.\n\n#HIC #HospitalityAsia #HISA #HDSA #HRSA #TBSA #HospitalityIndonesia #Conference #HospitalityAsiaEventSeries2027",
+      "id": "urn:li:activity:7533104689542889472",
+      "text": "I’m thrilled to share that I have officially graduated from the University of Edinburgh with an MSc in Artificial Intelligence (with Distinction)! 🎓✨\n\nOver the past year at the School of Informatics, I dived deep into machine learning, computer vision, and multimodal AI. For my dissertation (Do Video-Language Models Know What They Cannot See? Measuring Epistemic Calibration Under Video Quality Degradation) I built VidEpiCal, an evaluation pipeline measuring epistemic calibration in vision-language models (VLMs) under visual degradation—exploring whether multimodal AI actually knows what it cannot see, or simply masks visual uncertainty behind confident language. Stepping back into academic research after years in the industry gave me a fresh, critical lens on building trustworthy AI systems.\n\nNow I plan to go back to the industry and contribute with my newfound skills and experience. I am actively looking for Senior Data Scientist, AI Engineer, or ML Engineer roles based in Indonesia, Southeast Asia (e.g., Singapore, Malaysia), or Remote.\n\nWith prior experience shipping production GenAI, computer vision, and risk-modeling solutions in the tech and telecom sectors—now backed by an MSc from one of the UK's top AI hubs—I’m eager to join a team tackling complex, high-impact problems.\n\nIf you know of any opportunities, or just want to connect and chat about AI/ML, please feel free to reach out or drop a message! 😁\n\n#Graduation #ArtificialIntelligence #MachineLearning #UniversityOfEdinburgh #MScAI #OpenToWork #GenAI #DataScience #TechCareers #SingaporeTech #IndonesiaTech #RemoteWork",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533057731591856128",
-      "timestamp": "2026-11-30T08:31:14.055Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533104686501904385",
+      "timestamp": "2026-11-30T09:48:36.304Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "developer indonesia"
+          "value": "engineer indonesia"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533083603300425729",
-      "text": "PT Equator Gate System Batam (EGSB), backed by China's Range IDC, is planning a US$5 billion AI data center development on approximately 30 hectares in Teluk Mata Ikan, Nongsa, Batam. The initial development capacity is estimated at 140 MW, with construction planned across three phases from 2027 to 2030. The developer has signed a phased electricity supply agreement with PLN Batam and is planning a dedicated seawater reverse osmosis (SWRO) facility. The development presents potential opportunities for desalination infrastructure, industrial water treatment, electrical systems and hyperscale data center construction.\n\nhttps://lnkd.in/gMT2vWuP",
+      "id": "urn:li:activity:7533102080908136448",
+      "text": "Halo #jobseekers! Yuk jadi bagian Keluarga Besar Lippo Malls Indonesia!\n\n1. Graphic Design Intern - Lippo Mall Head Office\n2. Finance & Accounting Intern - Lippo Mall Head Office\n3. Talent Acquisition Intern - Lippo Mall Head Office\n4. MEP Engineer - Lippo Mall Puri\n5. MEP Engineer - Lippo Office Indonesia Lippo Thamrin\n6. Senior Operation Officer (Housekeeping & Security) - Palembang Square\n7. Tax Officer - Palembang Icon\n8. Compensation & Benefit Specialist - Lippo Mall Head Office\n9. Finance & Accounting Assistant Manager - Lippo Mall Head Office\n\nKunjungi career.lippomalls.com untuk informasi lebih lanjut dan apply sekarang!\n\n#LippoMallsIndonesia #LippoMallsCareer #jobopportunity #jobalerts #hiring",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533083600334880768",
-      "timestamp": "2026-11-30T08:24:48.952Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533102079893155840",
+      "timestamp": "2026-11-30T09:38:14.357Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "developer indonesia"
+          "value": "engineer indonesia"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533083480788754433",
-      "text": "Indonesia’s clean energy transition is going offshore. 🌊💨\n\nOn Monday, 23 November 2026, the Embassy witnessed Pertamina NRE and Dutch renewable energy developer Pronewable sign a Memorandum of Understanding (MoU). This renewed commitment focuses on unlocking the potential of offshore wind energy across Indonesia.\n\nWhile equatorial regions typically experience lower wind speeds, data shows that certain Indonesian waters offer favourable conditions—creating a n untapped opportunity to diversify the national energy mix. The partners will evaluate several promising locations, starting with areas like Banyuwangi in East Java.\n\nDrawing on extensive Dutch expertise, the joint studies will cover technical, economic, environmental, and risk factors, from maritime shipping lanes to grid connectivity. By pairing Dutch offshore engineering with local expertise, this collaboration aims to work towards Indonesia’s very first offshore wind farm.\n\n#RenewableEnergy\n#OffshoreWind\n#EnergyTransition\n#PertaminaNRE\n#Pronewable\n#IndonesiaNetherlands",
+      "id": "urn:li:activity:7533092690004127744",
+      "text": "🤝 𝐒𝐭𝐫𝐨𝐧𝐠 𝐩𝐚𝐫𝐭𝐧𝐞𝐫𝐬𝐡𝐢𝐩𝐬 𝐝𝐫𝐢𝐯𝐞 𝐬𝐭𝐫𝐨𝐧𝐠𝐞𝐫 𝐫𝐞𝐬𝐮𝐥𝐭𝐬.\n\nWilo Indonesia was pleased to support PT Wiguna Logam Primaraksa, our dealer for the Building Services Commercial segment, at the 𝐄𝐧𝐠𝐢𝐧𝐞𝐞𝐫𝐢𝐧𝐠 𝐓𝐞𝐜𝐡𝐧𝐨𝐥𝐨𝐠𝐲 𝐒𝐮𝐦𝐦𝐢𝐭 & 𝐌𝐢𝐧𝐢 𝐄𝐱𝐩𝐨 𝐀𝐂𝐄-𝐉𝐀𝐁𝐀𝐑 𝟐𝟎𝟐𝟔.\n\nTogether, we connected with members of the Association of Chief Engineers (ACE) and showcased innovative, energy-efficient solutions for smarter and more sustainable buildings. 🏢💡\n\nThank you to everyone who visited us and exchanged valuable insights throughout the event.\n\n#Wilo #Indonesia #ACEJABAR2026 #BuildingServicesCommercial #Partnership",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533083477777305600",
-      "timestamp": "2026-11-30T08:24:19.743Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533074727284965376",
-      "text": "Last week in AI\n\nNov 23. Nvidia's board reinstated Jensen Huang as CEO, 11 days after he resigned. The board also formed a national security and export control committee and is hiring a chief compliance officer. Huang is due before US House panels on Dec 1.\n\nNov 23. CrowdStrike agreed to buy Zscaler in an all-stock deal valued at about 43.9 billion dollars.\n\nNov 23. Oregon and Virginia sued SpaceX and related companies, saying Grok generated nonconsensual sexualized images, including of children, per CNBC.\n\nNov 23. Reuters reported the US put Singapore-based Megaspeed on its trade blacklist over alleged diversion of Nvidia chips to China. Megaspeed denies wrongdoing.\n\nNov 26. The Loadstar reported that Nvidia paused AI server shipments to Malaysia, Singapore, Thailand and Indonesia ahead of a new US export rule due Dec 3.\n\nNov 28. The Guardian reported that Meta's Muse assistant phoned UK restaurants to book tables, and owners saw ignored opening hours and double bookings.\n\nIn Africa\n\nNov 24 and 25. Meta announced a 700,000 dollar AI Impact Grant for developers in Egypt, Kenya, Nigeria, South Africa, Saudi Arabia, Türkiye and the UAE, launching in 2027, plus a learning hub it says will reach five million people over three years.\n\nNov 20, reported Nov 24. President Ramaphosa gave government 90 days to produce a national AI action plan, to be outlined at the State of the Nation Address in February.\n\nThe thread\n\nThe week's biggest decisions were about people and deals, and the safeguards was considered second. \n\nFor Africa, the grants and plans are still ahead of us. South Africa has 90 days, and Meta's money starts in 2027.\n\nFor your organisation, put the oversight first, that’s playing right and safe. \n\nLinks on detailed news in the comment.\nI am BE.\n\n#ResponsibleAI #AIGovernance #AIAdoption #Africa #AIPolicy #ExploringResponsibleAI",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533074726232006656",
-      "timestamp": "2026-11-30T07:49:32.745Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533091772109963264",
-      "text": "Glico Asia Pacific is seeking a Senior Cloud & Infrastructure Engineer to join our ASEAN IT team. \n\nThe role combines Cloud Infrastructure Delivery, operational excellence, and technical collaboration across 6 regional markets:Indonesia, Thailand, Singapore, Malaysia, Vietnam, and the Philippines\n\nWe welcome applications from Thai professionals, with 5+ of relevant experience in cloud and infrastructure engineering.\n\nApply here: https://lnkd.in/gEMhwfbB",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533091744922472448",
-      "timestamp": "2026-11-30T08:57:16.548Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533083054907592705",
+      "timestamp": "2026-11-30T09:00:55.391Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -303,6 +317,20 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533091887222726656",
       "timestamp": "2026-11-30T08:57:44.415Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533091772109963264",
+      "text": "Glico Asia Pacific is seeking a Senior Cloud & Infrastructure Engineer to join our ASEAN IT team. \n\nThe role combines Cloud Infrastructure Delivery, operational excellence, and technical collaboration across 6 regional markets:Indonesia, Thailand, Singapore, Malaysia, Vietnam, and the Philippines\n\nWe welcome applications from Thai professionals, with 5+ of relevant experience in cloud and infrastructure engineering.\n\nApply here: https://lnkd.in/gEMhwfbB",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533091744922472448",
+      "timestamp": "2026-11-30T08:57:16.548Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -368,71 +396,253 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533086075045511168",
-      "text": "I’m happy to share that I’m starting a new position as Electric Drivetrain Process Quality Control Engineer (电驱制程工程师) at BYD Indonesia!",
+      "id": "urn:li:activity:7533110536386031617",
+      "text": "We’re Hiring! Sales Engineer – Laboratory Analytical Instruments & Material Characterization\n📍 Location: Bekasi, Jawa Barat\n🏭 Industry: Laboratory Analytical Instruments & Material Characterization Industry\n🧠 Role: Sales Engineer\n\nTalent Hunts Indonesia is an Executive Search Agency based in Jakarta, currently working with a leading global manufacturer and supplier of precision laboratory instruments and analytical solutions to find a technically adept and commercially driven Sales Engineer.\n\nBased in Bekasi, this field-facing technical sales position drives revenue growth and market penetration across targeted industrial and institutional segments by delivering consultative application advice, managing project-based sales cycles, expanding qualified customer databases, and ensuring high customer satisfaction. The ideal candidate will combine strong analytical instrumentation and material characterization knowledge with consultative value-selling skills, disciplined weekly visit execution, and proven success managing long sales cycles across MNC, SME, institutional, and channel accounts.\n\n📩 Apply now: Send your CV to amalia@talenthunts.id\n🌐 More info: https://lnkd.in/g5AdKATe\n\n#TalentHuntsIndonesia #SalesEngineer #LaboratoryInstruments #AnalyticalInstrumentation #MaterialCharacterization #TechnicalSales #ConsultativeSelling #B2BSales #ProjectSales #ExecutiveSearch #HiringIndonesia #LokerBekasi #BekasiJobs",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533086074269523968",
-      "timestamp": "2026-11-30T08:34:38.262Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533110534712328192",
+      "timestamp": "2026-11-30T10:11:50.300Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "hiring indonesia"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533084442651938816",
-      "text": "Open Hiring: Chemical Process Engineer\n\nWe partnering with a client in Indonesia that has recently established a design institute style consulting team to take on projects directly and support business development. Based in Jakarta with site visits, this individual contributor role leads the chemical process discipline from early studies and technical bids through design, equipment specs, bid evaluation, construction support, and commissioning.\n\nWhat you 'll do\n- Own the chemical process discipline in the consulting team, working independently.\n- Carry out early-stage market and technical research, option comparison, feasibility studies, consulting reports and technical bid documents.\n- Do process design or design management on projects: PFD/P&ID, material and heat balances, and process calculations.\n- Work on membrane treatment, evaporation and crystallization, water treatment, zero liquid discharge and power plant chemical water treatment.\n- Write process equipment technical specifications and join technical evaluations in tenders.\n- Give site technical services during construction and support commissioning, with travel to project sites.\n\nWhat we're looking for\n- Indonesian national Chinese language not required.\n- Bachelor's degree or above in Chemical Engineering, Environmental Engineering, Applied Chemistry, Process Equipment and Control Engineering or a related field.\n- 5 to 10 years of chemical process design, consulting or design management experience, at least 5 years.\n- Independently led the full process discipline scope on at least 2 industrial projects.\n- Background in a design institute preferred; engineering, EPC contractor or consulting company experience also welcome.\n- Can independently do material and heat balances, process calculations and equipment selection.\n- Proficient in Aspen Plus or HYSYS and AutoCAD; SmartPlant or PDMS is a plus.\n- Can review design documents and write technical proposals, consulting reports and bid technical documents; English as a working language.\n\nIf this sounds like you or someone in your network DM or email to recruitment@korim.id with subject \"Chemical Process Engineer\".\n\n#Headhunter #ChemicalEngineering #ProcessDesign #WaterTreatment #Desalination #Consulting #Engineering #JakartaJobs",
+      "id": "urn:li:activity:7533110454265618432",
+      "text": "📢 Career Opportunity | Rentokil Initial\nRentokil Initial is looking for a talented professional to join our team as:\nCustomer Development Executive – Government Sector (Sales Government)\n📍 South Jakarta, Indonesia\n📌 Sales / Business Development\nWe are looking for candidates with strong communication, negotiation, relationship-building skills, and a passion for business development, particularly in the government sector.\nIf you are target-oriented, proactive, and ready to take your career to the next level, this is your opportunity!\n🔗 Apply now:\nhttps://lnkd.in/gaNDBfH6\n\n#Hiring #CareerOpportunity #Sales #BusinessDevelopment #GovernmentSector #SouthJakarta #RentokilInitial #Recruitment",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533084122307723264",
-      "timestamp": "2026-11-30T08:28:09.069Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533110453095288832",
+      "timestamp": "2026-11-30T10:11:30.721Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "hiring indonesia"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533083810838716416",
-      "text": "PostgreSQL turned thirty as an Open Source project this year, and for fifteen of those years, Indonesia has been fortunate to build on it. In that time, it has given my country alternatives where there were none, and with them self-reliance, independence, and a measure of digital sovereignty.\n\nOur next step is not only to use Postgres well but to give back more: more engineers contributing upstream, more research shared openly, and more Indonesian names on the contributor list. Fifteen years of receiving should become many more years of giving.\n\nRead more...",
+      "id": "urn:li:activity:7533109765758148609",
+      "text": "📌 Caelum's Shared Opportunities!\n📸 SENIOR QRM STAFF\n\nBDO in Indonesia is currently hiring Senior QRM Staff.\n\nCompany: BDO in Indonesia\nPosition: Senior QRM Staff\n\nRequirements:\n- Bachelor's degree in Accounting, Finance, Risk Management, or a related field.\n- CPA, CIA, or equivalent professional certification is a plus.\n- Minimum 5 years of experience in audit, risk management, or quality assurance.\n- In-depth understanding of auditing standards (e.g., IESBA, IFRS), financial regulations, and industry best practices.\n- Strong analytical and problem-solving skills, attention to detail, and ability to assess complex risks.\n- Excellent written and verbal communication in Bahasa Indonesia and English.\n\n🔗 Apply: Email best CV to hrd@bdo.co.id\n📌 Source: Tini Yuliati\n\nFollow this page for more opportunities in Accounting, Finance, Audit & Tax.\n\n-RAA-\n\n#Hiring #JobVacancy #CareerOpportunity #LokerAkuntansi #LokerFinance #InfoLoker #AccountingJobs #Loker #Opportunity #Jobs #Accounting #CostAccounting #CostControl #Audit",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533083810360635392",
-      "timestamp": "2026-11-30T08:25:38.433Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533109764566892544",
+      "timestamp": "2026-11-30T10:08:46.568Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "hiring indonesia"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533082483114827777",
-      "text": "🚀 Current Hiring Opportunities | Indonesia\n\nI'm currently looking for Indonesian candidates for the following positions:\n\n- Senior Backend Engineer (Golang) | 5+ Yoe | Batam (On-site) | IDR 18–20 million/month\n- Project Manager (Tech & AI-Driven Initiatives) | 5+ Yoe | Remote (Indonesia) | IDR 17-18 million/month\n\nInterested or know someone who might be a good fit? Please send your latest CV towilliam.cang@glints.com\n\nFeel free to share this post with your network! 🙌\n\n#Hiring #TechJobs #BackendEngineer #Golang #ProjectManager #AIJobs #BatamJobs #IndonesiaJobs",
+      "id": "urn:li:activity:7533109319676952576",
+      "text": "URGENT HIRING!\nEXECUTIVE ASSISTANT TO VVIP (MALE ONLY)\n\n1. JOB PURPOSE\n- To provide comprehensive executive and personal assistance to a Very Very Important Person (VVIP), ensuring seamless coordination of daily activities, appointments, business engagements, personal arrangements, and domestic or international travel.\n- The role requires a highly professional, discreet, well-presented, and service-oriented individual who can provide direct assistance and accompany the Principal across various activities while maintaining the highest standards of confidentiality, reliability, and professionalism.\n\n2. KEY RESPONSIBILITIES\nA. Executive & Personal Assistance\n- Accompany the Principal during business meetings, official engagements, private appointments, social functions, and other scheduled activities.\n- Ensure all necessary arrangements are prepared ahead of the Principal's activities.\n- Anticipate the Principal's needs and provide timely assistance without waiting for detailed instructions.\n- Handle personal errands and other assignments as requested by the Principal.\n\nB. Daily Coordination & Accompaniment\n- Accompany the Principal during daily activities, both within and outside the office.\n- Ensure the Principal's personal belongings, documents, and essential items are properly organized and available when needed.\n- Coordinate with relevant parties, including household staff, office personnel, drivers, event organizers, and other service providers.\n- Ensure smooth transitions between appointments and destinations.\n\nD. Protocol & Professional Representation\n- Maintain professional conduct when accompanying the Principal in formal and informal settings.\n- Understand basic executive protocol, business etiquette, and VIP hospitality standards.\n- Assist with guest reception, coordination, and communication when required.\n- Maintain appropriate communication and interaction with executives, business associates, government officials, and other stakeholders.\n- Represent the Principal professionally in all assigned activities.\n\n3. QUALIFICATIONS & REQUIREMENTS\n- Male only, subject to the legitimate operational requirements of the position and applicable employment regulations.\n- Minimum Bachelor's Degree (S1) in any discipline; Diploma graduates with relevant experience may also be considered.\n- Minimum 3–5 years of experience as an Executive Assistant, Personal Assistant, VVIP Assistant, Private Assistant, Protocol Officer, or in a comparable executive support role.\n- Experience assisting senior executives, business owners, high-profile individuals, or VIP principals is highly preferred.\n- Fluent in Bahasa Indonesia; good command of English, both spoken and written.\n- Physically fit, well-groomed, and capable of accompanying the Principal throughout a demanding daily schedule.\n- No objection to working in a highly confidential and demanding personal service environment.\n\nSend your CV via DM.",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533082482544476160",
-      "timestamp": "2026-11-30T08:20:21.879Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533109318725029888",
+      "timestamp": "2026-11-30T10:07:00.214Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "hiring indonesia"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533082418959015936",
-      "text": "🚨 URGENT HIRING | CREWBOAT – ANGOLA TRADE AREA 🚨\n\n⚓ BENTENG MARINE SERVICES is currently seeking qualified and experienced seafarers for our Crewboat operations in the Angola Trade Area.\n\nWe are looking for dedicated professionals to join our team for the following positions:\n\n🔹 OPEN POSITIONS & SALARY\n\n👨‍✈️ MASTER\n💰 USD 4,000 – 4,500 / MONTH\n\n⚙️ CHIEF ENGINEER\n💰 USD 3,000 – 3,500 / MONTH\n\n⚓ ABLE SEAMAN (AB)\n💰 USD 750 – 800 / MONTH\n\n📋 REQUIREMENTS\n\n• All documents must be valid for more than 1 year\n• COC Class III Management candidates are welcome to apply\n• Must hold BST & MSC 560\n• Minimum 2–3 years of experience on the same type of vessel\n• Good experience in KSA is preferred\n\n📩 HOW TO APPLY\n\nInterested candidates are invited to send their updated CV to:\n\n📧 cv@bentengmarine.com\n📧 bsmarine.cvcrew@gmail.com\n\n📞 CREWING CONTACT\n\nMr. Gylang\n📱 +62 812-8719-7211\n\n📍 OFFICE ADDRESS\nJl. Swasembada Timur XIX No. 20, Kebon Bawang, Tanjung Priok, North Jakarta, Indonesia 14320\n\n⚓ Don't miss this opportunity to join our Crewboat operation in Angola. Apply now and take the next step in your maritime career!\n\n#UrgentHiring #Crewboat #CrewboatJobs #MaritimeJobs #Seafarers #OffshoreJobs #Angola #Master #ChiefEngineer #AbleSeaman #DeckCrew #MarineEngineering #BentengMarineServices #Crewing",
+      "id": "urn:li:activity:7533107912450285568",
+      "text": "🚀 WE'RE HIRING!\nTalenvyra is looking for talented people (Indonesian citizens only) who are ready to take on new challenges and grow with us! \n\n 💼Open Positions: \n- Solution Analyst (ex-developer)\n- iOS Developer (Swift)\n- Integration Analyst (ex-developer)\n- Angular Developer \n\n🏦 Industry: Banking & Financial Services\n📍 Location: Jakarta, Indonesia\n📅 Joining Date: Candidates must be available to join by1st January or 15th January 2027.\n📩 Interested? Apply now by submitting your CV: https://lnkd.in/gBsD4xe5\n\nKnow someone who might be a great fit? Mention your friend and Feel free to DM me if you have any questions!\n#Hiring #ITJobs #TechJobs #JobOpening #CareerOpportunity #Recruitment #TalentAcquisition #TechHiring",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533082418069733376",
-      "timestamp": "2026-11-30T08:20:06.583Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533018687084146688",
+      "timestamp": "2026-11-30T10:01:24.705Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533107392633360384",
+      "text": "We're hiring a Corporate Hotel Reservation! \n📍 Location: Jakarta Selatan, Indonesia (Office-based)\n\n📩 How to apply:\nDue to the high number of applications, please make sure to clearly include the position title in the subject line of your email.\n(Example: \"Corporate Hotel reservation\")\nOur Email : hr.jkt@satgurutravel.com ortour.jkt1@satgurutravel.com\n\nYou can easily drop your CV on this link https://lnkd.in/g3Nza8Dx as well.",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533107392067313664",
+      "timestamp": "2026-11-30T09:59:20.771Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533107110390325248",
+      "text": "We are hiring at Organon:  Associate Director Finance ID, HK & PH in Jakarta, Indonesia. Be part of shaping the future of women’s healthcare. Apply now — it's the best way to get on our radar and connect with our recruiting team. https://bit.ly/4jaHaFn #IAmOrganon #Organon",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533107109450637312",
+      "timestamp": "2026-11-30T09:58:13.479Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533107001015451649",
+      "text": "INSIGHTOF Consulting Indonesia is looking for:\nPerson in Charge (PJT) for Cosmetic Production Facilities on Cijeungjing, Ciamis, West Java (NON-STANDBY)\n\n📩 Interested candidates are invited to send their CV to:\ntyo@insightof.co.id\n\nFeel free to share this opportunity with colleagues or friends who may be a great fit.\n\n#Hiring #JobOpening #Apoteker #Pharmacist #PJT #RegulatoryAffairs #BPOM #Cosmetics #IndonesiaJobs #Ciamis #Cijeungjing #JawaBarat #CareerOpportunity #INSIGHTOFConsultingIndonesia",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533107000101142528",
+      "timestamp": "2026-11-30T09:57:47.402Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533106181825855488",
+      "text": "📢We Are Hiring!\n\nJoin Our Team!\nPT CKL INDONESIA inviting talented professionals to join our growing team.\n\n📌 Available Position:\nStaff Budget Control\n\n📍 Placement: Jakarta Only\n\n📩 How to Apply\nSend your updated CV to:\n📧recruitment@cklcargo.com\nEmail Subject: SBC_Fin_FullName\n\n⚠️ Disclaimer\nOnly shortlisted candidates will be contacted. Applications may be retained for future opportunities.\n\nPT CKL INDONESIA does not charge any recruitment fees during the recruitment process. Please be cautious of recruitment fraud conducted in the Company's name.\n#WeAreHiring #LokerJakarta #LogisticsJobs",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533106180945072128",
+      "timestamp": "2026-11-30T09:54:32.092Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533105926732414976",
+      "text": "📢 WE’RE HIRING – SALES INDUSTRY [JAKARTA BARAT]\n\nRequirements:\n\n* Domicile in Jabodetabek \n* Male, under 40 years old\n* Minimum 2 years of sales experience in the industry\n* Minimum D3 (Diploma) degree\n\n📍 Placement: Jakarta Barat Office\n\nInterested in joining our team? Send your updated CV to:\n\n📩 renaldi@arrowasiamarine.com\n\nFeel free to share this opportunity with anyone who might be a good fit!\n\n#Hiring #WeAreHiring #JobVacancy #SalesJobs #SurabayaJobs #SidoarjoJobs #ArrowAsiaGroup",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533105925721686016",
+      "timestamp": "2026-11-30T09:53:31.273Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533105505771192320",
+      "text": "📌 Caelum's Shared Opportunities!\n📸 ADMIN FINANCE INTERN\n\nPT Data Nusantara Adhikarya (Caliana Indonesia) is currently hiring Admin Finance Intern.\n\nCompany: PT Data Nusantara Adhikarya (Caliana Indonesia)\nPosition: Admin Finance Intern\nEmployment Type: Paid Internship (3 Months)\n\nRequirements:\n- Final-year student or fresh graduate majoring in Accounting, Financial Management, Taxation, or a related field.\n- Basic understanding of accounting and financial administration.\n- Proficient in Microsoft Excel or Google Sheets.\n- Detail-oriented, organized, and possesses strong numerical skills.\n- Willing to participate in a 3-month program on a Full Work From Office (WFO) arrangement.\n\n🔗 Apply: Email updated CV to hrd@datanusantara.com (Subject: Admin Finance Intern_Full Name)\n📌 Source:Sinta Munifah\n\nFollow this page for more opportunities in Accounting, Finance, Audit & Tax.\n\n-RAA-\n\n#Hiring #JobVacancy #CareerOpportunity #LokerAkuntansi #LokerFinance #InfoLoker #AccountingJobs #Loker #Opportunity #Jobs #Accounting #CostAccounting #CostControl #Audit",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533105504701689856",
+      "timestamp": "2026-11-30T09:51:50.908Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533105635236818944",
+      "text": "adminsales@innovaprotechmandiri.com",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533105634548887552",
+      "timestamp": "2026-11-30T09:52:21.775Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533104940437622784",
+      "text": "jovita.indriawan@elabram.com",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533104522466951168",
+      "timestamp": "2026-11-30T09:49:36.122Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533104950969671680",
+      "text": "warlborindonesia@hbglobal.com",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533104950252486656",
+      "timestamp": "2026-11-30T09:49:38.633Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533104957026381824",
+      "text": "🚀 WE ARE HIRING – MULTIPLE IT POSITIONS (Indonesia Citizen Only)\n\n1. SENIOR iOS DEVELOPER\n- Bachelor's Degree (S1) with a minimum GPA of 3.00.\n- Experienced as a Senior iOS Developer.\n- Strong knowledge of Swift and understanding of Objective-C for legacy code maintenance.\n- Experience with cross-platform frameworks such as Flutter or React Native.\n- Familiar with CI/CD processes and repository management.\n- Experience in developing, maintaining, and integrating applications is preferred.\n\n2. LIFERAY DEVELOPER\n- Bachelor's Degree (S1) with a minimum GPA of 3.50.\n- Strong understanding of Java 8 or above.\n- Familiar with Spring Framework, especially Spring MVC and Spring Security.\n- Experienced with Git and Gitflow.\n- Familiar with Eclipse or IntelliJ IDEA.\n- Strong computer science fundamentals and logical thinking skills.\n- Good interpersonal and communication skills.\n- Collaborative, eager to learn, and a strong team player.\n\n3. IT PRODUCT SUPPORT\n- Bachelor's Degree (S1) with a minimum GPA of 3.00.\n- Experience in IT Production Support for banking or financial applications.\n- Understanding of core banking products and services, including CASA, deposits, loans, teller operations, and journal entries.\n- Understanding of payment mechanisms such as BI-SKN, BI-RTGS, BI-Fast, Switching, and SWIFT.\n- Understanding of digital banking channels, including ATM, Mobile Banking, and Internet Banking.\n- Strong troubleshooting, analytical, and problem-solving skills.\n\n📩Interested candidates?\nPlease send your updated CV via DM or email to niken.amara@sigma-tech.co.id or submit our talent poolhttps://lnkd.in/grEGsQMy\n.\n.\n.\n.\n#Hiring #iOSDeveloper #SwiftDeveloper #LiferayDeveloper #JavaDeveloper #ProductSupport #TechJobs",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533104956254560256",
+      "timestamp": "2026-11-30T09:49:40.077Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533104540955430912",
+      "text": "📌 Caelum's Shared Opportunities!\n📸 ASSOCIATE - ADVISORY DEALS - SHARED DELIVERY CENTER (FINANCIAL MODELLING)\n\nPwC Indonesia is currently hiring Associate - Advisory Deals - Shared Delivery Center (Financial Modelling).\n\nCompany: PwC Indonesia\nPosition: Associate - Advisory Deals - Shared Delivery Center (Financial Modelling)\n\nRequirements:\n- Bachelor's degree or higher in Finance, Accounting, Business Administration, Economics, Engineering, Computer Science, or a related field with a minimum GPA of 3.0 out of 4.0 (fresh graduates are welcome to apply).\n- Relevant professional qualifications are preferred (e.g., Chartered Accountant [CA], Chartered Financial Analyst [CFA], and Financial Risk Manager [FRM]).\n- Essential proficiency in financial modelling; experience in project financing, corporate finance, and valuations is advantageous.\n- Proficiency in Python and/or R is advantageous; experience with VBA, SQL, or other programming languages is a plus.\n- Strong analytical skills with fluency in both verbal and written Bahasa Indonesia and English.\n\n🔗 Apply: https://lnkd.in/g_FZ7pnM\n📌 Source: Nadia Widodo\n\nFollow this page for more opportunities in Accounting, Finance, Audit & Tax.\n\n-RAA-\n\n#Hiring #JobVacancy #CareerOpportunity #LokerAkuntansi #LokerFinance #InfoLoker #AccountingJobs #Loker #Opportunity #Jobs #Accounting #CostAccounting #CostControl #Audit",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533104540103979008",
+      "timestamp": "2026-11-30T09:48:00.878Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533104301724966912",
+      "text": "We’re Hiring: Specialist II, Livelihood\n\nJoin our Technical Specialist team to lead the design and implementation of innovative, market-driven youth livelihood programs across Indonesia.\n\nIn this role, you will bridge the gap between young people and decent work; integrating green and digital economy pathways, strengthening private-sector partnerships, and unlocking innovative financing to scale sustainable youth economic empowerment.\n\nWhat you bring:\n> 5+ years of experience in youth livelihoods, workforce development, or market systems (INGO + private sector/social enterprise blend preferred).\n> Strong track record in private sector engagement (CSR/ESG), blended finance, and locally led development.\n> Proven leadership in program design, grant proposals, and partner capacity building.\n> Ready to help shape the Workforce of the Future for Indonesian youth?\n\nRead the full job description & apply here: https://lnkd.in/gC8YveCU\n\n#ChildFundIndonesia #Hiring #YouthLivelihoods #WorkforceDevelopment #SocialImpact #NGOJobs #IndonesiaJobs",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533104300076580864",
+      "timestamp": "2026-11-30T09:47:03.841Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533104325884039168",
+      "text": "🌟 Hiring: BIM Drawer\n📍 Jakarta Utara, DKI Jakarta\n  \nOn behalf of our client, an Indonesian construction and engineering contractor established in 2021, headquartered in Karawang, West Java. The company specializes in cleanroom systems, Mechanical & Electrical (M&E) engineering, industrial equipment installation, and integrated building systems, serving industrial and commercial clients across Indonesia.\n  \nWhat we’re looking for:\n• Minimum SMK/Diploma (D3) or Bachelor's Degree (S1) in Engineering, Construction, Architecture, or a related technical field. Relevant technical certifications are advantageous.\n• Minimum 2–3 years of professional experience in BIM modeling or BIM drafting within construction, engineering, MEP, or related projects.\n• Hands-on experience developing BIM models and technical drawings using Autodesk Revit, particularly for MEP or civil/structural works.\n• Ability to interpret engineering drawings, construction plans, elevations, coordinates, grid systems, and technical specifications.\n• Strong proficiency in Autodesk Revit, including model development, family management, parameters, and drawing generation.\n• Good understanding of MEP systems, including electrical, plumbing, HVAC, and fire protection, or relevant civil/structural construction principles.\n• Basic to intermediate English proficiency for technical coordination and project documentation.\n\n📩 Apply: mikhail.mega@partner.matchatalent.com\n⚠️ Only shortlisted candidates will be contacted. All applications will be treated with strict confidentiality.sv",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533104325024382976",
+      "timestamp": "2026-11-30T09:47:09.601Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
         }
       ]
     },
@@ -508,6 +718,20 @@
     },
     {
       "platform": "linkedin",
+      "id": "urn:li:activity:7533101601926983680",
+      "text": "PT BREXA Raya Indonesia is hiring!📢\n\n𝑹𝒆𝒄𝒓𝒖𝒊𝒕𝒎𝒆𝒏𝒕 𝑺𝒕𝒂𝒇𝒇 \n📍Placement: Cikarang Branch Office\n\n𝐉𝐨𝐛 𝐑𝐞𝐬𝐩𝐨𝐧𝐬𝐢𝐛𝐢𝐥𝐢𝐭𝐢𝐞𝐬:\n1. Establish and maintain partnerships with schools, universities, communities, and government institutions to support recruitment initiatives\n2. Build, develop, and maintain strong professional networks and relationships with internal and external stakeholders to enhance recruitment effectiveness.\n3. Organizing seminars and program socialization\n4. Administering selection tests to identify the best candidates who are ready to participate in training and work in Japan\n\n𝐑𝐞𝐪𝐮𝐢𝐫𝐞𝐦𝐞𝐧𝐭𝐬:\n1. Bachelors degree (S1) in any major\n2. Residing in the Cikarang area\n3. Minimum 1 year of experience in Recruitment\n4. Strong communication, presentation, and public speaking skills\n5. Excellent negotiation, persuasion, and interpersonal skills\n6. Experience in establishing partnerships with schools, universities, communities, or government institutions is an advantage.\n7. Proven ability to build professional networks and maintain strong relationships with stakeholders\n8. Target-oriented and able to work based on KPIs\n9. Willing to travel for out-of-town business trips\n\nIf you are interested and meet the qualifications above, please apply:\n📩 Send your updated CV immediately to: 𝐛𝐫𝐢-𝐡𝐫-𝐫𝐞𝐜𝐫𝐮𝐢𝐭𝐦𝐞𝐧𝐭@𝐛𝐫𝐞𝐱𝐚.𝐜𝐨𝐦 \n📬 Subject: Full Name_Recruitment Cikarang\n\nWe look forward to working with you. Thank you!\n#BrexaIndonesia #LokerCikarang #Recruitment #HumanResources #HR #BREXA #Cikarang #loker",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533101600928661505",
+      "timestamp": "2026-11-30T09:36:20.159Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "hiring indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
       "id": "urn:li:activity:7533101695388684288",
       "text": "**Hiring: SAP BCS Group Reporting Consultant / Onsite**\n- Looking for an experienced SAP Business Consolidation System - GR Consultant\n- Overall 7 to 8 years of experience required.\n- Must have experience in Business Consolidation System, Group Reporting\nProfessionals locally available in #Malaysia #Indonesia #Philippines #Thailand #Vietnam are welcome to apply.\n📩 Interested candidates, please share your CV torupal@myndreads.com\n\n#SAPFICO #SAPFinance #SAPGR #SAPGroupReporting #SAPBCS #SAPBusinessConsolidation #BusinessConsolidationSystem #IndonesiaJobs #ThailandJobs #MalaysiaJobs #PhilippinesJobs #Hiring\n\nKaphieel (Kaps) @Veda SK\nMyndReads Consulting Sdn Bhd\nSap.myndreads.com",
       "author": "linkedin-member",
@@ -527,20 +751,6 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533101716934926336",
       "timestamp": "2026-11-30T09:36:47.832Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533101601926983680",
-      "text": "PT BREXA Raya Indonesia is hiring!📢\n\n𝑹𝒆𝒄𝒓𝒖𝒊𝒕𝒎𝒆𝒏𝒕 𝑺𝒕𝒂𝒇𝒇 \n📍Placement: Cikarang Branch Office\n\n𝐉𝐨𝐛 𝐑𝐞𝐬𝐩𝐨𝐧𝐬𝐢𝐛𝐢𝐥𝐢𝐭𝐢𝐞𝐬:\n1. Establish and maintain partnerships with schools, universities, communities, and government institutions to support recruitment initiatives\n2. Build, develop, and maintain strong professional networks and relationships with internal and external stakeholders to enhance recruitment effectiveness.\n3. Organizing seminars and program socialization\n4. Administering selection tests to identify the best candidates who are ready to participate in training and work in Japan\n\n𝐑𝐞𝐪𝐮𝐢𝐫𝐞𝐦𝐞𝐧𝐭𝐬:\n1. Bachelors degree (S1) in any major\n2. Residing in the Cikarang area\n3. Minimum 1 year of experience in Recruitment\n4. Strong communication, presentation, and public speaking skills\n5. Excellent negotiation, persuasion, and interpersonal skills\n6. Experience in establishing partnerships with schools, universities, communities, or government institutions is an advantage.\n7. Proven ability to build professional networks and maintain strong relationships with stakeholders\n8. Target-oriented and able to work based on KPIs\n9. Willing to travel for out-of-town business trips\n\nIf you are interested and meet the qualifications above, please apply:\n📩 Send your updated CV immediately to: 𝐛𝐫𝐢-𝐡𝐫-𝐫𝐞𝐜𝐫𝐮𝐢𝐭𝐦𝐞𝐧𝐭@𝐛𝐫𝐞𝐱𝐚.𝐜𝐨𝐦 \n📬 Subject: Full Name_Recruitment Cikarang\n\nWe look forward to working with you. Thank you!\n#BrexaIndonesia #LokerCikarang #Recruitment #HumanResources #HR #BREXA #Cikarang #loker",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533101600928661505",
-      "timestamp": "2026-11-30T09:36:20.159Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -663,7 +873,7 @@
     {
       "platform": "linkedin",
       "id": "urn:li:activity:7533098944705413120",
-      "text": "We're #hiring! \n\nWe’re looking for an experienced SAP FICO Functional Consultant to join our client’s team in Purwakarta. \n\nThe selected consultant will be involved in SAP S/4HANA implementation, rollout, post-go-live stabilization, ongoing application support, and continuous improvement activities.\n\nIf you think this could be a good fit for you, please apply through the link below or feel free to reach out to me directly. Only shortlisted candidates will be contacted. Thank you!\nTalent Search Recruitment - Indonesia\n\n#SAPFICO #SAPConsultant #SAPJobs #SAPImplementation #SAPSupport #FICOConsultant #FunctionalConsultant #FinanceJobs #PurwakartaJobs",
+      "text": "We're #hiring! \n\nWe’re looking for an experienced SAP FICO Functional Consultant to join our client’s team in Purwakarta. \n\nThe selected candidate will be involved in SAP S/4HANA implementation, rollout, post-go-live stabilization, ongoing application support, and continuous improvement activities.\n\nIf you think this could be a good fit for you, please apply through the link below or feel free to reach out to me directly. Only shortlisted candidates will be contacted. Thank you!\nTalent Search Recruitment - Indonesia\n\n#SAPFICO #SAPConsultant #SAPJobs #SAPImplementation #SAPSupport #FICOConsultant #FunctionalConsultant #FinanceJobs #PurwakartaJobs",
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533098943870590976",
       "timestamp": "2026-11-30T09:25:46.628Z",
@@ -760,34 +970,6 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533094650367287296",
-      "text": "🌱 WE'RE HIRING | EHS STAFF – WASTEWATER TREATMENT (WWTP/IPAL)\n📍 Batang, Central Java | PT. LBM Energi Baru Indonesia Batang\n\nIf you have experience in wastewater treatment operations, understand environmental compliance, and are passionate about maintaining a safe and sustainable working environment, we'd love to hear from you!\n\n📩 Send your updated CV to: ikaretnowulandari@lbm-energi.id\nSubject: WWTP_Full Name\n\nBe part of our journey in building a sustainable energy future!\n\n#Hiring #WeAreHiring #EHS #WWTP #WastewaterTreatment #IPAL #Environment #Recruitment #Batang #JobOpportunity",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533094649549258753",
-      "timestamp": "2026-11-30T09:08:42.778Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533094387040456704",
-      "text": "We're Hiring | Southeast Asia Payment Licensing & Regulatory Compliance Expert\nStarPago is seeking an experienced payment licensing and regulatory compliance professional to support our business expansion across Southeast Asia.\n📍 Location: Southeast Asia (Singapore, Indonesia, Philippines preferred) or Mainland China\n🌐 Work Model: Full-time | Remote | Regional Business Travel\n💰 Compensation: Competitive & Negotiable\nKey Responsibilities\nLead payment, acquiring and e-wallet license applications across Southeast Asia.\nManage post-licensing compliance, regulatory reporting and ongoing license maintenance.\nCoordinate with local regulators, legal advisors and compliance partners.\nSupport compliant payment operations and regional market entry.\nWhat We're Looking For\nProven hands-on experience in successful payment license applications across Southeast Asia.\nExperience in post-licensing regulatory compliance and operations.\nProfessional background in PSPs, acquiring institutions, e-wallets or banking.\nStrong regulatory knowledge and project execution capabilities.\nProfessional English proficiency; Mandarin and Southeast Asian languages are a plus.\nCandidates with successful multi-country payment licensing experience are highly preferred.\n📩 Apply: miki@starpago.com\nPlease include the position title in your email subject line.\n#Hiring #FintechJobs #PaymentLicensing #RegulatoryCompliance #PaymentCompliance #CrossBorderPayments #PaymentServices #LicensingManager #HeadOfCompliance #SoutheastAsia #SingaporeJobs #IndonesiaJobs #PhilippinesJobs #RemoteJobs #StarPago",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533094383890640896",
-      "timestamp": "2026-11-30T09:07:39.996Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
       "id": "urn:li:activity:7533094557249425408",
       "text": "Hello Business Partners!\n\nBDO in Indonesia is hiring for Payroll Associate! For those who are interested in this field, kindly send your CV to hrd@bdo.co.id\n\nThank you.\n\n#BDOinIndonesia #Careeropportunity #PayrollAssociate #jobopportunity",
       "author": "linkedin-member",
@@ -816,11 +998,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533093901457469440",
-      "text": "We’re Hiring: Sales & Business Development\nHotwork International Indonesia\nWe are looking for a motivated and proactive Sales & Business Development professional to join our team.\n\nIf you have a strong background in industrial sales and experience in the glass, refractory, or furnace industry, we'd love to hear from you!\n\nKey Responsibilities & Qualifications :\n1. Minimum 2–3 years of experience in sales, business development, or a related field.\n2. At least 5 years of experience in the industrial sector, preferably in glass, refractory, furnace, or industrial equipment industries.\n3. Able to identify new business opportunities and build long-term customer relationships.\n4. Good communication, negotiation, and presentation skills.\n5. Experienced in preparing quotations, handling client inquiries, and following up on sales opportunities.\n6. Able to develop new markets and maintain relationships with existing customers.\n7. Proactive, target-oriented, and comfortable working independently.\n8. Willing to travel for client meetings and site visits when required.\n\nInterested?\nIf you believe this opportunity matches your experience, we'd love to hear from you.\nPlease send your updated CV to:\n📩 contact@hotwork.id\nOr feel free to reach out to me directly via LinkedIn.\nLet's connect!",
+      "id": "urn:li:activity:7533094650367287296",
+      "text": "🌱 WE'RE HIRING | EHS STAFF – WASTEWATER TREATMENT (WWTP/IPAL)\n📍 Batang, Central Java | PT. LBM Energi Baru Indonesia Batang\n\nIf you have experience in wastewater treatment operations, understand environmental compliance, and are passionate about maintaining a safe and sustainable working environment, we'd love to hear from you!\n\n📩 Send your updated CV to: ikaretnowulandari@lbm-energi.id\nSubject: WWTP_Full Name\n\nBe part of our journey in building a sustainable energy future!\n\n#Hiring #WeAreHiring #EHS #WWTP #WastewaterTreatment #IPAL #Environment #Recruitment #Batang #JobOpportunity",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533093900446646272",
-      "timestamp": "2026-11-30T09:05:44.224Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533094649549258753",
+      "timestamp": "2026-11-30T09:08:42.778Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -830,403 +1012,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533093630815846400",
-      "text": "PT. AQUA MARITIM INDONESIA (AQMARINDO)\nHiring now for TANKER GT. 60.000 FLAG GEORGIA 🇬🇪:\nFITTER $ 1,850\nOILER - $ 1,650\nRequirement:\n•⁠  ⁠Experiences with same vessel min 24 Months\n•⁠  ⁠⁠Valid Documents STWC \n•⁠  ⁠Spoken English\n•⁠  ⁠Ready to enter a high-risk area with a bonus\nSend your updated CV now!\n📩 crew@aqmarindo.com\n📲 +6285810110445 - DONI",
+      "id": "urn:li:activity:7533094387040456704",
+      "text": "We're Hiring | Southeast Asia Payment Licensing & Regulatory Compliance Expert\nStarPago is seeking an experienced payment licensing and regulatory compliance professional to support our business expansion across Southeast Asia.\n📍 Location: Southeast Asia (Singapore, Indonesia, Philippines preferred) or Mainland China\n🌐 Work Model: Full-time | Remote | Regional Business Travel\n💰 Compensation: Competitive & Negotiable\nKey Responsibilities\nLead payment, acquiring and e-wallet license applications across Southeast Asia.\nManage post-licensing compliance, regulatory reporting and ongoing license maintenance.\nCoordinate with local regulators, legal advisors and compliance partners.\nSupport compliant payment operations and regional market entry.\nWhat We're Looking For\nProven hands-on experience in successful payment license applications across Southeast Asia.\nExperience in post-licensing regulatory compliance and operations.\nProfessional background in PSPs, acquiring institutions, e-wallets or banking.\nStrong regulatory knowledge and project execution capabilities.\nProfessional English proficiency; Mandarin and Southeast Asian languages are a plus.\nCandidates with successful multi-country payment licensing experience are highly preferred.\n📩 Apply: miki@starpago.com\nPlease include the position title in your email subject line.\n#Hiring #FintechJobs #PaymentLicensing #RegulatoryCompliance #PaymentCompliance #CrossBorderPayments #PaymentServices #LicensingManager #HeadOfCompliance #SoutheastAsia #SingaporeJobs #IndonesiaJobs #PhilippinesJobs #RemoteJobs #StarPago",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533093630274871297",
-      "timestamp": "2026-11-30T09:04:39.698Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533093037078667264",
-      "text": "📢 WE’RE HIRING: Multiple Tech Positions at Akar Inti Teknologi!\n\nAkar Inti Teknologi is growing, and we’re looking for talented people to join our team. If you’re passionate about building technology solutions, one of these roles could be yours! 🚀\n\nOpen positions:\n\n- Talent Pool (Tech Team)\n- Business Analyst\n\n📍 Location: Jakarta, Indonesia (On-site)\n💼 Employment type: [Contract]\n\n📝 How to apply:\nSee the full details and submit your application through our official career website:\n 👉 https://lnkd.in/gZmdcKzP\n\nKnow someone who would be a great fit? Tag them or share this post! 🙌\n\n#Hiring #JobOpening #TechJobs #Careers #DevOps #BusinessAnalyst #Opentowork #Openvacancy #Jakarta #AkarIntiTeknologi",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533093036554194944",
-      "timestamp": "2026-11-30T09:02:18.140Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533092836213329920",
-      "text": "SALES MANAGER\n📍 Placement: Indonesia\n\nWe are looking for an experienced Sales Manager to drive business growth, expand market coverage, and strengthen distributor networks in the Electrical & Building Materials industry.\n\nJob Responsibilities:\n\n- Develop and implement sales strategies to achieve company sales targets and business objectives.\n- Manage, develop, and expand distributor networks across Indonesia.\n- Identify new business opportunities and expand market penetration in the Electrical & Building Materials sector.\n- Monitor market trends, customer needs, and competitor activities to strengthen market positioning.\n- Build and maintain strong relationships with distributors, dealers, contractors, and key customers.\n- Coordinate with headquarters to align sales strategies with market conditions and company objectives.\n- Lead, manage, and develop the sales team to improve overall performance and productivity.\n- Provide regular sales reports, market insights, and business development updates to management.\n\nInterested candidates are welcome to send their updated CV to:\n\n📩 Anni05922@gmail.com\n\n#SalesManager #Electrical #BuildingMaterials #Hiring #IndonesiaJobs",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533092835496210432",
-      "timestamp": "2026-11-30T09:01:30.250Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533091442077118464",
-      "text": "PT SANY Heavy Industry Indonesia is Hiring!\n\nService Engineer\nPlacement: Across Indonesia\nWe are looking for experienced and passionate professionals to join our Service Team.\n\nRequirements:\nMinimum education: SMK / D3 / D4 / S1 in Engineering or related fields.\nStrong experience inheavy equipment maintenance, troubleshooting, and repair.\nStrong knowledge of mechanical and electrical systems, including engine overhaul.\nFamiliar with dump trucks, excavators, cranes, wheel loaders, and other heavy equipment.\n\nWilling to travel and work at project sites across Indonesia.\nStrong communication skills and ready to take on new challenges.\nInterested candidates are invited to submit their applications through the link below and indicate \"Service Engineer\" as the position applied for:\n🔗https://lnkd.in/dx6kpdsm\nOnly shortlisted candidates will be contacted.",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533091439337963522",
-      "timestamp": "2026-11-30T08:55:57.862Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533091542278852608",
-      "text": "Hello, Ambon! 👋\n\nAre you ready to take the next step in your career?\n\nSamudera Indonesia is inviting passionate and qualified professionals to become part of our growing team in Maluku!\n\nWe are currently looking for talented individuals to fill the Marketing & Operation Department Head position at PT Maluku Jaya Samudera.\n\nIf you have the relevant qualifications, experience, and enthusiasm to take on new challenges, we would love to hear from you!\n\n📌 Apply now through the following link:\nhttps://lnkd.in/gvW2apGk\n\nAlternatively, you may submit your updated CV to:\n📩 aldila.putri@samudera.id\n📩 astrid.w06@gmail.com\n\nEmail Subject: Marketing&OperationDeptHead_Name_MUJS\n\nEXTENDED APPLICATION DEADLINE : 31 December 2026\n\nTake the next step in your professional journey and grow with Samudera Indonesia!\n\nWe look forward to welcoming you to our team. 🚢\n\n#Hiring #JobOpportunity #SamuderaIndonesia #Maluku #Recruitment #MarketingOperation",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533091541364617216",
-      "timestamp": "2026-11-30T08:56:21.752Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533090925305036800",
-      "text": "📢 WE ARE HIRING — PT DANAMAS INSAN KREASI ANDALAN (DIKA)\nHello, LinkedIn Network! 👋\nPT Danamas Insan Kreasi Andalan (DIKA) is currently opening career opportunities for candidates who are eager to grow and develop their professional careers.\n\n📌 AVAILABLE POSITIONS:\n\nSPG/SPB\nTelemarketing\nFinancial Advisor\nSales Canvassing\nBeasurance Life Consultant\nCustomer Service\nCorporate Admin\nRelation Officer\nBusiness Development (MICE)\nAnd other positions.\n\n📍 Placement: Greater Jakarta (Jabodetabek) & Other Regions in Indonesia.\n\nQUALIFICATIONS:\n\nMinimum education: Senior High School / Vocational High School (SMA/SMK).\nFresh graduates are welcome to apply.\nCandidates with no prior work experience are encouraged to apply.\nWorking students (evening or weekend classes) are welcome.\nExperienced candidates are also encouraged to apply.\n\n📝 HOW TO APPLY\nInterested candidates can complete the application form and upload their latest CV through the following link:\n🔗 https://lnkd.in/gxgG4KNV\n\nQualified candidates will be contacted by our Recruitment Team within a maximum of 14 business days for the next selection process.\nFeel free to share this opportunity with your friends, colleagues, and professional network. You might help someone find their next career opportunity!\n\n⚠️ OUR RECRUITMENT PROCESS IS 100% FREE OF CHARGE. NO FEES REQUIRED.\n\nLet's grow and build your career with DIKA!\n#WeAreHiring #JobVacancy #CareerOpportunities #FreshGraduate #EntryLevelJobs #Recruitment #JobOpening #PTDIKA",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533090924269121536",
-      "timestamp": "2026-11-30T08:53:54.654Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533090785278255105",
-      "text": "🚀 WE’RE HIRING | FX/CFD | WEB3 | FINTECH🚀\n\nWe're currently hiring for multiple positions across different markets:\n🔹 Business Development Manager (BDM)\n🔹 Senior Business Development Manager\n🔹 Head of CIS Market\n\n🌍 Hiring Markets: CIS | Vietnam | Indonesia | Europe\n🏡 Work Mode: Fully Remote\n💰 Salary: Open to discussion\n📌 Multiple Headcounts\n\nWe're keen to connect with professionals who bring:\n✔️ Strong business development and sales experience within FX/CFD, Web3 or FinTech\n✔️ Established networks and market understanding\n✔️ A growth-driven mindset and commercial acumen\n✔️ Experience building relationships, expanding markets and driving business growth\n\nWhether you're actively exploring new opportunities or simply open to the right move, let's connect. Sometimes the next opportunity is closer than you think!\n\n📩 DM me directly with your CV Anjali Rohira or atanjali@rec-endz.com\n\nRec-EndZ Consulting\n\nKnow someone who might be a great fit? Feel free to tag them or share this post!\n\n#Hiring #FX #CFD #Web3 #FinTech #Crypto #BusinessDevelopment #BDM #SeniorBDM #HeadOfCIS #CIS #Vietnam #Indonesia #Europe #RemoteHiring #TradingIndustry #Recruitment #CareerOpportunity",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533090782954725376",
-      "timestamp": "2026-11-30T08:53:21.269Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533090377164173313",
-      "text": "Hiring your first employee in Southeast Asia? Most companies get these 5 things wrong. 👇\n\nExpanding to SEA is exciting. Singapore, Indonesia, Vietnam, the Philippines, Malaysia: the talent is there and the growth is real.\n \nBut the first hire is where most \"quick, simple\" expansions get complicated.\n \nHere are the 5 things that get overlooked most often:\n\n1️⃣ You may not be legally allowed to hire yet\nIn most SEA countries, you need a local entity or an Employer of Record (EOR) to put someone on payroll. Skipping this can create permanent establishment (PE) and tax exposure.\n\n2️⃣ Base salary ≠ total cost\nEach country has its own mandatory extras: CPF in Singapore, BPJS and THR in Indonesia, social insurance in Vietnam, the 13th-month pay in the Philippines. Your real cost can be well above the number in the offer letter.\n\n3️⃣ A US-style contract won't work\nProbation periods, notice periods, termination rules and even contract language are regulated locally. \"At-will\" doesn't exist here.\n\n4️⃣ Contractor ≠ employee (just because you call it that)\nTreating a full-time team member as a freelancer is one of the most common and costly mistakes. Misclassification can mean back pay, penalties and legal disputes.\n\n5️⃣ Payroll isn't \"just paying someone\"\nLocal currency, tax withholding, statutory filings, payslip requirements, pay cycles. Late or incorrect payroll damages trust with your very first hire fast.\n \n💡 The takeaway: Your first hire sets the foundation for your entire regional team. Get it right once, and every hire after becomes easier.\n \nAt KnitPeople, we help global companies hire, onboard and pay talent across Southeast Asia and beyond. We offer EOR, PEO, payroll outsourcing and HR outsourcing, so you can hire fast without setting up an entity first.\n \n📩 Planning your first SEA hire? Send me a DM, or email me directly athyliu@knitpeople.com. Happy to share a quick country-specific checklist.\n \n♻️ Repost if you know a founder or HR leader expanding into Asia.\n\n#GlobalHiring #SoutheastAsia #EOR #EmployerOfRecord #PEO #Payroll #PayrollOutsourcing #GlobalPayroll #HROutsourcing #GlobalExpansion #InternationalExpansion #RemoteWork #HRTech #Singapore #Indonesia #Vietnam #Philippines #Malaysia #Startups #Compliance #GlobalMobility #WorkforceSolutions",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533090374018326528",
-      "timestamp": "2026-11-30T08:51:43.967Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533089804834746368",
-      "text": "That’s a wrap for PRI 2026! 🎬  \nWith Indonesia's plastics demand projected to reach 900M+ tons by 2030, the market perfectly aligns with our product strengths. We gained great leads and partnerships at the show. Even more exciting: our local office in PIK, Jakarta is coming soon. We are here to stay and grow. 🤝\n\n(Hiring! Chinese-speaking Sales Executives & HR for our Indonesia team. Send your CV to: hr@cnfpc.com)\n\n#PlasticsAndRubberIndonesia2026 #Petrochemicals #IndonesiaBusiness #HiringJakarta",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533088023476019200",
-      "timestamp": "2026-11-30T08:49:27.513Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533089163076796416",
-      "text": "Elsewedy Electric Indonesia is hiring! We are seeking a qualified candidate to join our Human Resources Department.\n\nResponsibilities: \n✅ Identify training needs and skill gaps across departments through performance data, surveys, and discussions with managers \n✅ Plan, schedule, and facilitate training programs, onboarding sessions, and workshops, working with internal SMEs, external trainers, and vendors \n✅ Manage training logistics and administration, including rooms, equipment, the LMS, invitations, and materials \n✅ Maintain training records, attendance, certificates, and compliance tracking, as well as evaluate training results and report their impact on KPIs \n✅ Track training costs and help manage the training budget\n\nQualifications: \n🔹 Fresh graduate with a Bachelor's degree (Psychology, Law, Management, Industrial/Electrical/Mechanical Engineering, or related fields) \n🔹 Internship experience in learning activities, including delivering training or acting as a facilitator \n🔹 Proficient in Microsoft Office \n🔹 Fluent in English   \n\n📅 Application deadline: Sunday, 13th December 2026\n📩 Send your CV & application to : https://lnkd.in/gfFUZRjc\n\nElsewedy Electric Indonesia does not collect any fees from participants during the recruitment process.",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533089161931542528",
-      "timestamp": "2026-11-30T08:46:54.506Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533089288754978816",
-      "text": "WE’RE HIRING! Join Our Team!\nPT Pearl River Indonesia is looking for an experienced and motivated professional to join our growing team.\n\nPosition: Project Controls & Commercial Manager – EPC Project\nJob Description:\nDevelop and maintain project WBS, OBS, CBS, baseline schedules, master schedules, and periodic work plans throughout the EPC project lifecycle.\nManage project scheduling using Primavera P6 and MS Project, identify critical paths, analyze schedule risks, and implement corrective measures.\nEstablish cost control baselines, project budgets, cash flow forecasts, and Estimates at Completion (EAC).\nImplement Earned Value Management (EVM), including PV, EV, AC, CPI, SPI, and variance analysis.\nReview procurement and subcontract budgets, contract values, progress payments, and cost variations.\nAssess the cost and schedule impacts of project variations and contractual claims.\nPrepare comprehensive project reports covering progress, costs, cash flow, risks, variations, and procurement status.\nLead planning and cost control teams and coordinate with engineering, procurement, construction, commissioning, finance, and contract departments.\nCommunicate with clients, consultants, and subcontractors regarding progress payments, variations, and claims in English.\nLead project final account settlement and support project audits and closeout reviews.\n\nRequirements:\nBachelor's degree or above in Engineering Management, Project Management, Civil Engineering, Chemical Engineering, Mechanical Engineering, Electrical Engineering, Quantity Surveying, Finance, or a related field.\nMinimum 8 years of experience in project planning and cost control, including at least 5 years in EPC projects.\nProven experience across the full EPC project lifecycle, including engineering, procurement, construction, commissioning, and handover.\nExperience in bioethanol, chemical, petrochemical, renewable energy, power plants, environmental engineering, or large-scale industrial projects is preferred.\nPrevious project experience in Indonesia or Southeast Asia is an advantage.\nProficient in Primavera P6, MS Project, and advanced Microsoft Excel.\nStrong knowledge of cost control, budgeting, EVM, cash flow forecasting, EAC, and variation and claims assessment.\nFamiliar with EPC contracts, subcontract administration, procurement costs, and claims management.\nStrong analytical, reporting, leadership, and communication skills.\nProficiency in Power BI is an advantage.\nProfessional certifications such as PMP, PRINCE2, AACE, RICS, or equivalent engineering and cost management qualifications are preferred.\nStrong command of English and willingness to work on-site in a multicultural environment.\n\nSend your CV to:\nbryan.nicholas@pearlriverindonesia.com\n(Nicholas: +62 895-0261-0111)\nEmail Subject: POSITION - DOMICILE\nPlease note that only shortlisted candidates will be contacted. If you do not receive any updates within two weeks, your application will not be processed further.\nFeel free to share this opportunity with anyone who might be interested!\n#Hiring #JobVacancy #ConstructionJobs #ProjectControls #CommercialManager #CostControl #PlanningManager #PrimaveraP6 #EPC #Bioethanol #IndustrialConstruction #IndonesiaJobs",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533089285944811520",
-      "timestamp": "2026-11-30T08:47:24.470Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533088462728572928",
-      "text": "🚀 We're Hiring: Talent Acquisition Specialist, Batam\n\nOur client is looking for an experienced Talent Acquisition Specialist to join their growing team in Indonesia.\n\nAs a key recruitment partner, you will be responsible for managing end-to-end recruitment across both business and technical functions, partnering closely with hiring managers, driving sourcing strategies, building talent pipelines, and delivering exceptional candidate experiences.\n\nRequirements:\n\n✅ Bachelor's Degree in a relevant field\n✅ 7-8+ years of Talent Acquisition or full-cycle recruitment experience\n✅ Proven experience hiring for both technical and non-technical roles\n✅ Strong sourcing capabilities through LinkedIn, referrals, job boards, and direct search\n✅ Experience partnering with stakeholders and hiring managers\n✅ Familiar with ATS and recruitment reporting tools\n✅ Strong market mapping, salary benchmarking, and talent intelligence capabilities\n\nPreferred Background:\n✔ Technology, Data Center, Telecommunications, Infrastructure, Engineering, or Digital sectors\n✔ Experience with regional hiring and stakeholder management\n\nIf you're a recruitment professional who enjoys building talent pipelines, influencing hiring decisions, and partnering with business leaders, we'd love to hear from you.\n\n📩 Interested candidates may send their updated CV to josua.verdo@nesfircroft.com or connect with me directly for a confidential discussion.",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533088459985707008",
-      "timestamp": "2026-11-30T08:44:07.530Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533088169320251393",
-      "text": "RDP ASIA is#Hiring📢\nMandarin Translator\n📍 Kalimantan, Indonesia\n\nOur client, a reputable company in Kalimantan, is currently looking for a Mandarin Translator to support business communication and daily operations between Mandarin-speaking management and local employees.\n\nKey Responsibilities:\n-  Translate documents, emails, reports, and business correspondence from Mandarin to Indonesian and vice versa.\n-  Provide verbal translation during meetings, discussions, and business activities.\n-  Assist communication between management, employees, and external stakeholders.\n-  Ensure accurate interpretation of business instructions and operational matters.\n-  Support administrative tasks and other translation-related activities as required.\n\nRequirements:\n-  Bachelor's Degree (S1) in any major is preferred.\n-  Fluent in Mandarin Chinese, both spoken and written.\n-  Proficient in Indonesian; English proficiency is an advantage.\n-  Previous experience as a Mandarin Translator or Interpreter is preferred.\n-  Good communication, interpersonal, and organizational skills.\n-  Detail-oriented, responsible, and able to maintain confidentiality.\n-  Willing to be placed in Kalimantan and travel to operational sites when required.\n\nIf you are interested in any of these opportunities!\n📩 Message me directly or send CV's to angelita@rdpasia.id\n🔁 Feel free to like, comment or share!\n*Only shortlisted candidates will be contacted\n\n#MandarinTranslator #MandarinSpeaker #MandarinInterpreter #ChineseSpeaker #TranslatorJobs #MandarinJobs #KalimantanJobs #JobVacancy #HiringNow #CareerOpportunity #Recruitment #OpenToWork #RDPASIA",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533088168678621184",
-      "timestamp": "2026-11-30T08:42:57.576Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533088860415770624",
-      "text": "WE’RE HIRING! Join Our Team!\nPT Pearl River Indonesia is looking for talented and motivated professionals to join our growing team.\n\nPosition: Site Engineer – Bioethanol Plant Construction\nJob Description:\nSupervise on-site construction activities for saccharification, fermentation, and distillation units, ensuring compliance with technical drawings and specifications.\nReview technical drawings, coordinate construction activities, and resolve on-site technical issues.\nCoordinate with mechanical, electrical, and instrumentation teams to ensure smooth construction execution.\nSupervise and document construction inspections, pressure testing, pipeline flushing, equipment testing, and integrated commissioning.\nVerify site variations and collect supporting technical documentation for the commercial team.\nEnsure compliance with HSE requirements and local regulations, identify potential risks, and implement corrective actions.\nCoordinate with subcontractors, construction teams, and consultants to ensure project milestones are achieved.\n\nRequirements:\nBachelor's degree or above in Chemical Engineering, Chemical Process Engineering, Energy Chemical Engineering, or a related field.\nMinimum 2 years of overseas project management experience.\nPrevious experience in bioethanol plant projects is required.\nIntermediate-level or higher professional engineering qualification.\nStrong technical knowledge, communication, and site coordination skills.\n\nSend your CV to:\nbryan.nicholas@pearlriverindonesia.com\n(Nicholas: +62 895-0261-0111)\nEmail Subject: POSITION - DOMICILE\nPlease note that only shortlisted candidates will be contacted. If you do not receive any updates within two weeks, your application will not be processed further.\nFeel free to share this opportunity with anyone who might be interested!\n#Hiring #JobVacancy #ConstructionJobs #SiteEngineer #Bioethanol #ChemicalEngineering #ProcessEngineering #IndustrialConstruction #EPC #RenewableEnergy #IndonesiaJobs",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533088857634996224",
-      "timestamp": "2026-11-30T08:45:42.346Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533088291898941440",
-      "text": "🌍 WE ARE HIRING | MILL ENGINEER\n📍 Location: Indonesia / Malaysia\n🏭Industry: Palm Oil Milling / Sugar\n💼Employment Status: Single Status\nWe are looking for an experiencedMill Engineer to join a leading global food and agribusiness organization for an exciting international opportunity.\n\nKey Responsibilities:\nExecute preventive and routine maintenance of boilers, turbines and auxiliary equipment.\nHandle maintenance of vibrating grates, fans, pumps and other mill machinery.\nConduct regular equipment inspections and condition monitoring.\nMonitor vibration levels, bearing temperatures and equipment leakage.\nEnsure safe, reliable and efficient operation of mill machinery.\nIdentify potential equipment failures and implement corrective maintenance measures.\nEnsure equipment reliability and minimize machinery downtime.\n\nCandidate Requirements:\nRelevant experience in Palm Oil Milling or Sugar Industry.\nStrong hands-on experience in mechanical maintenance of mill machinery.\nGood knowledge of boilers, turbines, pumps, fans and auxiliary equipment.\nAbility to carry out preventive and breakdown maintenance.\nGood English communication skills.\nWillingness to learn French.\nMust be comfortable with single-status employment.\n📩 Interested candidates can share their updated CV at: [arti.pal@hrmind.com]\n\n📢 Know someone suitable? Tag them or share this opportunity!\n#Hiring #MillEngineer #PalmOilIndustry #SugarIndustry #MechanicalMaintenance #InternationalJobs #IndonesiaJobs #MalaysiaJobs #EngineeringJobs #Overseas",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533088290388934658",
-      "timestamp": "2026-11-30T08:43:26.801Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533088337549590528",
-      "text": "recruitment@owleyewear.id",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533088336576495616",
-      "timestamp": "2026-11-30T08:43:37.685Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533088210848243713",
-      "text": "WE’RE HIRING! Join Our Team!\nPT Pearl River Indonesia is looking for an experienced and motivated professional to join our growing team.\n\nPosition: Deputy Project Manager – Bioethanol Plant Construction\nJob Description:\n-Assist the Project Manager in overseeing project execution and coordinating joint venture (JV) partners.\n-Manage on-site construction activities, including civil works, equipment installation, process piping, and instrumentation and control systems.\n-Coordinate construction interfaces across saccharification, fermentation, and distillation units.\n-Monitor construction progress, quality, safety, and compliance with local regulations.\n-Coordinate with clients, consultants, subcontractors, and relevant local authorities.\nManage subcontractors, site personnel, resource allocation, and daily construction activities.\n-Coordinate project variations, progress claims, payments, and final settlement documentation.\n-Lead equipment testing, integrated commissioning, project acceptance, and final handover.\n\nRequirements:\n-Bachelor's degree in Civil Engineering, Mechanical Engineering, Chemical Engineering, or a related field.\n-Strong experience in industrial plant construction and project management.\n-Previous experience in bioethanol, chemical plants, petrochemical, or EPC projects is highly preferred.\n-Good understanding of equipment installation, industrial piping, and -commissioning processes.\n-Strong leadership, communication, and coordination skills.\n\nSend your CV to:\nbryan.nicholas@pearlriverindonesia.com\n(Nicholas: +62 895-0261-0111)\nEmail Subject: POSITION - DOMICILE\nPlease note that only shortlisted candidates will be contacted. If you do not receive any updates within two weeks, your application will not be processed further.\nFeel free to share this opportunity with anyone who might be interested!\n#Hiring #JobVacancy #ConstructionJobs #DeputyProjectManager #Bioethanol #IndustrialConstruction #EPC #ProcessEngineering #PlantConstruction #RenewableEnergy #IndonesiaJobs",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533088209598099456",
-      "timestamp": "2026-11-30T08:43:07.477Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533087409786474496",
-      "text": "recruitment@pandafoodindonesia.com",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533087409245245440",
-      "timestamp": "2026-11-30T08:39:56.489Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533087102280871937",
-      "text": "Hi LINKEDIN People 👏 \n💻 We're urgently Hiring!\nfor Indonesian Nationals only.\n\nPT Solusi Inovasi Selaras is currently collaborating with one of our top clients — a leading conglomerate in the automotive industry — and we are looking for passionate IT talents to join the team!\n\n✨ Opening Positions for now:\n1. Business Process Analyst (Junior Level)\n2. Gen AI Developer (Junior Level)\n3. .NET Developer (Middle Level)\n4. Liferay Developer (Junior - Middle Level)\n5. Product Quality Assurance (Fresh Graduates - Junior Level)\n5. SAP ABAP (Senior Level)\n6. SAP Functional SD/MM (Middle Level)\n\n📌 For detailed qualifications and job descriptions, please refer to the poster attached to this post.\n\n💼 Employment Type: Contract Based\n📍 Work Arrangement: On-Site\n📍 Location: Jakarta, Indonesia\n\n📬 Interested?\nSend your CV to:christabella.fidelia@solinovselaras.co.id\nWith Subject: [Position] – [Your Name]\n\n#Hiring #JobOpening #TechJobs #CareerOpportunity #GenAIDeveloper #SAPFunctional #MacroDeveloper #SAPABAP #DotNetDeveloper #CSharp #ProductQualityAssurance #SoftwareTesting #BusinessProcessAnalyst #BackendDeveloper #LiferayDeveloper #SoftwareDeveloper #TechCareer",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533087101249142784",
-      "timestamp": "2026-11-30T08:38:43.174Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533087255628845056",
-      "text": "🚀 Are You an Experienced Engineer Looking for Your Next Big Tech Role in India, Dubai, Gulf, EU, or Southeast Asia?\n\nJoin Sogdo Acadmy's 60-Hour Intensive Weekend Program (Saturdays 10:00 AM – 1:00 PM IST):\nJava Full Stack (Spring Boot) + React + Apache Kafka + Cloud/DevOps + AI Forward-Deployed Engineering (AI FDE)\n\nChoose the track built for your experience level:\n\n🇮🇳 TRACK 1: India Job Guarantee Program — ₹19,999 (No Admission Fee)\n• Eligibility: Minimum 2+ Years Experience (Trainers & Mentors welcome)\n• 60 Hours AI-based Training & Development\n• Direct Job Reference with 1,000+ Dedicated India Hiring Partners\n👉 Enroll (India Track): https://lnkd.in/dmCTmziB\n\n🌍 TRACK 2: Global Onsite Track — ₹49,999 (No Admission Fee)\n• Target Regions: Dubai, Qatar, Bahrain (Gulf), EU, Singapore, Malaysia & Indonesia\n• Eligibility: Minimum 4+ Years Experience Required\n• 20+ Onsite Opportunities & 100+ Hiring Clients\n• Transparent Policy: 80% attendance required. This is NOT a job guarantee program for foreign jobs — post completion, we share your verified resume directly with our dedicated Dubai, Gulf, EU & APAC hiring clients.\n👉 Enroll (Global Onsite Track): https://lnkd.in/d7jxm5fb\n\nMost trusted global academy — Sogdo Acadmy\n#JavaFullStack #Kafka #DevOps #React #AIFDE #DubaiTechJobs #GulfJobs #EUTechJobs #SogdoAcademy #TechCareers",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533087254521462784",
-      "timestamp": "2026-11-30T08:39:19.735Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533087297349632000",
-      "text": "🚀 WE'RE HIRING – SENIOR IT CONSULTANT (IT GOVERNANCE)\n\nADI Consulting Indonesia is currently looking for an experiencedSenior IT Consultant (IT Governance) to join our client's consulting team in Indonesia.\n\nOur client is one of Japan's leading consulting firms, expanding its global presence and strengthening its consulting capabilities in Indonesia. They help organizations drive business and digital transformation through IT strategy, governance, business process improvement, and technology implementation.\n\nIf you have a strong background in IT Governance and enjoy working closely with clients to solve business and technology challenges, this opportunity could be for you!\n\n📍Location: Jabodetabek Hybrid\n💼Employment Type: Permanent\n👤Level: Senior (5+ Years of Experience)\n\n📌 Key Responsibilities:\n\n✅Understand clients' business objectives, IT needs, and challenges.\n✅Analyze business processes, IT systems, and IT management practices to identify ✅improvement opportunities.\n✅Support IT strategy, IT planning, IT governance, and business process improvement initiatives.\n✅Define business and system requirements and support IT solution implementation.\n✅Assess IT governance frameworks and recommend practical improvements.\n✅Lead and coordinate project activities with clients, vendors, and cross-functional teams.\n✅Prepare reports, documentation, recommendations, and presentations for stakeholders.\n\n📌 Requirements:\n✅Bachelor's degree from a reputable university.\n✅Minimum 5 years of experience in IT Consulting, Business Analysis, IT Governance, IT ✅Management, or related fields.\n✅Hands-on experience in IT Governance assessments, framework development, or improvement projects.\n✅Good understanding of IT Governance principles and frameworks such as COBIT or ITIL.\n✅Strong analytical, problem-solving, and stakeholder management skills.\n✅Experience leading project workstreams or coordinating project activities.\n✅Business-level English proficiency.\n✅Able to work independently and collaboratively with clients and cross-functional teams.\n\n⭐ Preferred Qualifications:\n✅Experience in IT Strategy, IT Planning, or IT Organization Improvement.\n✅Experience in IT Project Management, PMO, or System Implementation.\n✅Background in Business Analysis, Business Process Improvement, or ERP Implementation.\n✅Experience developing IT Governance improvement roadmaps.\n✅Certifications such as COBIT, ITIL, CISA, CISM, or PMP.\n\n📩 Apply Now!Please submit your updated CV through the application link:\n\n🔗 Application Submission Form: https://lnkd.in/g-Px85dw\n\nOr, you can send me a DM directly for more information.Feel free to share this opportunity with your network!\n\n#Hiring #JobOpening #ITConsultant #SeniorITConsultant #ITGovernance #ITConsulting #COBIT #ITIL #DigitalTransformation #BusinessAnalysis #ADIConsultingIndonesia",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533087294619312128",
-      "timestamp": "2026-11-30T08:39:29.682Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533086181673316352",
-      "text": "Transcosmos Indonesia (Official) is a joint venture between Transcosmos Inc. and CBN (a member of the Salim Group), is a Global Digital Transformation Partner in Customer Experience Solutions and Digital Marketing Solutions.\n\nWe are hiring for#Yogyakarta Site below:\nCustomer Experience English - Social Media\n\n- Education min. D3 with min. GPA 2.75.\n- Experienced in Social Media Customer Service is mandatory\n- Fluent in English\n- Have a strong service mindset, multitasking and able to understand customer problems well\n- Willing to work 24 shifting & Willing to be placed in Yogyakarta\n\nYou can fill out the application form at :bit.ly/TCIDAGYOG2\nThis is an urgent need hiring, please fill in the form provided as completely as possible!\n\nPS: Our recruitment process is free of charge! \nThank you!\n\nAbrori A. Annisa Fricylia Saputrie Theora Elisha Indira Putri Masgarini",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533086178674253824",
-      "timestamp": "2026-11-30T08:35:03.684Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533086219543580672",
-      "text": "recruitment@pandafoodindonesia.com",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533086219006722048",
-      "timestamp": "2026-11-30T08:35:12.713Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533085938965549056",
-      "text": "🚢 WE ARE HIRING | FREIGHT FORWARDING MARKETING SUPERVISOR\n\nPT CLIO SHIPPING AND LOGISTICS INDONESIA is looking for a passionate, proactive, and experienced professional to join our team as a Freight Forwarding Marketing Supervisor!\nWe are looking for someone with strong business development skills, a solid understanding of the freight forwarding and logistics industry, and the ability to build lasting relationships with clients and business partners.\nIf you have experience in freight forwarding, shipping, logistics, customer development, and commercial negotiation, we'd love to hear from you!\n\n📍 Location: Altira Business Park, North Jakarta\n📩Interested candidates may send their CV to:\nvaldi@clioshipping.com\n📌 Email subject / file name format: SPVMarketing_Nama\n\nJoin us and grow your career together with PT CLIO SHIPPING AND LOGISTICS INDONESIA!\nFeel free to share this opportunity with anyone who might be interested.\n\n#Hiring #WeAreHiring #FreightForwarding #Logistics #Shipping #MarketingSupervisor #BusinessDevelopment #CareerOpportunity #Indonesia",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533085937271087104",
-      "timestamp": "2026-11-30T08:34:05.818Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533086009690009600",
-      "text": "Hi Folks 👋\n\nCurrently PT BFI Finance Indonesia, Tbk is looking for aFullstack Developer to join our team!\n\n🔗 Apply here :https://sl1nk.com/daoqdzl\n\nIf you're interested in a new opportunity or know someone who might be a good fit, feel free to reach out or drop me a message.\n\nWould really appreciate it if you could share this post with your network. Thank you! 😊\n\n#Hiring #FullstackDeveloper #TechJobs",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533086008985178112",
-      "timestamp": "2026-11-30T08:34:22.680Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533085722275287040",
-      "text": "🚨 Talent Acquisition Specialist | Batam, Indonesia 🚨\n\nAre you an experienced recruiter who thrives in fast-paced environments and enjoys partnering directly with business leaders to deliver top talent?\n\nWe're supporting a leading international organization in the search for aTalent Acquisition Specialist to drive end-to-end recruitment across both business and technical functions. This role will play a key part in shaping hiring strategies, building talent pipelines, and supporting workforce growth across multiple business areas.\n\n✅What we're looking for:\n- 7-8+ years' experience in Talent Acquisition or full-cycle recruitment\n- Proven experience recruiting for both business and technical positions\n- Strong sourcing capabilities using LinkedIn, referrals, job boards, and direct approaches\n- Experience partnering with hiring managers and senior stakeholders\n- Knowledge of ATS platforms and recruitment processes\n- Ability to provide salary benchmarking and market insights\n- Experience managing recruitment operations and hiring documentation\n- Previous experience working closely with external recruitment agencies / search firms is highly preferred\n- Experience building and maintaining talent pipelines for future workforce planning\n\n📍 Location: Batam, Indonesia\n📈Seniority: Mid to Senior Level\n\nPlease send your CV tovincent.josiah@nesfircroft.com to qualify.",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533085721042092032",
-      "timestamp": "2026-11-30T08:33:14.155Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533085347400912896",
-      "text": "WE'RE HIRING!\nE-COMMERCE ADMIN – ROUNN INDONESIA\n\nAre you passionate about e-commerce and digital operations? Join our team and grow your career with ROUNN!\n\n#WeAreHiring #HiringNow #EcommerceAdmin #EcommerceJobs #CareerOpportunity #JoinOurTeam #IndonesiaJobs #ROUNNIndonesia",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533085346415214592",
-      "timestamp": "2026-11-30T08:31:44.778Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533084868558229504",
-      "text": "💼 We’re Hiring – Pharmaceutical Manufacturing & Technical Leadership Roles | Jakarta\n\nNorvex Jobs is hiring Full-Time roles in Jakarta, Indonesia: Engineering & Maintenance Manager – Pharmaceutical, Plant General Manager – Pharmaceutical Manufacturing, and Technical Operations Director.\n\nIn these roles, you will drive compliant, reliable, and efficient pharmaceutical manufacturing operations across site leadership, maintenance, and technical lifecycle activities.\n\n📋 About the Roles:\nEngineering & Maintenance Manager – Pharmaceutical: Lead equipment/utility maintenance, calibration/qualification/validation support, engineering upgrades, and maintenance teams/contractors.\n\nPlant General Manager – Pharmaceutical Manufacturing: Lead overall plant operations, production/cost/inventory targets, budgets, and GMP/CPOB and BPOM audit readiness.\n\nTechnical Operations Director: Lead technical strategy, tech transfer, scale-up, process/cleaning validation, commercial support, and deviation/quality investigations under GMP/CPOB and ICH standards.\n\n✅ Requirements:\nEngineering & Maintenance Manager: Engineering degree (Mechanical, Electrical, Mechatronics, Chemical, or Industrial); 7+ yrs experience (3+ yrs managerial/supervisory) in GMP manufacturing; CMMS/SAP PM & GMP/CPOB knowledge; on-site.\n\nPlant General Manager: Degree in Pharmacy, Chemical/Industrial Engineering, or related (Master’s a plus); 12+ yrs regulated manufacturing experience (5+ yrs senior plant/site leadership); GMP/CPOB & regulatory expertise; on-site.\n\nTechnical Operations Director: Degree in Pharmacy, Chemical Engineering, Industrial Pharmacy, Chemistry, or related (Master’s a plus); 12+ yrs pharma/tech ops/process/quality experience (5+ yrs senior GMP technical leadership); GMP/CPOB, ICH, tech transfer & validation skills.\n\nFluent in Bahasa Indonesia and professional English across all roles.\n\nIf you are interested, please apply directly through our career portal website below (to get live updates on your application process):\nEngineering & Maintenance Manager:\nhttps://lnkd.in/gXtuNjSn\n\nPlant General Manager:\nhttps://lnkd.in/gF9vWvBu\n\nTechnical Operations Director:\nhttps://lnkd.in/gUshAhTr\n\n👉 Know someone who would be a great fit for these roles? Share this opportunity with them.\n\n#Hiring #PharmaceuticalManufacturing #PharmaJobs #EngineeringManager #PlantGeneralManager #TechnicalOperations #GMP #CPOB #JakartaJobs #Recruitment #NorvexJobs #JobOpening #IndonesiaJobs",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7533084867681644544",
-      "timestamp": "2026-11-30T08:29:50.613Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "hiring indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533085052100939776",
-      "text": "🚀 WE ARE HIRING | MANAGEMENT TRAINEE (MANDARIN SPEAKER)\n\nAre you an Indonesian graduate who studied in China and is looking for an opportunity to build a long-term career in management?\n\nWe are currently looking for a Management Trainee to join a growing company in theBusiness Process Outsourcing (BPO) industry, located in Alam Sutera, Tangerang.\nThis opportunity is designed for graduates who are eager to learn, develop their leadership skills, and gain hands-on experience in business operations.\n\n📌 Position Details\nPosition: Management Trainee\nIndustry: BPO (Business Process Outsourcing)\nLocation: Alam Sutera, Tangerang\nSalary: IDR 12–18 million (Gross/Month)\nWorking Days: Monday – Friday\nWorking Hours: 09:00 AM – 06:00 PM\n\n🎯 Key Responsibilities\nParticipate in job rotation across Customer Service Operations, Content Moderation, Data Processing, and Project Management.\nGain hands-on experience in daily business operations and performance monitoring.\nParticipate in operational improvement projects.\nAssist supervisors with team coordination, scheduling, and employee development.\nCoordinate with China headquarters and local Indonesian teams.\nDevelop leadership and management capabilities through structured training and mentorship.\n\n✅ Requirements\nBachelor's Degree or above from a university in China (any major).\nFluent in Mandarin, English, and Bahasa Indonesia.\nGraduated within the last 2 years.\nStrong communication, analytical, and problem-solving skills.\nFast learner, adaptable, and highly motivated.\nWilling to start from frontline operations and participate in job rotation.\nOpen to future international career assignments based on business needs.\n\n🎁 Benefits\nSalary start IDR 12,000,000 - IDR 18,000,000 Gross/Month\n\n📩 Interested candidates?\nPlease send your updated CV to me via LinkedIn DM or email agungh@ncsgroupsa.com\nIf you know someone who might be a good fit, feel free to tag them or share this opportunity!\n\n#Hiring #ManagementTrainee #MandarinSpeaker #MandarinJobs #ChinaGraduate #BPO #FreshGraduate #JobOpportunity #AlamSutera #Tangerang #PandaHireIndonesia",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533085049941045249",
-      "timestamp": "2026-11-30T08:30:34.373Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533094383890640896",
+      "timestamp": "2026-11-30T09:07:39.996Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -1244,7 +1034,21 @@
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "hiring indonesia"
+          "value": "engineer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7533082418959015936",
+      "text": "🚨 URGENT HIRING | CREWBOAT – ANGOLA TRADE AREA 🚨\n\n⚓ BENTENG MARINE SERVICES is currently seeking qualified and experienced seafarers for our Crewboat operations in the Angola Trade Area.\n\nWe are looking for dedicated professionals to join our team for the following positions:\n\n🔹 OPEN POSITIONS & SALARY\n\n👨‍✈️ MASTER\n💰 USD 4,000 – 4,500 / MONTH\n\n⚙️ CHIEF ENGINEER\n💰 USD 3,000 – 3,500 / MONTH\n\n⚓ ABLE SEAMAN (AB)\n💰 USD 750 – 800 / MONTH\n\n📋 REQUIREMENTS\n\n• All documents must be valid for more than 1 year\n• COC Class III Management candidates are welcome to apply\n• Must hold BST & MSC 560\n• Minimum 2–3 years of experience on the same type of vessel\n• Good experience in KSA is preferred\n\n📩 HOW TO APPLY\n\nInterested candidates are invited to send their updated CV to:\n\n📧 cv@bentengmarine.com\n📧 bsmarine.cvcrew@gmail.com\n\n📞 CREWING CONTACT\n\nMr. Gylang\n📱 +62 812-8719-7211\n\n📍 OFFICE ADDRESS\nJl. Swasembada Timur XIX No. 20, Kebon Bawang, Tanjung Priok, North Jakarta, Indonesia 14320\n\n⚓ Don't miss this opportunity to join our Crewboat operation in Angola. Apply now and take the next step in your maritime career!\n\n#UrgentHiring #Crewboat #CrewboatJobs #MaritimeJobs #Seafarers #OffshoreJobs #Angola #Master #ChiefEngineer #AbleSeaman #DeckCrew #MarineEngineering #BentengMarineServices #Crewing",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533082418069733376",
+      "timestamp": "2026-11-30T08:20:06.583Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer jakarta"
         }
       ]
     },
@@ -1264,71 +1068,29 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533080282925670400",
-      "text": "🚀 WE’RE HIRING – DevOps Engineer (Mid-Level)\n📍 Jakarta, Indonesia | Contract Positions\n\nWe’re looking for a detail-oriented DevOps Engineer with hands-on experience in CI/CD pipelines, containerization, and version control to streamline our deployment workflows and support scalable microservices applications.\n\n🔹 Key Responsibilities\nDesign, manage, and operate CI/CD pipelines (e.g., Jenkins, GitLab CI, GitHub Actions, Azure DevOps, or similar tools).\nOperate and manage Git for version control (pull, push, merge, branching, tagging) and repository management.\nApply containerization (Docker) and orchestration (Kubernetes) concepts to deploy microservices-based applications.\nSupport infrastructure automation (using tools like Ansible or Terraform) and UNIX-based server administration (Ubuntu, RHEL, Debian).\nEnsure secure system deployment and connectivity across networking protocols, routing, and proxies.\n\n🔹 Qualifications & Requirements\nMinimum Bachelor’s Degree (S1), preferably in Computer Engineering, Information Systems, or related fields.\nAt least 2 years of experience or equivalent mid-level experience in a DevOps role.\nSolid understanding of basic programming concepts and logic, DML/DDL, and client-server architecture.\nStrong organizational skills, high attention to detail, and commitment to accuracy in every output and documentation.\n⭐ Good to Have\nBasic knowledge of infrastructure automation tools (e.g., Ansible, Terraform).\nBasic knowledge of UNIX-based server administration (Ubuntu, RHEL, Debian), including environment configuration and troubleshooting.\nBasic networking and security knowledge (IP addressing, domain names, OSI layer, ports/protocols, routing, proxy).\n\n📩 Apply Here\n\nApplication Submission Form:https://lnkd.in/gWJ2UDFY\n\n#Hiring #DevOps #DevOpsEngineer #CICD #Docker #Kubernetes #Git #Terraform #Ansible #Linux #CloudComputing #ITJobs #TechJobs #LokerIndonesia #LokerJakarta #LokerITJakarta",
+      "id": "urn:li:activity:7533102911657238529",
+      "text": "🚀 WE ARE HIRING!\nIT STAFF – FULL STACK DEVELOPER\n📍 Location: PIK 1 (Pantai Indah Kapuk 1), Jakarta Utara\nPT NEW ARRIVAL LOGISTIK INDONESIA is looking for an experienced and talented Full Stack Developer to join our team!\nWe are looking for candidates who have experience in developing web-based systems and mobile applications for Android and iOS.\nQUALIFICATIONS:\n1. Minimum Diploma (D3) or Bachelor's Degree (S1) in Informatics Engineering, Information Systems, or related fields.\n2. Proven work experience as a Full Stack Developer.\n3. Strong knowledge of Frontend and Backend development.\n4. Proficient in HTML, CSS, JavaScript, and related frameworks.\n5. Experience with MySQL, PostgreSQL, or other database systems.\n6. Understanding of REST API and system integration.\n7. Experienced in developing mobile applications for Android and iOS.\n8. Familiar with Flutter, React Native, or other mobile development frameworks.\n9. Experience publishing applications on Google Play Store and Apple App Store.\n10. Familiar with Git and version control.\n11. Able to perform troubleshooting, system maintenance, and application development.\n12. Good analytical, problem-solving, and communication skills.\nJOB DESCRIPTIONS:\n1. Develop and maintain the company's internal systems and applications.\n2. Build and develop web-based and mobile applications (Android & iOS).\n3. Handle Frontend and Backend development.\n4. Manage databases and API integrations.\n5. Perform system troubleshooting and maintenance.\n6. Ensure application performance, security, and reliability.\n7. Provide technical support to other departments.\n📩 HOW TO APPLY:\nPlease send your updated CV and portfolio to:\nEmail: hrdrecruitment.newarrival@gmail.com\nEmail Subject: IT Staff – Full Stack Developer\nJoin our team and grow your career with PT New Arrival Logistik Indonesia!\n\n#Hiring #WeAreHiring #ITStaff #FullStackDeveloper #MobileDeveloper #AndroidDeveloper #iOSDeveloper #FlutterDeveloper #ReactNative #JakartaJobs #PIK1 #JobVacancy",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533080282107727872",
-      "timestamp": "2026-11-30T08:11:37.313Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533102910101065728",
+      "timestamp": "2026-11-30T09:41:32.423Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer jakarta"
+          "value": "developer jakarta"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7533078447250722816",
-      "text": "Job Openings at Park Hyatt Jakarta | All Departments:-\n-Restaurant Assistant Manager Li Lian\n-F&B Host In Room Dining\n-F&B Host Li Lian\n-F&B Team Leader Atelier23\n-F&B Host Atelier23\n-Guest Service Host\n-F&B Team Leader Li Lian\n-Concierge Team Leader\n-Corporate Management Trainee Food & Beverage\n-Finance Intern\n-Sales Marketing Intern\n-F&B Trainer (Assistant Manager Level)\n-Rooms Trainer (Assistant Manager Level)\n-Security Assistant Manager\n-Assistant Front Office Manager\n-Concierge Host\n-Duty Engineer\nCLICK HERE TO SEND YOUR CV: https://lnkd.in/gb4UHZ-h",
+      "id": "urn:li:activity:7533097141146189824",
+      "text": "🎨 WE’RE HIRING: Freelance Trainer & Curriculum Developer – Fashion Design & Fashion Merchandising\n\n📍 Location: Kebayoran Lama, South Jakarta\n📅Project Duration: December 2026 – May 2027\n🗓️Teaching: Every two weeks on Fridays, 12:50 PM–3:00 PM\n💰Rate: IDR 300,000 per working hour\n\nAre you passionate about fashion and creative education? Future Ready Academy is looking for an experienced fashion professional to develop curriculum and deliver hands-on learning sessions for students.\n\nResponsibilities\n- Develop curriculum, lesson plans, slides, and learning materials.\n- Create project-based activities, assessments, and portfolio projects.\n- Design appropriate teaching methods and support curriculum implementation.\n- Deliver training sessions at partner schools.\n\nRequirements\n- Fluent in English, with strong communication skills.\n- Minimum 4 years of experience in Fashion Design, Merchandising, Fashion Business, Marketing, or related fields.\n- Teaching and curriculum development experience is a must.\n- Understanding of lesson planning, assessment design, and project-based learning.\n- Knowledge of fashion design, illustration, pattern making, trend forecasting, product development, or visual merchandising.\n- Diploma/degree in a relevant field is highly preferred.\n\nProject Details\n- Curriculum Development: Up to 10 working hours during December 2026–January 2027.\n- Teaching: 8 sessions × 2 hours (January–May 2027).\n- Estimated workload: Up to 26 hours.\n- Maximum estimated fee: IDR 7,800,000, based on actual hours worked.\n\nWhat We Offer\n- Opportunity to share your expertise with the next generation.\n- Creative and collaborative learning environment.\n- Potential opportunity to transition to a full-time Trainer position, subject to performance and business needs.\n\n📩 How to Apply\nSend your CV and a brief introduction highlighting your relevant experience to:\n📧 Alvin.Chandra@FutureReadyAcademy.com\nCC: HR.ID@futureReadyAcademy.com\n\nKnow someone who would be a great fit? Feel free to share!\n#Hiring #FreelanceOpportunity #FashionDesign #FashionMerchandising #CurriculumDeveloper #FashionEducation #JakartaJobs",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533078446189645825",
-      "timestamp": "2026-11-30T08:04:19.654Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533097140450144257",
+      "timestamp": "2026-11-30T09:18:36.626Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533074258399223808",
-      "text": "🚨 URGENT HIRING | Backend Engineer, Java Modernization 🚨\n\n📍 Location: Remote, India (occasional hybrid office visit may be needed)\n💼 Experience: 7+ years\n🕒 Shift: 3 PM to 12 AM IST\n⏱️ Notice: Immediate or short notice preferred\n\nWhat you'll do:\n✅ Modernize Java applications from Java 8 to Java 17\n✅ Upgrade Spring and framework versions without breaking behavior\n✅ Remediate dependencies and CVEs using Maven or Gradle\n✅ Work on HBase and Spark integrations\n✅ Run regression and compatibility testing (JUnit, Mockito)\n✅ Support production migration, cutover and rollback\n\nMust have: Java 17, Spring 5 (javax to jakarta migration), Maven/Gradle, REST APIs, CVE remediation, HBase and/or Spark integration, strong debugging\n\nGood to have: Amazon Corretto 17, HBase 2.x migration, Spark/Scala, OWASP Dependency Check, CI/CD, AWS (Fargate, EMR)\n\n📩 Send your updated CV to: info@aarnikshasolutions.com\nPlease mention \"Java Modernization\" in the subject line.\n\n#Hiring #UrgentHiring #JavaDeveloper #Java17 #SpringBoot #BackendEngineer #JavaModernization #HBase #Spark #Maven #RemoteJobs #ImmediateJoiner #JobsInIndia #NowHiring #CVERemediation #JavaJobs\n\nArjun L. Vishal M Subashini N",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533074257438937088",
-      "timestamp": "2026-11-30T07:47:40.954Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533072198715097088",
-      "text": "Hello, everyone! \nI’m currently exploring new career opportunities and would truly appreciate your support. If you know of any job openings or would simply like to reconnect, please feel free to send me a message or leave a comment below. I’d be happy to connect with you again!\n\nA little about me and what I’m looking for:\n💼 I’m looking for opportunities in:\n-Biomedical / Electromedical Engineering\n-Field Service Engineer\n-Medical Equipment Service Engineer\n\n🌍 Preferred locations: Jakarta and surrounding areas.\nI have experience in medical equipment installation, preventive maintenance, troubleshooting, repair, calibration, and technical support.\nI’m excited about the opportunity to take on new challenges, expand my skills, and contribute to a great team.\nThank you for your support!\n#OpenToWork #FieldServiceEngineer #MedicalDevices #BiomedicalEngineering #ElectromedicalEngineering #ServiceEngineer #HealthcareTechnology",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533072198195060736",
-      "timestamp": "2026-11-30T07:39:29.887Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533068793959403520",
-      "text": "‼️URGENTLY NEEDED ‼️\n\nI'm #hiring for Several positions below \n\n📍WFO Jakarta \n📝Contract Employment\n\n1. DevOps Engineer (min. 3 YOE in Kubernetes, Terraform, and production system)\n2. Fullstack Engineer (Temenos, Java Springboot, ReactJS, NextJS, Typescript)\n3. Android Engineer (Kotlin)\n4. iOS Developer (Swift) \n5. System Analyst (min. 4 YOE in System Architecture)\n6. Fullstack Developer (min. 2 YOE hands on Typescript & Python)\n\n📢MANDATORY NOTES:📢\n- Last Education S1\n- ASAP Joiner\n- Indonesian Locals Only\n\nSubmit your application to this form ->https://lnkd.in/ge2hk2Yn OR send your updated CV tolioni@msbu.co.id with subject \"Name_position\"\n\n#likeandshare\n\nGoodluck!",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533068793372258304",
-      "timestamp": "2026-11-30T07:25:58.130Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer jakarta"
+          "value": "developer jakarta"
         }
       ]
     },
@@ -1409,76 +1171,6 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7533073486257221632",
       "timestamp": "2026-11-30T07:44:36.861Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533068793959403520",
-      "text": "‼️URGENTLY NEEDED ‼️\n\nI'm #hiring for Several positions below \n\n📍WFO Jakarta \n📝Contract Employment\n\n1. DevOps Engineer (min. 3 YOE in Kubernetes, Terraform, and production system)\n2. Fullstack Engineer (Temenos, Java Springboot, ReactJS, NextJS, Typescript)\n3. Android Engineer (Kotlin)\n4. iOS Developer (Swift) \n5. System Analyst (min. 4 YOE in System Architecture)\n6. Fullstack Developer (min. 2 YOE hands on Typescript & Python)\n\n📢MANDATORY NOTES:📢\n- Last Education S1\n- ASAP Joiner\n- Indonesian Locals Only\n\nSubmit your application to this form ->https://lnkd.in/ge2hk2Yn OR send your updated CV tolioni@msbu.co.id with subject \"Name_position\"\n\n#likeandshare\n\nGoodluck!",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533068793372258304",
-      "timestamp": "2026-11-30T07:25:58.130Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533066129607491584",
-      "text": "𝐒𝐏𝐄𝐀𝐊𝐄𝐑 𝐀𝐍𝐍𝐎𝐔𝐍𝐂𝐄𝐌𝐄𝐍𝐓 | 𝐓𝐇𝐄 𝟒𝐓𝐇 𝐂𝐀𝐑𝐁𝐎𝐍 𝐃𝐈𝐆𝐈𝐓𝐀𝐋 𝐂𝐎𝐍𝐅𝐄𝐑𝐄𝐍𝐂𝐄 𝟐𝟎𝟐𝟔\n\nWe are honored to announce 𝐇.𝐄. 𝐏𝐫𝐨𝐟. 𝐁𝐮𝐫𝐡𝐚𝐧𝐮𝐝𝐝𝐢𝐧 𝐀𝐛𝐝𝐮𝐥𝐥𝐚𝐡, Presidential Senior Advisor and Chairman of BA Center, as a distinguished speaker at the 4th Carbon Digital Conference 2026.\n\nAs Indonesia pursues stronger economic growth, energy security, and industrial development, a fundamental question emerges: How can the country finance its sustainability ambitions without compromising economic competitiveness? Climate change is not merely an environmental challenge. It carries significant economic implications, from disruptions to agricultural production & supply chains to rising infrastructure costs, financial risks, & threats to long-term investment.\n\nIndonesia possesses substantial natural carbon assets & opportunities for emissions reduction through forest conservation, peatland & mangrove restoration, renewable energy, sustainable agriculture, and emerging carbon technologies. However, unlocking this potential requires more than environmental commitments. It requires sound economic policies, credible market mechanisms, investment certainty, & access to long-term capital.\n\nThe participation of Prof. Burhanuddin at CDC 2026 brings an important economic & strategic policy perspective to the discussion on carbon markets, climate finance, national development, & sustainable investment. High-integrity carbon markets can help mobilize private capital, reward those working to preserve natural ecosystems, & create additional financial incentives for businesses to reduce emissions. The challenge is to ensure that environmental protection & economic development become mutually reinforcing, rather than competing priorities.\n\nCDC 2026 brings together policymakers, carbon project developers, corporate buyers, investors, financial institutions, and technology providers to explore how credible carbon projects can translate into measurable environmental impact & sustainable economic value. Join the conversation & discover how your organization can participate in shaping Indonesia's emerging carbon economy.\n\n- 𝐒𝐩𝐞𝐚𝐤𝐞𝐫𝐬 𝐥𝐢𝐧𝐞 𝐮𝐩 & 𝐚𝐠𝐞𝐧𝐝𝐚: https://lnkd.in/gjK7VfFH\n- 𝐑𝐞𝐠𝐢𝐬𝐭𝐞𝐫: https://lnkd.in/ghTQ3j8a\n- 𝐈𝐧𝐭𝐞𝐫𝐞𝐬𝐭𝐞𝐝 𝐢𝐧 𝐬𝐩𝐨𝐧𝐬𝐨𝐫𝐢𝐧𝐠, exhibiting, or speaking? Email: cdc@idcarbontrade.org\n\n𝐓𝐡𝐞 𝟒𝐭𝐡 𝐂𝐚𝐫𝐛𝐨𝐧 𝐃𝐢𝐠𝐢𝐭𝐚𝐥 𝐂𝐨𝐧𝐟𝐞𝐫𝐞𝐧𝐜𝐞 𝟐𝟎𝟐𝟔\n📅 8-9 December 2026\n📍 Hotel Sheraton Gandaria, Jakarta, Indonesia\n\n#CDC2026 #CarbonDigitalConference #CarbonMarket #CarbonCredits #CarbonTrading #CarbonFinance #CarbonInvestment #CarbonEconomy #CarbonPricing #CarbonProjectDevelopers #CarbonBuyers #CarbonManagement #CarbonReduction #CarbonRemoval #CarbonMarketIntegrity #ForestCarbon #BlueCarbon #ClimateFinance #SustainableFinance #EconomicGrowth #GreenEconomy #GreenInvestment #ForestConservation #Decarbonization #Sustainability #IDCTA #ecobizasia",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533047946670657536",
-      "timestamp": "2026-11-30T07:15:22.899Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533064158708125696",
-      "text": "We are looking for several IT Positions!\nJakarta I WFO I Banking I PKWT\n\n1. Java Developer \n- Minimum 3 years of experience as Java Developer / Backend Developer\n- Proficient in using SpringBoot\n- Able to join ASAP\n\n2. Application Developer \n- Minimum 3 years of experience as Application Developer/other relevant positions\n- Proficient in using PL/SQL, Java SpringBoot, Jasper Report\n\n3. Quality Assurance\n- Minimum 5 years of experience as Quality Assurance\n- Proficient in manual and automation testing (Katalon)\n- Experienced in handling team/project would be an added advantage\n- Able to join ASAP\n\nSend your CV to sabila.a@avowstech.com or apply through this linkhttps://lnkd.in/gx3i4_Tc\n\n*Applied for Indonesian citizenship only\n* Only shortlisted candidate will be contacted\n\n#LowonganKerja #Backend #Java #SpringBoot #QualityAssurance #Banking #Techjobs",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533064158112727040",
-      "timestamp": "2026-11-30T07:07:33.000Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533061727043796992",
-      "text": "tech.ops@umkms.com",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533061725907107840",
-      "timestamp": "2026-11-30T06:57:53.246Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7533058630494027776",
-      "text": "🚀 WE ARE HIRING: BACKEND JAVA DEVELOPER\n\nAre you an experienced Java Developer looking for an opportunity to contribute to the development and support of banking technology solutions?\nWe're currently looking for a Backend Java Developer to join a project within thebanking and financial services industry, focusing on core banking system-related solutions.\n\n📍 Job Details:\nLocation: Central Jakarta (Work From Office)\nEmployment Type: 6-Month Contract (possible extension)\nWorking Arrangement: On-site\n\n📌 What You'll Do:\n- Contribute to the development, enhancement, and maintenance of backend applications supporting core banking systems.\n- Develop and support backend services using Java, Spring Boot, and Microservices architecture.\n- Work with messaging platforms and database technologies to support reliable application integration and data management.\n- Collaborate with technical teams and business stakeholders to support banking system requirements and project deliverables.\n- Leverage modern technologies, including AI and Agentic AI, as part of the evolving technology landscape.\n\n🔎 What We're Looking For:\n- Minimum 4–5 years of experience as a Backend Developer.\n- Strong experience in Java, Spring Boot, and Microservices.\n- Familiarity with React.\n- Experience with ActiveMQ and/or Kafka.\n- Good knowledge of PostgreSQL.\n- Familiarity with AI technologies, particularly Agentic AI.\n- Previous experience in Cash Management Systems (CMS) and/or Corporate Internet Banking is highly preferred.\n- Good communication and interpersonal skills.\n\nIf you're passionate about building technology solutions in the banking industry and have the technical expertise we're looking for, we'd love to hear from you!\n\n📩Interested? Feel free to send your updated CV torafishiddique@businessedge.asia with subject [BED] - [YOUR NAME] or share this opportunity with someone who might be a great fit.\n\n#Hiring #JavaDeveloper #BackendDeveloper #JavaBackendDeveloper #JavaJobs #SoftwareEngineer #SpringBoot #Microservices #Kafka #ActiveMQ #PostgreSQL #BankingTechnology #FintechJobs #JakartaJobs #ITJobsIndonesia #TechCareers",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533058629445505024",
-      "timestamp": "2026-11-30T06:45:34.971Z",
       "surfaces": [
         {
           "type": "linkedin",
