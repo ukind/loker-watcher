@@ -1,10 +1,10 @@
 # src/ — the watcher pipeline
 
 ## Responsibility
-The entire application: a single-shot CLI pipeline that fetches job posts from Threads and LinkedIn surfaces, filters them, judges candidates in bulk against the configured keywords through an OpenAI-compatible LLM, emails matches, and persists judged post ids. One exported unit seam — `runWatcher(deps)` — no server, no daemon.
+The entire application: a single-shot CLI pipeline that fetches job posts from Threads, LinkedIn, and Glints surfaces, filters them, judges candidates in bulk against the configured keywords through an OpenAI-compatible LLM, emails matches, and persists judged post ids. One exported unit seam — `runWatcher(deps)` — no server, no daemon.
 
 ## Dependencies and consumers
-- **playwright**: THREE dynamic-import quarantine sites — the chromium ContextFactory in fetch-threads.ts, the LinkedIn-local headed persistent-profile context factory in linkedin-context.ts (own `await import("playwright")`), AND the login helper's headed `launchPersistentContext` in scripts/login-linkedin.ts; no new runtime dep
+- **playwright**: THREE dynamic-import quarantine sites — the chromium ContextFactory in fetch-threads.ts, the LinkedIn-local headed persistent-profile context factory in linkedin-context.ts (own `await import("playwright")`), AND the login helper's headed `launchPersistentContext` in scripts/login-linkedin.ts; no new runtime dep. The hosted glints walk rides the SHARED chromium ContextFactory from fetch-threads.ts (the anonymous zero-arg call shape) — no fourth site
 - **nodemailer**: single creation site in email.ts (heartbeat + exhaustion + leg-dead/halt alarms ride `sendText`); **the LLM client is raw `fetch` + `AbortSignal.timeout`** — no SDK
 - **Consumers**: watch.yml runs `npx tsx src/index.ts` on the cron then commits state back; tests/ drive the seams offline; scripts/probe-judge.ts imports buildBulkMessages, resolveJudgeConfig, loadWatcherConfig
 
@@ -19,8 +19,10 @@ env-file.ts                              # PC-script support: <cwd>/.env auto-lo
                                          #   + the shared .env line writer upsertDotEnvLine (hoisted here Phase 9;
                                          #   login-linkedin imports it)
 threads-session.ts, fetch-threads.ts,    # ACQUISITION: session secret → storageState | Threads walker + *Like seam +
-linkedin-*.ts, extract.ts                #   contextFactory | the PC-leg linkedin family (parser/session/fetch/context/
-                                         #   walk/behavior/capture/payload) | data-sjs walk
+linkedin-*.ts, glints-*.ts, extract.ts   #   contextFactory | the PC-leg linkedin family (parser/session/fetch/context/
+                                         #   walk/behavior/capture/payload) | the hosted glints family
+                                         #   (parser/walk/enrich/leg/capture + the fetch-glints
+                                         #   orchestration) | data-sjs walk
 recency.ts, judge-account.ts, judge.ts, judge-prompts.ts,  # FUNNEL: window filter | judge orchestration + prompts + dispatch core |
 judge-dispatch.ts, judge-availability.ts,#   the pre-dispatch availability check | rotation | parsers |
 judge-rotation.ts, judge-parse.ts,       #   bounded shared runPool (zero imports) |
@@ -33,7 +35,7 @@ email.ts, heartbeat.ts, state.ts         # NOTIFY + PERSIST: digest/alarm/heartb
 ```typescript
 // The ORDER is the argument (src/index.ts runWatcher). BEFORE Gate 1 the health resolve runs — hoisted so
 // the degraded-accounts line rides EVERY email; the recorded trade: malformed LLM_ACCOUNTS now exit-1s even a Gate-1 tick.
-if (!platforms.threads && !platforms.linkedin) {   // parked run: both platform flags false — sits AFTER the
+if (!platforms.threads && !platforms.linkedin && !platforms.glints) {   // parked run: all three platform flags false — sits AFTER the
   return { judged: 0, matches: 0, skipped: 0, saved: false };   // secret resolve, BEFORE any state read/heartbeat/write
 }
 if (newPosts.length === 0) {   // Gate 1: nothing unseen — heartbeat(stats, riders…) fires (best-effort), NO disk write
@@ -171,6 +173,69 @@ RotationExhausted carries .health (TickOutcomes) to the catch for that flush.
 // PC script (missing .env = quiet normal).
 ```
 
+## glints-*.ts: the third platform is a hosted anonymous walk (2026-12-05)
+
+```typescript
+// SPEC OF RECORD: the no-auth searchJobsV3 GraphQL endpoint (confirmed
+// first-hand 2026-12-05 — search and detail pages render fully to
+// anonymous browsers). fetch-glints.ts: the ORCHESTRATION — the
+// committed episode read, ONE shared browser context (the fetch-threads
+// ContextFactory), ONE paced origin navigation to the allowed main
+// board, the runPool surface walk, the JOIN (a 403 anywhere = the
+// IP-level Cloudflare challenge → drain the pool, throw the tagged
+// GlintsBlocked; every surface faulted without a challenge → the tagged
+// GlintsAllFaulted, the schema-break signature; a partial fault
+// publishes the survivors), the cross-surface merge + the newest-first
+// enrichment, stamp-at-slot-write, and send-then-flush
+// (notify-before-persist — the deliberate divergence from the
+// exhaustion path's flush-first: this leg degrades and continues, so
+// the alarm fires first).
+// glints-walk.ts: one surface's acquisition — the evaluate-primary arm
+// (a same-origin searchJobsV3 POST from the shared origin page via
+// page.evaluate: cookies, origin, referer, and the TLS fingerprint ride
+// the call by construction) and the explore-capture fallback arm (only
+// on the 403 challenge: a fresh page, the response listener attached
+// BEFORE the navigation, capture the page's OWN XHR within the
+// liveness window — the one deliberate robots departure, leg-visible
+// in the capture kind "fallback"). The tagged errors live HERE, not
+// the orchestration, because both halves need them — the walk throws
+// glintsBlocked while the orchestration imports the walk, so defining
+// them in the orchestration forces a cycle (the linkedin-context.ts
+// layering: the lower layer defines, both halves import).
+// glints-enrich.ts: dedupe first-wins by id, sort newest-first by the
+// payload's createdAt, keep the first ENRICHMENT_CAP, one paced detail
+// navigation each under the SHARED gate (the orchestration mints one
+// gate per walk and passes it to both halves — the rate is
+// pacing-bound, not width-bound); the JSON-LD JobPosting facts merge
+// into post.text (the only path to the judge); a faulted or
+// JSON-LD-less page DEGRADES to the card facts, never drops the post;
+// capped-out candidates drop ENTIRELY (the under-return contract — no
+// repo precedent for a fetcher deliberately under-returning, pinned by
+// a regression test).
+// glints-leg.ts: the committed state/glints-leg.json —
+// {version, blockedEpisodeOpen}, no timestamp (byte-stable); ok closes
+// the episode, blocked opens it, faulted preserves it (a different
+// failure is not a recovery); the alarm gates on the PRE-WRITE
+// snapshot (one alarm per episode — the fresh-VM rule: the hosted
+// runner is a fresh VM every 10 minutes, so a repo-local flag cannot
+// survive between ticks); the flush is change-gated (no-op ticks mint
+// no commit).
+// glints-capture.ts: the mirrored capture sink (the linkedin-capture
+// shape) — kind: search | fallback | detail (the parser discriminator
+// rides the record; the fallback kind is the robots-departure marker);
+// GLINTS_CAPTURE=off is the disk-pressure escape.
+// glints-parser.ts: PURE — the query + variables builder (the
+// career-ops-hq reference field set, kept verbatim), the search-payload
+// parser (an EMPTY jobsInPage is success, defb8af; a 200 body whose
+// data.searchJobsV3.jobsInPage is missing entirely is the shape FAULT),
+// the JSON-LD JobPosting parser (picks the JobPosting block, never the
+// first ld+json block), and the judged-text builder ("Salary: Not
+// Disclosed" when the employer hides it). UUID-shaped ids only — the
+// id-collision contract. Timestamps: the served createdAt (ms-truncated)
+// — the BigInt(id)>>22n clock does not transfer (UUIDv4 encodes no
+// time).
+```
+
 ## State: load → migrate → prune → gated atomic save
 ```typescript
 return pruneState(migrateState(parsed, nowMs), recencyHours, nowMs);  // ENOENT ⇒ fresh; anything else throws
@@ -185,7 +250,7 @@ function stateTempPath(dir: string, nowMs = Date.now()): string {
 
 ## Architectural Boundaries
 - **No silent fallbacks**: config/state/optional-env faults exit non-zero naming the problem; the only sanctioned best-effort calls are heartbeat, the exhaustion alarm, and temp cleanup
-- **Pipeline shape lives only in `index.ts`** (the pure dedupe/label helpers live in `pipeline-helpers.ts` (N075); the probe's ramp decision machinery lives in `judge-ramp.ts` (N080); stages never import each other); **every `state/` write goes through ONE atomic idiom — `stateTempPath` + temp/rename from state.ts — via SIX writers, one file each** (state.ts seen-posts, judge-ceilings.ts ceilings, judge-health.ts health, linkedin-payload.ts payload, and fetch-linkedin.ts's two flag writers: the episode marker and the halt latch); the workflow is the git committer
+- **Pipeline shape lives only in `index.ts`** (the pure dedupe/label helpers live in `pipeline-helpers.ts` (N075); the probe's ramp decision machinery lives in `judge-ramp.ts` (N080); stages never import each other); **every `state/` write goes through ONE atomic idiom — `stateTempPath` + temp/rename from state.ts — via SEVEN writers, one file each** (state.ts seen-posts, judge-ceilings.ts ceilings, judge-health.ts health, glints-leg.ts the glints episode bit, linkedin-payload.ts payload, and fetch-linkedin.ts's two flag writers: the episode marker and the halt latch); the workflow is the git committer
 - **Secrets are env-only** (names in `ENV_NAMES`); **no classes** — tagged errors = name constant + factory + type guard (`rotationExhausted` / `isRotationExhausted`)
 
 <important if="you are adding a new pipeline stage">
@@ -228,12 +293,12 @@ function stateTempPath(dir: string, nowMs = Date.now()): string {
 <important if="you are adding a new platform fetcher">
 ## Adding a New Platform Fetcher
 1. Extend `Post.platform` in types.ts with the new literal; note id-collision reasoning in the doc comment
-2. Add `ENV_NAMES.<platform>Session`; reuse `resolveSession(env, ENV_NAMES.<platform>Session)` — the trailing-name param exists for exactly this
+2. Add `ENV_NAMES.<platform>Session`; reuse `resolveSession(env, ENV_NAMES.<platform>Session)` — the trailing-name param exists for exactly this. ANONYMOUS platform (no session secret, the glints precedent)? Skip this step: ride the zero-arg `contextFactory()` (src/fetch-threads.ts) and issue the platform's own API calls from inside a shared origin page via `page.evaluate` — same-origin, so cookies and fingerprint ride by construction
 3. Create `src/fetch-<platform>.ts`: pure parser exports (`string → Post[]`) + one walk taking `ContextLike` from fetch-threads.ts — import the seam, never Playwright
 4. Derive body-absent facts from ids with provenance comments; placeholder author if sources cannot join; module-top measured-constants block
 5. Wire dispatch: a `resolveSurfaces` arm; platform filter + null-session skip-with-warn in index.ts; optional rider on `AuthenticatedFetchOptions`; runPool worker arm in `fetchSurfacesAuthenticated`
 6. Email: platform token in `buildDigest` + subject suffix rule in `buildSubject` (suffix rides only when ≥1 match of the new platform)
-7. Tests: `tests/fetch-<platform>.test.ts` with a staged-response `fakeContext`; mirror the `(BigInt(NOW) << 22n).toString()` trick if ids encode time
+7. Tests: `tests/fetch-<platform>.test.ts` with a staged-response `fakeContext`; mirror the `(BigInt(NOW) << 22n).toString()` trick if ids encode time. Detail-page enrichment (the glints shape)? Sort candidates client-side by the payload's timestamp, cap the detail navigations per tick, and drop capped-out candidates ENTIRELY (never judged, never seen — they retry next tick); a committed leg-state file carries the one-alarm-per-episode bit (the fresh-VM rule)
 </important if>
 
 <important if="you are adding an email variant">

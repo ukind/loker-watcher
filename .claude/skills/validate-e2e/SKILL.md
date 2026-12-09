@@ -11,7 +11,9 @@ Work under a scratch directory (`.rpiv/tmp/`). Never touch `state/seen-posts.jso
 2. Inject a mock nodemailer transport that captures the digest in memory.
 3. Point state at a temp file, not `state/seen-posts.json`.
 4. Pass real credentials via `LLM_ACCOUNTS` (the JSON account pool) so
-   the judge uses the real endpoint.
+   the judge uses the real endpoint. The Glints leg needs no credential:
+   its walk is anonymous, and the scratch config's `platforms.glints`
+   gates the arm (`false` empties it — the walk never opens a browser).
 5. When the live feed has zero keyword matches, pass a widened keyword list
    to `judgePosts` so the judge and email stages still run.
 6. Hash the state file before and after the run. The two hashes must match.

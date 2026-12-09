@@ -1,23 +1,24 @@
 # Project Overview
 
-loker-watcher: a TypeScript ESM pipeline (Node >= 22, strict TS) that watches Indonesian job-hunting surfaces on Threads and LinkedIn every 10 minutes from GitHub Actions, judges candidates in bulk against the configured keywords through an OpenAI-compatible LLM (an account pool where a 429 cools the account and calls park past cooldowns on a shared wait budget), and emails new matches as a plain-text digest. Committed state is three files with one hosted writer each:
+loker-watcher: a TypeScript ESM pipeline (Node >= 22, strict TS) that watches Indonesian job-hunting surfaces on Threads, LinkedIn, and Glints every 10 minutes from GitHub Actions, judges candidates in bulk against the configured keywords through an OpenAI-compatible LLM (an account pool where a 429 cools the account and calls park past cooldowns on a shared wait budget), and emails new matches as a plain-text digest. Committed state is four files with one hosted writer each:
 `state/seen-posts.json` (committed back by the watch job after match runs),
 `state/judge-ceilings.json` (probe-measured judge ceilings, committed by the probe job), and
-`state/judge-health.json` (per-account provider health, written by the watch run's flush, committed back by the watch job — success path and the failure-path Commit health step).
-A fourth committed file, `state/linkedin-posts.json`, is written and pushed by the always-on PC loop (its own dedicated clone of main); the hosted run only reads it.
+`state/judge-health.json` (per-account provider health, written by the watch run's flush, committed back by the watch job — success path and the failure-path Commit health step), and
+`state/glints-leg.json` (the Glints leg's blocked-episode bit, written by the watch run's fetch stage, committed back by the watch job's Commit state step).
+A fifth committed file, `state/linkedin-posts.json`, is written and pushed by the always-on PC loop (its own dedicated clone of main); the hosted run only reads it.
 
 ## Architecture
 
 ```
-.github/workflows/  # ci.yml gate + watch.yml: cron */10 → npx tsx src/index.ts → state commit-back via scripts/commit-state-rebase.sh (+ dispatch-only probe job behind an 8h freshness gate)
-src/                # the pipeline: fetch (threads Playwright walks + the PC-linked linkedin payload read) →
+.github/workflows/  # ci.yml gate + watch.yml: cron */10 → npx tsx src/index.ts → state commit-back via scripts/commit-state-rebase.sh (+ dispatch-only probe job behind an 8h freshness gate) + probe-glints.yml (dispatch-only transport spike: no cron, no state write, captures uploaded as an artifact)
+src/                # the pipeline: fetch (threads Playwright walks + the PC-linked linkedin payload read + the hosted anonymous glints walk: a page-issued searchJobsV3 GraphQL POST per surface + the detail-page enrichment) →
                     #   extract → dedupe → recency → seen → judge (orchestration + prompts + dispatch) →
                     #   notify → persist
 tests/              # offline unit suite (node:test via tsx), ~1:1 with src module names + script/hook subprocess tests
-scripts/            # commit-state-rebase.sh (commit-back body for ALL THREE state files: rebase + skip + push + one internal retry), probe-judge.ts (LLM endpoint gate → state/judge-ceilings.json), the PC-local LinkedIn leg (fetch/watch/probe/login/chain), + Claude Code hooks
+scripts/            # commit-state-rebase.sh (commit-back body for ALL FOUR state files: rebase + skip + push + one internal retry), probe-judge.ts (LLM endpoint gate → state/judge-ceilings.json), the PC-local LinkedIn leg (fetch/watch/probe/login/chain), the glints pair (probe-glints.ts the live spike, replay-glints.ts the offline replay), + Claude Code hooks
 .claude/, .cursor/, # agent meta: hook registration + agents/commands/skills | editor rules | husky pre-commit
 .husky/             #   (lint-staged)
-state/              # runtime state only: seen-posts.json (watch job) + judge-ceilings.json (probe job) + judge-health.json (watch job) + linkedin-posts.json (PC loop, its own clone of main — the hosted run only reads it)
+state/              # runtime state only: seen-posts.json (watch job) + judge-ceilings.json (probe job) + judge-health.json (watch job) + glints-leg.json (watch job, the fetch stage) + linkedin-posts.json (PC loop, its own clone of main — the hosted run only reads it)
 ```
 
 Untracked by decision: `.rpiv/tmp/` scratch and `.codebase-memory/graph.db.zst` (the local graph index, rewritten on reindex) must not be re-added. `.rpiv/artifacts/` stays tracked.
@@ -44,13 +45,15 @@ Detailed guidance:
 | `npm run probe-linkedin` | gate the LinkedIn browser walk: a read-only walk over the configured linkedin keywords in config order until one clears the floor; exit 1 on a checkpoint wall, a dead session, a faulted walk, or fewer than 10 posts |
 | `npm run reset-linkedin` | the operator reset: deletes the cookie file, the browser profile, and the halt latch, in that order |
 | `npm run replay-linkedin` | offline replay of a capture session: re-runs the parser over every recorded body |
+| `npm run probe-glints` | the Glints transport spike: a read-only walk over the configured glints surfaces through the same function the pipeline calls (`fetchGlintsPosts`); exit 1 naming the gate on a challenge (`BLOCKED`) or every surface faulted (`FAULTED`); dispatch it from the probe-glints workflow or run it locally |
+| `npm run replay-glints` | offline replay of a glints capture session: re-runs both parsers over every recorded body under `captures/<stamp>/` |
 | `npm run login-linkedin` | headed cookie harvest: the operator logs in by hand; writes the cookie file + the `.env` line |
 | `npm run linkedin-chain` | one-command operator chain: login hold -> probe -> exactly one fetch tick, in order, from a dedicated clone of main; a quiet-zero tick is a reported no-op (exit 0); any stage failure exits 1 naming the gate (real TTY for the login hold) |
 | `npx playwright install chromium` | one-time browser install for local runs |
 
 ## Business Context
 
-A scheduled GitHub Actions run is the only hosted runtime. Zero-match runs email a status digest (the heartbeat) instead — `HEARTBEAT_ENABLED` unset means enabled. A dark LinkedIn leg (absent or stale `state/linkedin-posts.json` — the PC loop is off) degrades to a threads-only run with one log line; the heartbeat still fires and renders the leg state. Operator configuration lives in `watcher.config.json`; a typo stops the run with an error that names the problem. Repo doctrine: probe-measured values are committed data, not env knobs (per-account judge ceilings in `state/judge-ceilings.json`, freshness stamped with `probedAt`); other tuning values are hard-coded module constants, except the operator-configurable cadence keys in `watcher.config.json` (`linkedinWakeMinMinutes` / `linkedinWakeMaxMinutes`).
+A scheduled GitHub Actions run is the only hosted runtime. Zero-match runs email a status digest (the heartbeat) instead — `HEARTBEAT_ENABLED` unset means enabled. A dark LinkedIn leg (absent or stale `state/linkedin-posts.json` — the PC loop is off) degrades to a threads-only run with one log line; the heartbeat still fires and renders the leg state. A blocked Glints leg (the Cloudflare challenge — the anonymous walk is challenged and the explore-capture fallback cannot recover) degrades the run the same way and sends ONE alarm per episode (the committed `state/glints-leg.json` bit; the heartbeat renders the leg line). The first hosted run that turns `platforms.glints` on waits for a green probe-glints dispatch (the live spike); until then the flag stays false and the arm stays empty. Operator configuration lives in `watcher.config.json`; a typo stops the run with an error that names the problem. Repo doctrine: probe-measured values are committed data, not env knobs (per-account judge ceilings in `state/judge-ceilings.json`, freshness stamped with `probedAt`); other tuning values are hard-coded module constants, except the operator-configurable cadence keys in `watcher.config.json` (`linkedinWakeMinMinutes` / `linkedinWakeMaxMinutes`).
 
 ## State history policy (N043, decided 2026-11-13)
 

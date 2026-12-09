@@ -1,16 +1,19 @@
 # loker-watcher
 
-Threads + LinkedIn #hiring Indonesia job alerts. A GitHub Actions workflow
-loads the Threads surfaces listed in `watcher.config.json` every 10 minutes,
+Threads + LinkedIn + Glints #hiring Indonesia job alerts. A GitHub Actions
+workflow loads the surfaces listed in `watcher.config.json` every 10 minutes,
 asks an LLM to judge posts against the configured keywords (Indonesia or remote
 roles), and emails new matches as a plain-text digest. LinkedIn posts ride a
 separate always-on loop on the developer's PC: a real browser walks the
 LinkedIn content-search page for each surface and pushes
-`state/linkedin-posts.json`, which the hosted run reads. No
-web UI; persistence is three committed state files: `state/seen-posts.json`
-(seen ids), `state/judge-ceilings.json` (the judge's per-account ceilings),
-and `state/judge-health.json` (per-account provider health: hard-failure
-streaks and the outage-episode bit).
+`state/linkedin-posts.json`, which the hosted run reads. Glints posts ride a
+hosted anonymous walk in the same Actions run: a real browser page queries the
+no-auth Glints GraphQL jobs API and enriches the newest postings from their
+detail pages. No web UI; persistence is four committed state files:
+`state/seen-posts.json` (seen ids), `state/judge-ceilings.json` (the judge's
+per-account ceilings), `state/judge-health.json` (per-account provider
+health: hard-failure streaks and the outage-episode bit), and
+`state/glints-leg.json` (the Glints leg's blocked-episode bit).
 
 ## Pipeline
 
@@ -26,10 +29,23 @@ surface (signed in via the harvested cookie session, one paced page
    `state/linkedin-posts.json`, and pushes that single file to `main`. The
    hosted run reads the payload from its checkout; an absent or stale
    payload (PC off) degrades to a threads-only run with one log line.
-3. Posts are deduplicated across surfaces and platforms.
-4. Posts older than `recencyHours` are dropped.
-5. Posts already in `state/seen-posts.json` are dropped.
-6. Every surviving post goes to the LLM judge in ~10-post bulk calls. The
+3. Glints surfaces ride a hosted anonymous walk in the same Actions run:
+   one browser page loads the allowed Glints main board, and each
+   surface's `searchJobsV3` GraphQL POST fires from inside that page
+   (same-origin, so the page's cookies and fingerprint ride the call).
+   Candidates are sorted client-side by the payload's `createdAt`, and
+   the newest `ENRICHMENT_CAP` across all glints surfaces navigate their
+   detail pages so the salary, requirements, and location merge into the
+   judged text. Capped-out candidates are dropped entirely — never
+   judged, never marked seen — so they retry on the next tick. A
+   Cloudflare challenge engages the explore-capture fallback arm (the
+   one deliberate robots.txt departure, recorded in the design and
+   leg-visible in the captures); a persistent challenge sends ONE alarm
+   per episode and degrades the run to threads+linkedin.
+4. Posts are deduplicated across surfaces and platforms.
+5. Posts older than `recencyHours` are dropped.
+6. Posts already in `state/seen-posts.json` are dropped.
+7. Every surviving post goes to the LLM judge in ~10-post bulk calls. The
    `keywords` list is sent as the relevance criterion; a post the bulk
    response misses falls back to a single-post call. A batch the endpoint
    does not answer is deferred whole. Those posts stay unseen and retry
@@ -55,15 +71,18 @@ surface (signed in via the harvested cookie session, one paced page
    dead`, `network error: …`) instead of a blanket 429. One alarm per
    outage: the episode bit rides the health file, so a second all-dead run
    stays quiet in the log and still fails the run.
-7. Each candidate gets a `{relevant, locationOk}` verdict. A judgment that
+8. Each candidate gets a `{relevant, locationOk}` verdict. A judgment that
    fails is skipped. The post stays unseen and retries on the next run.
-8. New relevant + located posts are emailed as the job digest; LinkedIn
-   item lines carry a `[linkedin]` marker and the subject appends
-   `+ LinkedIn` when at least one LinkedIn post matched.
-9. On match runs the state file is committed back as `github-actions[bot]`.
-10. Zero-match runs email a status digest instead: the scan funnel plus
+9. New relevant + located posts are emailed as one digest per configured
+   surface (the subject names the surface: `3 new job posts — glints:
+   "react jakarta"`); LinkedIn item lines carry a `[linkedin]` marker and
+   Glints lines carry a `[glints]` marker.
+10. On match runs the state file is committed back as `github-actions[bot]`.
+11. Zero-match runs email a status digest instead: the scan funnel plus
     the closest candidate posts with their permalinks, so a quiet run is
-    still legible. Set `HEARTBEAT_ENABLED=false` to turn it off.
+    still legible. The status email renders a `Glints leg:` line
+    (`ok` / `BLOCKED` / `faulted`) when the glints leg ran. Set
+    `HEARTBEAT_ENABLED=false` to turn it off.
 
 ## Requirements
 
@@ -90,6 +109,9 @@ surface (signed in via the harvested cookie session, one paced page
 
    The LinkedIn leg needs no GitHub secret: its cookies live only on the
    PC (see **The LinkedIn leg on your PC**).
+
+   The Glints leg needs no GitHub secret either: its walk is anonymous
+   (no cookies, no session).
 
    Optional variable (not a secret): `HEARTBEAT_ENABLED`. Set it to `false` to stop the
    zero-match status email; the default is `true`. Surfaces, keywords,
@@ -119,6 +141,12 @@ surface (signed in via the harvested cookie session, one paced page
    back. The file is absent from every checkout until the first live run
    creates it; a missing or malformed file reads as "everything healthy"
    and never fails a run.
+
+   The Glints leg's episode bit rides `state/glints-leg.json`: the watch
+   run's fetch stage writes it — only when the leg is blocked or
+   recovers — and the workflow's Commit state step commits it back. The
+   file is absent until the first blocked tick; a missing or malformed
+   file reads as "no episode open" and never fails a run.
    Rolling the code back past v2 requires reverting
    `state/seen-posts.json` in the same commit: v1 code fails visibly with
    `unsupported schema version: 2`.
@@ -135,8 +163,8 @@ No code change and no Actions variable is involved.
 
 | Key | What it does |
 |---|---|
-| `surfaces` | What to sample. Each entry is `{ "type": "tag", "value": "hiring" }`, `{ "type": "url", "value": "https://www.threads.com/@someone" }`, or `{ "type": "linkedin", "value": "#hiring ..." }`. Tags build `threads.com/tag/<value>`; URLs are used verbatim and must be `https://www.threads.com/...`; linkedin entries feed a keywords string to the PC leg's browser walk of the content-search page; they need no GitHub secret. |
-| `platforms` | Which platforms this run watches: `{ "linkedin": true, "threads": true }`. Required: an absent block, a missing member, or a non-boolean member fails the run naming the key. `false` skips that platform's fetch, judge, and digest rows; both `false` parks the run (exit 0, no email, no state read or write). The PC LinkedIn leg keeps fetching; this gates the hosted run only. |
+| `surfaces` | What to sample. Each entry is `{ "type": "tag", "value": "hiring" }`, `{ "type": "url", "value": "https://www.threads.com/@someone" }`, `{ "type": "linkedin", "value": "#hiring ..." }`, or `{ "type": "glints", "value": "react jakarta" }`. Tags build `threads.com/tag/<value>`; URLs are used verbatim and must be `https://www.threads.com/...`; linkedin entries feed a keywords string to the PC leg's browser walk of the content-search page; glints entries feed a keyword string to the hosted anonymous GraphQL walk, and the reserved value `"all"` watches the main board. Neither linkedin nor glints entries need a GitHub secret. |
+| `platforms` | Which platforms this run watches: `{ "linkedin": true, "threads": true, "glints": true }`. Required: an absent block, a missing member, or a non-boolean member fails the run naming the key. `false` skips that platform's fetch, judge, and digest rows; all three `false` parks the run (exit 0, no email, no state read or write). The PC LinkedIn leg keeps fetching; this gates the hosted run only. |
 | `keywords` | The LLM judge's relevance criterion. A post matches only when it is a genuine job opening related to at least one of these. |
 | `candidateTerms` | The wider net that picks the "closest candidates" listed in the zero-match status email. |
 | `negativeKeywords` | Terms that veto a post the judge would otherwise accept. Absent or `[]` means no veto. |
@@ -167,6 +195,21 @@ leg's browser walk runs on the content-search page, not a URL:
 { "type": "linkedin", "value": "#hiring frontend developer indonesia" }
 ```
 
+A Glints search is the same kind of edit: a keyword string the hosted
+anonymous walk queries through the no-auth `searchJobsV3` GraphQL
+endpoint, not a URL:
+
+```json
+{ "type": "glints", "value": "react jakarta" }
+```
+
+The reserved value `"all"` watches the main board (the empty search
+term):
+
+```json
+{ "type": "glints", "value": "all" }
+```
+
 A missing file, a typo in a key, an unknown surface `type`, or a
 non-threads.com URL stops the run with an error that names the problem. The
 watcher never silently falls back to a built-in list.
@@ -186,6 +229,14 @@ Trigger **Actions → watch → Run workflow** (workflow_dispatch). Expected:
 If the run gets no posts from Actions runner IPs, Threads is blocking
 datacenter traffic; escalate browser hardening (design decision D2) before
 trying other fixes.
+
+Before the first hosted Glints run, gate the transport: dispatch the
+**probe-glints** workflow (**Actions → probe-glints → Run workflow**).
+It runs the same anonymous walk read-only (no state write; the captures
+upload as an artifact) and exits 1 naming the gate on a challenge
+(`BLOCKED`) or a schema break (`FAULTED`). The committed
+`platforms.glints` flag stays `false` until a green spike — a false flag
+empties the arm and the walk never opens a browser.
 
 ## External cron (cron-job.org)
 
@@ -374,6 +425,46 @@ line (`ok` / `DARK — payload N h old` / `absent` / `malformed`) so a dark
 leg stays visible while the PC is off. One-off ticks (`npm run
 fetch-linkedin`) exit 1 on a dead leg.
 
+## The Glints leg (hosted anonymous walk)
+
+Glints posts come from the same Actions run as Threads: no PC loop, no
+session secret. One browser page loads the allowed main board
+(`glints.com/id/lowongan-kerja`), each configured glints surface's
+`searchJobsV3` GraphQL POST fires from inside that page, and the newest
+postings across all glints surfaces navigate their detail pages for the
+enrichment (salary, requirements, location) under a per-tick count cap —
+capped-out candidates drop entirely and retry on the next tick. The
+steady-state path never touches a robots-disallowed URL; the
+explore-capture fallback arm — engaged only when the GraphQL POST
+answers the Cloudflare 403 — is the one recorded departure, and every
+captured body lands under `captures/` with the arm's kind on it.
+
+A persistent challenge (the fallback cannot recover either) sends ONE
+alarm email per episode — the `state/glints-leg.json` bit gates it — and
+the run degrades to threads+linkedin. The leg self-heals: the first ok
+walk clears the bit. No restart exists because no daemon exists.
+
+The spike protocol — run it before the first hosted run and on any
+suspected break:
+
+1. Dispatch **Actions → probe-glints → Run workflow**: the read-only
+   walk over the configured glints surfaces; exit 1 names the gate
+   (`BLOCKED` — the challenge stands; `FAULTED` — every surface faulted,
+   the schema-break signature). Download the `glints-captures` artifact.
+2. Replay the captured bodies offline: `npm run replay-glints
+   captures/<stamp>/` re-runs both parsers over every recorded body.
+3. Flip `platforms.glints` to `true` in `watcher.config.json` and
+   commit.
+
+Capture retention: the hosted runner's captures are ephemeral (a fresh
+tree every tick), so retention only binds local `npm start` runs — the
+sink keeps the newest 20 session stamps and prunes the rest after every
+write, a body over 8 MB is skipped whole with one warn, and
+`GLINTS_CAPTURE=off` in the environment disables capture writing
+entirely. The `captures/` root is shared with the LinkedIn leg's sink;
+each leg writes from its own checkout, so the two never share a session
+directory.
+
 ## Local run
 
 ```bash
@@ -395,6 +486,14 @@ npm run fetch-linkedin   # one tick: walk → payload → push
 npm run watch-linkedin   # the always-on loop: tick + configurable wake band
 npm run replay-linkedin  # re-run the parser over a captures/ session, offline
 npm run reset-linkedin   # delete the cookie file, the browser profile, and the halt latch
+```
+
+The two Glints leg entries (runnable anywhere the browser runs; no
+secrets needed):
+
+```bash
+npm run probe-glints    # the live transport spike: read-only walk, exit 1 naming the gate
+npm run replay-glints   # re-run the parsers over a captures/ session, offline
 ```
 
 ## Maintenance

@@ -4,34 +4,40 @@ Guidance for AI coding agents working in this repository.
 
 ## What this project is
 
-loker-watcher watches Indonesian job-hunting surfaces on Threads and
-LinkedIn. A scheduled
+loker-watcher watches Indonesian job-hunting surfaces on Threads,
+LinkedIn, and Glints. A scheduled
 GitHub Actions workflow loads the surfaces listed in `watcher.config.json`,
 asks an OpenAI-compatible LLM judge to keep posts matching the configured
 keywords, and emails new matches as a plain-text digest.
 LinkedIn posts come from an always-on loop on the developer's PC (`npm run
 watch-linkedin`), which walks the LinkedIn content-search page in a real
 browser and pushes `state/linkedin-posts.json`; the hosted run reads that
-payload.
-Committed state is three files, one writer each: `state/seen-posts.json`
+payload. Glints posts come from a hosted anonymous walk in the same run
+(`src/fetch-glints.ts`): a real browser page queries the no-auth
+`searchJobsV3` GraphQL endpoint per surface and enriches the newest
+postings from their detail pages.
+Committed state is four files, one writer each: `state/seen-posts.json`
 (committed back by the workflow after match runs),
 `state/judge-ceilings.json` (probe-measured judge ceilings, committed by
-the probe job), and `state/judge-health.json` (per-account provider
+the probe job), `state/judge-health.json` (per-account provider
 health, written by the watch run's flush — success path and the
 best-effort exhaustion catch — and committed back by the watch job: the
 Commit state step on the success path, the Commit health step on the
-failure path).
+failure path), and `state/glints-leg.json` (the Glints leg's
+blocked-episode bit, written by the watch run's fetch stage and
+committed back by the watch job's Commit state step).
 
 ## Commands
 
 - `npm test` - unit tests (node:test runner via tsx, offline and deterministic)
 - `npm run typecheck` - `tsc --noEmit` over `src/`, `tests/`, and `scripts/`
 - `npx tsx scripts/probe-judge.ts` - measure how long the LLM endpoint takes to answer, ramp concurrent calls to find each account's ceiling, and write `state/judge-ceilings.json` (the probe job commits it; needs `LLM_*` env vars)
-- `npm run lint` - Biome check over `src/`, `tests/`, `scripts/probe-judge.ts`, `scripts/fetch-linkedin.ts`, `scripts/watch-linkedin.ts`, `scripts/probe-linkedin.ts`, `scripts/login-linkedin.ts`, `scripts/reset-linkedin.ts`, `scripts/linkedin-chain.ts`, `scripts/replay-linkedin.ts`, and `scripts/hooks`
+- `npm run lint` - Biome check over `src/`, `tests/`, `scripts/probe-judge.ts`, `scripts/fetch-linkedin.ts`, `scripts/watch-linkedin.ts`, `scripts/probe-linkedin.ts`, `scripts/login-linkedin.ts`, `scripts/reset-linkedin.ts`, `scripts/linkedin-chain.ts`, `scripts/replay-linkedin.ts`, `scripts/probe-glints.ts`, `scripts/replay-glints.ts`, and `scripts/hooks`
 - `npm run format` - Biome format in place
 - `npm start` - run the watcher locally (needs LLM_* and GMAIL_* env vars;
   an absent or stale `state/linkedin-posts.json` degrades to a
-  threads-only run with one log line)
+  threads-only run with one log line; a false `platforms.glints` empties
+  the glints arm — the walk never opens a browser)
 - `npm run probe-linkedin` - gate the LinkedIn browser walk: a read-only
   walk-each-until-floor over the configured linkedin keywords in config order; exit 1 on a checkpoint wall
   (`probe: HALT`), a dead session (`probe: LEG DEAD`), a faulted walk
@@ -60,6 +66,15 @@ failure path).
   (halt latch, halt trip, all-faulted walk, zero surfaces) is a reported
   no-op with exit 0; any stage failure exits 1
   naming the gate (needs a real TTY for the login hold)
+- `npm run probe-glints` - the Glints transport spike: a read-only walk
+  over the configured glints surfaces through the same function the
+  pipeline calls (`fetchGlintsPosts`); exit 1 naming the gate on a
+  challenge (`BLOCKED`) or every surface faulted (`FAULTED`); read-only
+  for tracked state — the leg file lands in `os.tmpdir()` scratch and the
+  blocked alarm cannot send (an empty env)
+- `npm run replay-glints` - offline replay of a glints capture session:
+  reads `captures/<stamp>/` and re-runs both parsers over every recorded
+  body
 - `npx playwright install chromium` - one-time browser install for local runs
 
 ## Architecture
@@ -115,6 +130,41 @@ against the configured keywords, email digest, commit state.
 - `src/linkedin-payload.ts` - the atomic payload envelope writer/reader;
   reading never throws: absent -> quiet log, stale -> age log, malformed
   -> warn, bad rows -> drop+count
+- `src/glints-parser.ts` - the pure Glints parser core: the searchJobsV3
+  query + variables builder, the search-payload parser (the shapeFault
+  tripwire: a 200 body whose `data.searchJobsV3.jobsInPage` is missing
+  entirely is a FAULT, not an empty result), the detail-page JSON-LD
+  JobPosting parser, and the judged-text builder; UUID-shaped ids only
+  (the id-collision contract — `dedupePosts` keys by `post.id` alone)
+- `src/glints-walk.ts` - the surface acquisition walk: the
+  evaluate-primary arm (a same-origin `searchJobsV3` POST from the
+  shared origin page) + the explore-capture fallback arm (the one
+  robots.txt departure, leg-visible in the capture kind) + the tagged
+  errors (`glintsBlocked`, `glintsAllFaulted` — defined here, not the
+  orchestration, because both halves need them: the walk throws
+  `glintsBlocked` while the orchestration imports the walk)
+- `src/glints-enrich.ts` - the detail-page enrichment walk: the
+  cross-surface dedupe + the newest-first sort + the per-tick count cap
+  (capped-out candidates drop entirely — never judged, never seen — and
+  retry next tick), paced detail navigations, and the JSON-LD → text
+  merge (degrade-never-drop: a faulted or JSON-LD-less page mints on the
+  card facts)
+- `src/glints-leg.ts` - the committed `state/glints-leg.json`
+  reader/writer + the episode gate + the leg-status type
+  (ok | blocked | faulted); one alarm per episode, gated on the
+  pre-write snapshot
+- `src/glints-capture.ts` - the mirrored raw-body capture sink (atomic,
+  session-stamped, warn-once, retention): the kind discriminator
+  (search | fallback | detail) rides the record so the replay picks the
+  parser
+- `src/fetch-glints.ts` - the Glints leg's orchestration: the committed
+  episode read, one shared browser context, one paced origin navigation,
+  the runPool surface walk, the join (a 403 anywhere drains the pool and
+  throws the tagged `GlintsBlocked`; every surface faulted throws
+  `GlintsAllFaulted`; a partial fault publishes the survivors), the
+  cross-surface merge + the newest-first enrichment, stamp-at-slot-write,
+  and the send-then-flush episode sequence; re-exports the tagged errors
+  from the walk
 - `src/env-file.ts` - `.env` auto-load for the PC scripts: fills only
   unset keys, the real environment wins, a missing `.env` is a quiet no-op
 - `scripts/fetch-linkedin.ts` - one tick: fetch -> payload -> add ONLY
@@ -137,6 +187,9 @@ against the configured keywords, email digest, commit state.
   (exit 0); entry-guarded, importing stays side-effect free
 - `scripts/replay-linkedin.ts` - offline replay of a capture session: reads
   `captures/<stamp>/` and re-runs the parser over every recorded body
+- `scripts/probe-glints.ts` - the live Actions-runner spike (read-only
+  for tracked state, exit 1 naming the gate)
+- `scripts/replay-glints.ts` - offline replay of a glints capture session
 - `scripts/reset-linkedin.ts` - the operator reset: deletes the cookie file,
   the browser profile, and the halt latch, in that order
 - `src/extract.ts` - parses posts from graphql XHR responses or `data-sjs` blobs
