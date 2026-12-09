@@ -1074,7 +1074,7 @@ describe("the seen-stop set rides the tick into the walk (design 2026-11-13)", (
     // The REAL contract seeds the file: saveState's v2 envelope carrying
     // the three urns the initial body is about to mint.
     await saveState(
-      { version: CURRENT_STATE_VERSION, seenPostIds: {} },
+      { version: CURRENT_STATE_VERSION, seenPostIds: {}, judgedPairs: {} },
       [1, 2, 3].map((n) => `urn:li:activity:${idAt(n)}`),
       seenPath,
       T0,

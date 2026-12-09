@@ -34,6 +34,7 @@ const iso = (ms: number): string => new Date(ms).toISOString();
 const STATE: AppState = {
   version: CURRENT_STATE_VERSION,
   seenPostIds: { "1": iso(NOW - HOUR), "2": iso(NOW - HOUR) },
+  judgedPairs: {},
 };
 
 const post = (id: string): Post => ({
@@ -116,9 +117,13 @@ describe("migrateState", () => {
     });
   });
 
-  it("round-trips a valid v2 map unchanged", () => {
+  it("migrates a valid v2 map to v3 with empty judgedPairs", () => {
     const raw = { version: 2, seenPostIds: { a: iso(NOW - 5 * HOUR), b: iso(NOW) } };
-    assert.deepEqual(migrateState(raw, NOW), raw);
+    assert.deepEqual(migrateState(raw, NOW), {
+      version: CURRENT_STATE_VERSION,
+      seenPostIds: { a: iso(NOW - 5 * HOUR), b: iso(NOW) },
+      judgedPairs: {},
+    });
   });
 
   it("throws when a v1 seenPostIds is not an array", () => {
@@ -169,6 +174,7 @@ describe("pruneState", () => {
         older: iso(NOW - 72 * HOUR - 1), // one millisecond past — dropped
         ancient: iso(NOW - 30 * 24 * HOUR),
       },
+      judgedPairs: {},
     };
 
     const pruned = pruneState(state, 72, NOW);
@@ -183,6 +189,7 @@ describe("pruneState", () => {
     const state: AppState = {
       version: CURRENT_STATE_VERSION,
       seenPostIds: { a: iso(NOW - 1000 * HOUR) },
+      judgedPairs: {},
     };
     assert.deepEqual(pruneState(state, undefined, NOW), state);
     assert.deepEqual(pruneState(state, Number.NaN, NOW), state);
@@ -196,6 +203,7 @@ describe("loadState", () => {
     assert.deepEqual(await loadState(path, 72, NOW), {
       version: CURRENT_STATE_VERSION,
       seenPostIds: {},
+      judgedPairs: {},
     });
   });
 
@@ -246,6 +254,7 @@ describe("readSeenIdSet", () => {
         fresh: iso(NOW),
         ancient: iso(NOW - 1000 * HOUR), // would die under any recency prune
       },
+      judgedPairs: {},
     });
     const ids = await readSeenIdSet(path);
     assert.equal(ids.size, 2);
@@ -255,7 +264,12 @@ describe("readSeenIdSet", () => {
 
   it("round-trips with saveState: every saved id lands in the set", async () => {
     const path = await tempStateFile("seen-round.json");
-    await saveState({ version: CURRENT_STATE_VERSION, seenPostIds: {} }, ["a", "b"], path, NOW);
+    await saveState(
+      { version: CURRENT_STATE_VERSION, seenPostIds: {}, judgedPairs: {} },
+      ["a", "b"],
+      path,
+      NOW,
+    );
     const ids = await readSeenIdSet(path);
     assert.deepEqual([...ids].sort(), ["a", "b"]);
   });
@@ -313,5 +327,195 @@ describe("writeStateAtomic", () => {
         return true;
       },
     );
+  });
+});
+
+describe("judgedPairs (schema v3)", () => {
+  // Opaque pair keys: state stores the exact strings the judge-tasks
+  // pairKey() produces without parsing or normalizing them.
+  const PAIR_A = '[["frontend"],[]]';
+  const PAIR_B = '[["design"],["internship"]]';
+
+  describe("migrateState", () => {
+    it("migrates a v1 id array with empty judgedPairs", () => {
+      const migrated = migrateState({ version: 1, seenPostIds: ["a"] }, NOW);
+      assert.deepEqual(migrated, {
+        version: CURRENT_STATE_VERSION,
+        seenPostIds: { a: iso(NOW) },
+        judgedPairs: {},
+      });
+    });
+
+    it("round-trips a valid v3 file unchanged", () => {
+      const raw = {
+        version: 3,
+        seenPostIds: { a: iso(NOW - HOUR) },
+        judgedPairs: { a: { [PAIR_A]: iso(NOW) } },
+      };
+      assert.deepEqual(migrateState(raw, NOW), raw);
+    });
+
+    it("throws when v3 judgedPairs is not an object", () => {
+      assert.throws(
+        () => migrateState({ version: 3, seenPostIds: {}, judgedPairs: [] }, NOW),
+        /judgedPairs must be an object/,
+      );
+    });
+
+    it("throws when v3 judgedPairs is absent", () => {
+      assert.throws(
+        () => migrateState({ version: 3, seenPostIds: {} }, NOW),
+        /judgedPairs must be an object/,
+      );
+    });
+
+    it("throws naming the post ID when a per-post pair value is not an object", () => {
+      assert.throws(
+        () => migrateState({ version: 3, seenPostIds: {}, judgedPairs: { a: PAIR_A } }, NOW),
+        /invalid judgedPairs entry for post ID "a"/,
+      );
+    });
+
+    it("throws naming the post ID and pair key when a pair timestamp is unparseable", () => {
+      assert.throws(
+        () =>
+          migrateState(
+            { version: 3, seenPostIds: {}, judgedPairs: { a: { [PAIR_A]: "not-a-date" } } },
+            NOW,
+          ),
+        /invalid judgedPairs entry for post ID "a" pair/,
+      );
+    });
+  });
+
+  describe("pruneState", () => {
+    it("drops aged pairs, emptied records, and records whose seen entry is pruned", () => {
+      const state: AppState = {
+        version: CURRENT_STATE_VERSION,
+        seenPostIds: {
+          fresh: iso(NOW),
+          edge: iso(NOW - 72 * HOUR),
+          aged: iso(NOW),
+          older: iso(NOW - 72 * HOUR - 1),
+        },
+        judgedPairs: {
+          fresh: { [PAIR_A]: iso(NOW), [PAIR_B]: iso(NOW - 100 * HOUR) },
+          edge: { [PAIR_A]: iso(NOW - 72 * HOUR) },
+          aged: { [PAIR_A]: iso(NOW - 100 * HOUR) },
+          older: { [PAIR_A]: iso(NOW) },
+          ghost: { [PAIR_A]: iso(NOW) },
+        },
+      };
+      const pruned = pruneState(state, 72, NOW);
+      assert.deepEqual(pruned.seenPostIds, {
+        fresh: iso(NOW),
+        edge: iso(NOW - 72 * HOUR),
+        aged: iso(NOW),
+      });
+      assert.deepEqual(pruned.judgedPairs, {
+        fresh: { [PAIR_A]: iso(NOW) },
+        edge: { [PAIR_A]: iso(NOW - 72 * HOUR) },
+      });
+    });
+
+    it("keeps judgedPairs untouched when the window keeps everything", () => {
+      const state: AppState = {
+        version: CURRENT_STATE_VERSION,
+        seenPostIds: { a: iso(NOW - 1000 * HOUR) },
+        judgedPairs: { a: { [PAIR_A]: iso(NOW - 1000 * HOUR) } },
+      };
+      assert.equal(pruneState(state, undefined, NOW), state);
+    });
+  });
+
+  describe("saveState pairs", () => {
+    it("writes on a landing pair for an already-seen post with no fresh id", async () => {
+      const path = await tempStateFile("pairs-land-seen.json");
+      const base: AppState = {
+        version: CURRENT_STATE_VERSION,
+        seenPostIds: { "1": iso(NOW - HOUR) },
+        judgedPairs: {},
+      };
+      const result = await saveState(base, ["1"], path, NOW, { "1": [PAIR_A] });
+      assert.equal(result.saved, true);
+      assert.equal(result.addedCount, 0);
+      assert.deepEqual(result.state.seenPostIds, { "1": iso(NOW - HOUR) });
+      assert.deepEqual(result.state.judgedPairs, { "1": { [PAIR_A]: iso(NOW) } });
+      assert.deepEqual((await loadState(path)).judgedPairs, result.state.judgedPairs);
+    });
+
+    it("gains a seen entry for a pair-only post", async () => {
+      const path = await tempStateFile("pairs-only-post.json");
+      const base: AppState = { version: CURRENT_STATE_VERSION, seenPostIds: {}, judgedPairs: {} };
+      const result = await saveState(base, [], path, NOW, { "9": [PAIR_A] });
+      assert.equal(result.saved, true);
+      assert.equal(result.addedCount, 0);
+      assert.deepEqual(result.state.seenPostIds, { "9": iso(NOW) });
+      assert.deepEqual(result.state.judgedPairs, { "9": { [PAIR_A]: iso(NOW) } });
+    });
+
+    it("merges a landing pair beside a recorded pair without restamping it", async () => {
+      const path = await tempStateFile("pairs-merge.json");
+      const base: AppState = {
+        version: CURRENT_STATE_VERSION,
+        seenPostIds: { "1": iso(NOW - HOUR) },
+        judgedPairs: { "1": { [PAIR_A]: iso(NOW - HOUR) } },
+      };
+      const result = await saveState(base, [], path, NOW, { "1": [PAIR_B] });
+      assert.equal(result.saved, true);
+      assert.deepEqual(result.state.judgedPairs, {
+        "1": { [PAIR_A]: iso(NOW - HOUR), [PAIR_B]: iso(NOW) },
+      });
+    });
+
+    it("skips the disk write byte-identically when every named pair is already recorded", async () => {
+      const base: AppState = {
+        version: CURRENT_STATE_VERSION,
+        seenPostIds: { "1": iso(NOW - HOUR) },
+        judgedPairs: { "1": { [PAIR_A]: iso(NOW - HOUR) } },
+      };
+      const path = await tempStateFile("pairs-duplicate.json", base);
+      const before = await readFile(path, "utf8");
+      const result = await saveState(base, ["1"], path, NOW, { "1": [PAIR_A] });
+      assert.equal(result.saved, false);
+      assert.equal(result.addedCount, 0);
+      assert.equal(await readFile(path, "utf8"), before);
+    });
+
+    it("ignores an empty per-post pair list (no landing, no write)", async () => {
+      const path = await tempStateFile("pairs-empty.json"); // unseeded: no file exists yet
+      const result = await saveState(STATE, [], path, NOW, { "1": [] });
+      assert.equal(result.saved, false);
+      assert.equal(result.addedCount, 0);
+      await assert.rejects(() => readFile(path, "utf8"), /ENOENT/); // file never created
+    });
+
+    it("preserves recorded pairs on an id-only save", async () => {
+      const path = await tempStateFile("pairs-preserved.json");
+      const base: AppState = {
+        version: CURRENT_STATE_VERSION,
+        seenPostIds: { "1": iso(NOW - HOUR) },
+        judgedPairs: { "1": { [PAIR_A]: iso(NOW - HOUR) } },
+      };
+      const result = await saveState(base, ["3"], path, NOW);
+      assert.equal(result.saved, true);
+      assert.deepEqual(result.state.judgedPairs, { "1": { [PAIR_A]: iso(NOW - HOUR) } });
+      assert.deepEqual(result.state.seenPostIds, {
+        "1": iso(NOW - HOUR),
+        "3": iso(NOW),
+      });
+    });
+  });
+
+  describe("readSeenIdSet", () => {
+    it("returns seen ids only — pair keys never enter the set", async () => {
+      const path = await tempStateFile("seen-pairs.json", {
+        version: CURRENT_STATE_VERSION,
+        seenPostIds: { a: iso(NOW) },
+        judgedPairs: { a: { [PAIR_A]: iso(NOW) } },
+      });
+      const ids = await readSeenIdSet(path);
+      assert.deepEqual(ids, new Set(["a"]));
+    });
   });
 });

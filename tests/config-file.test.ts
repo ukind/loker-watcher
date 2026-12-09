@@ -527,3 +527,76 @@ describe("duplicate surfaces (email-per-surface: the notify loop groups on type|
     assert.ok(lines.every((line) => !/duplicate surface/.test(line)));
   });
 });
+
+describe("per-surface keyword lists", () => {
+  it("attaches declared non-empty lists to the surface", async () => {
+    const surfaces = [
+      { type: "tag", value: "hiring", keywords: ["design"] },
+      { type: "linkedin", value: "hiring indonesia", negativeKeywords: ["internship"] },
+    ];
+    const path = await writeConfig({ ...VALID, surfaces });
+    const config = await loadWatcherConfig(path);
+    assert.deepEqual(config.surfaces, surfaces);
+  });
+
+  it("attaches no list keys when both lists are absent", async () => {
+    const path = await writeConfig({ ...VALID });
+    const config = await loadWatcherConfig(path);
+    for (const surface of config.surfaces) {
+      assert.equal("keywords" in surface, false);
+      assert.equal("negativeKeywords" in surface, false);
+    }
+  });
+
+  it("attaches no list keys when both lists are empty", async () => {
+    const path = await writeConfig({
+      ...VALID,
+      surfaces: [
+        { type: "tag", value: "hiring", keywords: [], negativeKeywords: [] },
+        { type: "linkedin", value: "hiring indonesia" },
+      ],
+    });
+    const config = await loadWatcherConfig(path);
+    assert.deepEqual(config.surfaces[0], { type: "tag", value: "hiring" });
+  });
+
+  it("rejects a non-array surface keywords list naming surface and key", async () => {
+    const path = await writeConfig({
+      ...VALID,
+      surfaces: [{ type: "tag", value: "hiring", keywords: "design" }],
+    });
+    await assert.rejects(
+      () => loadWatcherConfig(path),
+      /surface tag "hiring" "keywords" must be an array/,
+    );
+  });
+
+  it("rejects a blank surface negativeKeywords item naming surface and key", async () => {
+    const path = await writeConfig({
+      ...VALID,
+      surfaces: [{ type: "linkedin", value: "hiring indonesia", negativeKeywords: ["   "] }],
+    });
+    await assert.rejects(
+      () => loadWatcherConfig(path),
+      /surface linkedin "hiring indonesia" "negativeKeywords" must contain only non-empty strings/,
+    );
+  });
+
+  it("committed config carries the design lists on the design surfaces", async () => {
+    const config = await loadWatcherConfig("watcher.config.json");
+    const design = [
+      "graphic designer",
+      "graphic design",
+      "desainer grafis",
+      "ui designer",
+      "ux designer",
+      "product designer",
+      "visual designer",
+    ];
+    for (const value of ["graphic indonesia", "design jakarta"]) {
+      const surface = config.surfaces.find((s) => s.value === value);
+      assert.deepEqual(surface?.keywords, design);
+      assert.equal(surface !== undefined && "negativeKeywords" in surface, false);
+    }
+  });
+});

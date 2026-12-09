@@ -1,10 +1,13 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import type { Surface } from "../src/config-file.js";
 import type { LlmAccount } from "../src/judge-account.js";
 import { judgePost } from "../src/judge-dispatch.js";
 import { buildBulkMessages } from "../src/judge-prompts.js";
 import { type RotationExhausted, isRotationExhausted } from "../src/judge-rotation.js";
+import { type JudgeTask, pairKey, resolveJudgeTasks } from "../src/judge-tasks.js";
 import { judgePosts, parseLlmAccounts, resolveJudgeConfig } from "../src/judge.js";
+import type { Post } from "../src/types.js";
 import {
   KEYWORDS,
   bulkContent,
@@ -1177,6 +1180,218 @@ describe("judgePosts release-outstanding park (the paid-park regression)", () =>
     assert.ok(rateLimitedCalls >= 1); // the 429 leg ran
     assert.deepEqual(delays, []); // zero cooldown-park charge — the free queue served every rewind
     assert.equal(result.judged.length, 21); // every post judged anyway
+    assert.deepEqual(result.skippedPostIds, []);
+  });
+});
+
+describe("per-surface judge tasks (12th input)", () => {
+  const DESIGN_KEYWORDS = ["graphic designer", "graphic design"];
+  const DESIGN_PAIR = { keywords: DESIGN_KEYWORDS, negativeKeywords: ["internship"] };
+  const GLOBAL_PAIR = { keywords: KEYWORDS, negativeKeywords: ["internship"] };
+  const DESIGN_KEY = pairKey(DESIGN_PAIR);
+  const GLOBAL_KEY = pairKey(GLOBAL_PAIR);
+
+  function makeTask(
+    post: Post,
+    pair: { keywords: readonly string[]; negativeKeywords: readonly string[] },
+    surfaces: readonly Surface[] = [],
+  ): JudgeTask {
+    return {
+      post,
+      keywords: pair.keywords,
+      negativeKeywords: pair.negativeKeywords,
+      surfaces,
+      pairKey: pairKey(pair),
+    };
+  }
+
+  it("groups tasks by pair: two pairs yield two bulk calls with per-call system messages", async () => {
+    const a = bulkPost(id19(1));
+    const b = bulkPost(id19(2));
+    const c = bulkPost(id19(3));
+    const tasks = [makeTask(a, GLOBAL_PAIR), makeTask(b, DESIGN_PAIR), makeTask(c, GLOBAL_PAIR)];
+    const systems: string[] = [];
+    const mockFetch = fakeFetch((call) => {
+      const body = call.json as { messages: Array<{ content: string }> };
+      systems.push(body.messages[0]?.content ?? "");
+      const ids = [...(body.messages[1]?.content ?? "").matchAll(/id (\d+) by @/g)].map(
+        (m) => m[1] ?? "",
+      );
+      return ok(bulkContent(ids));
+    });
+    const result = await judgePosts(
+      [a, b, c],
+      singleAccount,
+      KEYWORDS,
+      mockFetch,
+      "medium",
+      new Map(),
+      Date.now,
+      async () => {},
+      new Map(),
+      new Map(),
+      ["internship"],
+      tasks,
+    );
+    assert.equal(systems.length, 2); // one bulk call per pair group, no fallback
+    assert.match(systems[0] ?? "", /"next\.js"/); // first-appearance group = global pair
+    assert.doesNotMatch(systems[0] ?? "", /graphic designer/);
+    assert.match(systems[1] ?? "", /"graphic designer","graphic design"/);
+    assert.doesNotMatch(systems[1] ?? "", /next\.js/);
+    assert.deepEqual(
+      result.judged.map((j) => j.post.id),
+      [a.id, b.id, c.id],
+    );
+    assert.deepEqual(result.judgedPairs, {
+      [a.id]: [GLOBAL_KEY],
+      [b.id]: [DESIGN_KEY],
+      [c.id]: [GLOBAL_KEY],
+    });
+    assert.deepEqual(result.pendingPairs, {});
+    assert.deepEqual(result.skippedPostIds, []);
+  });
+
+  it("falls back with the task pair, never the frame pair (inputs 3/11)", async () => {
+    const post = bulkPost(id19(1));
+    const tasks = [makeTask(post, DESIGN_PAIR)];
+    const systems: string[] = [];
+    const mockFetch = fakeFetch((call) => {
+      const body = call.json as { messages: Array<{ content: string }> };
+      systems.push(body.messages[0]?.content ?? "");
+      const isBulk = (body.messages[1]?.content ?? "").includes("Judge each post below");
+      return ok(isBulk ? "no verdicts here" : '{"relevant": true, "locationOk": true}');
+    });
+    const result = await judgePosts(
+      [post],
+      singleAccount,
+      KEYWORDS,
+      mockFetch,
+      "medium",
+      new Map(),
+      Date.now,
+      async () => {},
+      new Map(),
+      new Map(),
+      ["frame-veto"],
+      tasks,
+    );
+    assert.equal(systems.length, 2); // one bulk + one single-post fallback
+    assert.match(systems[1] ?? "", /"graphic designer","graphic design"/);
+    assert.match(systems[1] ?? "", /negative keywords: \["internship"\]/);
+    assert.doesNotMatch(systems[1] ?? "", /next\.js/); // frame keywords never reach the call
+    assert.doesNotMatch(systems[1] ?? "", /frame-veto/); // frame negatives never reach the call
+    assert.equal(result.judged[0]?.pairKey, DESIGN_KEY);
+    assert.deepEqual(result.judgedPairs, { [post.id]: [DESIGN_KEY] });
+    assert.deepEqual(result.pendingPairs, {});
+  });
+
+  it("judges a multi-surface post once per distinct pair with sharing surfaces", async () => {
+    const post: Post = {
+      ...bulkPost(id19(1)),
+      surfaces: [
+        { type: "tag", value: "hiring" },
+        { type: "linkedin", value: "design jakarta" },
+      ],
+    };
+    const configSurfaces: Surface[] = [
+      { type: "tag", value: "hiring" },
+      { type: "linkedin", value: "design jakarta", keywords: DESIGN_KEYWORDS },
+    ];
+    const tasks = resolveJudgeTasks([post], configSurfaces, GLOBAL_PAIR);
+    const mockFetch = fakeFetch((call) => {
+      const body = call.json as { messages: Array<{ content: string }> };
+      const system = body.messages[0]?.content ?? "";
+      const relevant = system.includes("graphic designer");
+      return ok(JSON.stringify({ [post.id]: { relevant, locationOk: true } }));
+    });
+    const result = await judgePosts(
+      [post],
+      singleAccount,
+      KEYWORDS,
+      mockFetch,
+      "medium",
+      new Map(),
+      Date.now,
+      async () => {},
+      new Map(),
+      new Map(),
+      ["internship"],
+      tasks,
+    );
+    assert.equal(result.judged.length, 2);
+    assert.deepEqual(
+      result.judged.map((j) => j.verdict.relevant),
+      [false, true],
+    );
+    assert.deepEqual(result.judged[0]?.surfaces, [{ type: "tag", value: "hiring" }]);
+    assert.deepEqual(result.judged[1]?.surfaces, [{ type: "linkedin", value: "design jakarta" }]);
+    assert.deepEqual(result.judgedPairs, { [post.id]: [GLOBAL_KEY, DESIGN_KEY] });
+    assert.deepEqual(result.pendingPairs, {});
+    assert.deepEqual(result.skippedPostIds, []);
+  });
+
+  it("records only the deferred pair as pending when one group batch is unanswered", async () => {
+    const post: Post = {
+      ...bulkPost(id19(1)),
+      surfaces: [
+        { type: "tag", value: "hiring" },
+        { type: "linkedin", value: "design jakarta" },
+      ],
+    };
+    const configSurfaces: Surface[] = [
+      { type: "tag", value: "hiring" },
+      { type: "linkedin", value: "design jakarta", keywords: DESIGN_KEYWORDS },
+    ];
+    const tasks = resolveJudgeTasks([post], configSurfaces, GLOBAL_PAIR);
+    const mockFetch = fakeFetch((call) => {
+      const body = call.json as { messages: Array<{ content: string }> };
+      const system = body.messages[0]?.content ?? "";
+      if (system.includes("graphic designer")) {
+        return new Response("Forbidden", { status: 403 }); // non-retryable: batch defers whole
+      }
+      return ok(bulkContent([post.id]));
+    });
+    const result = await judgePosts(
+      [post],
+      singleAccount,
+      KEYWORDS,
+      mockFetch,
+      "medium",
+      new Map(),
+      Date.now,
+      async () => {},
+      new Map(),
+      new Map(),
+      ["internship"],
+      tasks,
+    );
+    assert.equal(result.judged.length, 1);
+    assert.deepEqual(result.judged[0]?.surfaces, [{ type: "tag", value: "hiring" }]);
+    assert.deepEqual(result.judgedPairs, { [post.id]: [GLOBAL_KEY] });
+    assert.deepEqual(result.pendingPairs, { [post.id]: [DESIGN_KEY] });
+    assert.deepEqual(result.skippedPostIds, [post.id]); // legacy: distinct posts with a pending pair
+  });
+
+  it("blank tasks: judged entries carry the frame pairKey and omit surfaces", async () => {
+    const post = bulkPost(id19(1));
+    const mockFetch = fakeFetch(() => ok(bulkContent([post.id])));
+    const result = await judgePosts(
+      [post],
+      singleAccount,
+      KEYWORDS,
+      mockFetch,
+      "medium",
+      new Map(),
+      Date.now,
+      async () => {},
+      new Map(),
+      new Map(),
+      ["internship"],
+    );
+    assert.equal(result.judged[0]?.pairKey, GLOBAL_KEY);
+    assert.equal("surfaces" in (result.judged[0] ?? {}), false);
+    assert.deepEqual(result.judgedPairs, { [post.id]: [GLOBAL_KEY] });
+    assert.deepEqual(result.pendingPairs, {});
     assert.deepEqual(result.skippedPostIds, []);
   });
 });

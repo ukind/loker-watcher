@@ -65,8 +65,8 @@ failure path).
 ## Architecture
 
 Pipeline entry point is `src/index.ts`:
-fetch surfaces, dedupe posts, drop stale posts, drop seen posts, LLM judge
-against the configured keywords, email digest, commit state.
+fetch surfaces, dedupe posts, drop stale posts, drop posts with no pending
+keyword pair, LLM judge per effective surface pair, email digest, commit state.
 
 - `src/fetch-threads.ts`, `src/threads-session.ts` - Playwright loading of tag,
   profile, and search surfaces; signed-in via `THREADS_SESSION_STATE` with a
@@ -141,11 +141,17 @@ against the configured keywords, email digest, commit state.
   the browser profile, and the halt latch, in that order
 - `src/extract.ts` - parses posts from graphql XHR responses or `data-sjs` blobs
 - `src/recency.ts` - drops posts outside the `recencyHours` window
-- `src/state.ts` - seen-post state; writes are atomic (temp file + rename)
+- `src/state.ts` - seen-post state (schema v3: `seenPostIds` plus per-post `judgedPairs` for partially judged posts); writes are atomic (temp file + rename)
 - `src/judge.ts` - the judge's orchestration: env parsing, the ~10-post
-  batch split, the two pools, and the drain-then-throw terminal; accounts
-  come from the `LLM_ACCOUNTS` pool, dispatches spread across it, and an
-  exhausted pool throws a typed error that sends one alarm email and exits 1
+  batch split (tasks group by keyword pair before slicing), the two pools,
+  and the drain-then-throw terminal; accounts come from the `LLM_ACCOUNTS`
+  pool, dispatches spread across it, and an exhausted pool throws a typed
+  error that sends one alarm email and exits 1
+- `src/judge-tasks.ts` - pure per-surface task resolver: joins post surface
+  stamps to configured surfaces, applies per-key fallback to the top-level
+  lists, emits one task per distinct effective pair (`pairKey` = exact JSON
+  of `[keywords, negativeKeywords]`), and drops already-judged pairs
+  (legacy seen posts count as done for the global pair only)
 - `src/judge-prompts.ts` - the judge's system message and the two message
   builders (single-post and bulk), so the two prompts cannot drift
 - `src/judge-dispatch.ts` - the judge's dispatch core: the shared HTTP retry
@@ -186,7 +192,7 @@ against the configured keywords, email digest, commit state.
 - `src/email.ts` - nodemailer transport for the digest and the leg-dead/halt
   alarms
 - `src/heartbeat.ts` - zero-match status email so quiet runs stay legible
-- `src/config.ts`, `src/config-file.ts` - `watcher.config.json` validation (negativeKeywords is the judge's veto list: absent or [] means no veto)
+- `src/config.ts`, `src/config-file.ts` - `watcher.config.json` validation (negativeKeywords is the judge's veto list: absent or [] means no veto; a surface entry may carry its own keywords/negativeKeywords, absent or [] falling back to the top-level list per key)
 
 ## Conventions and non-negotiables
 

@@ -20,6 +20,7 @@ import {
   rotationExhausted,
   waitCeilingSlot,
 } from "../src/judge-rotation.js";
+import { type JudgeTask, pairKey } from "../src/judge-tasks.js";
 import { judgePosts } from "../src/judge.js";
 import type { AccountFailure, Post } from "../src/types.js";
 import {
@@ -1059,5 +1060,97 @@ describe("hasOutstandingRelease (the flavor split's free-park gate)", () => {
     releaseAccount(state, 2);
     state.inFlight.set(1, 0); // an explicit zero entry is still idle
     assert.equal(hasOutstandingRelease(state), false);
+  });
+});
+
+describe("judgePosts multi-group tasks: one throw, one outcomes flush", () => {
+  function taskFor(post: Post, keywords: readonly string[]): JudgeTask {
+    const pair = { keywords, negativeKeywords: [] as readonly string[] };
+    return {
+      post,
+      keywords: pair.keywords,
+      negativeKeywords: pair.negativeKeywords,
+      surfaces: [],
+      pairKey: pairKey(pair),
+    };
+  }
+
+  it("multi-group success returns one outcomes ledger for the whole frame", async () => {
+    const a = bulkPost(id19(1));
+    const b = bulkPost(id19(2));
+    const tasks = [taskFor(a, KEYWORDS), taskFor(b, ["graphic designer"])];
+    const mockFetch = fakeFetch((call) => {
+      const body = call.json as { messages: Array<{ content: string }> };
+      const ids = [...(body.messages[1]?.content ?? "").matchAll(/id (\d+) by @/g)].map(
+        (m) => m[1] ?? "",
+      );
+      return ok(bulkContent(ids));
+    });
+    const inertSleep = (): Promise<void> => Promise.resolve();
+    const result = await judgePosts(
+      [a, b],
+      twoAccounts(),
+      KEYWORDS,
+      mockFetch,
+      "medium",
+      new Map([
+        [0, 1],
+        [1, 1],
+      ]),
+      Date.now,
+      inertSleep,
+      new Map(),
+      new Map(),
+      [],
+      tasks,
+    );
+    assert.equal(result.judged.length, 2);
+    // One flush unit covers both groups: the dial spread lands the two
+    // bulk calls on distinct accounts, recorded in the single ledger.
+    assert.deepEqual(
+      [...result.outcomes.ok].sort((x, y) => x - y),
+      [0, 1],
+    );
+    assert.equal(result.outcomes.failed.size, 0);
+  });
+
+  it("multi-group exhaustion throws once with the complete pool-ordered record", async () => {
+    const a = bulkPost(id19(1));
+    const b = bulkPost(id19(2));
+    const tasks = [taskFor(a, KEYWORDS), taskFor(b, ["graphic designer"])];
+    const mockFetch = fakeFetch(() => new Response("Too Many Requests", { status: 429 }));
+    const inertSleep = (): Promise<void> => Promise.resolve();
+    let caught: unknown;
+    let throws = 0;
+    try {
+      await judgePosts(
+        [a, b],
+        twoAccounts(),
+        KEYWORDS,
+        mockFetch,
+        "medium",
+        new Map([
+          [0, 1],
+          [1, 1],
+        ]),
+        Date.now,
+        inertSleep,
+        new Map(),
+        new Map(),
+        [],
+        tasks,
+      );
+    } catch (error) {
+      throws += 1;
+      caught = error;
+    }
+    assert.equal(throws, 1);
+    assert.ok(isRotationExhausted(caught));
+    const failures = (caught as RotationExhausted).failures;
+    assert.deepEqual(
+      failures.map((f) => f.account),
+      [1, 2],
+    );
+    assert.ok(failures.every((f) => f.reason === "HTTP 429"));
   });
 });

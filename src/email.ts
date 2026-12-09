@@ -70,6 +70,16 @@ export function buildSurfaceSubject(surface: Surface, postCount: number): string
   return `${postCount} new job post${plural} — ${renderSurface(surface)}`;
 }
 
+/** One relevant verdict to route into surface digests: the post plus the
+ *  configured surfaces sharing its judged pair. `surfaces` is absent only
+ *  on legacy blank-path records — placement then falls back to the post's
+ *  own stamps, today's behavior. Module-private like SurfaceGroup:
+ *  callers pass JudgedPost records structurally (knip). */
+interface MatchRecord {
+  post: Post;
+  surfaces?: readonly Surface[];
+}
+
 /** One surface share of the matches (email-per-surface, D6). */
 interface SurfaceGroup {
   surface: Surface;
@@ -77,17 +87,19 @@ interface SurfaceGroup {
 }
 
 /**
- * Group matches per configured surface, in the same order as the
- * surfaces argument (D6). A post rides every group whose surface appears
- * in its stamps (FR2) — once per group, never twice (FR5; a surface
- * listed twice on one post still places it once). Duplicate configured
- * surfaces collapse to one group (D7). Posts whose stamps name no
- * configured surface — and unstamped posts — return as orphans: the
- * caller warns and skips them (D3: the stamps left the config, the
- * posts belong to no email).
+ * Group relevant verdict records per configured surface, in the same order
+ * as the surfaces argument (D6). A record rides every group whose surface
+ * appears in its sharing surfaces (or, when absent, in the post's stamps)
+ * — once per group, never twice (FR5, at both the stamp and the record
+ * level). Duplicate configured surfaces collapse to one group (D7).
+ * Records whose surfaces name no configured surface — and unstamped
+ * posts — return their post as an orphan: the caller warns per D9 and
+ * skips it from every email. A post placed by ANY record is never an
+ * orphan (a second verdict from a stale stamp stays silent — the post
+ * did reach an email), and orphans dedupe by post id: one warn per post.
  */
 export function groupMatchesBySurface(
-  matches: readonly Post[],
+  matches: readonly MatchRecord[],
   surfaces: readonly Surface[],
 ): { groups: SurfaceGroup[]; orphans: Post[] } {
   const groups: SurfaceGroup[] = [];
@@ -98,21 +110,32 @@ export function groupMatchesBySurface(
     seen.add(key);
     groups.push({ surface, posts: [] });
   }
+  const placedIds = new Set<string>();
   const orphans: Post[] = [];
-  for (const post of matches) {
+  const orphanSeen = new Set<string>();
+  for (const record of matches) {
+    const post = record.post;
+    const stamped = record.surfaces ?? post.surfaces ?? [];
     let placed = false;
     for (const group of groups) {
-      const stamped = (post.surfaces ?? []).some(
+      const shares = stamped.some(
         (stamp) => stamp.type === group.surface.type && stamp.value === group.surface.value,
       );
-      if (stamped) {
-        group.posts.push(post);
+      if (shares) {
+        if (!group.posts.some((placedPost) => placedPost.id === post.id)) {
+          group.posts.push(post);
+        }
         placed = true;
       }
     }
-    if (!placed) orphans.push(post);
+    if (placed) {
+      placedIds.add(post.id);
+    } else if (!orphanSeen.has(post.id)) {
+      orphanSeen.add(post.id);
+      orphans.push(post);
+    }
   }
-  return { groups, orphans };
+  return { groups, orphans: orphans.filter((post) => !placedIds.has(post.id)) };
 }
 
 // --- replaces the old combined body builder (legDetailSuffix keeps its place below) ---

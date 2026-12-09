@@ -12,11 +12,28 @@ import { CONFIG_PATH } from "./config.js";
 
 /** One surface to sample. `tag` builds the tag-page URL; `url` is verbatim;
  * `linkedin` stays a valid config value whose raw keyword string the PC
- * fetch leg consumes directly (it never resolves to a URL here). */
+ * fetch leg consumes directly (it never resolves to a URL here). Optional
+ * per-surface judge lists: a present non-empty list replaces the top-level
+ * pair for that surface's posts; absent or [] falls back per key. */
 export type Surface =
-  | { type: "tag"; value: string }
-  | { type: "url"; value: string }
-  | { type: "linkedin"; value: string };
+  | {
+      type: "tag";
+      value: string;
+      keywords?: readonly string[];
+      negativeKeywords?: readonly string[];
+    }
+  | {
+      type: "url";
+      value: string;
+      keywords?: readonly string[];
+      negativeKeywords?: readonly string[];
+    }
+  | {
+      type: "linkedin";
+      value: string;
+      keywords?: readonly string[];
+      negativeKeywords?: readonly string[];
+    };
 
 /** One configured linkedin surface (raw keyword string, never a URL). */
 export type LinkedinSurface = Extract<Surface, { type: "linkedin" }>;
@@ -217,7 +234,20 @@ function readSurfaces(value: unknown, filePath: string): Surface[] {
         );
       }
     }
-    out.push({ type, value: surfaceValue });
+    const keywords = readSurfaceList(entry.keywords, "keywords", filePath, type, surfaceValue);
+    const negativeKeywords = readSurfaceList(
+      entry.negativeKeywords,
+      "negativeKeywords",
+      filePath,
+      type,
+      surfaceValue,
+    );
+    out.push({
+      type,
+      value: surfaceValue,
+      ...(keywords !== undefined ? { keywords } : {}),
+      ...(negativeKeywords !== undefined ? { negativeKeywords } : {}),
+    });
   }
   // The PC leg walks every linkedin surface the operator configures (the
   // probe: one browser launch per keyword; the tick: the production walk).
@@ -232,6 +262,37 @@ function readSurfaces(value: unknown, filePath: string): Surface[] {
   }
   warnDuplicateSurfaces(out, filePath);
   return out;
+}
+
+/**
+ * Optional per-surface keyword list: absent or [] -> undefined (the resolver
+ * falls back to the top-level list for that key); present -> the validated
+ * non-empty strings. Unlike readNegativeKeywords, absence does NOT become
+ * [] — an absent surface negative list must never override the global veto.
+ * Errors name the file, the surface, and the key.
+ */
+function readSurfaceList(
+  value: unknown,
+  key: "keywords" | "negativeKeywords",
+  filePath: string,
+  type: string,
+  surfaceValue: string,
+): readonly string[] | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+  const where = `config: ${filePath} surface ${type} "${surfaceValue}" "${key}"`;
+  if (!Array.isArray(value)) {
+    throw new Error(`${where} must be an array`);
+  }
+  const out: string[] = [];
+  for (const item of value) {
+    if (typeof item !== "string" || item.trim().length === 0) {
+      throw new Error(`${where} must contain only non-empty strings`);
+    }
+    out.push(item);
+  }
+  return out.length > 0 ? out : undefined;
 }
 
 /**
