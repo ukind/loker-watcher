@@ -6,11 +6,13 @@
  *
  * The seam pair (sleep/SleepFn) does NOT live here: it is cross-domain
  * (fetch-threads.ts and src/index.ts import it), so it moved to src/sleep.ts.
- * judge-rotation.ts keeps its ZERO-RUNTIME-IMPORT identity — nothing here is
- * imported by rotation; the one-way runtime edges run into rotation (the
- * blocked-pick policy in judge-exhaustion.ts composes rotation primitives).
+ * judge-rotation.ts never imports this module; its only runtime edge is
+ * the judge-cap.ts leaf. The other one-way runtime edges run into
+ * rotation (the blocked-pick policy in judge-exhaustion.ts composes
+ * rotation primitives).
  */
-import { HARD_FAIL_TICKS_TO_CAP, buildFailuresFromLedger } from "./judge-health.js";
+import { HARD_FAIL_TICKS_TO_CAP } from "./judge-cap.js";
+import { buildFailuresFromLedger } from "./judge-health.js";
 import type { RotationState } from "./judge-rotation.js";
 import type { AccountFailure, JudgeVerdict } from "./types.js";
 

@@ -15,8 +15,9 @@
 import type { ReasoningEffort } from "./config-file.js";
 import { ENV_NAMES } from "./config.js";
 import type { LlmAccount } from "./judge-account.js";
+import { HARD_FAIL_TICKS_TO_CAP } from "./judge-cap.js";
 import { judgeBatch, judgePost } from "./judge-dispatch.js";
-import { HARD_FAIL_TICKS_TO_CAP, type TickOutcomes, readTickOutcomes } from "./judge-health.js";
+import { type TickOutcomes, readTickOutcomes } from "./judge-health.js";
 import { type RotationState, isRotationExhausted, rotationExhausted } from "./judge-rotation.js";
 import { type BatchOutcome, exhaustionRecord } from "./judge-shared.js";
 import { runPool } from "./pool.js";

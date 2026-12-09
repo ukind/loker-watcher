@@ -180,21 +180,84 @@ export async function walkLinkedInSurface(
   // Attach before navigation: the initial results stream through the
   // page's first flagship-web response. The parser never throws, so the
   // one catch guards only the body read racing the page close.
-  page.on("response", (response) => {
-    const url = response.url();
-    const matched = LINKEDIN_RESPONSE_RE.test(url) && response.status() === 200;
-    // Diagnostic (live rehearsal 2026-11-11): an UNMATCHED flagship-web body
-    // is read once and named with what it carries. A headed run failed LEG
-    // DEAD while the page fired five flagship responses — the results were
-    // arriving on an endpoint LINKEDIN_RESPONSE_RE does not match, and
-    // nothing said so. This line makes that visible instead of silent.
-    if (!matched && /flagship-web/i.test(url)) {
+  const attachLinkedInResponseListener = (): void => {
+    page.on("response", (response) => {
+      const url = response.url();
+      const matched = LINKEDIN_RESPONSE_RE.test(url) && response.status() === 200;
+      // Diagnostic (live rehearsal 2026-11-11): an UNMATCHED flagship-web body
+      // is read once and named with what it carries. A headed run failed LEG
+      // DEAD while the page fired five flagship responses — the results were
+      // arriving on an endpoint LINKEDIN_RESPONSE_RE does not match, and
+      // nothing said so. This line makes that visible instead of silent.
+      if (!matched && /flagship-web/i.test(url)) {
+        void (async () => {
+          try {
+            const body = await response.text();
+            // Capture-first (design 2026-11-13): the diagnostic arm records
+            // the body too — the SSR firehose (ids=0, markers=0) is a REAL
+            // response, and the replay needs it (commit 9fa2a7e).
+            if (captureSink !== undefined) {
+              captureOrdinal.value += 1;
+              captureOnce(
+                captureSink,
+                {
+                  schemaVersion: CAPTURE_SCHEMA_VERSION,
+                  capturedAt: new Date(nowFn()).toISOString(),
+                  label,
+                  ordinal: captureOrdinal.value,
+                  received,
+                  url,
+                  status: response.status(),
+                  matched: false,
+                  body,
+                },
+                captureWarn,
+              );
+            }
+            const ids = new Set([...body.matchAll(ACTIVITY_ID_RE)].map((m) => m[1])).size;
+            const markers = (body.match(/legacyControlName":"commentary_text/g) || []).length;
+            console.log(
+              `fetch: ${label} flagship (unmatched): ${response.status()} ids=${ids} markers=${markers} ${url.slice(0, 80)}`,
+            );
+          } catch (error) {
+            // The body read can race the page close — that class stays
+            // silent. Anything else is a real fault: warn once per walk.
+            if (!isPageCloseRace(error)) warnBodyFault("unmatched", error);
+          }
+        })();
+        return;
+      }
+      if (!matched) return;
+      // Mint the stream-order sequence SYNCHRONOUSLY, before the try and
+      // before the await: this is the body's FIRE order, not its completion
+      // order (N046).
+      const seq = (seenSeq += 1);
       void (async () => {
         try {
           const body = await response.text();
-          // Capture-first (design 2026-11-13): the diagnostic arm records
-          // the body too — the SSR firehose (ids=0, markers=0) is a REAL
-          // response, and the replay needs it (commit 9fa2a7e).
+          received += 1;
+          const minted = collectLinkedInPosts(body);
+          let fresh = 0;
+          for (const post of minted) {
+            if (posts.has(post.id)) continue; // first-wins by urn
+            posts.set(post.id, post);
+            // The entry carries the PRE-AWAIT seq: id and seen only exist
+            // after the parse, but the order is the fire order.
+            seenEntries.push({ seq, id: post.id, seen: seenIds.has(post.id) });
+            fresh += 1;
+          }
+          // Fold in seq order, not completion order (N046).
+          if (fresh > 0) foldSeenStreak();
+          if (minted.length > 0) parsed += 1;
+          // Extensive logging (live rehearsal 2026-11-11): every body names
+          // its size, its mint count, and how many were NEW. Without this,
+          // "no body arrived" and "body arrived, all duplicates" look alike.
+          console.log(
+            `fetch: ${label} body ${received}: ${body.length}B — ${minted.length} minted, ${fresh} new, ${minted.length - fresh} dup (total ${posts.size})`,
+          );
+          // Capture-first (design 2026-11-13): the matched arm adds minted/
+          // fresh to the envelope — the replay names the mint decision per
+          // row against these facts.
           if (captureSink !== undefined) {
             captureOrdinal.value += 1;
             captureOnce(
@@ -207,82 +270,22 @@ export async function walkLinkedInSurface(
                 received,
                 url,
                 status: response.status(),
-                matched: false,
+                matched: true,
                 body,
+                minted: minted.length,
+                fresh,
               },
               captureWarn,
             );
           }
-          const ids = new Set([...body.matchAll(ACTIVITY_ID_RE)].map((m) => m[1])).size;
-          const markers = (body.match(/legacyControlName":"commentary_text/g) || []).length;
-          console.log(
-            `fetch: ${label} flagship (unmatched): ${response.status()} ids=${ids} markers=${markers} ${url.slice(0, 80)}`,
-          );
         } catch (error) {
-          // The body read can race the page close — that class stays
-          // silent. Anything else is a real fault: warn once per walk.
-          if (!isPageCloseRace(error)) warnBodyFault("unmatched", error);
+          // The body read can race the page close — that class stays silent.
+          if (!isPageCloseRace(error)) warnBodyFault("matched", error);
         }
       })();
-      return;
-    }
-    if (!matched) return;
-    // Mint the stream-order sequence SYNCHRONOUSLY, before the try and
-    // before the await: this is the body's FIRE order, not its completion
-    // order (N046).
-    const seq = (seenSeq += 1);
-    void (async () => {
-      try {
-        const body = await response.text();
-        received += 1;
-        const minted = collectLinkedInPosts(body);
-        let fresh = 0;
-        for (const post of minted) {
-          if (posts.has(post.id)) continue; // first-wins by urn
-          posts.set(post.id, post);
-          // The entry carries the PRE-AWAIT seq: id and seen only exist
-          // after the parse, but the order is the fire order.
-          seenEntries.push({ seq, id: post.id, seen: seenIds.has(post.id) });
-          fresh += 1;
-        }
-        // Fold in seq order, not completion order (N046).
-        if (fresh > 0) foldSeenStreak();
-        if (minted.length > 0) parsed += 1;
-        // Extensive logging (live rehearsal 2026-11-11): every body names
-        // its size, its mint count, and how many were NEW. Without this,
-        // "no body arrived" and "body arrived, all duplicates" look alike.
-        console.log(
-          `fetch: ${label} body ${received}: ${body.length}B — ${minted.length} minted, ${fresh} new, ${minted.length - fresh} dup (total ${posts.size})`,
-        );
-        // Capture-first (design 2026-11-13): the matched arm adds minted/
-        // fresh to the envelope — the replay names the mint decision per
-        // row against these facts.
-        if (captureSink !== undefined) {
-          captureOrdinal.value += 1;
-          captureOnce(
-            captureSink,
-            {
-              schemaVersion: CAPTURE_SCHEMA_VERSION,
-              capturedAt: new Date(nowFn()).toISOString(),
-              label,
-              ordinal: captureOrdinal.value,
-              received,
-              url,
-              status: response.status(),
-              matched: true,
-              body,
-              minted: minted.length,
-              fresh,
-            },
-            captureWarn,
-          );
-        }
-      } catch (error) {
-        // The body read can race the page close — that class stays silent.
-        if (!isPageCloseRace(error)) warnBodyFault("matched", error);
-      }
-    })();
-  });
+    });
+  };
+  attachLinkedInResponseListener();
 
   try {
     await page.goto(buildContentSearchUrl(surface.value), {

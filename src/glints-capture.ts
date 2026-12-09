@@ -51,9 +51,12 @@
  * walk. A sink-less walk captures nothing, so npm test never writes
  * into the repo.
  */
-import { mkdir, readdir, rename, rm, unlink, writeFile } from "node:fs/promises";
-import { join } from "node:path";
-import { stateTempPath } from "./state.js";
+import { readdir } from "node:fs/promises";
+import {
+  captureOnceCore,
+  makeCaptureSink,
+  surfaceSlug as surfaceSlugWithPrefix,
+} from "./capture-core.js";
 
 /**
  * The captures root, shared with the LinkedIn sink (both write
@@ -65,37 +68,12 @@ import { stateTempPath } from "./state.js";
  */
 const GLINTS_CAPTURES_ROOT = "captures";
 
-/** Envelope schema for one captured body. Bumped on a shape change. */
-export const CAPTURE_SCHEMA_VERSION = 1;
-
-/**
- * Retention for the captures root: after each write the sink prunes
- * session-stamp directories beyond the newest N. PRE-SPIKE ESTIMATE
- * (design 2026-12-05, marked for the post-launch retune — lesson 8):
- * a hosted tick writes one small body per surface (a 30-job GraphQL
- * page is a few KB) plus up to ENRICHMENT_CAP detail pages (~850 KB
- * each, the design's Performance note) — roughly 14 MB per tick at the
- * 6-surface, 16-enrichment planning shape. The hosted runner's tree is
- * fresh every tick, so retention only binds local npm start runs
- * (keep-20 is about 280 MB steady state); GLINTS_CAPTURE=off is the
- * disk-pressure escape.
- */
-export const CAPTURE_KEEP_SESSIONS = 20;
-
-/**
- * Outlier bound for one captured body (the N051 mirror). A detail page
- * is ~850 KB and a GraphQL search page a few KB, so 8 MB skips only the
- * rare outlier — a body that would dominate the session's bytes on its
- * own. Measured in UTF-8 BYTES, not String.length: length counts UTF-16
- * code units, so a body of multi-byte characters under-reports by up
- * to 4x. The guard SKIPS the write; it never truncates — the replay
- * reads verbatim bodies, and the round-trip pin deep-equals the parsed
- * record, so a truncated body would fail it.
- */
-export const CAPTURE_MAX_BODY_BYTES = 8 * 1024 * 1024;
-
-/** Session-stamp directory shape (sessionStamp's output). */
-const SESSION_DIR_RE = /^\d{8}T\d{6}Z$/;
+export {
+  CAPTURE_KEEP_SESSIONS,
+  CAPTURE_MAX_BODY_BYTES,
+  CAPTURE_SCHEMA_VERSION,
+  sessionStamp,
+} from "./capture-core.js";
 
 /**
  * The metadata envelope INSIDE each capture file: the walk's facts at
@@ -137,17 +115,6 @@ export interface GlintsCaptureWarnState {
 }
 
 /**
- * UTC session stamp for the captures directory: 2026-12-06T03:10:00.000Z
- * reads 20261206T031000Z — Windows-safe (no colon), sorts lexically.
- */
-export function sessionStamp(now: () => number = Date.now): string {
-  return new Date(now())
-    .toISOString()
-    .replace(/[-:]/g, "")
-    .replace(/\.\d{3}Z$/, "Z");
-}
-
-/**
  * Filename slug from a walk label's VALUE: the "glints/" prefix is
  * stripped first, then lowercase, non-alphanumeric runs fold to one
  * hyphen, trimmed, capped at 40 chars (re-trimmed), empty -> "surface".
@@ -158,19 +125,12 @@ export function sessionStamp(now: () => number = Date.now): string {
  * the session stamp.
  */
 export function surfaceSlug(label: string): string {
-  const keyword = label.startsWith("glints/") ? label.slice("glints/".length) : label;
-  const slug = keyword
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 40)
-    .replace(/-+$/, "");
-  return slug.length > 0 ? slug : "surface";
+  return surfaceSlugWithPrefix(label, "glints/");
 }
 
 /**
- * The production sink: atomic whole-file writes (sibling temp via
- * stateTempPath + rename, the writeStateAtomic shape) under
+ * The production sink, delegating to the shared capture core
+ * (src/capture-core.ts) with the Glints parameters. Under
  * <root>/<session stamp>/<padded ordinal>-<slug>.json. The ordinal
  * pads to 3 digits so lexical order IS arrival order past 10 files.
  * The session stamp mints on the FIRST capture — a body-less walk
@@ -194,85 +154,27 @@ export function makeGlintsCaptureSink(
   // closure; the documented default is capture ON).
   env: Record<string, string | undefined> = process.env,
 ): GlintsCaptureSink {
-  if (env.GLINTS_CAPTURE === "off") {
-    return async () => {};
-  }
-  let session: string | undefined;
-  let skippedWarned = false;
-  return async (record: GlintsCaptureRecord): Promise<void> => {
-    // The bound runs BEFORE the lazy session stamp and before mkdir: a
-    // fully-skipped walk creates no directory at all, and an over-bound
-    // body costs one byteLength call. One warn per sink (the
-    // captureOnce policy): a walk whose every body is an outlier must
-    // not spam the log.
-    const bodyBytes = Buffer.byteLength(record.body, "utf8");
-    if (bodyBytes > CAPTURE_MAX_BODY_BYTES) {
-      if (!skippedWarned) {
-        skippedWarned = true;
-        console.warn(
-          `glints-capture: skipped ${record.label} body ${record.ordinal} — ${bodyBytes} bytes exceeds the ${CAPTURE_MAX_BODY_BYTES}-byte bound (further skips stay quiet)`,
-        );
-      }
-      return;
-    }
-    session ??= sessionStamp(now);
-    const dir = join(root, session);
-    const target = join(
-      dir,
-      `${String(record.ordinal).padStart(3, "0")}-${surfaceSlug(record.label)}.json`,
-    );
-    const tempPath = stateTempPath(dir, now());
-    try {
-      await mkdir(dir, { recursive: true });
-      await writeFile(tempPath, `${JSON.stringify(record)}\n`, "utf8");
-      await rename(tempPath, target);
-    } catch (error) {
-      try {
-        await unlink(tempPath);
-      } catch {
-        // Best-effort temp cleanup (the writeStateAtomic arm)
-      }
-      const message = error instanceof Error ? error.message : String(error);
-      throw new Error(`glints-capture: atomic write failed for ${target}: ${message}`);
-    }
-    // Retention: keep only the newest CAPTURE_KEEP_SESSIONS session
-    // stamps. A failed prune NEVER fails the capture — the write
-    // already landed (the best-effort temp-cleanup idiom); the next
-    // successful prune cleans up.
-    try {
-      const stale = (await readdirFn(root))
-        .filter((name) => SESSION_DIR_RE.test(name))
-        .sort()
-        .slice(0, -CAPTURE_KEEP_SESSIONS);
-      for (const name of stale) {
-        await rm(join(root, name), { recursive: true, force: true });
-      }
-    } catch {
-      // best-effort: never converts a landed capture into a sink failure
-    }
-  };
+  return makeCaptureSink<GlintsCaptureRecord>({
+    root,
+    now,
+    readdirFn,
+    env,
+    killSwitchName: "GLINTS_CAPTURE",
+    labelPrefix: "glints/",
+    logPrefix: "glints-capture",
+    errorPrefix: "glints-capture",
+  });
 }
-
 /**
  * Fire-and-forget capture with the first-failure-warns-once policy:
- * the sink's rejection NEVER propagates (the walk arms' catches stay
- * the only swallows in the walk). The first rejection warns once
- * naming the error; later rejections stay quiet — a persistently
- * broken sink must not spam every body, and a fully silent sink would
- * void the capture precondition invisibly (the replay would find
- * nothing).
+ * the sink's rejection NEVER propagates. The first rejection warns once
+ * naming the error; later rejections stay quiet. Delegates to
+ * captureOnceCore (src/capture-core.ts) with the Glints log prefix.
  */
 export function captureOnce(
   sink: GlintsCaptureSink,
   record: GlintsCaptureRecord,
   state: GlintsCaptureWarnState,
 ): void {
-  void sink(record).catch((error: unknown) => {
-    if (state.warned) return;
-    state.warned = true;
-    const message = error instanceof Error ? error.message : String(error);
-    console.warn(
-      `glints-capture: sink failed (first this walk; further failures stay quiet) — ${message}`,
-    );
-  });
+  captureOnceCore(sink, record, state, "glints-capture");
 }

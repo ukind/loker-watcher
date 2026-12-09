@@ -46,6 +46,12 @@ import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { CAPTURE_SCHEMA_VERSION, type GlintsCaptureRecord } from "../src/glints-capture.js";
 import { type JobPostingFacts, parseJobPosting, parseSearchJobs } from "../src/glints-parser.js";
+import {
+  type ReplayNoInput,
+  isReplayNoInput,
+  makeReplayNoInput,
+  runReplaySkeleton,
+} from "./replay-skeleton.js";
 
 /**
  * The usage line — the zero-argv gate's message, printed bare by the
@@ -60,29 +66,15 @@ const USAGE =
   " — the hosted run's captures are ephemeral on the runner (dispatch probe-glints, download the" +
   " glints-captures artifact); local sessions roll off after ~20 (CAPTURE_KEEP_SESSIONS)";
 
-// --- the tagged zero-argv gate (the replay-linkedin idiom: name
-//     constant + factory + guard), local to this file because only the
-//     replay defines this failure mode ---
+// --- the tagged zero-argv gate (name constant + factory + guard),
+//     shared via scripts/replay-skeleton.ts (F016); local to this file
+//     only in its usage line, because the gate message carries the evidence lifecycle of this replay's captures ---
 
-export const REPLAY_NO_INPUT = "ReplayNoInputError";
+export { REPLAY_NO_INPUT, type ReplayNoInput, isReplayNoInput } from "./replay-skeleton.js";
 
 /** Thrown when runReplay receives no session directory. */
-export interface ReplayNoInput extends Error {
-  name: string;
-}
-
 export function replayNoInput(): ReplayNoInput {
-  const error = new Error(USAGE) as ReplayNoInput;
-  error.name = REPLAY_NO_INPUT;
-  return error;
-}
-
-export function isReplayNoInput(error: unknown): error is ReplayNoInput {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    (error as { name?: unknown }).name === REPLAY_NO_INPUT
-  );
+  return makeReplayNoInput(USAGE);
 }
 
 /** The replay's analysis of one captured body (the evidence behind the printed lines). */
@@ -248,28 +240,27 @@ export interface ReplayResult {
  * wrapper. An empty session directory is a reported no-op.
  */
 export async function runReplay(deps: ReplayDeps = {}): Promise<ReplayResult> {
-  const argv = deps.argv ?? process.argv.slice(2);
-  if (argv.length === 0) throw replayNoInput();
-  const listDir = deps.readdir ?? readdir;
-  const readText = deps.readText ?? (async (path: string) => readFile(path, "utf8"));
-  const reports: BodyAnalysis[] = [];
-  for (const sessionDir of argv) {
-    // The sink names files <padded ordinal>-<slug>.json, so lexical
-    // order IS arrival order; anything not .json is operator noise and
-    // stays unread.
-    const names = (await listDir(sessionDir)).filter((name) => name.endsWith(".json")).sort();
-    console.log(`replay: session ${sessionDir} — ${names.length} capture file(s)`);
-    if (names.length === 0) continue; // the reported no-op (defb8af)
-    const session: BodyAnalysis[] = [];
-    for (const name of names) {
-      const analysis = analyzeRecord(await readCapture(join(sessionDir, name), readText));
-      printBodyAnalysis(analysis);
-      session.push(analysis);
+  return runReplaySkeleton(USAGE, deps, async (argv, readText) => {
+    const listDir = deps.readdir ?? readdir;
+    const reports: BodyAnalysis[] = [];
+    for (const sessionDir of argv) {
+      // The sink names files <padded ordinal>-<slug>.json, so lexical
+      // order IS arrival order; anything not .json is operator noise and
+      // stays unread.
+      const names = (await listDir(sessionDir)).filter((name) => name.endsWith(".json")).sort();
+      console.log(`replay: session ${sessionDir} — ${names.length} capture file(s)`);
+      if (names.length === 0) continue; // the reported no-op (defb8af)
+      const session: BodyAnalysis[] = [];
+      for (const name of names) {
+        const analysis = analyzeRecord(await readCapture(join(sessionDir, name), readText));
+        printBodyAnalysis(analysis);
+        session.push(analysis);
+      }
+      printSessionVerdict(session);
+      reports.push(...session);
     }
-    printSessionVerdict(session);
-    reports.push(...session);
-  }
-  return { reports };
+    return reports;
+  });
 }
 
 /** The session's tallies — the kind counts, the shape faults, the JobPosting fraction, and the robots-departure flag. */

@@ -240,25 +240,23 @@ export function stateTempPath(dir: string, nowMs: number = Date.now()): string {
 }
 
 /**
- * Write state to disk atomically using a sibling temporary file and rename.
+ * Write text to disk atomically using a sibling temporary file and rename.
  * Guarantees that a crash or error during write leaves the target file
- * byte-identical (FRD #9, D8). The temp name comes only from stateTempPath —
- * a distinct sibling per write — and every failure path (directory creation,
- * content write, rename) cleans the temp file up and rejects naming the
- * target.
+ * byte-identical. The temp name comes only from stateTempPath — a distinct
+ * sibling per write — and every failure path (directory creation, content
+ * write, rename) cleans the temp file up and rethrows the ORIGINAL error:
+ * the per-writer error prefix is the caller's job (writeStateAtomic).
  */
-export async function writeStateAtomic(
-  state: AppState,
-  filePath: string = STATE_PATH,
+export async function writeTextAtomic(
+  filePath: string,
+  text: string,
   nowMs: number = Date.now(),
 ): Promise<void> {
   const dir = dirname(filePath);
   const tempPath = stateTempPath(dir, nowMs);
-  const jsonContent = `${JSON.stringify(state, null, 2)}\n`;
-
   try {
     await mkdir(dir, { recursive: true });
-    await writeFile(tempPath, jsonContent, "utf8");
+    await writeFile(tempPath, text, "utf8");
     await rename(tempPath, filePath);
   } catch (error) {
     try {
@@ -266,6 +264,24 @@ export async function writeStateAtomic(
     } catch {
       // Best-effort cleanup of temp file
     }
+    throw error;
+  }
+}
+
+/**
+ * Write state to disk atomically (via writeTextAtomic): a crash or error
+ * during write leaves the target file byte-identical (FRD #9, D8). The
+ * `state:` error prefix stays with this caller.
+ */
+export async function writeStateAtomic(
+  state: AppState,
+  filePath: string = STATE_PATH,
+  nowMs: number = Date.now(),
+): Promise<void> {
+  const jsonContent = `${JSON.stringify(state, null, 2)}\n`;
+  try {
+    await writeTextAtomic(filePath, jsonContent, nowMs);
+  } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(`state: atomic write failed for ${filePath}: ${message}`);
   }

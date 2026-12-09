@@ -1,11 +1,16 @@
 # Project Overview
 
-loker-watcher: a TypeScript ESM pipeline (Node >= 22, strict TS) that watches Indonesian job-hunting surfaces on Threads, LinkedIn, and Glints every 10 minutes from GitHub Actions, judges candidates in bulk against the configured keywords through an OpenAI-compatible LLM (an account pool where a 429 cools the account and calls park past cooldowns on a shared wait budget), and emails new matches as a plain-text digest. Committed state is four files with one hosted writer each:
-`state/seen-posts.json` (committed back by the watch job after match runs),
-`state/judge-ceilings.json` (probe-measured judge ceilings, committed by the probe job), and
-`state/judge-health.json` (per-account provider health, written by the watch run's flush, committed back by the watch job — success path and the failure-path Commit health step), and
-`state/glints-leg.json` (the Glints leg's blocked-episode bit, written by the watch run's fetch stage, committed back by the watch job's Commit state step).
-A fifth committed file, `state/linkedin-posts.json`, is written and pushed by the always-on PC loop (its own dedicated clone of main); the hosted run only reads it.
+loker-watcher: a TypeScript ESM pipeline (Node >= 22, strict TS) that watches Indonesian job-hunting surfaces on Threads, LinkedIn, and Glints every 10 minutes from GitHub Actions, judges candidates in bulk against the configured keywords through an OpenAI-compatible LLM (an account pool where a 429 cools the account and calls park past cooldowns on a shared wait budget), and emails new matches as a plain-text digest. Committed state is four files with one hosted writer each, plus a fifth file
+written by the PC loop. This table is the canonical state reference; README
+and AGENTS link here instead of restating it.
+
+| File | Writer | Committed back by | Absent or malformed |
+|---|---|---|---|
+| `state/seen-posts.json` | watch run, after match runs | watch job Commit state step | absent starts fresh; a bad schema version fails visibly |
+| `state/judge-ceilings.json` | probe job | probe job | degrade: every account floors at ceiling 1 with one warning |
+| `state/judge-health.json` | watch run flush (success path; best-effort on exhaustion) | watch job (Commit state step on success, Commit health step on failure) | reads as everything healthy, never fails a run |
+| `state/glints-leg.json` | watch run fetch stage, change-gated | watch job Commit state step | reads as no episode open, never fails a run |
+| `state/linkedin-posts.json` | always-on PC loop, dedicated clone of main (hosted run only reads it) | PC loop push | absent or stale degrades to a threads-only run with one log line |
 
 ## Architecture
 
@@ -38,7 +43,9 @@ Detailed guidance:
 | `npm run lint` | Biome check over src, tests, and the enumerated scripts/ entries + hooks |
 | `npm run format` | `biome format --write` in place over the enumerated lint scope (src, tests, and the scripts list — see package.json) |
 | `npx biome check --write <path>` | scoped check+fix for the given files (the lint-staged form) |
-| `npm run knip` | unused-export check (CI's final gate; runs on defaults, no config file) |
+| `npm run knip` | unused-export check (CI gate; runs on defaults, no config file; `check-circular` and `check-deps` run after it) |
+| `npm run check-circular` | `madge --circular src` (CI step after knip; fails the job on a cycle) |
+| `npm run check-deps` | `depcheck` (CI step after knip; fails the job on an unused dependency) |
 | `npm start` | run the watcher locally (needs LLM_* and GMAIL_* env vars; an absent or stale `state/linkedin-posts.json` degrades to a threads-only run with one log line) |
 | `npx tsx scripts/probe-judge.ts` | gate every LLM_ACCOUNTS entry: latency, bulk shape, per-account `ceiling=N`; exit 1 on a dead account (needs LLM_ACCOUNTS) |
 | `npm run fetch-linkedin` / `watch-linkedin` | PC leg: one LinkedIn fetch tick / the always-on loop (tick + wake band from `watcher.config.json`, 60 min default) from a dedicated clone of main |
@@ -55,6 +62,16 @@ Detailed guidance:
 
 A scheduled GitHub Actions run is the only hosted runtime. Zero-match runs email a status digest (the heartbeat) instead — `HEARTBEAT_ENABLED` unset means enabled. A dark LinkedIn leg (absent or stale `state/linkedin-posts.json` — the PC loop is off) degrades to a threads-only run with one log line; the heartbeat still fires and renders the leg state. A blocked Glints leg (the Cloudflare challenge — the anonymous walk is challenged and the explore-capture fallback cannot recover) degrades the run the same way and sends ONE alarm per episode (the committed `state/glints-leg.json` bit; the heartbeat renders the leg line). The first hosted run that turns `platforms.glints` on waits for a green probe-glints dispatch (the live spike); until then the flag stays false and the arm stays empty. Operator configuration lives in `watcher.config.json`; a typo stops the run with an error that names the problem. Repo doctrine: probe-measured values are committed data, not env knobs (per-account judge ceilings in `state/judge-ceilings.json`, freshness stamped with `probedAt`); other tuning values are hard-coded module constants, except the operator-configurable cadence keys in `watcher.config.json` (`linkedinWakeMinMinutes` / `linkedinWakeMaxMinutes`).
 
+## Capture retention (canonical)
+
+Both capture sinks share one policy: keep the newest 20 session stamps under
+`captures/` and prune the rest after every write; a body over 8 MB (measured
+in UTF-8 bytes) is skipped whole with one warning, never truncated. At the
+measured ~85 MB per LinkedIn walk, 20 sessions is ~1.7 GB steady state on the
+PC; the hosted Glints runner is ephemeral (fresh tree every tick), so
+retention binds local runs only. README runbooks link here instead of
+restating the numbers.
+
 ## State history policy (N043, decided 2026-11-13)
 
 `state/seen-posts.json` is rewritten and committed on every match run (1273 commits at the run-6 audit). `.git` measured 189 MB, of which 172 MB was loose objects (`size-pack` 12.4 MiB).
@@ -65,10 +82,25 @@ The policy is **gc once, document, no schedule**:
 - No scheduled gc. A cron job that rewrites `.git` on a public repo is a new failure mode for a cost that grows slowly.
 - Revisit trigger: re-gc at 150 MiB loose or 30 s checkout. The options then are a periodic squash of `state/` commits via `git-filter-repo`, or moving seen-state out of git (cache/artifact — a redesign).
 
+F001 gc record: baseline measured 2026-12-09 in the feature worktree —
+`git count-objects -v` reported `count: 7103`, `size: 826246` (KiB loose,
+greater than the 150 MiB trigger above), `in-pack: 14220`, `packs: 19`. The
+operator `git gc --aggressive` from a full clone (never a shallow clone,
+never the shared worktree) had not run yet at design time. After it runs,
+append the execution date and the post-gc `git count-objects -v` output here.
+Executed 2026-12-09: `git gc --aggressive` ran in a fresh full local clone
+(`git clone --no-local`, `is-shallow-repository: false`) made from the feature
+worktree. The shared repository was not gc'd. Source loose size at execution:
+`count: 7255`, `size: 854464` KiB. Post-gc `git count-objects -v` in the clone:
+`count: 0`, `size: 0`, `in-pack: 19942`, `packs: 1`, `size-pack: 77069`,
+`prune-packable: 0`, `garbage: 0`, `size-garbage: 0`. Loose size after gc:
+0 KiB. The clone was deleted after capture. Run gc in the operator full clone
+to reclaim the shared repository loose objects.
+
 <important if="you are adding a new pipeline stage end-to-end">
 1. Stage code and funnel wiring — see `.rpiv/guidance/src/architecture.md` ("Adding a New Pipeline Stage")
 2. Tests — see `.rpiv/guidance/tests/architecture.md` ("Adding a Test for a New src Module")
-3. Gates: `npm run typecheck && npm run lint && npm test` locally; CI adds knip as the final gate
+3. Gates: `npm run typecheck && npm run lint && npm test` locally; CI adds knip, `npm run check-circular`, and `npm run check-deps` after them
 </important if>
 
 <important if="you are adding a new platform surface">

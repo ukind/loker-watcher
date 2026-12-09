@@ -66,6 +66,12 @@ import {
   joinCards,
   parseFlightRows,
 } from "../src/linkedin-parser.js";
+import {
+  type ReplayNoInput,
+  isReplayNoInput,
+  makeReplayNoInput,
+  runReplaySkeleton,
+} from "./replay-skeleton.js";
 
 /**
  * The usage line — the zero-argv gate's message, printed bare by the CLI
@@ -79,29 +85,15 @@ const USAGE =
   "replay: usage — npx tsx scripts/replay-linkedin.ts <capture.json> [more.json ...]" +
   " — captures roll off after ~20 sessions (about 9-11 hours); copy captures/ out first";
 
-// --- the tagged zero-argv gate (the probeFloor idiom: name constant +
-//     factory + guard), local to this file because only the replay
-//     defines this failure mode ---
+// --- the tagged zero-argv gate (name constant + factory + guard),
+//     shared via scripts/replay-skeleton.ts (F016); local to this file
+//     only in its usage line, because the gate message carries the retention window this replay's evidence rolls off under ---
 
-export const REPLAY_NO_INPUT = "ReplayNoInputError";
+export { REPLAY_NO_INPUT, type ReplayNoInput, isReplayNoInput } from "./replay-skeleton.js";
 
 /** Thrown when runReplay receives no capture path. */
-export interface ReplayNoInput extends Error {
-  name: string;
-}
-
 export function replayNoInput(): ReplayNoInput {
-  const error = new Error(USAGE) as ReplayNoInput;
-  error.name = REPLAY_NO_INPUT;
-  return error;
-}
-
-export function isReplayNoInput(error: unknown): error is ReplayNoInput {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    (error as { name?: unknown }).name === REPLAY_NO_INPUT
-  );
+  return makeReplayNoInput(USAGE);
 }
 
 /** $-refs the instrumented text walk dropped during one text harvest. */
@@ -680,16 +672,15 @@ export interface ReplayResult {
  * own message for the FAILED wrapper.
  */
 export async function runReplay(deps: ReplayDeps = {}): Promise<ReplayResult> {
-  const argv = deps.argv ?? process.argv.slice(2);
-  if (argv.length === 0) throw replayNoInput();
-  const readText = deps.readText ?? (async (path: string) => readFile(path, "utf8"));
-  const reports: BodyAnalysis[] = [];
-  for (const path of argv) {
-    const analysis = analyzeBody(await readCapture(path, readText));
-    printBodyAnalysis(analysis);
-    reports.push(analysis);
-  }
-  return { reports };
+  return runReplaySkeleton(USAGE, deps, async (argv, readText) => {
+    const reports: BodyAnalysis[] = [];
+    for (const path of argv) {
+      const analysis = analyzeBody(await readCapture(path, readText));
+      printBodyAnalysis(analysis);
+      reports.push(analysis);
+    }
+    return reports;
+  });
 }
 
 if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {

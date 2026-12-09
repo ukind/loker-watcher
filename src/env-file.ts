@@ -12,8 +12,9 @@
  * skipped.
  */
 import { readFileSync } from "node:fs";
-import { readFile, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { writeTextAtomic } from "./state.js";
 
 /** The convenience file the PC scripts read beside the working directory. */
 export const DOT_ENV_PATH = ".env";
@@ -98,6 +99,6 @@ export async function upsertDotEnvLine(
   if (index >= 0 && lines[index] === line) return false;
   if (index >= 0) lines[index] = line;
   else lines.push(line);
-  await writeFile(filePath, `${lines.join("\n")}\n`, "utf8");
+  await writeTextAtomic(filePath, `${lines.join("\n")}\n`);
   return true;
 }

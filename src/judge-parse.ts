@@ -28,20 +28,11 @@ export function parseVerdict(content: string): JudgeVerdict | null {
     }
 
     const jsonStr = cleaned.slice(start, end + 1);
-    const parsed = JSON.parse(jsonStr) as Record<string, unknown>;
-
-    if (
-      typeof parsed === "object" &&
-      parsed !== null &&
-      typeof parsed.relevant === "boolean" &&
-      typeof parsed.locationOk === "boolean"
-    ) {
-      return {
-        relevant: parsed.relevant,
-        locationOk: parsed.locationOk,
-      };
+    const parsed: unknown = JSON.parse(jsonStr);
+    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return null;
     }
-    return null;
+    return readVerdict(parsed);
   } catch {
     return null;
   }
@@ -49,7 +40,7 @@ export function parseVerdict(content: string): JudgeVerdict | null {
 
 /** Validate one unknown bulk item as a JudgeVerdict; null when malformed. */
 function readVerdict(item: unknown): JudgeVerdict | null {
-  if (item === null || typeof item !== "object") {
+  if (item === null || typeof item !== "object" || Array.isArray(item)) {
     return null;
   }
   const record = item as Record<string, unknown>;
@@ -83,7 +74,7 @@ export function parseBulkVerdicts(content: string): Map<string, JudgeVerdict> | 
       return null;
     }
 
-    const parsed = JSON.parse(cleaned.slice(start, end + 1)) as unknown;
+    const parsed: unknown = JSON.parse(cleaned.slice(start, end + 1));
     if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
       return null;
     }

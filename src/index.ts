@@ -4,12 +4,11 @@ import type { Transporter } from "nodemailer";
 import {
   type GlintsSurface,
   type LinkedinSurface,
-  type ResolvedSurface,
   type WatcherConfig,
   loadWatcherConfig,
   resolveSurfaces,
 } from "./config-file.js";
-import { LINKEDIN_PAYLOAD_PATH, STATE_PATH, isHeartbeatEnabled, runUrlFromEnv } from "./config.js";
+import { STATE_PATH, isHeartbeatEnabled, runUrlFromEnv } from "./config.js";
 import {
   groupMatchesBySurface,
   resolveEmailConfig,
@@ -34,16 +33,8 @@ import {
  * What to watch and how to filter comes from watcher.config.json (Phase 10),
  * loaded once at startup. A missing or malformed file fails the run.
  */
-import { extractPosts } from "./extract.js";
-import {
-  type FetchGlintsDeps,
-  type GlintsFetchResult,
-  fetchGlintsPosts,
-  isGlintsAllFaulted,
-  isGlintsBlocked,
-} from "./fetch-glints.js";
-import { type ContextFactory, fetchSurfaces, fetchSurfacesAuthenticated } from "./fetch-threads.js";
-import type { GlintsLegLine } from "./glints-leg.js";
+import { type FetchGlintsDeps, type GlintsFetchResult, fetchGlintsPosts } from "./fetch-glints.js";
+import type { ContextFactory } from "./fetch-threads.js";
 import { type HeartbeatStats, selectCandidates, sendHeartbeat } from "./heartbeat.js";
 import type { LlmAccount } from "./judge-account.js";
 import { type AvailabilityResult, checkJudgeAvailability } from "./judge-availability.js";
@@ -59,13 +50,13 @@ import {
 } from "./judge-health.js";
 import { isRotationExhausted } from "./judge-rotation.js";
 import { type JudgedPost, judgePosts, resolveJudgeConfig } from "./judge.js";
-import { type LegLine, type PayloadRead, readPayloadPosts } from "./linkedin-payload.js";
+import { type PayloadRead, readPayloadPosts } from "./linkedin-payload.js";
 import { dedupePosts, surfaceLabel } from "./pipeline-helpers.js";
 import { filterRecent } from "./recency.js";
 import { sleep } from "./sleep.js";
 import { type AppState, diffNew, loadState, saveState } from "./state.js";
-import { cleanupSessionDir, resolveSession } from "./threads-session.js";
 import type { AccountFailure, Post } from "./types.js";
+import { acquireWatcherPosts } from "./watcher-acquisition.js";
 
 /**
  * Best-effort status email for a zero-match run.
@@ -300,82 +291,21 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   // the duration line. Threads keeps its Playwright walks; LinkedIn reads
   // the PC leg's pushed payload (D6/D13 — the reader is total, absent and
   // stale degrade to a logged threads-only run).
-  let linkedinLeg: LegLine | undefined;
-  let glintsLeg: GlintsLegLine | undefined;
-  const { value: collected, durationMs: fetchMs } = await timeStage(async () => {
-    const threadsSessionPath = await resolveSession(env);
-    try {
-      let threadsPosts: Post[] = [];
-      // An empty threads partition never reaches the walker: its all-fail
-      // gate throws on zero surfaces (fetch-threads.ts:397-409). D13 keeps
-      // the LinkedIn arm alive regardless of the Threads partition shape.
-      if (threadsSessionPath !== null && surfaces.length > 0) {
-        threadsPosts = await fetchSurfacesAuthenticated(
-          surfaces,
-          threadsSessionPath,
-          deps.contextFactory,
-          { scrollRounds: config.scrollRounds },
-        );
-      } else if (threadsSessionPath === null && surfaces.length > 0) {
-        threadsPosts = await fetchLoggedOutPosts(surfaces, deps.contextFactory);
-      }
-      let linkedinPosts: Post[] = [];
-      if (linkedinSurfaces.length > 0) {
-        // D6/D13: the arm reads the PC leg's pushed payload. The reader is
-        // total — absent/stale/malformed all degrade to a logged
-        // threads-only run, never a nonzero exit — so this belt catches
-        // only unanticipated faults and throwing injected stubs (D12).
-        try {
-          const read = await linkedinFetch(LINKEDIN_PAYLOAD_PATH, now);
-          linkedinPosts = read.posts;
-          linkedinLeg =
-            read.detail !== undefined
-              ? { status: read.leg, detail: read.detail }
-              : { status: read.leg };
-        } catch (error) {
-          const message = error instanceof Error ? error.message : String(error);
-          console.warn(`fetch: linkedin payload FAILED — ${message}`);
-          linkedinLeg = { status: "malformed", detail: message };
-        }
-      }
-      // D13: ONE return. The old early returns (empty-pool guard, logged-out
-      // arm) silently dropped LinkedIn posts on a linkedin-only config with
-      // a Threads secret.
-      let glintsPosts: Post[] = [];
-      if (glintsSurfaces.length > 0) {
-        // The hosted anonymous walk (design Slice 9): the module owns the
-        // episode sequence (D5 — the blocked alarm and the committed bit
-        // fire INSIDE fetchGlintsPosts before the tagged error propagates),
-        // so this arm only catches the tagged vocabulary into the leg line:
-        // FR-8, a dark leg degrades the run, never fails it. Every other
-        // fault stays fail-visible (the D12 mirror) — the raw propagate is
-        // the hosted arm's belt business, not a silent swallow.
-        try {
-          const read = await glintsFetch(glintsSurfaces, {
-            contextFactory: deps.contextFactory,
-            env,
-            transport: deps.transport,
-            now,
-          });
-          glintsPosts = read.posts;
-          glintsLeg = read.leg;
-        } catch (error) {
-          if (isGlintsBlocked(error)) {
-            glintsLeg = { status: "blocked", detail: error.reason };
-          } else if (isGlintsAllFaulted(error)) {
-            glintsLeg = { status: "faulted", detail: error.message };
-          } else {
-            throw error;
-          }
-        }
-      }
-      return [...threadsPosts, ...linkedinPosts, ...glintsPosts];
-    } finally {
-      // F019 pairing: the Threads session dir dies with the run. The
-      // payload reader keeps no session dir (cookies ride the PC leg).
-      if (threadsSessionPath !== null) await cleanupSessionDir(threadsSessionPath);
-    }
-  });
+  const { value: acquired, durationMs: fetchMs } = await timeStage(() =>
+    acquireWatcherPosts({
+      surfaces,
+      linkedinSurfaces,
+      glintsSurfaces,
+      scrollRounds: config.scrollRounds,
+      env,
+      now,
+      contextFactory: deps.contextFactory,
+      linkedinFetch,
+      glintsFetch,
+      transport: deps.transport,
+    }),
+  );
+  const { collected, linkedinLeg, glintsLeg } = acquired;
   console.log(`timing: fetch ${fetchMs}ms`);
   const posts = dedupePosts(collected);
   console.log(
@@ -629,26 +559,6 @@ async function persistJudged(
   const result = await saveState(state, judgedIds, filePath, nowMs);
   console.log(`state: ${result.addedCount} new seen post id(s)`);
   return result.saved;
-}
-
-/** Logged-out path: blob extraction per surface, in input order. */
-async function fetchLoggedOutPosts(
-  surfaces: readonly ResolvedSurface[],
-  contextFactory?: ContextFactory,
-): Promise<Post[]> {
-  const fetched = await fetchSurfaces(surfaces, contextFactory);
-  const posts: Post[] = [];
-  for (const page of fetched) {
-    // Stamp from the page own pair (design D2): the successes filter
-    // compacted the slot list, so the page carries the only identity left.
-    const extracted = extractPosts(page.html).map((post) => ({
-      ...post,
-      surfaces: [{ type: page.type, value: page.value }],
-    }));
-    console.log(`extract: ${page.label}: ${extracted.length} post(s)`);
-    posts.push(...extracted);
-  }
-  return posts;
 }
 
 // Pipeline entry: the run starts only when this file IS the entry module

@@ -28,7 +28,7 @@
  * side-effect free.
  */
 import { execFile } from "node:child_process";
-import { mkdir, readFile, rename, rm, unlink, writeFile } from "node:fs/promises";
+import { readFile, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
@@ -46,7 +46,7 @@ import {
 import { fetchLinkedInPosts, resolveLinkedInProfileDir } from "../src/linkedin-fetch.js";
 import { writePayloadAtomic } from "../src/linkedin-payload.js";
 import { type LinkedInCookies, resolveLinkedInCookies } from "../src/linkedin-session.js";
-import { readSeenIdSet, stateTempPath } from "../src/state.js";
+import { readSeenIdSet, writeTextAtomic } from "../src/state.js";
 import type { Post } from "../src/types.js";
 
 /** Injectable git runner: args → exit code + git's own merged output (never rejects). */
@@ -157,8 +157,8 @@ async function markerExists(path: string): Promise<boolean> {
 }
 
 /**
- * Write a flag file atomically (N049): sibling temp via stateTempPath, then
- * rename — the writePayloadAtomic shape (src/linkedin-payload.ts:111-139).
+ * Write a flag file atomically (N049): rides writeTextAtomic (the
+ * writePayloadAtomic shape, src/linkedin-payload.ts).
  * A crash mid-write leaves the OLD file (or none), never a truncated one.
  *
  * The first-write-wins CHECK stays outside this function (D14): rename(2) is
@@ -171,18 +171,9 @@ async function markerExists(path: string): Promise<boolean> {
  * `state/*.tmp` (N056): an untracked temp would wedge guardCheckout.
  */
 async function writeFlagAtomic(path: string, content: string, now: () => number): Promise<void> {
-  const dir = dirname(path);
-  const tempPath = stateTempPath(dir, now());
   try {
-    await mkdir(dir, { recursive: true });
-    await writeFile(tempPath, content, "utf8");
-    await rename(tempPath, path);
+    await writeTextAtomic(path, content, now());
   } catch (error) {
-    try {
-      await unlink(tempPath);
-    } catch {
-      // Best-effort temp cleanup (the writePayloadAtomic arm)
-    }
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(`fetch-linkedin: atomic flag write failed for ${path}: ${message}`);
   }

@@ -18,12 +18,11 @@
  *
  * Every class stays operator-visible in run logs; nothing is silent.
  */
-import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
-import { dirname } from "node:path";
+import { readFile } from "node:fs/promises";
 import type { Surface } from "./config-file.js";
 import { LINKEDIN_PAYLOAD_PATH } from "./config.js";
 import { ACTIVITY_ID_PATTERN } from "./linkedin-parser.js";
-import { stateTempPath } from "./state.js";
+import { writeTextAtomic } from "./state.js";
 import type { Post } from "./types.js";
 
 /** Envelope version; bump on a shape change, keep the reader tolerant.
@@ -127,18 +126,9 @@ export async function writePayloadAtomic(
     writtenAt: new Date(now()).toISOString(),
     posts: [...posts],
   };
-  const dir = dirname(filePath);
-  const tempPath = stateTempPath(dir, now());
   try {
-    await mkdir(dir, { recursive: true });
-    await writeFile(tempPath, `${JSON.stringify(envelope, null, 2)}\n`, "utf8");
-    await rename(tempPath, filePath);
+    await writeTextAtomic(filePath, `${JSON.stringify(envelope, null, 2)}\n`, now());
   } catch (error) {
-    try {
-      await unlink(tempPath);
-    } catch {
-      // Best-effort temp cleanup
-    }
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(`payload: atomic write failed for ${filePath}: ${message}`);
   }

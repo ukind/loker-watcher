@@ -20,14 +20,13 @@
  * Entry-guarded main (index.ts idiom): importing the module stays
  * side-effect free — no browser opens on import.
  */
-import { mkdir, rename, unlink, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 import { ENV_NAMES } from "../src/config.js";
 import { envWithDotEnv, upsertDotEnvLine } from "../src/env-file.js";
 import { resolveLinkedInProfileDir } from "../src/linkedin-fetch.js";
-import { stateTempPath } from "../src/state.js";
+import { writeTextAtomic } from "../src/state.js";
 
 /** Where the cookie pair lands when LINKEDIN_COOKIES_FILE is unset everywhere. */
 export const DEFAULT_COOKIE_PATH = "C:/loker-secrets/linkedin-cookies.json";
@@ -77,14 +76,9 @@ export function findSessionCookies(
 }
 
 /**
- * Atomic cookie-file write (sibling unique temp + rename, the state.ts
- * precedent): a crashed harvest never leaves a partial cookie file for
- * the next command to misread.
- */
-/**
- * Atomic cookie-file write (sibling unique temp + rename, the state.ts
- * precedent): a crashed harvest never leaves a partial cookie file for
- * the next command to misread. `harvestedAt` is the machine-written FR-0
+ * Atomic cookie-file write (via writeTextAtomic): a crashed harvest never
+ * leaves a partial cookie file for the next command to misread.
+ * `harvestedAt` is the machine-written FR-0
  * provenance stamp — an ISO-8601 instant the CALLER computes from its own
  * clock (pinned-clock rule: the clock never enters this writer), recorded
  * verbatim beside the pair. The fetchTick gate requires it; nothing here
@@ -95,23 +89,13 @@ export async function writeCookieFile(
   filePath: string,
   harvestedAt: string,
 ): Promise<void> {
-  const dir = dirname(filePath);
-  const tempPath = stateTempPath(dir, Date.now());
   try {
-    await mkdir(dir, { recursive: true });
-    await writeFile(
-      tempPath,
-      `${JSON.stringify({ ...pair, harvestedAt }, null, 2)}
-`,
-      "utf8",
+    await writeTextAtomic(
+      filePath,
+      `${JSON.stringify({ ...pair, harvestedAt }, null, 2)}\n`,
+      Date.now(),
     );
-    await rename(tempPath, filePath);
   } catch (error) {
-    try {
-      await unlink(tempPath);
-    } catch {
-      // Best-effort temp cleanup
-    }
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(`login-linkedin: cookie write failed for ${filePath}: ${message}`);
   }

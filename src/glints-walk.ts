@@ -401,24 +401,27 @@ async function captureSearchFromExplore(
   const page = await context.newPage();
   let capture: FallbackCapture | undefined;
   // Attach before navigation: the app's own XHR can fire during the load.
-  page.on("response", (response) => {
-    if (capture !== undefined) return;
-    if (!isGlintsGraphqlUrl(response.url())) return;
-    const status = response.status();
-    if (status === 200) {
+  const attachGlintsFallbackListener = (): void => {
+    page.on("response", (response) => {
+      if (capture !== undefined) return;
+      if (!isGlintsGraphqlUrl(response.url())) return;
+      const status = response.status();
+      if (status === 200) {
+        void (async () => {
+          const body = await response.text();
+          if (!body.includes("searchJobsV3")) return;
+          capture = { status, body };
+        })();
+        return;
+      }
+      // A non-200 on the page's own graphql request is the firewall signal.
       void (async () => {
         const body = await response.text();
-        if (!body.includes("searchJobsV3")) return;
         capture = { status, body };
       })();
-      return;
-    }
-    // A non-200 on the page's own graphql request is the firewall signal.
-    void (async () => {
-      const body = await response.text();
-      capture = { status, body };
-    })();
-  });
+    });
+  };
+  attachGlintsFallbackListener();
   try {
     const url = buildExploreUrl(surface);
     // The fallback navigation is an extra network action — paced too (D7).

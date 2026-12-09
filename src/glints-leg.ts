@@ -45,10 +45,9 @@
  * the orchestration never reads or writes this file at all (no leg line,
  * the linkedin arm precedent).
  */
-import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
-import { dirname } from "node:path";
+import { readFile } from "node:fs/promises";
 import { GLINTS_LEG_PATH } from "./config.js";
-import { stateTempPath } from "./state.js";
+import { writeTextAtomic } from "./state.js";
 
 /** Envelope version; bump on a shape change, keep the reader tolerant. */
 const LEG_VERSION = 1;
@@ -138,19 +137,10 @@ export async function writeGlintsLegAtomic(
   filePath: string = GLINTS_LEG_PATH,
   now: () => number = Date.now,
 ): Promise<void> {
-  const dir = dirname(filePath);
-  const tempPath = stateTempPath(dir, now());
   const jsonContent = `${JSON.stringify(file, null, 2)}\n`;
   try {
-    await mkdir(dir, { recursive: true });
-    await writeFile(tempPath, jsonContent, "utf8");
-    await rename(tempPath, filePath);
+    await writeTextAtomic(filePath, jsonContent, now());
   } catch (error) {
-    try {
-      await unlink(tempPath);
-    } catch {
-      // Best-effort cleanup of temp file
-    }
     const message = error instanceof Error ? error.message : String(error);
     throw new Error(`glints: atomic write failed for ${filePath}: ${message}`);
   }

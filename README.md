@@ -1,88 +1,38 @@
 # loker-watcher
 
 Threads + LinkedIn + Glints #hiring Indonesia job alerts. A GitHub Actions
-workflow loads the surfaces listed in `watcher.config.json` every 10 minutes,
-asks an LLM to judge posts against the configured keywords (Indonesia or remote
-roles), and emails new matches as a plain-text digest. LinkedIn posts ride a
-separate always-on loop on the developer's PC: a real browser walks the
-LinkedIn content-search page for each surface and pushes
-`state/linkedin-posts.json`, which the hosted run reads. Glints posts ride a
-hosted anonymous walk in the same Actions run: a real browser page queries the
-no-auth Glints GraphQL jobs API and enriches the newest postings from their
-detail pages. No web UI; persistence is four committed state files:
-`state/seen-posts.json` (seen ids), `state/judge-ceilings.json` (the judge's
-per-account ceilings), `state/judge-health.json` (per-account provider
-health: hard-failure streaks and the outage-episode bit), and
-`state/glints-leg.json` (the Glints leg's blocked-episode bit).
+workflow runs every 10 minutes, judges posts against `watcher.config.json`,
+and emails new matches as a plain-text digest. LinkedIn posts ride an
+always-on PC loop; Glints posts ride a hosted anonymous walk in the same run.
+
+Project overview, pipeline stages, state files and writers, and the canonical
+command reference live in the architecture guidance — see
+[`.rpiv/guidance/architecture.md`](./.rpiv/guidance/architecture.md) (state
+files, capture retention, commands) and
+[`.rpiv/guidance/src/architecture.md`](./.rpiv/guidance/src/architecture.md)
+(pipeline stages and module map). This README keeps the operator procedures:
+setup, configuration, and the two platform legs.
 
 ## Pipeline
 
-1. Playwright loads every Threads surface listed in `watcher.config.json`:
-   tag pages, profile pages and search URLs. With `THREADS_SESSION_STATE`
-   set it signs in, clicks the **Recent** tab where one exists, and reads
-   posts from the `graphql` XHR responses; otherwise it loads each surface
-   logged out and reads posts from the embedded `data-sjs` JSON blobs.
-2. LinkedIn surfaces ride the PC fetch leg: an always-on loop on the
-   developer's PC walks the LinkedIn content-search page for each linkedin
-surface (signed in via the harvested cookie session, one paced page
-   load plus up to `scrollRounds` "Load more" clicks per surface), writes
-   `state/linkedin-posts.json`, and pushes that single file to `main`. The
-   hosted run reads the payload from its checkout; an absent or stale
-   payload (PC off) degrades to a threads-only run with one log line.
-3. Glints surfaces ride a hosted anonymous walk in the same Actions run:
-   one browser page loads the allowed Glints main board, and each
-   surface's `searchJobsV3` GraphQL POST fires from inside that page
-   (same-origin, so the page's cookies and fingerprint ride the call).
-   Candidates are sorted client-side by the payload's `createdAt`, and
-   the newest `ENRICHMENT_CAP` across all glints surfaces navigate their
-   detail pages so the salary, requirements, and location merge into the
-   judged text. Capped-out candidates are dropped entirely — never
-   judged, never marked seen — so they retry on the next tick. A
-   Cloudflare challenge engages the explore-capture fallback arm (the
-   one deliberate robots.txt departure, recorded in the design and
-   leg-visible in the captures); a persistent challenge sends ONE alarm
-   per episode and degrades the run to threads+linkedin.
-4. Posts are deduplicated across surfaces and platforms.
-5. Posts older than `recencyHours` are dropped.
-6. Posts already in `state/seen-posts.json` are dropped.
-7. Every surviving post goes to the LLM judge in ~10-post bulk calls. The
-   `keywords` list is sent as the relevance criterion; a post the bulk
-   response misses falls back to a single-post call. A batch the endpoint
-   does not answer is deferred whole. Those posts stay unseen and retry
-   on the next run. Accounts come from the `LLM_ACCOUNTS` pool: an HTTP 429
-   cools that account for 60 seconds and dispatches re-scan past cooling
-   accounts; when every account is cooling, calls park up to a shared
-   3-minute wait budget, then an exhausted pool sends one alarm email and
-   fails the run. Dispatches spread across the pool: each call starts at
-   the next account, every account is capped at its probe-measured
-   in-flight ceiling, and as many batches run at once as the ceilings add
-   up to (`state/judge-ceilings.json`; an account without a reading is
-   capped at 1 until the next probe run).
-
-   An account that hard-fails (HTTP 5xx after backoff, 401/403, or a
-   network error, never a 429) on two consecutive runs is capped at one
-   request per run: the next run's single dispatch is a half-open probe,
-   and a success restores its full ceiling for the rest of that run. The
-   marks live in `state/judge-health.json` and self-heal: a stale mark
-   costs at most the one-request probe until the first success clears it.
-   While any account is capped, the digest and the zero-match status email
-   each carry one `Degraded LLM account(s):` line, and an exhausted pool's
-   alarm names each account's real cause (`HTTP 503`, `HTTP 401 — key
-   dead`, `network error: …`) instead of a blanket 429. One alarm per
-   outage: the episode bit rides the health file, so a second all-dead run
-   stays quiet in the log and still fails the run.
-8. Each candidate gets a `{relevant, locationOk}` verdict. A judgment that
-   fails is skipped. The post stays unseen and retries on the next run.
-9. New relevant + located posts are emailed as one digest per configured
-   surface (the subject names the surface: `3 new job posts — glints:
-   "react jakarta"`); LinkedIn item lines carry a `[linkedin]` marker and
-   Glints lines carry a `[glints]` marker.
-10. On match runs the state file is committed back as `github-actions[bot]`.
-11. Zero-match runs email a status digest instead: the scan funnel plus
-    the closest candidate posts with their permalinks, so a quiet run is
-    still legible. The status email renders a `Glints leg:` line
-    (`ok` / `BLOCKED` / `faulted`) when the glints leg ran. Set
-    `HEARTBEAT_ENABLED=false` to turn it off.
+1. Fetch every configured surface: Threads in the browser, LinkedIn from the
+   PC leg payload, and Glints through a hosted anonymous walk. Each leg
+   degrades independently (a dark LinkedIn leg or a blocked Glints leg logs
+   one line and the run continues without it).
+2. Deduplicate posts across surfaces and platforms.
+3. Drop posts older than `recencyHours`.
+4. Drop posts already in `state/seen-posts.json`.
+5. Judge survivors in ~10-post bulk calls against `keywords`; a batch the
+   endpoint does not answer is deferred whole and stays unseen for the next
+   run. Judge pooling, cooldowns, ceilings, and provider health are
+   canonical in [`.rpiv/guidance/src/architecture.md`](./.rpiv/guidance/src/architecture.md);
+   operator-visible effects only: an exhausted pool sends one alarm email
+   and fails the run.
+6. Email new relevant + located posts as one digest per configured surface.
+   Zero-match runs email the heartbeat status digest instead (one email per
+   run; `HEARTBEAT_ENABLED=false` turns it off), and the status email
+   renders the LinkedIn and Glints leg lines when those legs ran.
+7. On match runs, commit the state file back as `github-actions[bot]`.
 
 ## Requirements
 
@@ -135,18 +85,12 @@ surface (signed in via the harvested cookie session, one paced page
    dispatch form's force checkbox re-probes immediately (use it after
    rotating keys).
 
-   Provider health needs no setup: the watch run writes
-   `state/judge-health.json` (on the success path and, best-effort, from
-   the failed run's own commit-back step) and the workflow commits it
-   back. The file is absent from every checkout until the first live run
-   creates it; a missing or malformed file reads as "everything healthy"
-   and never fails a run.
-
-   The Glints leg's episode bit rides `state/glints-leg.json`: the watch
-   run's fetch stage writes it — only when the leg is blocked or
-   recovers — and the workflow's Commit state step commits it back. The
-   file is absent until the first blocked tick; a missing or malformed
-   file reads as "no episode open" and never fails a run.
+   `state/judge-health.json` is absent until the first live run creates it;
+   `state/glints-leg.json` is absent until the first blocked tick writes it
+   (the flush is change-gated: blocked or recovery only). A missing or
+   malformed copy of either file never fails a run. Writers, commit-back, and
+   degrade behavior are canonical in the
+   [state table](./.rpiv/guidance/architecture.md).
    Rolling the code back past v2 requires reverting
    `state/seen-posts.json` in the same commit: v1 code fails visibly with
    `unsupported schema version: 2`.
@@ -404,11 +348,8 @@ The PC walk records every intercepted LinkedIn response body under
 walk offline. The bodies carry post text and member identifiers verbatim.
 Treat the directory as personal data at rest.
 
-- Retention: the sink keeps the newest 20 session stamps and prunes the rest
-  after every write. At the measured ~85 MB per walk that is ~1.7 GB steady
-  state.
-- Per-body bound: a body over 8 MB is skipped whole with one warn, so a
-  single oversized response cannot dominate a session.
+- Retention: see Capture retention in
+  [`.rpiv/guidance/architecture.md`](./.rpiv/guidance/architecture.md).
 - Purge by hand: `rm -rf captures/`. The directory is gitignored and never
   committed; deleting it costs only the replay history.
 
@@ -456,17 +397,17 @@ suspected break:
 3. Flip `platforms.glints` to `true` in `watcher.config.json` and
    commit.
 
-Capture retention: the hosted runner's captures are ephemeral (a fresh
-tree every tick), so retention only binds local `npm start` runs — the
-sink keeps the newest 20 session stamps and prunes the rest after every
-write, a body over 8 MB is skipped whole with one warn, and
-`GLINTS_CAPTURE=off` in the environment disables capture writing
-entirely. The `captures/` root is shared with the LinkedIn leg's sink;
-each leg writes from its own checkout, so the two never share a session
-directory.
+Capture writing follows the same retention as the LinkedIn leg — canonical
+in [`.rpiv/guidance/architecture.md`](./.rpiv/guidance/architecture.md);
+`GLINTS_CAPTURE=off` in the environment disables capture writing entirely.
+The `captures/` root is shared with the LinkedIn leg's sink; each leg writes
+from its own checkout, so the two never share a session directory.
 
 ## Local run
 
+Command meanings and exit contracts are canonical in the Commands table in
+[`.rpiv/guidance/architecture.md`](./.rpiv/guidance/architecture.md); the
+blocks below are the operator run order.
 ```bash
 npm install
 npx playwright install chromium

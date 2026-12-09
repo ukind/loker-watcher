@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readFile, readdir, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
@@ -15,6 +15,7 @@ import {
   saveState,
   stateTempPath,
   writeStateAtomic,
+  writeTextAtomic,
 } from "../src/state.js";
 import type { Post } from "../src/types.js";
 
@@ -313,5 +314,45 @@ describe("writeStateAtomic", () => {
         return true;
       },
     );
+  });
+});
+
+describe("writeTextAtomic", () => {
+  it("writes the exact text bytes and leaves no temp file", async () => {
+    const path = await tempStateFile("text-atomic.txt");
+    await writeTextAtomic(path, "hello\n", NOW);
+    assert.equal(await readFile(path, "utf8"), "hello\n");
+    const leftovers = (await readdir(dirname(path))).filter((name) => name.endsWith(".tmp"));
+    assert.deepEqual(leftovers, []);
+  });
+
+  it("leaves the existing target untouched and removes the temp when rename fails", async () => {
+    const seeded = await tempStateFile("text-rename-fail.txt");
+    const base = dirname(seeded);
+    const target = join(base, "text-target-is-a-directory");
+    await mkdir(target); // a directory at the target path forces rename to fail
+    await assert.rejects(
+      () => writeTextAtomic(target, "hello\n", NOW),
+      (error: unknown) => {
+        assert.ok(error instanceof Error);
+        // Raw-error contract: the helper rethrows the original error;
+        // the per-writer prefix is the CALLER's job (writeStateAtomic).
+        assert.doesNotMatch(error.message, /^state: atomic write failed/);
+        return true;
+      },
+    );
+    assert.ok((await stat(target)).isDirectory()); // target untouched
+    const leftovers = (await readdir(base)).filter((name) => name.endsWith(".tmp"));
+    assert.deepEqual(leftovers, []); // cleanup ran — no orphan temp file
+  });
+
+  it("preserves a seeded sibling file when the target directory cannot be created", async () => {
+    const seeded = await tempStateFile("text-mkdir-fail.txt");
+    const base = dirname(seeded);
+    const blockedDir = join(base, "text-blocked-file");
+    await writeFile(blockedDir, "a file, not a directory", "utf8");
+    const target = join(blockedDir, "text.txt");
+    await assert.rejects(() => writeTextAtomic(target, "hello\n", NOW));
+    assert.equal(await readFile(blockedDir, "utf8"), "a file, not a directory");
   });
 });

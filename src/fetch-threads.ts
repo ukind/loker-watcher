@@ -409,27 +409,30 @@ async function fetchOneAuthenticated(
 
   // Attach before navigation: the logged-in feed streams post data through
   // graphql XHR responses, not the initial data-sjs blobs.
-  page.on("response", (response) => {
-    if (posts.size >= MAX_POSTS_PER_SURFACE) return;
-    if (!/graphql/i.test(response.url()) || response.status() !== 200) return;
-    void (async () => {
-      try {
-        const body = await response.text();
-        if (!body.includes("thread_items")) return;
-        xhrBodies += 1;
-        const items: unknown[] = [];
-        collectThreadItems(JSON.parse(body), items);
-        for (const item of items) {
-          const post = normalizeThreadItem(item);
-          if (post !== null) posts.set(post.id, post);
+  const attachThreadsResponseListener = (): void => {
+    page.on("response", (response) => {
+      if (posts.size >= MAX_POSTS_PER_SURFACE) return;
+      if (!/graphql/i.test(response.url()) || response.status() !== 200) return;
+      void (async () => {
+        try {
+          const body = await response.text();
+          if (!body.includes("thread_items")) return;
+          xhrBodies += 1;
+          const items: unknown[] = [];
+          collectThreadItems(JSON.parse(body), items);
+          for (const item of items) {
+            const post = normalizeThreadItem(item);
+            if (post !== null) posts.set(post.id, post);
+          }
+        } catch (error) {
+          // The page-close race stays silent; a real body fault warns once
+          // per walk (N071) instead of vanishing next to the designed swallow.
+          if (!isPageCloseRace(error)) warnBodyFault("graphql", error);
         }
-      } catch (error) {
-        // The page-close race stays silent; a real body fault warns once
-        // per walk (N071) instead of vanishing next to the designed swallow.
-        if (!isPageCloseRace(error)) warnBodyFault("graphql", error);
-      }
-    })();
-  });
+      })();
+    });
+  };
+  attachThreadsResponseListener();
 
   try {
     await page.goto(surface.url, {

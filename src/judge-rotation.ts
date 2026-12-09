@@ -1,3 +1,4 @@
+import type { LlmAccount } from "./judge-account.js";
 /**
  * Account-pool rotation primitives for the LLM judge (F010): the cooldown
  * map state, the tagged exhaustion error, and the park helper — moved
@@ -31,16 +32,17 @@
  * module exists, keeping this module's zero-runtime-import identity. The
  * pick applies the cap and the half-open probe INLINE as plain field
  * reads; the cap threshold pairs with that module's
- * HARD_FAIL_TICKS_TO_CAP via the local HEALTH_CAP_STREAK constant (the
+ * HARD_FAIL_TICKS_TO_CAP via the local HARD_FAIL_TICKS_TO_CAP constant (the
  * two MUST stay equal).
  */
 // Type-only imports (D5): verbatimModuleSyntax erases them, so judge.ts and
 // judge-dispatch.ts can import this module's runtime symbols with no runtime
 // cycle. SleepFn moved to judge-dispatch.ts with judgePost (N042a) — the
 // default `sleepFn: SleepFn = sleep` lives there now. N092: LlmAccount
-// comes from the judge-account.ts leaf — this module's ZERO-RUNTIME-IMPORT
-// identity is now total: no ./judge.js edge remains, type or runtime.
-import type { LlmAccount } from "./judge-account.js";
+// comes from the judge-account.ts leaf. The sole runtime import is the
+// judge-cap.ts leaf (F006): no ./judge.js or ./judge-health.js runtime
+// edge remains, type-only edges aside.
+import { HARD_FAIL_TICKS_TO_CAP } from "./judge-cap.js";
 import type { TickOutcomes } from "./judge-health.js";
 import type { SleepFn } from "./sleep.js";
 import type { AccountFailure } from "./types.js";
@@ -58,14 +60,6 @@ const COOLDOWN_MS = 60_000;
  * that. Unmeasured value stays a constant.
  */
 const WAKE_JITTER_MS = 500;
-
-/**
- * Consecutive hard-failed ticks that cap an account at ceiling 1 — the
- * paired twin of the judge-health module's HARD_FAIL_TICKS_TO_CAP (no
- * import exists: this module reads plain state fields only, the D5
- * boundary). The two MUST stay equal; both doc sites say so.
- */
-const HEALTH_CAP_STREAK = 2;
 
 /**
  * Run-level rotation state, owned by judgePosts and shared by reference with
@@ -209,7 +203,7 @@ export function pickEligibleAccount(
     // first dispatch of the tick is the probe; further picks stay blocked
     // until a success frees it (stampSuccess deletes the mark AND the
     // probe slot, rejoining at the COMMITTED ceiling).
-    const capped = (state.healthMarks.get(index) ?? 0) >= HEALTH_CAP_STREAK;
+    const capped = (state.healthMarks.get(index) ?? 0) >= HARD_FAIL_TICKS_TO_CAP;
     if (capped && state.probedThisTick.has(index)) continue;
     const ceiling = capped ? 1 : (state.ceilings.get(index) ?? 1);
     if ((state.inFlight.get(index) ?? 0) >= ceiling) continue;
@@ -262,7 +256,7 @@ export function claimAccount(state: RotationState, accountIndex: number): void {
   // for this tick. Registered at claim time in the same sync window as
   // the pick; a later success deletes the entry, freeing the rest of the
   // tick at the committed ceiling (the judge-health stampSuccess).
-  if ((state.healthMarks.get(accountIndex) ?? 0) >= HEALTH_CAP_STREAK) {
+  if ((state.healthMarks.get(accountIndex) ?? 0) >= HARD_FAIL_TICKS_TO_CAP) {
     state.probedThisTick.add(accountIndex);
   }
 }
