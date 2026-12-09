@@ -1,0 +1,81 @@
+name: probe-glints
+
+# The Glints transport spike (design 2026-12-05, D9): the gate before the
+# first hosted glints run. Dispatch-only — no cron, no freshness window:
+# the spike is re-run on any suspected schema break (the FAULTED gate) or
+# challenge (the BLOCKED gate), and every run is independent because it
+# commits no state. The production watch.yml stays untouched until the
+# flag flip (platforms.glints: true) is earned.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: probe-glints
+  # Two spikes would double the request rate against the anonymous
+  # endpoint the walk's pacing gate is being gentle with. Queue instead
+  # of cancel: a spike is a diagnostic, not a schedule — the next one
+  # waits its turn.
+  cancel-in-progress: false
+
+jobs:
+  spike:
+    runs-on: ubuntu-latest
+    # Envelope: one origin navigation (30s timeout) + one paced POST per
+    # surface (the 5-15s band) + up to PROBE_ENRICHMENT_CAP detail
+    # navigations (same band) + browser launch. The committed config's
+    # 3 surfaces + cap 3 = 7 paced actions ~= 2-3 min worst case; 15
+    # minutes covers a much larger surface list. No cron backs this up —
+    # a red run is read, not retried.
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        # The spike commits no state (D9) and uploads no repo file: a
+        # shallow clone is enough — the watch job's fetch-depth: 0 exists
+        # for the rebase+push this workflow never does.
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - name: Cache Playwright browser
+        # Same shape as watch.yml: the lockfile pins the browser build, so
+        # the key misses only on a playwright bump. The spike drives the
+        # same anonymous headless shell the hosted walk will use.
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+
+      - name: Install Playwright browser
+        # The walk is headless-only; the runner image carries the chromium
+        # shared libraries, so --only-shell is enough (the watch.yml
+        # measured evidence: --with-deps costs ~2-4 minutes per run).
+        run: npx playwright install --only-shell chromium
+
+      - name: Run glints probe
+        # No secrets: the walk is anonymous (no cookies, no session) and
+        # the blocked alarm cannot send — the probe passes an empty env,
+        # so resolveEmailConfig throws inside the fetch's best-effort
+        # catch and degrades to one warn line. The leg file lands in
+        # os.tmpdir(), never state/glints-leg.json.
+        run: npx tsx scripts/probe-glints.ts
+
+      - name: Upload captures
+        # The captures are the spike's evidence: a red run's bodies are
+        # what the operator replays offline (npm run replay-glints) to
+        # debug the parser. if: always() uploads them from red runs too;
+        # if-no-files-found: ignore covers a walk that died before any
+        # body landed (e.g. blocked at the origin navigation).
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: glints-captures
+          path: captures/
+          if-no-files-found: ignore

@@ -5,6 +5,7 @@ import type { Surface } from "../src/config-file.js";
 import {
   type EmailConfig,
   buildExhaustionText,
+  buildGlintsBlockedAlarmText,
   buildHaltAlarmText,
   buildSurfaceDigest,
   buildSurfaceSubject,
@@ -12,6 +13,7 @@ import {
   renderSurface,
   resolveEmailConfig,
   sendExhaustionEmail,
+  sendGlintsBlockedAlarm,
   sendHaltAlarm,
   sendSurfaceDigest,
 } from "../src/email.js";
@@ -28,6 +30,10 @@ describe("renderSurface", () => {
       renderSurface({ type: "url", value: "https://www.threads.com/@hiresflow" }),
       "url: https://www.threads.com/@hiresflow",
     );
+    assert.equal(
+      renderSurface({ type: "glints", value: "react jakarta" }),
+      `glints: "react jakarta"`,
+    );
   });
 });
 
@@ -35,6 +41,12 @@ describe("buildSurfaceSubject", () => {
   const tag: Surface = { type: "tag", value: "hiring" };
   const linkedin: Surface = { type: "linkedin", value: "hiring react" };
 
+  it("renders the glints surface with the quoted value", () => {
+    assert.equal(
+      buildSurfaceSubject({ type: "glints", value: "react jakarta" }, 3),
+      `3 new job posts — glints: "react jakarta"`,
+    );
+  });
   it("renders one post singular with the tag surface", () => {
     assert.equal(buildSurfaceSubject(tag, 1), `1 new job post — tag: "hiring"`);
   });
@@ -76,6 +88,24 @@ describe("buildSurfaceDigest", () => {
     assert.equal(buildSurfaceDigest(tag, []), null);
   });
 
+  it("marks glints item lines with the [glints] token (D10)", () => {
+    const digest = buildSurfaceDigest({ type: "glints", value: "react jakarta" }, [
+      {
+        platform: "glints",
+        id: "cc9fa0b2-3661-4094-bf6c-1a081f2ce124",
+        text: "Senior Frontend Engineer — PT Example",
+        author: "PT Example",
+        permalink: "https://glints.com/id/opportunities/jobs/cc9fa0b2-3661-4094-bf6c-1a081f2ce124",
+        timestamp: "2026-12-06T03:02:17.481Z",
+      },
+    ]);
+    assert.ok(digest !== null);
+    assert.ok(
+      digest.includes(
+        "1. [glints] Senior Frontend Engineer — PT Example\n   — @PT Example\n   https://glints.com/id/opportunities/jobs/cc9fa0b2-3661-4094-bf6c-1a081f2ce124",
+      ),
+    );
+  });
   it("opens with the per-surface subject and renders author + permalink", () => {
     const digest = buildSurfaceDigest(tag, [
       {
@@ -602,5 +632,45 @@ describe("halt-latch alarm (design 2026-11-09)", () => {
     const mail = captured as { subject: string; text: string };
     assert.match(mail.subject, /halted — clear the latch/i);
     assert.ok(mail.text.includes("budget spent"));
+  });
+});
+
+describe("glints blocked-leg alarm (design D5)", () => {
+  it("builds a body that names the signature, the degradation, and the probe dispatch", () => {
+    const text = buildGlintsBlockedAlarmText("HTTP 403 — Just a moment... challenge page");
+    assert.ok(text.includes("blocked"));
+    assert.ok(text.includes("threads+linkedin"));
+    assert.ok(text.includes("probe-glints"));
+    assert.ok(text.includes("HTTP 403 — Just a moment... challenge page"));
+    assert.ok(text.includes("self-heals"));
+  });
+
+  it("sends a subject naming the state and the degradation through the injected transport", async () => {
+    let captured: unknown = null;
+    const mockTransport = {
+      sendMail: async (o: unknown) => {
+        captured = o;
+        return { messageId: "m-glints-blocked" };
+      },
+    } as unknown as Transporter;
+    const config: EmailConfig = { user: "a@b.c", pass: "pw" };
+    const messageId = await sendGlintsBlockedAlarm("challenge page", config, mockTransport);
+    assert.equal(messageId, "m-glints-blocked");
+    const mail = captured as { subject: string; text: string };
+    assert.match(mail.subject, /Glints fetch leg blocked — run degrades to threads\+linkedin/);
+    assert.ok(mail.text.includes("challenge page"));
+  });
+
+  it("throws fail-visible when the transport fails", async () => {
+    const mockTransport = {
+      sendMail: async () => {
+        throw new Error("SMTP connection timeout");
+      },
+    } as unknown as Transporter;
+    const config: EmailConfig = { user: "a@b.c", pass: "pw" };
+    await assert.rejects(
+      () => sendGlintsBlockedAlarm("challenge", config, mockTransport),
+      /email: failed to send: SMTP connection timeout/,
+    );
   });
 });

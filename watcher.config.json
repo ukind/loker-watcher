@@ -1,176 +1,189 @@
 {
-   "keywords":[
-      "frontend",
-      "front-end",
-      "front end",
-      "web developer",
-      "web dev",
-      "react",
-      "vue",
-      "next.js",
-      "nextjs",
-      "nuxt",
-      "angular",
-      "svelte",
-      "typescript",
-      "javascript",
-      "software engineer",
-      "full stack engineer",
-      "node js"
-   ],
-   "candidateTerms":[
-      "developer",
-      "programmer",
-      "software",
-      "engineer",
-      "frontend",
-      "front-end",
-      "react",
-      "vue",
-      "next.js",
-      "nextjs",
-      "typescript",
-      "javascript",
-      "web devoper",
-      "software engineer",
-      "web engineer",
-      "lead",
-      "coding",
-      "coder",
-      "indonesia",
-      "jakarta",
-      "remote worldwide",
-      "wfh",
-      "work from home"
-   ],
-   "negativeKeywords":[
-      "internship",
-      "fresher candidate",
-      "msbu",
-      "accord",
-      "Job from India",
-      "Dikshatek",
-      "remote india",
-      "Liferay",
-      "QA Quality Assurance"
-   ],
-   "surfaces":[
-      {
-         "type":"tag",
-         "value":"hiring"
-      },
-      {
-         "type":"tag",
-         "value":"loker"
-      },
-      {
-         "type":"tag",
-         "value":"infokerja"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/@hiresflow"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/@radarbumn"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/@hilokerid"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/search?q=hiring&serp_type=deeplink&filter=recent"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/search?q=Loker%20jakarta&serp_type=deeplink&filter=recent"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/search?q=Loker%20IT&serp_type=default&filter=recent"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/search?q=Loker%20IT%20Jakarta&serp_type=tags&filter=recent"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/search?q=techthreads&serp_type=tags&filter=recent"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/search?exact_match=false&q=techthreads&serp_type=tags&filter=recent"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/search?exact_match=false&q=Loker&serp_type=default&filter=recent"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/search?exact_match=false&q=hiring%20indonesia&serp_type=default&filter=recent"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/search?exact_match=false&q=hiring%20jakarta&serp_type=default&filter=recent"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/search?exact_match=false&q=react%20jakarta&serp_type=default&filter=recent"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/search?exact_match=false&q=react%20indonesia&serp_type=default&filter=recent"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/search?exact_match=false&q=hiring%20engineer&serp_type=default&filter=recent"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com/search?exact_match=false&q=hiring%20developer&serp_type=default&filter=recent"
-      },
-      {
-         "type":"url",
-         "value":"https://www.threads.com"
-      },
-      {
-         "type":"linkedin",
-         "value":"react jakarta"
-      },
-      {
-         "type":"linkedin",
-         "value":"react indonesia"
-      },
-      {
-         "type":"linkedin",
-         "value":"developer indonesia"
-      },
-      {
-         "type":"linkedin",
-         "value":"engineer indonesia"
-      },
-      {
-         "type":"linkedin",
-         "value":"engineer jakarta"
-      },
-      {
-         "type":"linkedin",
-         "value":"developer jakarta"
-      },
+  "keywords": [
+    "frontend",
+    "front-end",
+    "front end",
+    "web developer",
+    "web dev",
+    "react",
+    "vue",
+    "next.js",
+    "nextjs",
+    "nuxt",
+    "angular",
+    "svelte",
+    "typescript",
+    "javascript",
+    "software engineer",
+    "full stack engineer",
+    "node js"
+  ],
+  "candidateTerms": [
+    "developer",
+    "programmer",
+    "software",
+    "engineer",
+    "frontend",
+    "front-end",
+    "react",
+    "vue",
+    "next.js",
+    "nextjs",
+    "typescript",
+    "javascript",
+    "web devoper",
+    "software engineer",
+    "web engineer",
+    "lead",
+    "coding",
+    "coder",
+    "indonesia",
+    "jakarta",
+    "remote worldwide",
+    "wfh",
+    "work from home"
+  ],
+  "negativeKeywords": [
+    "internship",
+    "fresher candidate",
+    "msbu",
+    "accord",
+    "Job from India",
+    "Dikshatek",
+    "remote india",
+    "Liferay",
+    "QA Quality Assurance"
+  ],
+  "surfaces": [
+    {
+      "type": "tag",
+      "value": "hiring"
+    },
+    {
+      "type": "tag",
+      "value": "loker"
+    },
+    {
+      "type": "tag",
+      "value": "infokerja"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/@hiresflow"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/@radarbumn"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/@hilokerid"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/search?q=hiring&serp_type=deeplink&filter=recent"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/search?q=Loker%20jakarta&serp_type=deeplink&filter=recent"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/search?q=Loker%20IT&serp_type=default&filter=recent"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/search?q=Loker%20IT%20Jakarta&serp_type=tags&filter=recent"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/search?q=techthreads&serp_type=tags&filter=recent"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/search?exact_match=false&q=techthreads&serp_type=tags&filter=recent"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/search?exact_match=false&q=Loker&serp_type=default&filter=recent"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/search?exact_match=false&q=hiring%20indonesia&serp_type=default&filter=recent"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/search?exact_match=false&q=hiring%20jakarta&serp_type=default&filter=recent"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/search?exact_match=false&q=react%20jakarta&serp_type=default&filter=recent"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/search?exact_match=false&q=react%20indonesia&serp_type=default&filter=recent"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/search?exact_match=false&q=hiring%20engineer&serp_type=default&filter=recent"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com/search?exact_match=false&q=hiring%20developer&serp_type=default&filter=recent"
+    },
+    {
+      "type": "url",
+      "value": "https://www.threads.com"
+    },
+    {
+      "type": "linkedin",
+      "value": "react jakarta"
+    },
+    {
+      "type": "linkedin",
+      "value": "react indonesia"
+    },
+    {
+      "type": "linkedin",
+      "value": "developer indonesia"
+    },
+    {
+      "type": "linkedin",
+      "value": "engineer indonesia"
+    },
+    {
+      "type": "linkedin",
+      "value": "engineer jakarta"
+    },
+    {
+      "type": "linkedin",
+      "value": "developer jakarta"
+    },
       {
          "type":"linkedin",
          "value":"graphic indonesia"
+      },
+      {
+         "type":"glints",
+         "value":"react jakarta"
+      },
+      {
+         "type":"glints",
+         "value":"developer indonesia"
+      },
+      {
+         "type":"glints",
+         "value":"all"
       }
    ],
-   "scrollRounds":100,
-   "linkedinWakeMinMinutes":15,
-   "linkedinWakeMaxMinutes":45,
-   "platforms":{
-      "linkedin":true,
-      "threads":true
-   },
-   "reasoningEffort":"high",
-   "recencyHours":72
+  "scrollRounds": 100,
+  "linkedinWakeMinMinutes": 15,
+  "linkedinWakeMaxMinutes": 45,
+  "platforms": {
+    "linkedin": true,
+    "threads": true,
+    "glints": false
+  },
+  "reasoningEffort": "high",
+  "recencyHours": 72
 }

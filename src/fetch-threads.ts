@@ -195,8 +195,14 @@ function makeChromiumContextFactory(headless: boolean): ContextFactory {
   return factory;
 }
 
-/** The production factory: headless, hardened, storage-state aware. */
-const chromiumContextFactory: ContextFactory = makeChromiumContextFactory(true);
+/**
+ * The production factory: headless, hardened, storage-state aware. Exported
+ * (design Slice 7) so the hosted glints orchestration (src/fetch-glints.ts)
+ * can default to the SAME anonymous chromium factory — the logged-out
+ * Threads walk's zero-arg call shape — without duplicating the dynamic
+ * import quarantine.
+ */
+export const chromiumContextFactory: ContextFactory = makeChromiumContextFactory(true);
 
 /**
  * A `tag` surface logs as `tag/<value>`; a `url` surface logs as its full

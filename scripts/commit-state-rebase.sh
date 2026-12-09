@@ -16,9 +16,10 @@
 # rejects a concurrent push the local fetch has not seen. A state commit
 # that conflicts against main's own lines for a committed state file
 # (state/seen-posts.json, state/judge-ceilings.json,
-# state/judge-health.json) is skipped whole (the next run re-judges, or
-# the next probe run overwrites; one duplicate digest or one
-# stale-ceiling stretch is the accepted cost) instead of failing the run.
+# state/judge-health.json, state/glints-leg.json) is skipped whole (the
+# next run re-judges, or the next probe run overwrites; one duplicate
+# digest or one stale-ceiling stretch is the accepted cost) instead of
+# failing the run.
 # ANY other conflicted path is real work failing to replay: abort loudly
 # and exit 1.
 #
@@ -40,12 +41,16 @@
 # single-literal equality to set membership over the committed state
 # files. Third deviation (2026-11-07, provider health): the skip set grew
 # to the three committed state files — the health file joins seen-posts
-# Fourth deviation (2026-11-07, dispatch-run
+# and ceilings. Fourth deviation (2026-12-08, the glints leg): four
+# committed state files — the glints leg episode bit rides the watch
+# job's Commit state step beside the health file (no new invocation; the
+# file is absent from every checkout until the first live blocked tick).
+# Fifth deviation (2026-11-07, dispatch-run
 # commit-back): the rebase target grew from main to the checkout branch's
 # own remote head (run 885: the sibling probe job's push advanced the
 # dispatched branch past the checkout's pinned github.sha; the
 # main-targeted pull never learned it and both lease pushes died "stale
-# info"). Fifth deviation (2026-11-17, tech-debt run 7, N062): the FR2
+# info"). Sixth deviation (2026-11-17, tech-debt run 7, N062): the FR2
 # fall-through is REVERSED — skip-bound exhaustion now aborts
 # (`git rebase --abort` + exit 1) instead of pushing the partial replay;
 # a wedged rebase must fail the run, never rewrite main. Low likelihood
@@ -92,7 +97,7 @@ attempt() {
       all_state=1
       while IFS= read -r path; do
         case "$path" in
-          "" | state/seen-posts.json | state/judge-ceilings.json | state/judge-health.json) ;;
+          "" | state/seen-posts.json | state/judge-ceilings.json | state/judge-health.json | state/glints-leg.json) ;;
           *) all_state=0 ;;
         esac
       done <<EOF

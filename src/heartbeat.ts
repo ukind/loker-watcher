@@ -1,5 +1,6 @@
 import type { Transporter } from "nodemailer";
 import { type EmailConfig, sendText } from "./email.js";
+import type { GlintsLegLine } from "./glints-leg.js";
 import type { LegLine } from "./linkedin-payload.js";
 /**
  * No-match heartbeat (Phase 9).
@@ -46,6 +47,8 @@ export interface HeartbeatStats {
   runUrl?: string;
   /** LinkedIn leg state (D6): attached only when the payload reader ran this run. */
   linkedinLeg?: LegLine;
+  /** Glints leg state (D11): attached only when the glints walk ran this run. */
+  glintsLeg?: GlintsLegLine;
   /** Degraded-accounts line from the health circuit; attached only when an
    *  account is capped (the absent state is the quiet default). */
   degradedAccounts?: string;
@@ -126,6 +129,20 @@ export function linkedinLegLine(leg: LegLine): string {
   return `LinkedIn leg: malformed${detail}`;
 }
 
+/**
+ * The Glints leg line inside the heartbeat funnel (D10/D11): ok names the
+ * walk counts, BLOCKED names the challenge (the persistent death — one
+ * alarm per episode, D5), faulted names the schema break. Three states,
+ * always exactly one line — like the LinkedIn line, the run log tells
+ * why, this line says how dark the leg is.
+ */
+export function glintsLegLine(leg: GlintsLegLine): string {
+  const detail = leg.detail !== undefined && leg.detail !== "" ? ` — ${leg.detail}` : "";
+  if (leg.status === "ok") return `Glints leg: ok${detail}`;
+  if (leg.status === "blocked") return `Glints leg: BLOCKED${detail}`;
+  return `Glints leg: faulted${detail}`;
+}
+
 /** Plain-text body: the funnel, then the candidates with permalinks. */
 export function buildHeartbeatBody(
   stats: HeartbeatStats,
@@ -143,6 +160,7 @@ export function buildHeartbeatBody(
     `  ${stats.relevantLocated} relevant + located`,
     `  ${stats.skipped} skipped by the judge`,
     ...(stats.linkedinLeg !== undefined ? [`  ${linkedinLegLine(stats.linkedinLeg)}`] : []),
+    ...(stats.glintsLeg !== undefined ? [`  ${glintsLegLine(stats.glintsLeg)}`] : []),
     ...(stats.degradedAccounts !== undefined ? [`  ${stats.degradedAccounts}`] : []),
     "",
   ];

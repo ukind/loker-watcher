@@ -2,6 +2,7 @@ import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Transporter } from "nodemailer";
 import {
+  type GlintsSurface,
   type LinkedinSurface,
   type ResolvedSurface,
   type WatcherConfig,
@@ -34,7 +35,15 @@ import {
  * loaded once at startup. A missing or malformed file fails the run.
  */
 import { extractPosts } from "./extract.js";
+import {
+  type FetchGlintsDeps,
+  type GlintsFetchResult,
+  fetchGlintsPosts,
+  isGlintsAllFaulted,
+  isGlintsBlocked,
+} from "./fetch-glints.js";
 import { type ContextFactory, fetchSurfaces, fetchSurfacesAuthenticated } from "./fetch-threads.js";
+import type { GlintsLegLine } from "./glints-leg.js";
 import { type HeartbeatStats, selectCandidates, sendHeartbeat } from "./heartbeat.js";
 import type { LlmAccount } from "./judge-account.js";
 import { type AvailabilityResult, checkJudgeAvailability } from "./judge-availability.js";
@@ -176,6 +185,17 @@ export interface WatcherDeps {
   readonly contextFactory?: ContextFactory;
   /** LinkedIn payload reader (D6 seam). Default: readPayloadPosts — the module owns its degrade contract (D13). */
   readonly linkedinFetch?: (payloadPath: string, now: () => number) => Promise<PayloadRead>;
+  /** Glints hosted walk (design Slice 9): the linkedinFetch seam shape —
+   *  the module owns the episode sequence (D5: the blocked alarm and the
+   *  committed episode bit fire INSIDE fetchGlintsPosts before the tagged
+   *  error propagates); this arm catches the tagged vocabulary into the
+   *  leg line — FR-8, a dark leg degrades the run, never fails it. Every
+   *  other fault stays fail-visible (the D12 mirror). Default:
+   *  fetchGlintsPosts. */
+  readonly glintsFetch?: (
+    surfaces: readonly GlintsSurface[],
+    deps: FetchGlintsDeps,
+  ) => Promise<GlintsFetchResult>;
   /** Judge ceiling resolver (D3 seam, the linkedinFetch shape). Default:
    *  loadAccountCeilings — the module owns its degrade contract (an absent
    *  or malformed ceilings file floors every account at ceiling 1 with one
@@ -240,27 +260,39 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   const judgeHealthPath = deps.judgeHealthPath ?? join(dirname(statePath), "judge-health.json");
   const startedAt = now();
   const linkedinFetch = deps.linkedinFetch ?? readPayloadPosts;
+  const glintsFetch = deps.glintsFetch ?? fetchGlintsPosts;
   console.log(
-    `watch: platforms: linkedin=${config.platforms.linkedin ? "on" : "off"}, threads=${config.platforms.threads ? "on" : "off"}`,
+    `watch: platforms: linkedin=${config.platforms.linkedin ? "on" : "off"}, threads=${config.platforms.threads ? "on" : "off"}, glints=${config.platforms.glints ? "on" : "off"}`,
   );
   // D14: labels come from the RAW config partition, not the resolved array,
   // and they stay raw when a platform flag is off — this line mirrors
-  // watcher.config.json surfaces array, linkedin included. The platforms
-  // line above carries what this run enables. Labels: tag/<value>, url
-  // verbatim, linkedin/<value>.
+  // watcher.config.json surfaces array, linkedin and glints included. The
+  // platforms line above carries what this run enables. Labels: tag/<value>,
+  // url verbatim, linkedin/<value>, glints/<value>.
   console.log(`watch: surfaces: ${config.surfaces.map(surfaceLabel).join(", ")}`);
   // Raw partition, gated by the platforms flags: a false flag empties its arm —
   // the fetch stage existing empty-guards then skip the platform with no new
   // skip machinery. The PC leg payload reader takes the fixed repo path (no
-  // surface arguments), the walker takes resolved threads records. Slice 3
-  // narrows ResolvedSurface.platform to "threads"; partitioning here keeps
-  // linkedin entries out of resolveSurfaces.
+  // surface arguments), the walker takes resolved threads records, and the
+  // hosted glints walk takes its raw keyword records. Slice 3 narrows
+  // ResolvedSurface.platform to "threads"; partitioning here keeps linkedin
+  // AND glints entries out of resolveSurfaces — a glints surface that slipped
+  // past the negative filter would fall into the threads bucket and
+  // mis-resolve through the url fall-through (the wiring bug the type system
+  // cannot catch; the resolveSurfaces guard is the backstop, the partition
+  // is the fix).
   const linkedinSurfaces = config.surfaces.filter(
     (surface): surface is LinkedinSurface =>
       surface.type === "linkedin" && config.platforms.linkedin,
   );
+  const glintsSurfaces = config.surfaces.filter(
+    (surface): surface is GlintsSurface => surface.type === "glints" && config.platforms.glints,
+  );
   const surfaces = resolveSurfaces(
-    config.surfaces.filter((surface) => surface.type !== "linkedin" && config.platforms.threads),
+    config.surfaces.filter(
+      (surface) =>
+        surface.type !== "linkedin" && surface.type !== "glints" && config.platforms.threads,
+    ),
   );
 
   // Acquisition stage (D4): the per-platform fetches timed as one span.
@@ -269,6 +301,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   // the PC leg's pushed payload (D6/D13 — the reader is total, absent and
   // stale degrade to a logged threads-only run).
   let linkedinLeg: LegLine | undefined;
+  let glintsLeg: GlintsLegLine | undefined;
   const { value: collected, durationMs: fetchMs } = await timeStage(async () => {
     const threadsSessionPath = await resolveSession(env);
     try {
@@ -308,7 +341,35 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
       // D13: ONE return. The old early returns (empty-pool guard, logged-out
       // arm) silently dropped LinkedIn posts on a linkedin-only config with
       // a Threads secret.
-      return [...threadsPosts, ...linkedinPosts];
+      let glintsPosts: Post[] = [];
+      if (glintsSurfaces.length > 0) {
+        // The hosted anonymous walk (design Slice 9): the module owns the
+        // episode sequence (D5 — the blocked alarm and the committed bit
+        // fire INSIDE fetchGlintsPosts before the tagged error propagates),
+        // so this arm only catches the tagged vocabulary into the leg line:
+        // FR-8, a dark leg degrades the run, never fails it. Every other
+        // fault stays fail-visible (the D12 mirror) — the raw propagate is
+        // the hosted arm's belt business, not a silent swallow.
+        try {
+          const read = await glintsFetch(glintsSurfaces, {
+            contextFactory: deps.contextFactory,
+            env,
+            transport: deps.transport,
+            now,
+          });
+          glintsPosts = read.posts;
+          glintsLeg = read.leg;
+        } catch (error) {
+          if (isGlintsBlocked(error)) {
+            glintsLeg = { status: "blocked", detail: error.reason };
+          } else if (isGlintsAllFaulted(error)) {
+            glintsLeg = { status: "faulted", detail: error.message };
+          } else {
+            throw error;
+          }
+        }
+      }
+      return [...threadsPosts, ...linkedinPosts, ...glintsPosts];
     } finally {
       // F019 pairing: the Threads session dir dies with the run. The
       // payload reader keeps no session dir (cookies ride the PC leg).
@@ -351,12 +412,12 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
     console.warn(degradedLine);
   }
 
-  // Both platforms off: the parked run. The secret resolve above already ran
+  // All three platforms off: the parked run. The secret resolve above already ran
   // (locked discover decision — a malformed LLM_ACCOUNTS still exits 1 while
   // parked, the recorded trade untouched), and nothing below this line runs:
   // no state read, no heartbeat, no state write. The Gate-1 return shape keeps
   // the parked tick indistinguishable from a nothing-unseen tick to callers.
-  if (!config.platforms.linkedin && !config.platforms.threads) {
+  if (!config.platforms.linkedin && !config.platforms.threads && !config.platforms.glints) {
     console.log("watch: platforms off — parked");
     return { judged: 0, matches: 0, skipped: 0, saved: false };
   }
@@ -371,6 +432,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
     skipped: 0,
     ...(runUrl !== undefined ? { runUrl } : {}),
     ...(linkedinLeg !== undefined ? { linkedinLeg } : {}),
+    ...(glintsLeg !== undefined ? { glintsLeg } : {}),
     ...(degradedLine !== undefined ? { degradedAccounts: degradedLine } : {}),
   };
 
@@ -504,7 +566,11 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   // group key, one email (D7 — the load already warned).
   const { durationMs: notifyMs } = await timeStage(async () => {
     const notifySurfaces = config.surfaces.filter((surface) =>
-      surface.type === "linkedin" ? config.platforms.linkedin : config.platforms.threads,
+      surface.type === "linkedin"
+        ? config.platforms.linkedin
+        : surface.type === "glints"
+          ? config.platforms.glints
+          : config.platforms.threads,
     );
     const { groups, orphans } = groupMatchesBySurface(matches, notifySurfaces);
     for (const orphan of orphans) {

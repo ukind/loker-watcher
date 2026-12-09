@@ -7,6 +7,7 @@ import {
   ageHours,
   buildHeartbeatBody,
   buildHeartbeatSubject,
+  glintsLegLine,
   linkedinLegLine,
   matchesCandidateTerms,
   selectCandidates,
@@ -164,6 +165,36 @@ describe("linkedinLegLine (D13)", () => {
   });
 });
 
+describe("glintsLegLine (D10/D11)", () => {
+  it("renders ok with the walk counts", () => {
+    assert.equal(
+      glintsLegLine({
+        status: "ok",
+        detail: "6 surface(s) walked, 16 enriched of 41 candidates",
+      }),
+      "Glints leg: ok — 6 surface(s) walked, 16 enriched of 41 candidates",
+    );
+  });
+
+  it("renders BLOCKED with the challenge detail (the persistent death)", () => {
+    assert.equal(
+      glintsLegLine({ status: "blocked", detail: "HTTP 403 — the firewall page" }),
+      "Glints leg: BLOCKED — HTTP 403 — the firewall page",
+    );
+  });
+
+  it("renders faulted with the schema-break detail", () => {
+    assert.equal(
+      glintsLegLine({ status: "faulted", detail: "all 6 surface(s) faulted" }),
+      "Glints leg: faulted — all 6 surface(s) faulted",
+    );
+  });
+
+  it("omits the suffix when no detail rides", () => {
+    assert.equal(glintsLegLine({ status: "blocked" }), "Glints leg: BLOCKED");
+  });
+});
+
 describe("buildHeartbeatBody", () => {
   it("includes the funnel counts", () => {
     const body = buildHeartbeatBody(STATS, [], NOW);
@@ -195,6 +226,42 @@ describe("buildHeartbeatBody", () => {
     assert.ok(!buildHeartbeatBody(STATS, [], NOW).includes("LinkedIn leg:"));
   });
 
+  it("renders the glints leg line inside the funnel block when the walk ran", () => {
+    const body = buildHeartbeatBody(
+      {
+        ...STATS,
+        glintsLeg: {
+          status: "ok",
+          detail: "2 surface(s) walked, 3 enriched of 3 candidates",
+        },
+      },
+      [],
+      NOW,
+    );
+    assert.ok(body.includes("  Glints leg: ok — 2 surface(s) walked, 3 enriched of 3 candidates"));
+  });
+
+  it("renders both leg lines in order when both walks ran", () => {
+    const body = buildHeartbeatBody(
+      {
+        ...STATS,
+        linkedinLeg: { status: "ok", detail: "payload 3 min old" },
+        glintsLeg: { status: "ok", detail: "2 surface(s) walked, 3 enriched of 3 candidates" },
+      },
+      [],
+      NOW,
+    );
+    const linkedinAt = body.indexOf("  LinkedIn leg: ok — payload 3 min old");
+    const glintsAt = body.indexOf(
+      "  Glints leg: ok — 2 surface(s) walked, 3 enriched of 3 candidates",
+    );
+    assert.ok(linkedinAt >= 0);
+    assert.ok(glintsAt > linkedinAt);
+  });
+
+  it("omits the glints leg line entirely when the walk never ran", () => {
+    assert.ok(!buildHeartbeatBody(STATS, [], NOW).includes("Glints leg:"));
+  });
   it("lists candidates with permalinks", () => {
     const candidates: Candidate[] = [
       { post: post("c1", "Hiring React dev in Jakarta", 2, "techco"), reason: "judged" },

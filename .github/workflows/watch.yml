@@ -244,6 +244,14 @@ jobs:
           if [ -f state/judge-health.json ]; then
             git add state/judge-health.json
           fi
+          # The glints leg file joins the success-path commit set — guarded
+          # (the judge-health shape): a glints-off run, or a tick whose leg
+          # never opened an episode, leaves the file absent until the first
+          # live blocked tick, and an unconditional add of an absent
+          # pathspec is fatal under the step's implicit bash -e.
+          if [ -f state/glints-leg.json ]; then
+            git add state/glints-leg.json
+          fi
           if git diff --cached --quiet; then
             echo "state unchanged; nothing to commit"
             exit 0

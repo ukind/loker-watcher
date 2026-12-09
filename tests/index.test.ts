@@ -19,8 +19,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
 import type { Transporter } from "nodemailer";
-import type { Surface, WatcherConfig } from "../src/config-file.js";
+import type { GlintsSurface, Surface, WatcherConfig } from "../src/config-file.js";
 import { LINKEDIN_PAYLOAD_PATH } from "../src/config.js";
+import { type GlintsFetchResult, glintsAllFaulted, glintsBlocked } from "../src/fetch-glints.js";
 import type {
   ContextFactory,
   ContextLike,
@@ -49,7 +50,7 @@ const CONFIG: WatcherConfig = {
   candidateTerms: ["hiring", "loker"],
   negativeKeywords: [],
   surfaces: [{ type: "tag", value: "hiring" }],
-  platforms: { linkedin: true, threads: true },
+  platforms: { linkedin: true, threads: true, glints: false },
   recencyHours: 72,
   reasoningEffort: "medium",
   scrollRounds: 8,
@@ -64,6 +65,17 @@ const MIXED_CONFIG: WatcherConfig = {
     { type: "tag", value: "hiring" },
     { type: "linkedin", value: "#hiring" },
   ],
+};
+
+/** The three-platform shape: the tag surface, one linkedin surface, one glints surface. */
+const GLINTS_CONFIG: WatcherConfig = {
+  ...CONFIG,
+  surfaces: [
+    { type: "tag", value: "hiring" },
+    { type: "linkedin", value: "#hiring" },
+    { type: "glints", value: "react jakarta" },
+  ],
+  platforms: { linkedin: true, threads: true, glints: true },
 };
 
 const BASE_ENV: Record<string, string | undefined> = {
@@ -129,6 +141,39 @@ const stampedLinkedinPost = (id: string): Post =>
 /** Build a PayloadRead for the re-keyed linkedinFetch double (D6). */
 const payloadRead = (posts: Post[], leg: PayloadRead["leg"], detail?: string): PayloadRead =>
   detail !== undefined ? { posts, leg, detail } : { posts, leg };
+
+/** A UUID-shaped glints job id (cross-slice consistent with the glints suites' fixture ids). */
+const GLINTS_ID = "cc9fa0b2-3661-4094-bf6c-1a081f2ce124";
+
+/** One glints post (the hosted walk's minted shape): UUID id, company
+ *  author, slugless detail permalink. The optional stamps mirror the
+ *  walk's stamp-at-slot-write — a glints post joins a surface email only
+ *  when its stamp names a configured surface (D3). */
+const glintsPost = (id: string, surfaces?: Surface[]): Post => ({
+  platform: "glints",
+  id,
+  text: `Glints hiring post ${id}`,
+  author: "PT Example",
+  permalink: `https://glints.com/id/opportunities/jobs/${id}`,
+  timestamp: iso(NOW),
+  ...(surfaces !== undefined ? { surfaces } : {}),
+});
+
+/** The glints test surface, stamped as the walk stamps at slot write. */
+const stampedGlintsPost = (id: string): Post =>
+  glintsPost(id, [{ type: "glints", value: "react jakarta" }]);
+
+/** A glintsFetch double (the linkedinFetch seam shape): records the
+ *  surfaces it received so a test can pin the partition. */
+function recordingGlintsFetch(
+  result: GlintsFetchResult,
+  calls: GlintsSurface[] = [],
+): (surfaces: readonly GlintsSurface[]) => Promise<GlintsFetchResult> {
+  return async (surfaces) => {
+    calls.push(...surfaces);
+    return result;
+  };
+}
 
 /** Minimal logged-out tag page: one data-sjs blob carrying the thread items. */
 const tagPageHtml = (
@@ -817,7 +862,7 @@ describe("runWatcher", () => {
     let payloadReads = 0;
     const run = await runWatcher({
       env: BASE_ENV,
-      config: { ...MIXED_CONFIG, platforms: { linkedin: true, threads: false } },
+      config: { ...MIXED_CONFIG, platforms: { linkedin: true, threads: false, glints: false } },
       contextFactory: async () => {
         throw new Error("the Threads walker must not run while platforms.threads is false");
       },
@@ -871,7 +916,7 @@ describe("runWatcher", () => {
     let payloadReads = 0;
     const run = await runWatcher({
       env: BASE_ENV,
-      config: { ...MIXED_CONFIG, platforms: { linkedin: false, threads: true } },
+      config: { ...MIXED_CONFIG, platforms: { linkedin: false, threads: true, glints: false } },
       contextFactory: singlePageContextFactory(graphqlBody(posts)),
       linkedinFetch: async () => {
         payloadReads += 1;
@@ -896,7 +941,7 @@ describe("runWatcher", () => {
     let payloadReads = 0;
     const run = await runWatcher({
       env: BASE_ENV,
-      config: { ...MIXED_CONFIG, platforms: { linkedin: false, threads: false } },
+      config: { ...MIXED_CONFIG, platforms: { linkedin: false, threads: false, glints: false } },
       contextFactory: async () => {
         throw new Error("no fetch stage work may run while both platforms are off");
       },
@@ -1155,6 +1200,372 @@ describe("per-surface notify loop (email-per-surface)", () => {
       Object.keys(stored.seenPostIds).sort(),
       [id19(48), `urn:li:activity:${linkedinIdNow}`].sort(),
     );
+  });
+});
+
+describe("glints wiring (the third acquisition arm)", () => {
+  it("routes glints surfaces to the hosted walk, never to resolveSurfaces (the partition regression)", async (t) => {
+    const logs = t.mock.method(console, "log", console.log.bind(console));
+    const urls: string[] = [];
+    const glintsCalls: GlintsSurface[] = [];
+    const statePath = await tempStatePath("glints-partition.json");
+    const { transport, subjects } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: {
+        ...CONFIG,
+        surfaces: [...CONFIG.surfaces, { type: "glints", value: "react jakarta" }],
+        platforms: { linkedin: true, threads: true, glints: true },
+      },
+      contextFactory: dualPlatformContextFactory({
+        threadsCapture: graphqlBody([{ id: id19(50), text: "Hiring: react developer, remote" }]),
+        urls,
+      }),
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: recordingGlintsFetch(
+        {
+          posts: [stampedGlintsPost(GLINTS_ID)],
+          leg: { status: "ok", detail: "1 surface(s) walked, 1 enriched of 1 candidates" },
+        },
+        glintsCalls,
+      ),
+      fetchFn: judgeFetch({ relevant: true, locationOk: true }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    // The glints surface reached the hosted walk (never resolveSurfaces —
+    // the negative partition once let it fall into the threads bucket and
+    // mis-resolve through the url fall-through; the guard is the backstop,
+    // the partition is the fix).
+    assert.deepEqual(glintsCalls, [{ type: "glints", value: "react jakarta" }]);
+    assert.ok(urls.every((url) => !url.includes("glints.com")));
+    assert.deepEqual(run, { judged: 2, matches: 2, skipped: 0, saved: true });
+    assert.equal(subjects.length, 2);
+    assert.equal(subjects[1], `1 new job post — glints: "react jakarta"`);
+    // The startup lines render the three-way platform state and the raw
+    // D14 surface mirror (glints included, flag on).
+    const lines = logs.mock.calls.map((call) => call.arguments.join(" "));
+    assert.ok(
+      lines.some((line) => /watch: platforms: linkedin=on, threads=on, glints=on/.test(line)),
+    );
+    assert.ok(
+      lines.some((line) => /watch: surfaces: tag\/hiring, glints\/react jakarta/.test(line)),
+    );
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(Object.keys(stored.seenPostIds).sort(), [GLINTS_ID, id19(50)].sort());
+  });
+
+  it("walks all three platforms: threads + the linkedin payload + the hosted glints walk, one email per surface in config order", async () => {
+    const glintsCalls: GlintsSurface[] = [];
+    const statePath = await tempStatePath("glints-third-arm.json");
+    const { transport, subjects, texts } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: GLINTS_CONFIG,
+      contextFactory: singlePageContextFactory(
+        graphqlBody([{ id: id19(51), text: "Hiring: python developer, jakarta remote" }]),
+      ),
+      linkedinFetch: async () => payloadRead([stampedLinkedinPost(linkedinIdNow)], "ok"),
+      glintsFetch: recordingGlintsFetch(
+        {
+          posts: [stampedGlintsPost(GLINTS_ID)],
+          leg: { status: "ok", detail: "1 surface(s) walked, 1 enriched of 1 candidates" },
+        },
+        glintsCalls,
+      ),
+      fetchFn: judgeFetch({ relevant: true, locationOk: true }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.deepEqual(glintsCalls, [{ type: "glints", value: "react jakarta" }]);
+    assert.deepEqual(run, { judged: 3, matches: 3, skipped: 0, saved: true });
+    // One email per surface, config order (D6): tag, linkedin, glints.
+    assert.equal(subjects.length, 3);
+    assert.equal(subjects[0], `1 new job post — tag: "hiring"`);
+    assert.equal(subjects[1], `1 new job post — linkedin: "#hiring"`);
+    assert.equal(subjects[2], `1 new job post — glints: "react jakarta"`);
+    // The glints email carries the [glints] token (D10) and the slugless
+    // detail permalink...
+    assert.ok(texts[2]?.includes("1. [glints] Glints hiring post"));
+    assert.ok(texts[2]?.includes(`https://glints.com/id/opportunities/jobs/${GLINTS_ID}`));
+    // ...and an ok linkedin leg renders no rider on any email (D13).
+    assert.ok(!texts[2]?.includes("LinkedIn leg:"));
+    // All three platform id forms reached the state file (the id-collision
+    // contract's three disjoint sets in one commit).
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(
+      Object.keys(stored.seenPostIds).sort(),
+      [GLINTS_ID, id19(51), `urn:li:activity:${linkedinIdNow}`].sort(),
+    );
+  });
+
+  it("the notify loop's three-way filter: a glints match joins the glints email, and the not-ok linkedin leg rider rides it (FR9)", async () => {
+    const statePath = await tempStatePath("glints-notify-three-way.json");
+    const { transport, subjects, texts } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: GLINTS_CONFIG,
+      contextFactory: singlePageContextFactory(
+        graphqlBody([{ id: id19(53), text: "Hiring: scala developer, remote" }]),
+      ),
+      linkedinFetch: async () => payloadRead([], "stale", "payload 3h old"),
+      glintsFetch: recordingGlintsFetch({
+        posts: [stampedGlintsPost(GLINTS_ID)],
+        leg: { status: "ok", detail: "1 surface(s) walked, 1 enriched of 1 candidates" },
+      }),
+      fetchFn: judgeFetch({ relevant: true, locationOk: true }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    // The stale linkedin leg contributed no posts; the tag and glints
+    // matches each join their own surface email...
+    assert.deepEqual(run, { judged: 2, matches: 2, skipped: 0, saved: true });
+    assert.equal(subjects.length, 2);
+    assert.equal(subjects[0], `1 new job post — tag: "hiring"`);
+    assert.equal(subjects[1], `1 new job post — glints: "react jakarta"`);
+    // ...and the not-ok leg rider rides EVERY surface email, the glints
+    // one included (FR9 — riders are per-email, not per-run).
+    for (const text of texts) {
+      assert.ok(text?.includes("\n\nLinkedIn leg: stale — payload 3h old\n"));
+    }
+    assert.ok(texts[1]?.includes("1. [glints] Glints hiring post"));
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(Object.keys(stored.seenPostIds).sort(), [GLINTS_ID, id19(53)].sort());
+  });
+
+  it("glints off: the hosted walk never runs and the glints surface stays out of the notify loop", async () => {
+    const statePath = await tempStatePath("glints-off.json");
+    const { transport, subjects } = recordingTransport();
+    let glintsCalls = 0;
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: {
+        ...CONFIG,
+        surfaces: [...CONFIG.surfaces, { type: "glints", value: "react jakarta" }],
+        platforms: { linkedin: true, threads: true, glints: false },
+      },
+      contextFactory: singlePageContextFactory(
+        graphqlBody([{ id: id19(54), text: "Hiring: vue developer, remote" }]),
+      ),
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: async () => {
+        glintsCalls += 1;
+        return { posts: [], leg: undefined };
+      },
+      fetchFn: judgeFetch({ relevant: true, locationOk: true }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    // The flag emptied the arm (the parked-arm precedent): the walk never
+    // ran, no glints email exists, and the threads match flowed through.
+    assert.equal(glintsCalls, 0);
+    assert.deepEqual(run, { judged: 1, matches: 1, skipped: 0, saved: true });
+    assert.equal(subjects.length, 1);
+    assert.equal(subjects[0], `1 new job post — tag: "hiring"`);
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(Object.keys(stored.seenPostIds), [id19(54)]);
+  });
+
+  it("all three platforms off: the parked run fetches nothing, emails nothing, and never touches state", async () => {
+    const statePath = await tempStatePath("glints-parked.json");
+    const { transport, subjects } = recordingTransport();
+    let payloadReads = 0;
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: {
+        ...MIXED_CONFIG,
+        surfaces: [...MIXED_CONFIG.surfaces, { type: "glints", value: "react jakarta" }],
+        platforms: { linkedin: false, threads: false, glints: false },
+      },
+      contextFactory: async () => {
+        throw new Error("no fetch stage work may run while every platform is off");
+      },
+      linkedinFetch: async () => {
+        payloadReads += 1;
+        return payloadRead([], "absent");
+      },
+      glintsFetch: async () => {
+        throw new Error("the glints walk must not run while every platform is off");
+      },
+      fetchFn: judgeFetch({ relevant: true, locationOk: true }),
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.equal(payloadReads, 0);
+    assert.deepEqual(run, { judged: 0, matches: 0, skipped: 0, saved: false });
+    assert.equal(subjects.length, 0); // no heartbeat, no digest
+    await assert.rejects(() => readFile(statePath, "utf8"), /ENOENT/); // never read, never written
+  });
+
+  it("degrades a blocked glints leg: no glints posts, the run stays green, and the leg line rides the heartbeat (FR-8)", async () => {
+    const statePath = await tempStatePath("glints-blocked-degrade.json");
+    const { transport, subjects, texts } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: {
+        ...CONFIG,
+        surfaces: [...CONFIG.surfaces, { type: "glints", value: "react jakarta" }],
+        platforms: { linkedin: true, threads: true, glints: true },
+      },
+      contextFactory: singlePageContextFactory(
+        graphqlBody([{ id: id19(55), text: "Hiring: golang developer, remote" }]),
+      ),
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: async () => {
+        throw glintsBlocked("HTTP 403 — the firewall page");
+      },
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    // The tagged error degraded to a leg line (the episode sequence — the
+    // alarm and the committed bit — fired inside the walk before the
+    // throw): the threads post judged, the run completed green, and the
+    // Gate-2 heartbeat carries the blocked glints leg.
+    assert.deepEqual(run, { judged: 1, matches: 0, skipped: 0, saved: true });
+    assert.equal(subjects.length, 1);
+    assert.ok(texts[0]?.includes("Glints leg: BLOCKED — HTTP 403 — the firewall page"));
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(Object.keys(stored.seenPostIds), [id19(55)]);
+  });
+
+  it("degrades an all-faulted glints leg the same way — the schema-break signature stays alarm-free", async () => {
+    const statePath = await tempStatePath("glints-faulted-degrade.json");
+    const { transport, subjects, texts } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: {
+        ...CONFIG,
+        surfaces: [...CONFIG.surfaces, { type: "glints", value: "react jakarta" }],
+        platforms: { linkedin: true, threads: true, glints: true },
+      },
+      contextFactory: singlePageContextFactory(
+        graphqlBody([{ id: id19(56), text: "Hiring: rust developer, remote" }]),
+      ),
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: async () => {
+        throw glintsAllFaulted(1);
+      },
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    // Faulted is alarm-free (D11): the leg line renders, the run stays
+    // green, and no episode bit opens (a different failure is not a
+    // recovery — the walk's own sequence owns that distinction).
+    assert.deepEqual(run, { judged: 1, matches: 0, skipped: 0, saved: true });
+    assert.equal(subjects.length, 1);
+    assert.ok(
+      texts[0]?.includes(
+        "Glints leg: faulted — glints-walk: all 1 surface(s) faulted — nothing fetched",
+      ),
+    );
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(Object.keys(stored.seenPostIds), [id19(56)]);
+  });
+
+  it("propagates an unanticipated glints fault raw — no silent swallow, no state write (the D12 mirror)", async () => {
+    const statePath = await tempStatePath("glints-raw-propagate.json");
+    const { transport } = recordingTransport();
+    let caught: unknown;
+
+    try {
+      await runWatcher({
+        env: BASE_ENV,
+        config: {
+          ...CONFIG,
+          surfaces: [...CONFIG.surfaces, { type: "glints", value: "react jakarta" }],
+          platforms: { linkedin: true, threads: true, glints: true },
+        },
+        // AMENDMENT (Slice 11's merged-tree verification): a non-empty
+        // graphql body — the threads all-fail gate (src/fetch-threads.ts,
+        // results.length === 0) throws before the glints arm runs, so the
+        // empty body never let the glints fault surface.
+        contextFactory: singlePageContextFactory(
+          graphqlBody([{ id: id19(58), text: "Hiring: ruby developer, remote" }]),
+        ),
+        linkedinFetch: async () => payloadRead([], "absent"),
+        glintsFetch: async () => {
+          throw new Error("browser launch exploded");
+        },
+        fetchFn: judgeFetch({ relevant: true, locationOk: true }),
+        judgeAvailability: availabilityPassAll,
+        transport,
+        statePath,
+        now: () => NOW,
+      });
+    } catch (error) {
+      caught = error;
+    }
+
+    // Only the tagged vocabulary is the designated cross-module signal:
+    // every other fault stays fail-visible (the raw propagate is the
+    // hosted arm's belt business).
+    assert.match((caught as Error).message, /browser launch exploded/);
+    await assert.rejects(() => readFile(statePath, "utf8"), /ENOENT/);
+  });
+
+  it("renders the ok glints leg line on the Gate-2 heartbeat (the walk's counts ride the funnel block)", async () => {
+    const statePath = await tempStatePath("glints-ok-heartbeat.json");
+    const { transport, subjects, texts } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: {
+        ...CONFIG,
+        surfaces: [...CONFIG.surfaces, { type: "glints", value: "react jakarta" }],
+        platforms: { linkedin: true, threads: true, glints: true },
+      },
+      contextFactory: singlePageContextFactory(
+        graphqlBody([{ id: id19(57), text: "Hiring: elm developer, remote" }]),
+      ),
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: recordingGlintsFetch({
+        posts: [],
+        leg: { status: "ok", detail: "1 surface(s) walked, 0 enriched of 0 candidates" },
+      }),
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    // A zero-candidate glints surface is success (defb8af): the leg line
+    // renders ok with the walk's counts on the Gate-2 heartbeat.
+    assert.deepEqual(run, { judged: 1, matches: 0, skipped: 0, saved: true });
+    assert.equal(subjects.length, 1);
+    assert.ok(
+      texts[0]?.includes("Glints leg: ok — 1 surface(s) walked, 0 enriched of 0 candidates"),
+    );
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(Object.keys(stored.seenPostIds), [id19(57)]);
   });
 });
 

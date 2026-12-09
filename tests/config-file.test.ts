@@ -16,7 +16,7 @@ const VALID = {
     { type: "linkedin", value: "hiring engineer jakarta" },
     { type: "linkedin", value: "react indonesia" },
   ],
-  platforms: { linkedin: true, threads: true },
+  platforms: { linkedin: true, threads: true, glints: false },
   recencyHours: 72,
 };
 
@@ -53,6 +53,7 @@ describe("loadWatcherConfig — happy path", () => {
     // must admit any boolean combination.
     assert.equal(typeof config.platforms.linkedin, "boolean");
     assert.equal(typeof config.platforms.threads, "boolean");
+    assert.equal(typeof config.platforms.glints, "boolean");
     assert.equal(config.recencyHours, 72);
     // N089: the wake band is operator-editable committed data, exactly
     // like the platforms flags above — pin the shape, not the values.
@@ -241,6 +242,13 @@ describe("resolveSurfaces", () => {
       /linkedin surface "#hiring" reached resolveSurfaces/,
     );
   });
+
+  it("fails visibly when a glints surface reaches resolveSurfaces (the glints walk consumes them raw)", () => {
+    assert.throws(
+      () => resolveSurfaces([{ type: "glints", value: "react jakarta" }]),
+      /glints surface "react jakarta" reached resolveSurfaces/,
+    );
+  });
 });
 
 describe("scrollRounds", () => {
@@ -396,25 +404,45 @@ describe("platforms", () => {
   it("accepts both platforms off", async () => {
     const path = await writeConfig({
       ...VALID,
-      platforms: { linkedin: false, threads: false },
+      platforms: { linkedin: false, threads: false, glints: false },
     });
     const config = await loadWatcherConfig(path);
-    assert.deepEqual(config.platforms, { linkedin: false, threads: false });
+    assert.deepEqual(config.platforms, { linkedin: false, threads: false, glints: false });
   });
 
   it("accepts each single platform off", async () => {
     for (const platforms of [
-      { linkedin: false, threads: true },
-      { linkedin: true, threads: false },
+      { linkedin: false, threads: true, glints: false },
+      { linkedin: true, threads: false, glints: false },
     ]) {
       const path = await writeConfig({ ...VALID, platforms });
       const config = await loadWatcherConfig(path);
       assert.deepEqual(config.platforms, platforms);
     }
   });
+
+  it("rejects a missing platforms.glints member", async () => {
+    const path = await writeConfig({
+      ...VALID,
+      platforms: { linkedin: true, threads: true },
+    });
+    await assert.rejects(() => loadWatcherConfig(path), /"platforms\.glints" is required/);
+  });
+
+  it("rejects a non-boolean platforms.glints member", async () => {
+    const path = await writeConfig({
+      ...VALID,
+      platforms: { linkedin: true, threads: true, glints: "yes" },
+    });
+    await assert.rejects(
+      () => loadWatcherConfig(path),
+      /"platforms\.glints" must be a boolean, got "yes"/,
+    );
+  });
 });
 
 describe("linkedin surface count (at least one)", () => {
+  const LINKEDIN_ONLY_PLATFORMS = { linkedin: true, threads: false, glints: false };
   const FIVE = [
     { type: "linkedin", value: "hiring indonesia" },
     { type: "linkedin", value: "hiring jakarta" },
@@ -424,27 +452,35 @@ describe("linkedin surface count (at least one)", () => {
   ];
 
   it("accepts five linkedin surfaces and keeps their values", async () => {
-    const path = await writeConfig({ ...VALID, surfaces: FIVE });
+    const path = await writeConfig({
+      ...VALID,
+      surfaces: FIVE,
+      platforms: LINKEDIN_ONLY_PLATFORMS,
+    });
     const config = await loadWatcherConfig(path);
     assert.deepEqual(config.surfaces, FIVE);
   });
 
   it("accepts one linkedin surface", async () => {
     const ONE = [{ type: "linkedin", value: "hiring indonesia" }];
-    const path = await writeConfig({ ...VALID, surfaces: ONE });
+    const path = await writeConfig({ ...VALID, surfaces: ONE, platforms: LINKEDIN_ONLY_PLATFORMS });
     const config = await loadWatcherConfig(path);
     assert.deepEqual(config.surfaces, ONE);
   });
 
   it("accepts four linkedin surfaces", async () => {
-    const path = await writeConfig({ ...VALID, surfaces: FIVE.slice(0, 4) });
+    const path = await writeConfig({
+      ...VALID,
+      surfaces: FIVE.slice(0, 4),
+      platforms: LINKEDIN_ONLY_PLATFORMS,
+    });
     const config = await loadWatcherConfig(path);
     assert.deepEqual(config.surfaces, FIVE.slice(0, 4));
   });
 
   it("accepts six linkedin surfaces", async () => {
     const SIX = [...FIVE, { type: "linkedin", value: "engineer indonesia" }];
-    const path = await writeConfig({ ...VALID, surfaces: SIX });
+    const path = await writeConfig({ ...VALID, surfaces: SIX, platforms: LINKEDIN_ONLY_PLATFORMS });
     const config = await loadWatcherConfig(path);
     assert.deepEqual(config.surfaces, SIX);
   });
@@ -460,7 +496,7 @@ describe("linkedin surface count (at least one)", () => {
     });
     const config = await loadWatcherConfig(path);
     assert.equal(config.surfaces.filter((s) => s.type === "linkedin").length, 5);
-    assert.equal(config.surfaces.length, 7);
+    assert.equal(config.surfaces.filter((s) => s.type === "tag" || s.type === "url").length, 2);
   });
 
   it("rejects zero linkedin surfaces", async () => {
@@ -473,7 +509,7 @@ describe("linkedin surface count (at least one)", () => {
     });
     await assert.rejects(
       () => loadWatcherConfig(path),
-      /0 linkedin surfaces — at least 1 is required/,
+      /0 linkedin surface\(s\) — platform "linkedin" is enabled/,
     );
   });
 
@@ -481,6 +517,90 @@ describe("linkedin surface count (at least one)", () => {
   // it pinned operator-editable committed data (the doctrine stated in the
   // happy-path block above — pin the shape, not the values) and was already
   // red before this change (operator edit a5af2a6 put "react jakarta" first).
+});
+
+describe("glints surfaces", () => {
+  it("accepts glints surfaces and keeps their values", async () => {
+    const GLINTS = [
+      { type: "glints", value: "react jakarta" },
+      { type: "glints", value: "developer indonesia" },
+    ];
+    const path = await writeConfig({ ...VALID, surfaces: [...VALID.surfaces, ...GLINTS] });
+    const config = await loadWatcherConfig(path);
+    assert.deepEqual(config.surfaces.slice(-2), GLINTS);
+  });
+
+  it("accepts the reserved 'all' value (the main-board query)", async () => {
+    const path = await writeConfig({
+      ...VALID,
+      surfaces: [...VALID.surfaces, { type: "glints", value: "all" }],
+    });
+    const config = await loadWatcherConfig(path);
+    assert.deepEqual(config.surfaces.at(-1), { type: "glints", value: "all" });
+  });
+
+  it("rejects an empty glints surface value", async () => {
+    const path = await writeConfig({
+      ...VALID,
+      surfaces: [...VALID.surfaces, { type: "glints", value: "  " }],
+    });
+    await assert.rejects(
+      () => loadWatcherConfig(path),
+      /surface "value" must be a non-empty string/,
+    );
+  });
+});
+
+describe("surface count per enabled platform (the flag-aware rule)", () => {
+  it("rejects zero glints surfaces when glints is enabled", async () => {
+    const path = await writeConfig({
+      ...VALID,
+      platforms: { linkedin: true, threads: true, glints: true },
+    });
+    await assert.rejects(
+      () => loadWatcherConfig(path),
+      /0 glints surface\(s\) — platform "glints" is enabled/,
+    );
+  });
+
+  it("accepts zero glints surfaces when glints is disabled (the spike-gate shape)", async () => {
+    const path = await writeConfig({ ...VALID });
+    const config = await loadWatcherConfig(path);
+    assert.equal(config.platforms.glints, false);
+  });
+
+  it("accepts zero linkedin surfaces when linkedin is disabled (the threads+glints shape)", async () => {
+    const path = await writeConfig({
+      ...VALID,
+      surfaces: [
+        { type: "tag", value: "hiring" },
+        { type: "glints", value: "react jakarta" },
+      ],
+      platforms: { linkedin: false, threads: true, glints: true },
+    });
+    const config = await loadWatcherConfig(path);
+    assert.equal(config.surfaces.filter((s) => s.type === "linkedin").length, 0);
+  });
+
+  it("rejects zero threads surfaces when threads is enabled", async () => {
+    const path = await writeConfig({
+      ...VALID,
+      surfaces: VALID.surfaces.filter((s) => s.type === "linkedin"),
+    });
+    await assert.rejects(
+      () => loadWatcherConfig(path),
+      /0 threads surface\(s\) — platform "threads" is enabled/,
+    );
+  });
+
+  it("accepts every platform off with surfaces listed (the parked shape)", async () => {
+    const path = await writeConfig({
+      ...VALID,
+      platforms: { linkedin: false, threads: false, glints: false },
+    });
+    const config = await loadWatcherConfig(path);
+    assert.deepEqual(config.platforms, { linkedin: false, threads: false, glints: false });
+  });
 });
 
 describe("duplicate surfaces (email-per-surface: the notify loop groups on type|value)", () => {
@@ -503,6 +623,7 @@ describe("duplicate surfaces (email-per-surface: the notify loop groups on type|
     const warns = t.mock.method(console, "warn", console.warn.bind(console));
     const path = await writeConfig({
       ...VALID,
+      platforms: { linkedin: true, threads: false, glints: false },
       surfaces: [
         { type: "linkedin", value: "hiring react" },
         { type: "linkedin", value: "hiring react" },
