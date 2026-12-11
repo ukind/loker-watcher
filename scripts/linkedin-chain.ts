@@ -37,6 +37,7 @@
 import { pathToFileURL } from "node:url";
 import { ENV_NAMES } from "../src/config.js";
 import { envWithDotEnv } from "../src/env-file.js";
+import { defaultLogger, type Logger } from "../src/logger.js";
 import { type FetchTickResult, fetchTick } from "./fetch-linkedin.js";
 import { type LoginHelperResult, runLoginHelper } from "./login-linkedin.js";
 import { type ProbeResult, runProbe } from "./probe-linkedin.js";
@@ -56,6 +57,8 @@ export interface ChainDeps {
   tick?: (env: Env) => Promise<FetchTickResult>;
   /** Clock for the total-duration report. Default: Date.now. */
   now?: () => number;
+  /** Line sink for every line this module prints (the F007 seam). Default: defaultLogger. */
+  logger?: Logger;
 }
 
 /** What one chain run reports: each stage outcome, in call order. */
@@ -81,14 +84,16 @@ export interface ChainResult {
  * start cannot see it).
  */
 export async function runLinkedInChain(deps: ChainDeps = {}): Promise<ChainResult> {
+  const logger = deps.logger ?? defaultLogger;
   const env = deps.env ?? envWithDotEnv();
-  const login = deps.login ?? ((legEnv: Env) => runLoginHelper({ env: legEnv, keepOpen: true }));
-  const probe = deps.probe ?? ((legEnv: Env) => runProbe({ env: legEnv }));
-  const tick = deps.tick ?? ((legEnv: Env) => fetchTick({ env: legEnv }));
+  const login =
+    deps.login ?? ((legEnv: Env) => runLoginHelper({ env: legEnv, keepOpen: true, logger }));
+  const probe = deps.probe ?? ((legEnv: Env) => runProbe({ env: legEnv, logger }));
+  const tick = deps.tick ?? ((legEnv: Env) => fetchTick({ env: legEnv, logger }));
   const now = deps.now ?? Date.now;
   const started = now();
 
-  console.log(
+  logger.log(
     "linkedin-chain: stage 1/3 login — log in by hand in the opened window, press Enter HERE when done",
   );
   const loginResult = await login(env);
@@ -103,12 +108,12 @@ export async function runLinkedInChain(deps: ChainDeps = {}): Promise<ChainResul
       ? { ...env, [ENV_NAMES.linkedinCookiesFile]: cookiePath }
       : env;
 
-  console.log(
+  logger.log(
     "linkedin-chain: stage 2/3 probe — read-only walk over the configured linkedin keywords (first to clear the floor)",
   );
   const probeResult = await probe(legEnv);
 
-  console.log("linkedin-chain: stage 3/3 tick — exactly one fetch tick, then stop");
+  logger.log("linkedin-chain: stage 3/3 tick — exactly one fetch tick, then stop");
   const tickResult = await tick(legEnv);
 
   // Quiet-zero classification reads the RESULT, not an exit code (D3): four
@@ -117,12 +122,12 @@ export async function runLinkedInChain(deps: ChainDeps = {}): Promise<ChainResul
   // no-op shape. A written payload (even 0 posts) is an outcome, not a noop.
   const tickNoop = !tickResult.wrote && !tickResult.pushed && tickResult.postCount === 0;
   if (tickNoop) {
-    console.log(
+    logger.log(
       "linkedin-chain: tick no-op — a quiet gate held, nothing written or pushed (exit stays 0)",
     );
   }
   const totalMs = now() - started;
-  console.log(
+  logger.log(
     `linkedin-chain: done — probe ${probeResult.postCount} post(s), tick ${
       tickNoop ? "no-op" : `wrote ${tickResult.postCount} post(s)`
     }, ${totalMs}ms total`,
@@ -140,7 +145,7 @@ if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.a
     const reason = (error as { reason?: unknown }).reason;
     const detail =
       typeof reason === "string" && reason !== "" && !base.includes(reason) ? ` — ${reason}` : "";
-    console.error(`linkedin-chain: FAILED — ${base}${detail}`);
+    defaultLogger.error(`linkedin-chain: FAILED — ${base}${detail}`);
     process.exit(1);
   });
 }

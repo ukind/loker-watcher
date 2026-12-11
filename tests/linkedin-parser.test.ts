@@ -19,12 +19,13 @@ import { dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
-  type CardJoin,
-  LINKEDIN_RESPONSE_RE,
   buildContentSearchUrl,
+  type CardJoin,
   collectLinkedInPosts,
   joinCards,
+  LINKEDIN_RESPONSE_RE,
   parseFlightRows,
+  textFromChildren,
 } from "../src/linkedin-parser.js";
 import { readPayloadPosts, writePayloadAtomic } from "../src/linkedin-payload.js";
 
@@ -124,6 +125,42 @@ describe("parseFlightRows", () => {
     );
     assert.deepEqual([...rows.keys()], ["1", "2"]);
     assert.deepEqual(rows.get("1"), { a: 1 });
+  });
+});
+
+describe("textFromChildren", () => {
+  it("reports a whole-ref to a missing row as missing and keeps the surviving text", () => {
+    const reasons: string[] = [];
+    const text = textFromChildren(["before ", "$dead", " after"], new Map(), (reason) => {
+      reasons.push(reason);
+    });
+    assert.equal(text, "before  after");
+    assert.deepEqual(reasons, ["missing"]);
+    assert.equal(textFromChildren(["before ", "$dead", " after"], new Map()), "before  after");
+  });
+
+  it("reports a repeated whole-ref as seen once and does not duplicate its text", () => {
+    const rows = new Map<string, unknown>([["a", ["hello"]]]);
+    const reasons: string[] = [];
+    const text = textFromChildren(["$a", "$a"], rows, (reason) => {
+      reasons.push(reason);
+    });
+    assert.equal(text, "hello");
+    assert.deepEqual(reasons, ["seen"]);
+    assert.equal(textFromChildren(["$a", "$a"], rows), "hello");
+  });
+
+  it("reports a path-ref that resolves to nothing as pathMiss and resolves a live path silently", () => {
+    const rows = new Map<string, unknown>([["b", { props: { children: ["hi"] } }]]);
+    const reasons: string[] = [];
+    const onDrop = (reason: "missing" | "seen" | "pathMiss"): void => {
+      reasons.push(reason);
+    };
+    assert.equal(textFromChildren("$b:props:children", rows, onDrop), "hi");
+    assert.equal(textFromChildren("$b:props:missing", rows, onDrop), "");
+    assert.equal(textFromChildren("$dead:props:children", rows, onDrop), "");
+    assert.deepEqual(reasons, ["pathMiss", "pathMiss"]);
+    assert.equal(textFromChildren("$b:props:missing", rows), "");
   });
 });
 

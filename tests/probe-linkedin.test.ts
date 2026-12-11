@@ -23,16 +23,16 @@ import { dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import { isProbeFloor, isProbeNoSurfaces, runProbe } from "../scripts/probe-linkedin.js";
-import type { WatcherConfig } from "../src/config-file.js";
 import { ENV_NAMES } from "../src/config.js";
+import type { WatcherConfig } from "../src/config-file.js";
 import type { ContextLike, LocatorLike, PageLike, ResponseLike } from "../src/fetch-threads.js";
 import { HALT_CHECKPOINT_REASON } from "../src/linkedin-behavior.js";
 import type { CaptureRecord, CaptureSink } from "../src/linkedin-capture.js";
 import {
-  type LinkedInContextFactory,
   isAllSurfacesFaulted,
   isHalt,
   isLegDead,
+  type LinkedInContextFactory,
 } from "../src/linkedin-context.js";
 import { LINKEDIN_PROFILE_DIR } from "../src/linkedin-fetch.js";
 
@@ -128,7 +128,8 @@ let cardSeq = 0;
  * forward edge, the live split-card shape.
  */
 const cardBody = (id: string, text: string): string => {
-  const n = (cardSeq += 1) * 10;
+  cardSeq += 1;
+  const n = cardSeq * 10;
   return [
     row(String(n), { tracking: { activityUrn: { urn: `urn:li:activity:${id}` } } }),
     row(String(n + 1), [

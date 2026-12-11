@@ -152,9 +152,17 @@ export function parseFlightRows(body: string): Map<string, unknown> {
  * only, so class names, styles and action payloads stay out of the text.
  * br elements become newlines. "$<row>" strings resolve whole rows and
  * "$<row>:props.path" strings resolve path-scoped values (memoized); a
- * triple newline collapses to one paragraph break. (Restored verbatim.)
+ * triple newline collapses to one paragraph break. The optional
+ * `onDrop` observer receives one reason per dropped ref — "missing"
+ * (whole-ref target row absent), "seen" (whole-ref target already
+ * consumed in this harvest), "pathMiss" (path-ref resolved to
+ * undefined). Without an observer the walk stays silent, as before.
  */
-function textFromChildren(children: unknown, rows: Map<string, unknown>): string {
+export function textFromChildren(
+  children: unknown,
+  rows: Map<string, unknown>,
+  onDrop?: (reason: "missing" | "seen" | "pathMiss") => void,
+): string {
   const parts: string[] = [];
   const seenRows = new Set<string>();
   const memo = new Map<string, unknown>();
@@ -181,15 +189,23 @@ function textFromChildren(children: unknown, rows: Map<string, unknown>): string
       const whole = WHOLE_REF_RE.exec(node);
       if (whole !== null) {
         const id: string = whole[1] ?? "";
-        if (rows.has(id) && !seenRows.has(id)) {
-          seenRows.add(id);
-          walk(rows.get(id));
+        if (!rows.has(id)) {
+          onDrop?.("missing");
+          return;
         }
+        if (seenRows.has(id)) {
+          onDrop?.("seen");
+          return;
+        }
+        seenRows.add(id);
+        walk(rows.get(id));
         return;
       }
       const scoped = PATH_REF_RE.exec(node);
       if (scoped !== null) {
-        walk(resolve(scoped[1] ?? "", scoped[2]));
+        const resolved = resolve(scoped[1] ?? "", scoped[2]);
+        if (resolved === undefined) onDrop?.("pathMiss");
+        walk(resolved);
         return;
       }
       parts.push(node);
