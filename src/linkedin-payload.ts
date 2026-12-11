@@ -18,12 +18,11 @@
  *
  * Every class stays operator-visible in run logs; nothing is silent.
  */
-import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
-import { dirname } from "node:path";
-import type { Surface } from "./config-file.js";
+import { readFile } from "node:fs/promises";
 import { LINKEDIN_PAYLOAD_PATH } from "./config.js";
+import type { Surface } from "./config-file.js";
 import { ACTIVITY_ID_PATTERN } from "./linkedin-parser.js";
-import { stateTempPath } from "./state.js";
+import { writeAtomicText } from "./state.js";
 import type { Post } from "./types.js";
 
 /** Envelope version; bump on a shape change, keep the reader tolerant.
@@ -113,6 +112,9 @@ function isValidRow(value: unknown): value is Post {
 /**
  * Write the payload atomically (sibling unique temp + rename, the
  * writeStateAtomic shape): a crashed tick never leaves a partial payload.
+ * The filesystem body is delegated to writeAtomicText (F003) with the
+ * "payload: atomic write failed" prefix; the envelope and its JSON still
+ * build here, before the helper call.
  */
 export async function writePayloadAtomic(
   posts: readonly Post[],
@@ -124,21 +126,12 @@ export async function writePayloadAtomic(
     writtenAt: new Date(now()).toISOString(),
     posts: [...posts],
   };
-  const dir = dirname(filePath);
-  const tempPath = stateTempPath(dir, now());
-  try {
-    await mkdir(dir, { recursive: true });
-    await writeFile(tempPath, `${JSON.stringify(envelope, null, 2)}\n`, "utf8");
-    await rename(tempPath, filePath);
-  } catch (error) {
-    try {
-      await unlink(tempPath);
-    } catch {
-      // Best-effort temp cleanup
-    }
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`payload: atomic write failed for ${filePath}: ${message}`);
-  }
+  await writeAtomicText(
+    filePath,
+    `${JSON.stringify(envelope, null, 2)}\n`,
+    { errorPrefix: "payload: atomic write failed" },
+    now(),
+  );
 }
 
 /**
