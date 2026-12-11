@@ -16,7 +16,7 @@
  * failed leg.
  */
 import type { LlmAccount } from "./judge-account.js";
-import { normalizeEndpoint } from "./judge-shared.js";
+import { normalizeEndpoint, readChoices } from "./judge-shared.js";
 
 /** One probe call's classified outcome (verbatim from scripts/probe-judge.ts). */
 export type ProbeOutcome =
@@ -35,8 +35,8 @@ export type ProbeOutcome =
 export function classifyResponse(status: number, body: string): ProbeOutcome {
   if (status < 200 || status >= 300) return { kind: "refused", status };
   try {
-    const parsed = JSON.parse(body) as { choices?: unknown };
-    if (parsed.choices === undefined) {
+    const parsed: unknown = JSON.parse(body);
+    if (readChoices(parsed) === undefined) {
       return { kind: "failed", message: "response carried no chat-completions choices" };
     }
     return { kind: "ok" };

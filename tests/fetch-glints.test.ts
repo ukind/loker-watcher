@@ -32,12 +32,12 @@ import type { Transporter } from "nodemailer";
 import type { GlintsSurface } from "../src/config-file.js";
 import {
   type FetchGlintsDeps,
+  fetchGlintsPosts,
   GLINTS_PACE_MAX_MS,
   GLINTS_PACE_MIN_MS,
   type GlintsAllFaulted,
   type GlintsBlocked,
   type GlintsFetchResult,
-  fetchGlintsPosts,
   glintsAllFaulted,
   glintsBlocked,
   isGlintsAllFaulted,
@@ -198,7 +198,7 @@ class FakeContext implements ContextLike {
 }
 
 /** One page-owned XHR the fallback page fires at the GraphQL endpoint. */
-const xhr = (status: number, body: string): ResponseLike => ({
+const _xhr = (status: number, body: string): ResponseLike => ({
   url: () => GLINTS_GRAPHQL_URL,
   status: () => status,
   text: async () => body,
@@ -251,7 +251,8 @@ const harness = async (
   } = {},
 ): Promise<FetchHarness> => {
   dir ??= await mkdtemp(join(tmpdir(), "lw-fetch-glints-"));
-  const legPath = join(dir, `leg-${(counter += 1)}.json`);
+  counter += 1;
+  const legPath = join(dir, `leg-${counter}.json`);
   if (overrides.legFile !== undefined) {
     await writeFile(legPath, overrides.legFile, "utf8");
   }

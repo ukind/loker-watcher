@@ -38,14 +38,14 @@
 import type { ContextLike, PageLike, ResponseLike } from "./fetch-threads.js";
 import {
   CAPTURE_SCHEMA_VERSION,
+  captureOnce,
   type GlintsCaptureSink,
   type GlintsCaptureWarnState,
-  captureOnce,
 } from "./glints-capture.js";
 import {
-  type GlintsCandidate,
   buildDetailUrl,
   buildGlintsText,
+  type GlintsCandidate,
   mintGlintsPost,
   parseJobPosting,
 } from "./glints-parser.js";

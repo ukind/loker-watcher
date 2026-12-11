@@ -2,18 +2,18 @@ import type { GlintsSurface } from "./config-file.js";
 import type { ContextLike, PageLike } from "./fetch-threads.js";
 import {
   CAPTURE_SCHEMA_VERSION,
+  captureOnce,
   type GlintsCaptureSink,
   type GlintsCaptureWarnState,
-  captureOnce,
 } from "./glints-capture.js";
 import type { GlintsPacingGate } from "./glints-enrich.js";
 import {
+  buildSearchJobsVariables,
   GLINTS_GRAPHQL_URL,
   type GlintsCandidate,
+  parseSearchJobs,
   SEARCH_JOBS_OPERATION,
   SEARCH_JOBS_QUERY,
-  buildSearchJobsVariables,
-  parseSearchJobs,
 } from "./glints-parser.js";
 
 /**

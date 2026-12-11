@@ -26,12 +26,14 @@
  * chromiumContextFactory, so importing this module never loads Playwright
  * and offline suites inject structural doubles.
  */
+
 import { BROWSER_USER_AGENT, WEBDRIVER_PATCH } from "./browser-constants.js";
 import type { ResolvedSurface } from "./config-file.js";
 import { collectThreadItems, normalizeThreadItem } from "./extract.js";
 import type { CaptureWarnState } from "./linkedin-capture.js";
 import { isPageCloseRace } from "./linkedin-walk-static.js";
-import { runPool } from "./pool.js";
+import { defaultLogger, type Logger } from "./logger.js";
+import { runPool, runPoolSettled } from "./pool.js";
 import { sleep } from "./sleep.js";
 import type { Post } from "./types.js";
 
@@ -148,13 +150,38 @@ function makeChromiumContextFactory(headless: boolean): ContextFactory {
   const factory: ContextFactory = async (storageStatePath?: string): Promise<ContextLike> => {
     const { chromium } = await import("playwright");
     const browser = await chromium.launch({ headless });
-    const context = await browser.newContext({
-      ...(storageStatePath === undefined ? {} : { storageState: storageStatePath }),
-      userAgent: BROWSER_USER_AGENT,
-      viewport: { width: 1366, height: 768 },
-      locale: "en-US",
-    });
-    await context.addInitScript(WEBDRIVER_PATCH);
+    // F022 setup guard: a throw from newContext or addInitScript must not
+    // orphan the launched Chromium. Consumers await this factory before
+    // their try/finally-close blocks, so the factory owns cleanup for its
+    // own setup window only — launch itself stays outside the guard (no
+    // browser exists to close if launch rejects). Each close gets its own
+    // guard (the src/state.ts:338-341 trap idiom) so a failing context
+    // close cannot skip the browser close, and neither close failure may
+    // mask the original setup error, rethrown unmasked below.
+    let context: Awaited<ReturnType<typeof browser.newContext>> | undefined;
+    try {
+      context = await browser.newContext({
+        ...(storageStatePath === undefined ? {} : { storageState: storageStatePath }),
+        userAgent: BROWSER_USER_AGENT,
+        viewport: { width: 1366, height: 768 },
+        locale: "en-US",
+      });
+      await context.addInitScript(WEBDRIVER_PATCH);
+    } catch (error) {
+      if (context !== undefined) {
+        try {
+          await context.close();
+        } catch {
+          // Best-effort cleanup; the original setup error wins.
+        }
+      }
+      try {
+        await browser.close();
+      } catch {
+        // Best-effort cleanup; the original setup error wins.
+      }
+      throw error;
+    }
     return {
       newPage: async (): Promise<PageLike> => {
         const page = await context.newPage();
@@ -234,6 +261,7 @@ interface SurfaceFetch {
 export async function fetchSurfaces(
   surfaces: readonly ResolvedSurface[],
   contextFactory: ContextFactory = chromiumContextFactory,
+  logger: Logger = defaultLogger,
 ): Promise<SurfaceFetch[]> {
   const context = await contextFactory();
   try {
@@ -243,18 +271,18 @@ export async function fetchSurfaces(
     // the side array, so the worker stays total (join-never-rejects).
     await runPool(surfaces, FETCH_CONCURRENCY, async (surface, index) => {
       try {
-        const html = await fetchOne(context, surface);
+        const html = await fetchOne(context, surface, logger);
         results[index] = {
           label: surface.label,
           html,
           type: surface.type,
           value: surface.value,
         };
-        console.log(`fetch: ${surface.label} OK`);
+        logger.log(`fetch: ${surface.label} OK`);
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
         failures[index] = `${surface.label}: ${message}`;
-        console.warn(`fetch: ${surface.label} FAILED — ${message}`);
+        logger.warn(`fetch: ${surface.label} FAILED — ${message}`);
       }
     });
 
@@ -270,7 +298,11 @@ export async function fetchSurfaces(
 }
 
 /** Fetch one surface: up to MAX_ATTEMPTS tries with linear backoff. */
-async function fetchOne(context: ContextLike, surface: ResolvedSurface): Promise<string> {
+async function fetchOne(
+  context: ContextLike,
+  surface: ResolvedSurface,
+  logger: Logger = defaultLogger,
+): Promise<string> {
   let lastError: unknown;
   for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
     const page = await context.newPage();
@@ -286,7 +318,7 @@ async function fetchOne(context: ContextLike, surface: ResolvedSurface): Promise
       return await page.content();
     } catch (error) {
       lastError = error;
-      console.warn(`fetch: ${surface.label} attempt ${attempt}/${MAX_ATTEMPTS} failed`);
+      logger.warn(`fetch: ${surface.label} attempt ${attempt}/${MAX_ATTEMPTS} failed`);
       if (attempt < MAX_ATTEMPTS) {
         await sleep(RETRY_BASE_DELAY_MS * attempt);
       }
@@ -305,6 +337,8 @@ async function fetchOne(context: ContextLike, surface: ResolvedSurface): Promise
 interface AuthenticatedFetchOptions {
   /** Loop bound for the walk; absent means the Threads-measured default (D4). */
   readonly scrollRounds?: number;
+  /** Line sink for every line this walk prints (the F007 seam). */
+  readonly logger?: Logger;
 }
 
 /**
@@ -336,40 +370,49 @@ export async function fetchSurfacesAuthenticated(
   // before dispatching, so an empty-surface run can never open an idle browser.
   const context = await contextFactory(storageStatePath);
   const scrollRounds = options.scrollRounds ?? MAX_SCROLL_ROUNDS;
+  const logger = options.logger ?? defaultLogger;
   try {
-    const perSurface: Array<Post[] | undefined> = Array.from({ length: surfaces.length });
-    const failures: Array<string | undefined> = Array.from({ length: surfaces.length });
-    const emptyLabels: Array<string | undefined> = Array.from({ length: surfaces.length });
-    // Same migration as fetchSurfaces (F007): the empty-surface side
-    // channel rides the closure, the worker stays total.
-    await runPool(surfaces, FETCH_CONCURRENCY, async (surface, index) => {
+    const outcomes = await runPoolSettled(surfaces, FETCH_CONCURRENCY, async (surface) => {
       try {
-        const posts = await fetchOneAuthenticated(context, surface, scrollRounds);
-        console.log(`extract: ${surface.label}: ${posts.length} post(s) (authenticated)`);
-        // Stamp at the slot write (email-per-surface): a fresh post object
-        // per row — the walk's input arrays are never mutated.
-        perSurface[index] = posts.map((post) => ({
-          ...post,
-          surfaces: [{ type: surface.type, value: surface.value }],
-        }));
-        // A surface that yields 0 posts is NOT a thrown failure, so it never
-        // reaches `failures`. Track it separately or the all-fail error below
-        // lists nothing and the run dies with no diagnostic.
-        if (posts.length === 0) emptyLabels[index] = surface.label;
+        const posts = await fetchOneAuthenticated(context, surface, scrollRounds, logger);
+        logger.log(`extract: ${surface.label}: ${posts.length} post(s) (authenticated)`);
+        // Stamp on the return (email-per-surface): a fresh post object per
+        // row — the walk's input arrays are never mutated.
+        return {
+          label: surface.label,
+          posts: posts.map((post) => ({
+            ...post,
+            surfaces: [{ type: surface.type, value: surface.value }],
+          })),
+        };
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        failures[index] = `${surface.label}: ${message}`;
-        console.warn(`fetch: ${surface.label} FAILED — ${message}`);
+        logger.warn(`fetch: ${surface.label} FAILED — ${message}`);
+        throw new Error(`${surface.label}: ${message}`);
       }
     });
 
-    const results = perSurface.filter((posts): posts is Post[] => posts !== undefined).flat();
+    const results: Post[] = [];
+    const failures: string[] = [];
+    const emptyLabels: string[] = [];
+    for (const outcome of outcomes) {
+      if (outcome.status === "rejected") {
+        failures.push(
+          outcome.reason instanceof Error ? outcome.reason.message : String(outcome.reason),
+        );
+        continue;
+      }
+      // A surface that yields 0 posts is NOT a thrown failure, so it never
+      // reaches `failures`. Track it separately or the all-fail error below
+      // lists nothing and the run dies with no diagnostic.
+      if (outcome.value.posts.length === 0) emptyLabels.push(outcome.value.label);
+      results.push(...outcome.value.posts);
+    }
     if (results.length === 0) {
-      const detail: string[] = failures.filter((entry): entry is string => entry !== undefined);
-      const empties = emptyLabels.filter((label): label is string => label !== undefined);
-      if (empties.length > 0) {
+      const detail: string[] = [...failures];
+      if (emptyLabels.length > 0) {
         detail.push(
-          `${empties.join(", ")}: 0 post(s) extracted — the Recent tab or the graphql XHR capture yielded nothing`,
+          `${emptyLabels.join(", ")}: 0 post(s) extracted — the Recent tab or the graphql XHR capture yielded nothing`,
         );
       }
       throw new Error(
@@ -387,6 +430,7 @@ async function fetchOneAuthenticated(
   context: ContextLike,
   surface: ResolvedSurface,
   scrollRounds: number,
+  logger: Logger = defaultLogger,
 ): Promise<Post[]> {
   const page = await context.newPage();
   const posts = new Map<string, Post>();
@@ -402,7 +446,7 @@ async function fetchOneAuthenticated(
     if (bodyFaultWarn.warned) return;
     bodyFaultWarn.warned = true;
     const message = error instanceof Error ? error.message : String(error);
-    console.warn(
+    logger.warn(
       `fetch: ${surface.label} ${arm} body fault (first this walk; further faults stay quiet) — ${message}`,
     );
   };
@@ -469,10 +513,10 @@ async function fetchOneAuthenticated(
       await page.waitForTimeout(RECENT_SETTLE_MS);
     } else if (isTagSurface(surface)) {
       // A tag page should carry a Recent tab; its absence is unexpected.
-      console.warn(`fetch: ${surface.label} has no Recent tab — using the default view`);
+      logger.warn(`fetch: ${surface.label} has no Recent tab — using the default view`);
     } else {
       // A profile or search URL selects its own view; no tab is expected.
-      console.log(`fetch: ${surface.label} has no Recent tab — the URL selects its own view`);
+      logger.log(`fetch: ${surface.label} has no Recent tab — the URL selects its own view`);
     }
 
     // `posts` is filled by ASYNC response handlers, so a single settle window
@@ -487,20 +531,20 @@ async function fetchOneAuthenticated(
       const gained = posts.size - before;
       if (gained < SCROLL_MIN_GAIN) {
         dryRounds += 1;
-        console.log(
+        logger.log(
           `fetch: ${surface.label} scroll ${round}: +${gained} (dry ${dryRounds}/${MAX_DRY_SCROLL_ROUNDS})`,
         );
         if (dryRounds >= MAX_DRY_SCROLL_ROUNDS) break;
       } else {
         dryRounds = 0;
-        console.log(`fetch: ${surface.label} scroll ${round}: +${gained}`);
+        logger.log(`fetch: ${surface.label} scroll ${round}: +${gained}`);
       }
       if (posts.size >= MAX_POSTS_PER_SURFACE) break;
     }
 
     // Let in-flight response handlers settle before the page goes away.
     await page.waitForTimeout(XHR_DRAIN_MS);
-    console.log(
+    logger.log(
       `fetch: ${surface.label} OK — ${posts.size} post(s) from ${xhrBodies} XHR response(s)`,
     );
     return [...posts.values()];

@@ -13,12 +13,35 @@ import { CONFIG_PATH } from "./config.js";
 /** One surface to sample. `tag` builds the tag-page URL; `url` is verbatim;
  * `linkedin` and `glints` stay valid config values whose raw keyword
  * strings their fetch legs consume directly (neither ever resolves to a
- * URL here — the PC leg takes linkedin, the hosted walk takes glints). */
+ * URL here — the PC leg takes linkedin, the hosted walk takes glints).
+ * Optional
+ * per-surface judge lists: a present non-empty list replaces the top-level
+ * pair for that surface's posts; absent or [] falls back per key. */
 export type Surface =
-  | { type: "tag"; value: string }
-  | { type: "url"; value: string }
-  | { type: "linkedin"; value: string }
-  | { type: "glints"; value: string };
+  | {
+      type: "tag";
+      value: string;
+      keywords?: readonly string[];
+      negativeKeywords?: readonly string[];
+    }
+  | {
+      type: "url";
+      value: string;
+      keywords?: readonly string[];
+      negativeKeywords?: readonly string[];
+    }
+  | {
+      type: "linkedin";
+      value: string;
+      keywords?: readonly string[];
+      negativeKeywords?: readonly string[];
+    }
+  | {
+      type: "glints";
+      value: string;
+      keywords?: readonly string[];
+      negativeKeywords?: readonly string[];
+    };
 
 /** One configured linkedin surface (raw keyword string, never a URL). */
 export type LinkedinSurface = Extract<Surface, { type: "linkedin" }>;
@@ -91,7 +114,10 @@ const THREADS_HOST = "www.threads.com";
  * Read and validate the config file. Throws with the path and the offending
  * key when the file is missing, unparsable, or fails any rule below.
  */
-export async function loadWatcherConfig(filePath: string = CONFIG_PATH): Promise<WatcherConfig> {
+export async function loadWatcherConfig(
+  filePath: string = CONFIG_PATH,
+  warn: (message: string) => void = (message) => console.warn(message),
+): Promise<WatcherConfig> {
   let raw: string;
   try {
     raw = await readFile(filePath, "utf8");
@@ -113,10 +139,15 @@ export async function loadWatcherConfig(filePath: string = CONFIG_PATH): Promise
     throw new Error(`config: ${filePath} is not valid JSON: ${message}`);
   }
 
-  return validateConfig(parsed, filePath);
+  const { config, warnings } = validateConfig(parsed, filePath);
+  for (const warning of warnings) warn(warning);
+  return config;
 }
 
-function validateConfig(parsed: unknown, filePath: string): WatcherConfig {
+function validateConfig(
+  parsed: unknown,
+  filePath: string,
+): { config: WatcherConfig; warnings: string[] } {
   if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
     throw new Error(`config: ${filePath} must contain a JSON object`);
   }
@@ -133,7 +164,7 @@ function validateConfig(parsed: unknown, filePath: string): WatcherConfig {
   const keywords = readStringArray(record.keywords, "keywords", filePath, true);
   const candidateTerms = readStringArray(record.candidateTerms, "candidateTerms", filePath, false);
   const negativeKeywords = readNegativeKeywords(record.negativeKeywords, filePath);
-  const surfaces = readSurfaces(record.surfaces, filePath);
+  const { surfaces, warnings } = readSurfaces(record.surfaces, filePath);
   const platforms = readPlatforms(record.platforms, filePath);
   // The flag-aware relational rule (the research checkpoint): a platform
   // switched ON in "platforms" must list at least 1 surface of its type,
@@ -174,16 +205,19 @@ function validateConfig(parsed: unknown, filePath: string): WatcherConfig {
   );
 
   return {
-    keywords,
-    candidateTerms,
-    negativeKeywords,
-    surfaces,
-    platforms,
-    recencyHours,
-    reasoningEffort,
-    scrollRounds,
-    linkedinWakeMinMinutes,
-    linkedinWakeMaxMinutes,
+    config: {
+      keywords,
+      candidateTerms,
+      negativeKeywords,
+      surfaces,
+      platforms,
+      recencyHours,
+      reasoningEffort,
+      scrollRounds,
+      linkedinWakeMinMinutes,
+      linkedinWakeMaxMinutes,
+    },
+    warnings,
   };
 }
 
@@ -209,7 +243,10 @@ function readStringArray(
   return out;
 }
 
-function readSurfaces(value: unknown, filePath: string): Surface[] {
+function readSurfaces(
+  value: unknown,
+  filePath: string,
+): { surfaces: Surface[]; warnings: string[] } {
   if (!Array.isArray(value)) {
     throw new Error(`config: ${filePath} "surfaces" must be an array`);
   }
@@ -249,22 +286,70 @@ function readSurfaces(value: unknown, filePath: string): Surface[] {
         );
       }
     }
-    out.push({ type, value: surfaceValue });
+    const keywords = readSurfaceList(entry.keywords, "keywords", filePath, type, surfaceValue);
+    const negativeKeywords = readSurfaceList(
+      entry.negativeKeywords,
+      "negativeKeywords",
+      filePath,
+      type,
+      surfaceValue,
+    );
+    out.push({
+      type,
+      value: surfaceValue,
+      ...(keywords !== undefined ? { keywords } : {}),
+      ...(negativeKeywords !== undefined ? { negativeKeywords } : {}),
+    });
   }
   // The per-platform >=1-surface rule moved to validateConfig (the
   // flag-aware relational check): readSurfaces runs before readPlatforms
   // and cannot see the flags, so a platform switched OFF with zero of its
   // surfaces died here for nothing. Only the duplicate warn stays.
-  warnDuplicateSurfaces(out, filePath);
-  return out;
+  const warnings = duplicateSurfaceWarnings(out, filePath);
+  return { surfaces: out, warnings };
+}
+
+/**
+ * Optional per-surface keyword list: absent or [] -> undefined (the resolver
+ * falls back to the top-level list for that key); present -> the validated
+ * non-empty strings. Unlike readNegativeKeywords, absence does NOT become
+ * [] — an absent surface negative list must never override the global veto.
+ * Errors name the file, the surface, and the key.
+ */
+function readSurfaceList(
+  value: unknown,
+  key: "keywords" | "negativeKeywords",
+  filePath: string,
+  type: string,
+  surfaceValue: string,
+): readonly string[] | undefined {
+  if (value === undefined) {
+    return undefined;
+  }
+  const where = `config: ${filePath} surface ${type} "${surfaceValue}" "${key}"`;
+  if (!Array.isArray(value)) {
+    throw new Error(`${where} must be an array`);
+  }
+  const out: string[] = [];
+  for (const item of value) {
+    if (typeof item !== "string" || item.trim().length === 0) {
+      throw new Error(`${where} must contain only non-empty strings`);
+    }
+    out.push(item);
+  }
+  return out.length > 0 ? out : undefined;
 }
 
 /**
  * Duplicate configured surfaces (design D7): two identical entries produce
- * one group key downstream, hence one email. The load stays valid — the
- * warn names the duplicate so the operator can clean the config.
+ * one group key downstream, hence one email. The load stays valid — each
+ * duplicated key yields one warning string naming the duplicate so the
+ * operator can clean the config. Pure: strings are returned, not printed;
+ * loadWatcherConfig owns the printing (the resolveCeilings split,
+ * src/judge-ceilings.ts:55,119).
  */
-function warnDuplicateSurfaces(surfaces: readonly Surface[], filePath: string): void {
+function duplicateSurfaceWarnings(surfaces: readonly Surface[], filePath: string): string[] {
+  const warnings: string[] = [];
   const seen = new Set<string>();
   const warned = new Set<string>();
   for (const surface of surfaces) {
@@ -275,10 +360,11 @@ function warnDuplicateSurfaces(surfaces: readonly Surface[], filePath: string): 
     }
     if (warned.has(key)) continue;
     warned.add(key);
-    console.warn(
+    warnings.push(
       `config: ${filePath} duplicate surface ${surface.type} "${surface.value}" — watched once; delete the extra entry from "surfaces"`,
     );
   }
+  return warnings;
 }
 
 /**

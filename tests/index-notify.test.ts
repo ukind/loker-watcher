@@ -27,6 +27,7 @@ import type {
 } from "../src/fetch-threads.js";
 import { runWatcher } from "../src/index.js";
 import type { AvailabilityResult } from "../src/judge-availability.js";
+import { pairKey } from "../src/judge-tasks.js";
 import type { PayloadRead } from "../src/linkedin-payload.js";
 import type { AppState } from "../src/state.js";
 import type { JudgeVerdict, Post } from "../src/types.js";
@@ -474,5 +475,215 @@ describe("per-surface notify loop (email-per-surface)", () => {
       Object.keys(stored.seenPostIds).sort(),
       [id19(48), `urn:li:activity:${linkedinIdNow}`].sort(),
     );
+  });
+});
+
+describe("per-surface keyword tasks (Slice 4)", () => {
+  const DESIGN_KEYWORDS = [
+    "graphic designer",
+    "graphic design",
+    "desainer grafis",
+    "ui designer",
+    "ux designer",
+    "product designer",
+    "visual designer",
+  ];
+  const DESIGN_CONFIG: WatcherConfig = {
+    ...CONFIG,
+    surfaces: [
+      { type: "tag", value: "hiring" },
+      { type: "linkedin", value: "design jakarta", keywords: DESIGN_KEYWORDS },
+    ],
+  };
+  // Both-pairs LinkedIn config: the post carries both stamps, so it is
+  // judged once under the design list and once under the global pair.
+  const BOTH_PAIRS_CONFIG: WatcherConfig = {
+    ...CONFIG,
+    surfaces: [
+      { type: "linkedin", value: "design jakarta", keywords: DESIGN_KEYWORDS },
+      { type: "linkedin", value: "#hiring" },
+    ],
+  };
+  const GLOBAL_KEY = pairKey({
+    keywords: CONFIG.keywords,
+    negativeKeywords: CONFIG.negativeKeywords,
+  });
+  const DESIGN_KEY = pairKey({
+    keywords: DESIGN_KEYWORDS,
+    negativeKeywords: CONFIG.negativeKeywords,
+  });
+  const bothStampedPost = (): Post =>
+    linkedinPost(linkedinIdNow, [
+      { type: "linkedin", value: "design jakarta" },
+      { type: "linkedin", value: "#hiring" },
+    ]);
+
+  /** Bulk double answering by the system message's keyword pair. */
+  function verdictByPair(relevantForDesign: boolean, relevantForGlobal: boolean): typeof fetch {
+    return (async (_url: unknown, options?: unknown): Promise<Response> => {
+      const body = JSON.parse((options as { body: string }).body) as {
+        messages: Array<{ content: string }>;
+      };
+      const system = body.messages[0]?.content ?? "";
+      const content = body.messages[1]?.content ?? "";
+      const relevant = system.includes("graphic designer") ? relevantForDesign : relevantForGlobal;
+      if (content.includes("Judge each post below")) {
+        const ids = content.match(/\b(?:urn:li:activity:)?\d{16,}\b/g) ?? [];
+        const answer: Record<string, JudgeVerdict> = {};
+        for (const id of ids) answer[id] = { relevant, locationOk: true };
+        return ok(JSON.stringify(answer));
+      }
+      return ok(JSON.stringify({ relevant, locationOk: true }));
+    }) as unknown as typeof fetch;
+  }
+
+  it("emails a design-only relevant post only to the design surface digest", async () => {
+    const statePath = await tempStatePath("per-surface-design-digest.json");
+    const { transport, subjects, texts } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: DESIGN_CONFIG,
+      contextFactory: singlePageContextFactory(
+        graphqlBody([{ id: id19(70), text: "Hiring: frontend developer in Jakarta" }]),
+      ),
+      linkedinFetch: async () =>
+        payloadRead(
+          [linkedinPost(linkedinIdNow, [{ type: "linkedin", value: "design jakarta" }])],
+          "ok",
+        ),
+      fetchFn: verdictByPair(true, false),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    // The design post is relevant only under the design list; the threads
+    // post is irrelevant under the global pair. Matches count distinct
+    // posts (D6): one.
+    assert.deepEqual(run, { judged: 2, matches: 1, skipped: 0, saved: true });
+    assert.deepEqual(subjects, [`1 new job post — linkedin: "design jakarta"`]);
+    assert.ok(texts[0]?.includes("[linkedin]"));
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(
+      Object.keys(stored.seenPostIds).sort(),
+      [id19(70), `urn:li:activity:${linkedinIdNow}`].sort(),
+    );
+    assert.deepEqual(stored.judgedPairs[id19(70)], { [GLOBAL_KEY]: iso(NOW) });
+    assert.deepEqual(stored.judgedPairs[`urn:li:activity:${linkedinIdNow}`], {
+      [DESIGN_KEY]: iso(NOW),
+    });
+  });
+
+  it("re-judges only the missing pair on the next run and does not re-email the landed pair", async () => {
+    const statePath = await tempStatePath("per-surface-partial-retry.json");
+    const first = recordingTransport();
+    // Run 1: the design-pair bulk call defers whole (403, non-retryable);
+    // the global-pair bulk answers relevant.
+    const deferDesignFetch = (async (_url: unknown, options?: unknown): Promise<Response> => {
+      const body = JSON.parse((options as { body: string }).body) as {
+        messages: Array<{ content: string }>;
+      };
+      const system = body.messages[0]?.content ?? "";
+      if (system.includes("graphic designer")) {
+        return new Response("Forbidden", { status: 403 });
+      }
+      const content = body.messages[1]?.content ?? "";
+      const ids = content.match(/\b(?:urn:li:activity:)?\d{16,}\b/g) ?? [];
+      const answer: Record<string, JudgeVerdict> = {};
+      for (const id of ids) answer[id] = { relevant: true, locationOk: true };
+      return ok(JSON.stringify(answer));
+    }) as unknown as typeof fetch;
+    const baseDeps = {
+      env: BASE_ENV,
+      config: BOTH_PAIRS_CONFIG,
+      contextFactory: singlePageContextFactory(graphqlBody([])), // never driven: no threads surfaces
+      linkedinFetch: async () => payloadRead([bothStampedPost()], "ok"),
+      judgeAvailability: availabilityPassAll,
+      statePath,
+    };
+
+    const run1 = await runWatcher({
+      ...baseDeps,
+      fetchFn: deferDesignFetch,
+      transport: first.transport,
+      now: () => NOW,
+    });
+    assert.deepEqual(run1, { judged: 1, matches: 1, skipped: 1, saved: true });
+    assert.deepEqual(first.subjects, [`1 new job post — linkedin: "#hiring"`]);
+    const stored1 = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(stored1.judgedPairs[`urn:li:activity:${linkedinIdNow}`], {
+      [GLOBAL_KEY]: iso(NOW),
+    });
+
+    // Run 2 (+1h): only the design pair is pending, so only it is judged.
+    const systems2: string[] = [];
+    const second = recordingTransport();
+    const designOnlyFetch = (async (_url: unknown, options?: unknown): Promise<Response> => {
+      const body = JSON.parse((options as { body: string }).body) as {
+        messages: Array<{ content: string }>;
+      };
+      systems2.push(body.messages[0]?.content ?? "");
+      const content = body.messages[1]?.content ?? "";
+      const ids = content.match(/\b(?:urn:li:activity:)?\d{16,}\b/g) ?? [];
+      const answer: Record<string, JudgeVerdict> = {};
+      for (const id of ids) answer[id] = { relevant: true, locationOk: true };
+      return ok(JSON.stringify(answer));
+    }) as unknown as typeof fetch;
+    const run2 = await runWatcher({
+      ...baseDeps,
+      fetchFn: designOnlyFetch,
+      transport: second.transport,
+      now: () => NOW + HOUR,
+    });
+    assert.deepEqual(run2, { judged: 1, matches: 1, skipped: 0, saved: true });
+    assert.equal(systems2.length, 1); // exactly one bulk call: the missing pair
+    assert.match(systems2[0] ?? "", /"graphic designer"/);
+    assert.doesNotMatch(systems2[0] ?? "", /"hiring"/);
+    // The landed global pair is not re-emailed; only the design digest goes out.
+    assert.deepEqual(second.subjects, [`1 new job post — linkedin: "design jakarta"`]);
+    const stored2 = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    // Seen stamp never moves; the landing pair stamps at run 2's clock.
+    assert.equal(stored2.seenPostIds[`urn:li:activity:${linkedinIdNow}`], iso(NOW));
+    assert.deepEqual(stored2.judgedPairs[`urn:li:activity:${linkedinIdNow}`], {
+      [GLOBAL_KEY]: iso(NOW),
+      [DESIGN_KEY]: iso(NOW + HOUR),
+    });
+  });
+
+  it("counts distinct matching posts when both pairs are relevant, and emails both digests", async () => {
+    const statePath = await tempStatePath("per-surface-both-relevant.json");
+    const { transport, subjects, texts } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: BOTH_PAIRS_CONFIG,
+      contextFactory: singlePageContextFactory(graphqlBody([])), // never driven: no threads surfaces
+      linkedinFetch: async () => payloadRead([bothStampedPost()], "ok"),
+      fetchFn: verdictByPair(true, true),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    // Two relevant verdicts, one post: matches counts the post once (D6).
+    assert.deepEqual(run, { judged: 1, matches: 1, skipped: 0, saved: true });
+    assert.deepEqual(subjects, [
+      `1 new job post — linkedin: "design jakarta"`,
+      `1 new job post — linkedin: "#hiring"`,
+    ]);
+    for (const text of texts) {
+      assert.equal(
+        text?.indexOf("LinkedIn hiring post"),
+        text?.lastIndexOf("LinkedIn hiring post"),
+      );
+    }
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(stored.judgedPairs[`urn:li:activity:${linkedinIdNow}`], {
+      [GLOBAL_KEY]: iso(NOW),
+      [DESIGN_KEY]: iso(NOW),
+    });
   });
 });

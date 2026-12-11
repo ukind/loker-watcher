@@ -33,7 +33,7 @@
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { type GlintsSurface, type WatcherConfig, loadWatcherConfig } from "../src/config-file.js";
+import { type GlintsSurface, loadWatcherConfig, type WatcherConfig } from "../src/config-file.js";
 import { fetchGlintsPosts, isGlintsAllFaulted, isGlintsBlocked } from "../src/fetch-glints.js";
 import type { ContextFactory } from "../src/fetch-threads.js";
 import type { GlintsCaptureSink } from "../src/glints-capture.js";

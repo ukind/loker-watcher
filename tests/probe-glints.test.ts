@@ -23,9 +23,9 @@ import { dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
+  isProbeNoSurfaces,
   PROBE_ENRICHMENT_CAP,
   PROBE_LEG_PATH,
-  isProbeNoSurfaces,
   runProbe,
 } from "../scripts/probe-glints.js";
 import type { WatcherConfig } from "../src/config-file.js";

@@ -12,14 +12,16 @@
  * terminal. The dispatch core, both wrappers, the prompt builders, and the
  * sleep seam live in judge-dispatch.ts and judge-prompts.ts.
  */
-import type { ReasoningEffort } from "./config-file.js";
+
 import { ENV_NAMES } from "./config.js";
+import type { ReasoningEffort, Surface } from "./config-file.js";
 import type { LlmAccount } from "./judge-account.js";
-import { HARD_FAIL_TICKS_TO_CAP } from "./judge-cap.js";
 import { judgeBatch, judgePost } from "./judge-dispatch.js";
-import { type TickOutcomes, readTickOutcomes } from "./judge-health.js";
-import { type RotationState, isRotationExhausted, rotationExhausted } from "./judge-rotation.js";
+import { HARD_FAIL_TICKS_TO_CAP, readTickOutcomes, type TickOutcomes } from "./judge-health.js";
+import { isRotationExhausted, type RotationState, rotationExhausted } from "./judge-rotation.js";
 import { type BatchOutcome, exhaustionRecord } from "./judge-shared.js";
+import { type JudgeTask, pairKey } from "./judge-tasks.js";
+import { defaultLogger, type Logger } from "./logger.js";
 import { runPool } from "./pool.js";
 import { type SleepFn, sleep } from "./sleep.js";
 import type { JudgeVerdict, Post } from "./types.js";
@@ -106,14 +108,40 @@ export function parseLlmAccounts(env: Record<string, string | undefined>): LlmAc
 export interface JudgedPost {
   post: Post;
   verdict: JudgeVerdict;
+  /** The exact-JSON pair this verdict was judged under (judge-tasks
+   *  pairKey). On the blank legacy path this is the frame pair built from
+   *  inputs 3/11. */
+  pairKey: string;
+  /** Surfaces sharing this task's pair — present only when the caller
+   *  supplied tasks (12th input). Absent on the blank legacy path:
+   *  consumers fall back to post.surfaces stamps, today's behavior.
+   *  Present-but-empty means a real task with no configured surface
+   *  (unstamped post, or every stamp left the config). */
+  surfaces?: readonly Surface[];
 }
 interface JudgeBatchResult {
   judged: JudgedPost[];
-  skippedPostIds: string[];
   /** Per-account dispatch outcomes of the run — index.ts flushes them into
    *  the health file (judge-health flushTickHealth) and the heartbeat/
    *  digest degraded line reads the capped set. */
   outcomes: TickOutcomes;
+  /** Legacy distinct post ids with at least one pending task, in task
+   *  order. A partially judged post appears here AND in judged. Work
+   *  counts use pendingPairs (design D6, Slice 4), not this length. */
+  skippedPostIds: string[];
+  /** Done pairs this run: post id -> pairKeys judged successfully.
+   *  Feeds saveState's newPairs input verbatim (Slice 4). */
+  judgedPairs: Record<string, string[]>;
+  /** Pending pairs: post id -> pairKeys with no verdict (deferred batch,
+   *  failed or starved fallback). Retried next run (D5). */
+  pendingPairs: Record<string, string[]>;
+}
+/** One planned bulk call: a single pair plus its tasks, each carrying its
+ *  slot index in the effective task sequence. */
+interface PlannedBatch {
+  readonly keywords: readonly string[];
+  readonly negativeKeywords: readonly string[];
+  readonly items: ReadonlyArray<{ readonly task: JudgeTask; readonly slot: number }>;
 }
 /**
  * Resolve the LLM account pool from the environment dictionary.
@@ -140,9 +168,10 @@ export function resolveJudgeConfig(
  * and each result slot is indexed by batch number so the output reassembles
  * in input order even when batches finish out of order. Bulk misses drain
  * through a second fallback pool at the same width under a per-run
- * FALLBACK_CALL_BUDGET on single-post calls; the cursor claims work in
- * input order, so budget exhaustion starves the tail. Both result lists
- * come out in candidate input order.
+ * FALLBACK_CALL_BUDGET on single-post calls; the cursor claims work in batch order (group first-appearance,
+ * then within-group order), so budget exhaustion starves the tail group
+ * whole (D4). Both result lists
+ * come out in task-sequence order (candidate order on the blank path).
  *
  * Rotation state lives in this frame: cooldowns, the per-account in-flight
  * counts under the passed ceilings, and the dispatch dial, shared by
@@ -162,6 +191,15 @@ export function resolveJudgeConfig(
  * exported core must survive on its own. The negativeKeywords veto list
  * tail-appends last (D4): both pool workers forward it into the builders'
  * system message.
+ *
+ * Per-task judging (design 2026-12-09, D1/D4): the optional 12th `tasks`
+ * input carries one task per (post, distinct effective pair). Tasks group
+ * by pairKey in first-appearance order BEFORE slicing, so every bulk call
+ * carries exactly one pair and the fallback forwards the TASK pair —
+ * never inputs 3/11. Blank (undefined or empty) synthesizes one
+ * global-pair task per candidate: today's behavior exactly. One rotation
+ * state, one pool per phase, and both drain-then-throw points serve
+ * every group.
  */
 export async function judgePosts(
   candidates: readonly Post[],
@@ -175,6 +213,8 @@ export async function judgePosts(
   healthMarks: ReadonlyMap<number, number> = new Map(),
   blocked: ReadonlyMap<number, string> = new Map(),
   negativeKeywords: readonly string[] = [],
+  tasks?: readonly JudgeTask[],
+  logger: Logger = defaultLogger,
 ): Promise<JudgeBatchResult> {
   const state: RotationState = {
     accounts,
@@ -190,9 +230,50 @@ export async function judgePosts(
     waitBudgetRemainingMs: WAIT_BUDGET_MS,
   };
 
-  const batches: Post[][] = [];
-  for (let i = 0; i < candidates.length; i += BATCH_SIZE) {
-    batches.push(candidates.slice(i, i + BATCH_SIZE));
+  // Effective task sequence (design 2026-12-09 D1): caller-supplied tasks
+  // are authoritative; a blank input synthesizes one global-pair task per
+  // candidate from inputs 3/11 — today's behavior exactly. The synthesized
+  // tasks carry no sharing surfaces: the blank path omits
+  // JudgedPost.surfaces at assembly, so legacy consumers keep deriving
+  // groups from post stamps.
+  const suppliedTasks = tasks !== undefined && tasks.length > 0;
+  const framePairKey = pairKey({ keywords, negativeKeywords });
+  const effectiveTasks: readonly JudgeTask[] = suppliedTasks
+    ? tasks
+    : candidates.map((post) => ({
+        post,
+        keywords,
+        negativeKeywords,
+        surfaces: [],
+        pairKey: framePairKey,
+      }));
+
+  // Group before slicing (D4): tasks group by pairKey in first-appearance
+  // order over the task sequence; each group slices independently into
+  // BATCH_SIZE chunks, so every bulk call carries exactly one pair. Batch
+  // order is group order, then chunk order within the group — fallback
+  // claims below drain in that order, so under the budget cap the LAST
+  // group starves whole (accepted, D4).
+  const batches: PlannedBatch[] = [];
+  const grouped = new Map<string, Array<{ task: JudgeTask; slot: number }>>();
+  for (const [slot, task] of effectiveTasks.entries()) {
+    let group = grouped.get(task.pairKey);
+    if (group === undefined) {
+      group = [];
+      grouped.set(task.pairKey, group);
+    }
+    group.push({ task, slot });
+  }
+  for (const group of grouped.values()) {
+    const first = group[0]?.task;
+    if (first === undefined) continue;
+    for (let i = 0; i < group.length; i += BATCH_SIZE) {
+      batches.push({
+        keywords: first.keywords,
+        negativeKeywords: first.negativeKeywords,
+        items: group.slice(i, i + BATCH_SIZE),
+      });
+    }
   }
 
   // Pool width = the pool's total in-flight budget: the sum of the
@@ -220,15 +301,15 @@ export async function judgePosts(
   // total — judgeBatch resolves an outcome union, never throws.
   await runPool(batches, width, async (batch, index) => {
     outcomes[index] = await judgeBatch(
-      batch,
+      batch.items.map((item) => item.task.post),
       state,
-      keywords,
+      batch.keywords,
       fetchFn,
       index,
       now,
       sleepFn,
       reasoningEffort,
-      negativeKeywords,
+      batch.negativeKeywords,
     );
   });
 
@@ -249,37 +330,33 @@ export async function judgePosts(
   // bulk misses queue for the parallel fallback pool below. A batch the
   // endpoint did not answer is deferred whole — its slots stay undefined
   // (skipped), and it consumes no fallback budget.
-  const slots: Array<JudgeVerdict | undefined> = Array.from({ length: candidates.length });
-  const fallbackWork: Array<{ post: Post; slot: number }> = [];
-  let candidateIndex = 0;
+  const slots: Array<JudgeVerdict | undefined> = Array.from({ length: effectiveTasks.length });
+  const fallbackWork: Array<{ task: JudgeTask; slot: number }> = [];
   for (const [index, batch] of batches.entries()) {
-    const batchStart = candidateIndex;
-    candidateIndex += batch.length;
     const outcome = outcomes[index];
     if (outcome === undefined) continue;
     if (outcome.status !== "answered") {
       // unanswered (deferred: spent backoff, non-retryable status, or
       // transport error). The exhausted arm cannot appear here — it is
       // thrown after the bulk join above — but the union keeps it typed.
-      console.warn(
-        `judge: skipped batch ${index} of ${batch.length} post(s) after an unanswered bulk call; they stay unseen and retry next run`,
+      logger.warn(
+        `judge: skipped batch ${index} of ${batch.items.length} post(s) after an unanswered bulk call; they stay unseen and retry next run`,
       );
       continue;
     }
-    for (const [i, post] of batch.entries()) {
-      const fromBulk = outcome.verdicts.get(post.id);
-      const slot = batchStart + i;
+    for (const { task, slot } of batch.items) {
+      const fromBulk = outcome.verdicts.get(task.post.id);
       if (fromBulk !== undefined) {
         slots[slot] = fromBulk;
       } else {
-        fallbackWork.push({ post, slot });
+        fallbackWork.push({ task, slot });
       }
     }
   }
 
   // Parallel capped fallback: the slot-array + shared-cursor pool idiom,
   // `width` wide, under a per-run FALLBACK_CALL_BUDGET. The cursor
-  // claims work in input order, so a spent budget starves the tail —
+  // claims work in batch/group order, so a spent budget starves the tail group —
   // never a random middle. A RotationExhausted throw from judgePost stops
   // the workers (drain-then-throw): the join below re-throws the tagged
   // error with the complete failure record, and unjudged posts stay
@@ -298,19 +375,19 @@ export async function judgePosts(
       budget -= 1;
       try {
         const verdict = await judgePost(
-          item.post,
+          item.task.post,
           state,
-          keywords,
+          item.task.keywords,
           fetchFn,
           reasoningEffort,
           now,
           sleepFn,
-          negativeKeywords,
+          item.task.negativeKeywords,
         );
         if (verdict !== null) {
           slots[item.slot] = verdict;
         } else {
-          console.warn(`judge: skipped post ${item.post.id} after bulk miss and retry`);
+          logger.warn(`judge: skipped post ${item.task.post.id} after bulk miss and retry`);
         }
       } catch (error) {
         if (isRotationExhausted(error)) {
@@ -329,25 +406,44 @@ export async function judgePosts(
     }
     const starved = Math.max(0, fallbackWork.length - FALLBACK_CALL_BUDGET);
     if (starved > 0) {
-      console.warn(
-        `judge: fallback call budget ${FALLBACK_CALL_BUDGET} spent — ${starved} post(s) never fell back; they stay unseen and retry next run`,
+      logger.warn(
+        `judge: fallback call budget ${FALLBACK_CALL_BUDGET} spent — ${starved} task(s) never fell back; their pairs stay pending and retry next run`,
       );
     }
   }
 
-  // Assembly (input order): filled slots are the judged posts, undefined
-  // slots (deferred batches, fallback failures, starved tail) are the
-  // skipped ids.
   const judged: JudgedPost[] = [];
+  const judgedPairs: Record<string, string[]> = {};
+  const pendingPairs: Record<string, string[]> = {};
   const skippedPostIds: string[] = [];
-  for (const [index, verdict] of slots.entries()) {
-    const post = candidates[index];
-    if (post === undefined) continue;
+  const skippedSeen = new Set<string>();
+  for (const [slot, task] of effectiveTasks.entries()) {
+    const verdict = slots[slot];
     if (verdict !== undefined) {
-      judged.push({ post, verdict });
+      judged.push({
+        post: task.post,
+        verdict,
+        pairKey: task.pairKey,
+        ...(suppliedTasks ? { surfaces: task.surfaces } : {}),
+      });
+      let judgedForPost = judgedPairs[task.post.id];
+      if (judgedForPost === undefined) {
+        judgedForPost = [];
+        judgedPairs[task.post.id] = judgedForPost;
+      }
+      judgedForPost.push(task.pairKey);
     } else {
-      skippedPostIds.push(post.id);
+      let pendingForPost = pendingPairs[task.post.id];
+      if (pendingForPost === undefined) {
+        pendingForPost = [];
+        pendingPairs[task.post.id] = pendingForPost;
+      }
+      pendingForPost.push(task.pairKey);
+      if (!skippedSeen.has(task.post.id)) {
+        skippedSeen.add(task.post.id);
+        skippedPostIds.push(task.post.id);
+      }
     }
   }
-  return { judged, skippedPostIds, outcomes: readTickOutcomes(state) };
+  return { judged, skippedPostIds, judgedPairs, pendingPairs, outcomes: readTickOutcomes(state) };
 }

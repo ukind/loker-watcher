@@ -13,8 +13,8 @@
  * they replace.
  */
 import type { Transporter } from "nodemailer";
-import type { GlintsSurface, LinkedinSurface, ResolvedSurface } from "./config-file.js";
 import { LINKEDIN_PAYLOAD_PATH } from "./config.js";
+import type { GlintsSurface, LinkedinSurface, ResolvedSurface } from "./config-file.js";
 import { extractPosts } from "./extract.js";
 import {
   type FetchGlintsDeps,
@@ -25,6 +25,7 @@ import {
 import { type ContextFactory, fetchSurfaces, fetchSurfacesAuthenticated } from "./fetch-threads.js";
 import type { GlintsLegLine } from "./glints-leg.js";
 import type { LegLine, PayloadRead } from "./linkedin-payload.js";
+import { defaultLogger, type Logger } from "./logger.js";
 import { cleanupSessionDir, resolveSession } from "./threads-session.js";
 import type { Post } from "./types.js";
 
@@ -53,6 +54,8 @@ interface WatcherAcquisitionDeps {
   ) => Promise<GlintsFetchResult>;
   /** SMTP transport for the Glints blocked alarm. */
   readonly transport: Transporter | undefined;
+  /** Line sink for every line this module prints (the F007 seam). Default: defaultLogger. */
+  readonly logger?: Logger;
 }
 
 /** One acquisition outcome: the collected posts plus the two leg lines. */
@@ -80,6 +83,7 @@ export async function acquireWatcherPosts(
     transport,
     now,
   } = deps;
+  const logger = deps.logger ?? defaultLogger;
   let linkedinLeg: LegLine | undefined;
   let glintsLeg: GlintsLegLine | undefined;
   const threadsSessionPath = await resolveSession(env);
@@ -93,10 +97,10 @@ export async function acquireWatcherPosts(
         surfaces,
         threadsSessionPath,
         contextFactory,
-        { scrollRounds },
+        { scrollRounds, logger },
       );
     } else if (threadsSessionPath === null && surfaces.length > 0) {
-      threadsPosts = await fetchLoggedOutPosts(surfaces, contextFactory);
+      threadsPosts = await fetchLoggedOutPosts(surfaces, contextFactory, logger);
     }
     let linkedinPosts: Post[] = [];
     if (linkedinSurfaces.length > 0) {
@@ -113,7 +117,7 @@ export async function acquireWatcherPosts(
             : { status: read.leg };
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        console.warn(`fetch: linkedin payload FAILED — ${message}`);
+        logger.warn(`fetch: linkedin payload FAILED — ${message}`);
         linkedinLeg = { status: "malformed", detail: message };
       }
     }
@@ -164,8 +168,9 @@ export async function acquireWatcherPosts(
 async function fetchLoggedOutPosts(
   surfaces: readonly ResolvedSurface[],
   contextFactory?: ContextFactory,
+  logger: Logger = defaultLogger,
 ): Promise<Post[]> {
-  const fetched = await fetchSurfaces(surfaces, contextFactory);
+  const fetched = await fetchSurfaces(surfaces, contextFactory, logger);
   const posts: Post[] = [];
   for (const page of fetched) {
     // Stamp from the page own pair (design D2): the successes filter
@@ -174,7 +179,7 @@ async function fetchLoggedOutPosts(
       ...post,
       surfaces: [{ type: page.type, value: page.value }],
     }));
-    console.log(`extract: ${page.label}: ${extracted.length} post(s)`);
+    logger.log(`extract: ${page.label}: ${extracted.length} post(s)`);
     posts.push(...extracted);
   }
   return posts;

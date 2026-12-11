@@ -9,12 +9,14 @@
   "scripts": {
     "start": "tsx src/index.ts",
     "test": "tsx --test \"tests/**/*.test.ts\"",
+    "coverage": "tsx --test --experimental-test-coverage tests/*.test.ts",
     "typecheck": "tsc --noEmit",
-    "lint": "biome check src tests scripts/probe-judge.ts scripts/fetch-linkedin.ts scripts/watch-linkedin.ts scripts/probe-linkedin.ts scripts/login-linkedin.ts scripts/reset-linkedin.ts scripts/linkedin-chain.ts scripts/replay-linkedin.ts scripts/probe-glints.ts scripts/replay-glints.ts scripts/replay-skeleton.ts scripts/hooks",
+    "lint": "biome check src tests scripts",
     "knip": "knip",
-    "check-circular": "madge --circular src",
+    "cycles": "madge --circular --extensions ts src",
+    "check-circular": "madge --circular --extensions ts src",
     "check-deps": "depcheck",
-    "format": "biome format --write src tests scripts/probe-judge.ts scripts/fetch-linkedin.ts scripts/watch-linkedin.ts scripts/probe-linkedin.ts scripts/login-linkedin.ts scripts/reset-linkedin.ts scripts/linkedin-chain.ts scripts/replay-linkedin.ts scripts/probe-glints.ts scripts/replay-glints.ts scripts/replay-skeleton.ts scripts/hooks",
+    "format": "biome format --write src tests scripts",
     "fetch-linkedin": "tsx scripts/fetch-linkedin.ts",
     "watch-linkedin": "tsx scripts/watch-linkedin.ts",
     "probe-linkedin": "tsx scripts/probe-linkedin.ts",
@@ -27,7 +29,9 @@
     "prepare": "husky"
   },
   "lint-staged": {
-    "*.ts": ["biome check --write --no-errors-on-unmatched"]
+    "*.ts": [
+      "biome check --write --no-errors-on-unmatched"
+    ]
   },
   "overrides": {
     "depcheck": {
@@ -39,7 +43,7 @@
     "playwright": "^1.49.1"
   },
   "devDependencies": {
-    "@biomejs/biome": "^1.9.4",
+    "@biomejs/biome": "^2.6.10",
     "@types/node": "^22.10.1",
     "depcheck": "1.4.6",
     "husky": "^9.1.7",

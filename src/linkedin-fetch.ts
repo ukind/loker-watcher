@@ -10,11 +10,11 @@
  * linkedin-walk.ts. This module keeps the profile-dir resolver, the walk's
  * deps object, the pacing gate, and the orchestration loop.
  *
- * The walk reuses runPool — verified contract: runPool RETURNS VOID
- * (src/pool.ts:33-52), so results ride caller-owned side arrays indexed
- * by the claim index, the worker stays total for surface faults, and
- * leg-dead/halt abort via the repo's drain-then-throw shape (judgePosts
- * fallback pool, src/judge.ts; fast-workflow-runtime D11). A shared
+ * The walk reuses runPoolSettled (F004): each worker returns its stamped
+ * posts with the original surface index it carries, plain surface faults
+ * throw into their settled slots, and leg-dead/halt abort via the repo's
+ * drain-then-throw shape (judgePosts fallback pool, src/judge.ts;
+ * fast-workflow-runtime D11) — the latches stay worker-set below. A shared
  * per-walk pacing gate (5-15 s between NAVIGATIONS, any surface) keeps
  * the global navigation rate identical to a sequential walk — the
  * anti-bot rate is pacing-bound, not width-bound. Intra-surface
@@ -25,22 +25,23 @@
  * (linkedin-context.ts) — and the offline suite injects structural
  * ContextLike doubles.
  */
-import type { LinkedinSurface } from "./config-file.js";
+
 import { ENV_NAMES } from "./config.js";
+import type { LinkedinSurface } from "./config-file.js";
 import type { RandomFn } from "./linkedin-behavior.js";
 import type { CaptureSink } from "./linkedin-capture.js";
 import {
-  type LinkedInContextFactory,
   allSurfacesFaulted,
   halt,
-  isAllSurfacesFaulted,
   isHalt,
   isLegDead,
+  type LinkedInContextFactory,
   legDead,
   makeLinkedInContextFactory,
 } from "./linkedin-context.js";
 import { walkLinkedInSurface } from "./linkedin-walk.js";
-import { runPool } from "./pool.js";
+import { defaultLogger, type Logger } from "./logger.js";
+import { runPoolSettled } from "./pool.js";
 import type { Post } from "./types.js";
 
 /** Injectable sleep for the pacing gate (judge.ts trailing-param idiom). */
@@ -134,6 +135,8 @@ interface FetchLinkedInDeps {
    * `captures/` into the repo.
    */
   captureSink?: CaptureSink;
+  /** Line sink for every line this module prints (the F007 seam). */
+  logger?: Logger;
 }
 
 interface PacingGate {
@@ -187,8 +190,9 @@ const defaultSleep: SleepFn = (ms) =>
  *
  * FR-5 (shuffled surface order): Fisher-Yates over {surface, index}
  * pairs with the injected rng — the navigation dispatch order varies per
- * tick while perSurface keeps ORIGINAL indexes, so the flat() reassembly
- * order stays input-order structural no matter how the shuffle lands.
+ * tick while each worker carries its ORIGINAL index on its return value,
+ * so the post-join sort keeps the flat() reassembly input-ordered no
+ * matter how the shuffle lands.
  *
  * deps.contextFactory defaults to a factory built from the RESOLVED profile
  * dir (the persistent profile, headed); the PC scripts and the offline
@@ -223,6 +227,7 @@ export async function fetchLinkedInPosts(
   const minClicks = deps.minClicks ?? 0;
   const seenIds = deps.seenIds ?? new Set<string>();
   const captureSink = deps.captureSink;
+  const logger = deps.logger ?? defaultLogger;
   // REVISED 2026-11-11T18:40+0700: the browser opens on the persistent
   // profile, not a synthesized cookie document. The cookie file is a
   // preflight validity check in the CALLERS (resolveLinkedInCookies throws
@@ -236,27 +241,34 @@ export async function fetchLinkedInPosts(
   const order = surfaces.map((surface, index) => ({ surface, index }));
   for (let i = order.length - 1; i > 0; i -= 1) {
     const j = Math.floor(rng() * (i + 1));
-    const tmp = order[i]!;
-    order[i] = order[j]!;
-    order[j] = tmp;
+    const entryI = order[i];
+    const entryJ = order[j];
+    if (entryI !== undefined && entryJ !== undefined) {
+      order[i] = entryJ;
+      order[j] = entryI;
+    }
   }
-  // Side arrays indexed by the ORIGINAL surface index — runPool returns
-  // void (src/pool.ts:33-52); reassembly order comes from the filter+flat walk.
-  const perSurface: Array<Post[] | undefined> = Array.from({ length: surfaces.length });
-  let faultedCount = 0;
+  // Settled outcomes ride the join (F004): the worker returns its stamped
+  // posts with the ORIGINAL surface index it carries; halt and leg-dead
+  // latches stay worker-set (drain-then-throw), and a plain surface fault
+  // throws into its settled slot after the FAILED warn, so the post-join
+  // loop derives the fault count from rejected outcomes. Outcomes arrive
+  // in SHUFFLED dispatch order — the carried index, not the array
+  // position, restores the input order below.
   let deadReason: string | undefined;
   let haltReason: string | undefined;
+  let outcomes: PromiseSettledResult<{ index: number; posts: Post[] } | undefined>[] = [];
 
   try {
-    await runPool(order, LINKEDIN_FETCH_CONCURRENCY, async (entry) => {
+    outcomes = await runPoolSettled(order, LINKEDIN_FETCH_CONCURRENCY, async (entry) => {
       const surface = entry.surface;
       const label = `linkedin/${surface.value}`;
       try {
         // Drain checks: stop claiming the moment a halt or leg-dead is
         // flagged; the join re-throws once.
-        if (deadReason !== undefined || haltReason !== undefined) return;
+        if (deadReason !== undefined || haltReason !== undefined) return undefined;
         await gate.wait();
-        if (deadReason !== undefined || haltReason !== undefined) return;
+        if (deadReason !== undefined || haltReason !== undefined) return undefined;
         const posts = await walkLinkedInSurface(context, surface, {
           scrollRounds,
           minClicks,
@@ -265,33 +277,36 @@ export async function fetchLinkedInPosts(
           captureOrdinal,
           nowFn: now,
         });
-        // Stamp at the slot write (email-per-surface): the surface is a
+        // Stamp on the return (email-per-surface): the surface is a
         // LinkedinSurface, so type is always "linkedin" here. Fresh post
         // objects — the walk's parsed array is never mutated.
-        perSurface[entry.index] = posts.map((post) => ({
-          ...post,
-          surfaces: [{ type: surface.type, value: surface.value }],
-        }));
+        return {
+          index: entry.index,
+          posts: posts.map((post) => ({
+            ...post,
+            surfaces: [{ type: surface.type, value: surface.value }],
+          })),
+        };
       } catch (error) {
         if (isHalt(error)) {
           // The checkpoint terminal drains like a leg-dead but lands in
           // the halt arm at the join — the account-safety latch, whose
           // alarm the operator must clear (design 2026-11-09).
           haltReason ??= error.reason;
-          console.warn(`fetch: ${label} HALT — ${error.reason}`);
-          return;
+          logger.warn(`fetch: ${label} HALT — ${error.reason}`);
+          return undefined;
         }
         if (isLegDead(error)) {
           // Drain-then-throw (judgePosts D11 shape): flag, stop claiming,
           // re-throw once after the join. The tick aborts whole — partial
           // posts are discarded, never half-written.
           deadReason ??= error.reason;
-          console.warn(`fetch: ${label} LEG DEAD — ${error.reason}`);
-          return;
+          logger.warn(`fetch: ${label} LEG DEAD — ${error.reason}`);
+          return undefined;
         }
-        faultedCount += 1; // fault arm only; the halt/leg-dead arms return above
         const message = error instanceof Error ? error.message : String(error);
-        console.warn(`fetch: ${label} FAILED — ${message}`);
+        logger.warn(`fetch: ${label} FAILED — ${message}`);
+        throw new Error(message);
       }
     });
   } finally {
@@ -306,8 +321,13 @@ export async function fetchLinkedInPosts(
   if (deadReason !== undefined) {
     throw legDead(deadReason);
   }
+  const faultedCount = outcomes.filter((outcome) => outcome.status === "rejected").length;
   if (surfaces.length > 0 && faultedCount === surfaces.length) {
     throw allSurfacesFaulted(faultedCount);
   }
-  return perSurface.filter((entry): entry is Post[] => entry !== undefined).flat();
+  const fulfilled = outcomes.flatMap((outcome) =>
+    outcome.status === "fulfilled" && outcome.value !== undefined ? [outcome.value] : [],
+  );
+  fulfilled.sort((a, b) => a.index - b.index);
+  return fulfilled.flatMap((entry) => entry.posts);
 }

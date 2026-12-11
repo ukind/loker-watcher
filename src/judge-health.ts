@@ -6,9 +6,9 @@
  *
  * Module boundary (solutions 2026-11-07, verdict pass): a sibling of
  * judge-ceilings.ts — pure resolver, never-throw reader, atomic writer —
- * so judge-rotation.ts never runtime-imports this module (the half-open
- * predicate reads plain state fields inlined in the pick, and the cap
- * value comes from the judge-cap.ts leaf). The edge points one way at
+ * so judge-rotation.ts keeps its zero-runtime-import identity (the
+ * half-open predicate reads plain state fields inlined in the pick; this
+ * module is never imported by judge-rotation). The edge points one way at
  * runtime: judge.ts and index.ts import downward from here. The ledger
  * helpers take a STRUCTURAL slice of the rotation state (declared below)
  * rather than importing RotationState, so this module typechecks
@@ -32,11 +32,19 @@ import { readFile } from "node:fs/promises";
 import { JUDGE_HEALTH_PATH } from "./config.js";
 import type { LlmAccount } from "./judge-account.js";
 import { HARD_FAIL_TICKS_TO_CAP } from "./judge-cap.js";
-import { writeTextAtomic } from "./state.js";
+import { writeAtomicText } from "./state.js";
 import type { AccountFailure } from "./types.js";
 
 /** Envelope version; bump on a shape change, keep the reader tolerant. */
 const HEALTH_VERSION = 1;
+
+/**
+ * Consecutive hard-failed ticks (terminal 5xx / transport / 401 / 403 —
+ * never 429) that cap an account at ceiling 1. judge-rotation.ts keeps a
+ * paired local constant for its inlined pick predicate (no import exists
+ * by design); the two MUST stay equal.
+ */
+export { HARD_FAIL_TICKS_TO_CAP };
 
 /**
  * The committed file shape: byte-stable (no timestamps), self-healing
@@ -293,9 +301,12 @@ function canonicalHealthJson(file: HealthFile): string {
 }
 
 /**
- * Write the health envelope atomically (via writeTextAtomic): a crashed
- * run never leaves a partial file. Throws fail-visible — the flush
- * wrappers own the best-effort policy.
+ * Write the health envelope atomically (sibling unique temp + rename, the
+ * writeStateAtomic shape): a crashed run never leaves a partial file.
+ * Throws fail-visible — the flush wrappers own the best-effort policy. The
+ * filesystem body is delegated to writeAtomicText (F003) with the
+ * "health: atomic write failed" prefix; the JSON content still builds
+ * here, before the helper call.
  */
 export async function writeHealthAtomic(
   file: HealthFile,
@@ -303,12 +314,12 @@ export async function writeHealthAtomic(
   now: () => number = Date.now,
 ): Promise<void> {
   const jsonContent = `${JSON.stringify(file, null, 2)}\n`;
-  try {
-    await writeTextAtomic(filePath, jsonContent, now());
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`health: atomic write failed for ${filePath}: ${message}`);
-  }
+  await writeAtomicText(
+    filePath,
+    jsonContent,
+    { errorPrefix: "health: atomic write failed" },
+    now(),
+  );
 }
 
 /** A parsed value this module's gate can canonicalize: right version, object-shaped marks. */

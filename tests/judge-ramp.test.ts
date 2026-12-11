@@ -7,9 +7,9 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import {
-  RAMP_MAX,
   classifyResponse,
   findConcurrencyCeiling,
+  RAMP_MAX,
   rampLevel,
 } from "../src/judge-ramp.js";
 import { fakeFetch, ok } from "./judge-helpers.js";
@@ -46,6 +46,26 @@ describe("classifyResponse", () => {
   it("classifies non-2xx as refused (data, not failure)", () => {
     const outcome = classifyResponse(429, "ratelimited");
     assert.deepEqual(outcome, { kind: "refused", status: 429 });
+  });
+
+  it("reads choices: null as ok — any non-undefined choices passes the weak gate (F009)", () => {
+    const outcome = classifyResponse(200, JSON.stringify({ choices: null }));
+    assert.deepEqual(outcome, { kind: "ok" });
+  });
+
+  it("reads choices: [] as ok — an empty choices array still passes (F009)", () => {
+    const outcome = classifyResponse(200, JSON.stringify({ choices: [] }));
+    assert.deepEqual(outcome, { kind: "ok" });
+  });
+
+  it("reads a primitive choices value as ok — the gate never inspects its shape (F009)", () => {
+    const outcome = classifyResponse(200, JSON.stringify({ choices: 0 }));
+    assert.deepEqual(outcome, { kind: "ok" });
+  });
+
+  it("fails a top-level null body as not valid JSON — the preserved null throw (F009)", () => {
+    const outcome = classifyResponse(200, "null");
+    assert.deepEqual(outcome, { kind: "failed", message: "response was not valid JSON" });
   });
 });
 

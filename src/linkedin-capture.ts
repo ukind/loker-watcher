@@ -20,7 +20,7 @@
  * this module keeps the LinkedIn record shape, slug prefix, kill
  * switch, and warn/error prefixes and delegates. Record bytes are
  * unchanged: the core writes the record compact + trailing newline
- * through writeTextAtomic.
+ * through writeAtomicText.
  *
  * Testability: the sink is a plain injectable closure — the offline suite
  * passes a tmp root (mkdtemp) or a recording fake; production builds it

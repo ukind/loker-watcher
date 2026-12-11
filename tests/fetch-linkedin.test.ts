@@ -14,25 +14,25 @@
  * its block). The budget suites died with the budget machine (slice 5).
  */
 import assert from "node:assert/strict";
-import { access, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { access, mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
-  type GitRunner,
   fetchTick,
+  type GitRunner,
   guardCheckout,
   handleLegDeadEpisode,
   pushPayload,
   realGit,
 } from "../scripts/fetch-linkedin.js";
-import type { WatcherConfig } from "../src/config-file.js";
 import { LINKEDIN_PAYLOAD_PATH } from "../src/config.js";
+import type { WatcherConfig } from "../src/config-file.js";
 import type { ContextLike, LocatorLike, PageLike, ResponseLike } from "../src/fetch-threads.js";
 import { HALT_CHECKPOINT_REASON } from "../src/linkedin-behavior.js";
 import type { CaptureRecord, CaptureSink } from "../src/linkedin-capture.js";
-import { type LinkedInContextFactory, isLegDead } from "../src/linkedin-context.js";
+import { isLegDead, type LinkedInContextFactory } from "../src/linkedin-context.js";
 import { PAYLOAD_VERSION, type PayloadEnvelope } from "../src/linkedin-payload.js";
 import type { LinkedInCookies } from "../src/linkedin-session.js";
 import { CURRENT_STATE_VERSION, saveState } from "../src/state.js";
@@ -143,7 +143,8 @@ let cardSeq = 0;
  * forward edge, the live split-card shape.
  */
 const cardBody = (id: string, text: string): string => {
-  const n = (cardSeq += 1) * 10;
+  cardSeq += 1;
+  const n = cardSeq * 10;
   return [
     row(String(n), { tracking: { activityUrn: { urn: `urn:li:activity:${id}` } } }),
     row(String(n + 1), [
@@ -1074,7 +1075,7 @@ describe("the seen-stop set rides the tick into the walk (design 2026-11-13)", (
     // The REAL contract seeds the file: saveState's v2 envelope carrying
     // the three urns the initial body is about to mint.
     await saveState(
-      { version: CURRENT_STATE_VERSION, seenPostIds: {} },
+      { version: CURRENT_STATE_VERSION, seenPostIds: {}, judgedPairs: {} },
       [1, 2, 3].map((n) => `urn:li:activity:${idAt(n)}`),
       seenPath,
       T0,

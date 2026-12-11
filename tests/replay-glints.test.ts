@@ -20,13 +20,13 @@ import { readFileSync } from "node:fs";
 import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
-import { type TestContext, after, describe, it } from "node:test";
+import { after, describe, it, type TestContext } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
-  type BodyAnalysis,
-  REPLAY_NO_INPUT,
   analyzeRecord,
+  type BodyAnalysis,
   isReplayNoInput,
+  REPLAY_NO_INPUT,
   runReplay,
 } from "../scripts/replay-glints.js";
 import {

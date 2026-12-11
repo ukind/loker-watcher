@@ -39,10 +39,10 @@ import {
   legDead,
 } from "../src/linkedin-context.js";
 import {
+  fetchLinkedInPosts,
   LINKEDIN_PROFILE_DIR,
   PACE_MAX_MS,
   PACE_MIN_MS,
-  fetchLinkedInPosts,
   resolveLinkedInProfileDir,
 } from "../src/linkedin-fetch.js";
 import type { Post } from "../src/types.js";
@@ -87,7 +87,8 @@ let cardSeq = 0;
  * forward edge, the live split-card shape.
  */
 const cardBody = (id: string, text: string): string => {
-  const n = (cardSeq += 1) * 10;
+  cardSeq += 1;
+  const n = cardSeq * 10;
   return [
     row(String(n), { tracking: { activityUrn: { urn: `urn:li:activity:${id}` } } }),
     row(String(n + 1), [
@@ -118,7 +119,7 @@ const emptyBody = (): string => row("e1", { tracking: { activityUrn: { activityI
 const LONG_FLAGSHIP_URL =
   "https://www.linkedin.com/flagship-web/rsc-action/actions/component?keywords=%23hiring%20indonesia&origin=SWITCH_SEARCH_VERTICAL&searchId=flagship-noise-capture";
 
-const SEARCH_RESULT_URL = "https://www.linkedin.com/search/results/content/";
+const _SEARCH_RESULT_URL = "https://www.linkedin.com/search/results/content/";
 const FLAGSHIP_SEARCH_URL = "https://www.linkedin.com/flagship-web/search/results/content/";
 const PAGINATION_URL = "https://www.linkedin.com/flagship-web/rsc-action/actions/pagination";
 const CHECKPOINT_URL = "https://www.linkedin.com/checkpoint/challenge";
@@ -1555,12 +1556,11 @@ describe("walk fixes (N046, N047, N048)", () => {
     // body 2's id instead.
     const logs = t.mock.method(console, "log", console.log.bind(console));
     const seen = new Set([2, 3, 4].map((n) => `urn:li:activity:${idAt(n)}`));
-    const bodies = [
-      cardBody(idAt(1), postText(1)), // fresh — resets the streak
-      cardBody(idAt(2), postText(2)), // seen
-      cardBody(idAt(3), postText(3)), // seen
-      cardBody(idAt(4), postText(4)), // seen — the stream-order tip
-    ];
+    const firstBody = cardBody(idAt(1), postText(1)); // fresh — resets the streak
+    const secondBody = cardBody(idAt(2), postText(2)); // seen
+    const thirdBody = cardBody(idAt(3), postText(3)); // seen
+    const fourthBody = cardBody(idAt(4), postText(4)); // seen — the stream-order tip
+    const bodies = [firstBody, secondBody, thirdBody, fourthBody];
     const gates: Array<{ promise: Promise<string>; resolve: (body: string) => void }> = [];
     const park = (): Promise<string> => {
       let resolve!: (body: string) => void;
@@ -1580,12 +1580,15 @@ describe("walk fixes (N046, N047, N048)", () => {
         {
           fragment: "%23race",
           script: {
-            initialBody: bodies[0]!,
-            clickBodies: [bodies[1]!, bodies[2]!, bodies[3]!],
+            initialBody: firstBody,
+            clickBodies: [secondBody, thirdBody, fourthBody],
             bodyGate: () => park(),
             onWait: (call) => {
               const fire = releaseAt[call];
-              if (fire !== undefined) gates[fire - 1]?.resolve(bodies[fire - 1]!);
+              if (fire !== undefined) {
+                const target = bodies[fire - 1];
+                if (target !== undefined) gates[fire - 1]?.resolve(target);
+              }
             },
           },
         },

@@ -28,10 +28,11 @@ import type {
   PageLike,
   ResponseLike,
 } from "../src/fetch-threads.js";
-import { flushAndSendExhaustionAlarm, runWatcher } from "../src/index.js";
+import { flushAndSendExhaustionAlarm, handleBootstrapFailure, runWatcher } from "../src/index.js";
 import type { LlmAccount } from "../src/judge-account.js";
 import type { AvailabilityResult } from "../src/judge-availability.js";
 import { type HealthFile, loadAccountHealth } from "../src/judge-health.js";
+import { rotationExhausted } from "../src/judge-rotation.js";
 import type { AppState } from "../src/state.js";
 import type { AccountFailure, JudgeVerdict } from "../src/types.js";
 
@@ -308,6 +309,7 @@ describe("provider health (the entry wiring)", () => {
     const seed: AppState = {
       version: 2,
       seenPostIds: { [id19(22)]: iso(NOW - HOUR) },
+      judgedPairs: {},
     };
     const statePath = await tempStatePath("gate1-degraded.json", seed);
     const before = await readFile(statePath, "utf8");
@@ -339,7 +341,11 @@ describe("provider health (the entry wiring)", () => {
 
   it("never flushes health on Gate 1 — zero dispatches cannot clear marks (FR7)", async () => {
     const posts = [{ id: id19(23), text: "Hiring: elm developer, remote" }];
-    const seed: AppState = { version: 2, seenPostIds: { [id19(23)]: iso(NOW - HOUR) } };
+    const seed: AppState = {
+      version: 2,
+      seenPostIds: { [id19(23)]: iso(NOW - HOUR) },
+      judgedPairs: {},
+    };
     const statePath = await tempStatePath("gate1-no-flush.json", seed);
     const healthPath = await tempHealthPath("gate1-no-flush-health.json");
     const { transport } = recordingTransport();
@@ -618,5 +624,108 @@ describe("availability pre-check (the entry wiring)", () => {
     const reloaded = await loadAccountHealth(threeAccounts, healthPath);
     await flushAndSendExhaustionAlarm({ ...alarmDeps, health: reloaded });
     assert.equal(subjects.length, 1);
+  });
+});
+
+describe("handleBootstrapFailure (F030)", () => {
+  const failingExit =
+    (codes: number[]) =>
+    (code: number): never => {
+      codes.push(code);
+      throw new Error(`exit ${code}`);
+    };
+  function recordingLogger() {
+    const lines: string[] = [];
+    const warns: string[] = [];
+    const errors: string[] = [];
+    return {
+      lines,
+      warns,
+      errors,
+      logger: {
+        log: (m: string) => {
+          lines.push(m);
+        },
+        warn: (m: string) => {
+          warns.push(m);
+        },
+        error: (m: string) => {
+          errors.push(m);
+        },
+      },
+    };
+  }
+  it("logs the failure once and exits 1 for a plain error, with no alarm sent", async () => {
+    const codes: number[] = [];
+    const { logger, warns, errors } = recordingLogger();
+    const { transport, subjects } = recordingTransport();
+    await assert.rejects(
+      () =>
+        handleBootstrapFailure(new Error("config: watcher.config.json missing"), {
+          env: BASE_ENV,
+          logger,
+          transport,
+          exit: failingExit(codes),
+        }),
+      /exit 1/,
+    );
+    assert.deepEqual(codes, [1]);
+    assert.deepEqual(errors, ["watch: FAILED — config: watcher.config.json missing"]);
+    assert.deepEqual(warns, []);
+    assert.deepEqual(subjects, []);
+  });
+  it("flushes health, sends one exhaustion alarm through the injected transport, and exits 1", async () => {
+    const codes: number[] = [];
+    const { logger, errors } = recordingLogger();
+    const transportSubjects = recordingTransport();
+    const { transport, subjects } = transportSubjects;
+    const healthPath = await tempHealthPath("bootstrap-exhaustion-health.json");
+    const failure = rotationExhausted(
+      [{ account: 1, baseUrl: "https://mock.api/v1", reason: "HTTP 401" }],
+      { ok: [], failed: new Map([[0, "HTTP 401"]]) },
+    );
+    await assert.rejects(
+      () =>
+        handleBootstrapFailure(failure, {
+          env: BASE_ENV,
+          logger,
+          transport,
+          judgeHealthPath: healthPath,
+          exit: failingExit(codes),
+        }),
+      /exit 1/,
+    );
+    assert.deepEqual(codes, [1]);
+    assert.equal(errors.length, 1);
+    assert.ok(
+      errors[0]?.startsWith("watch: FAILED — judge: all 1 LLM_ACCOUNTS account(s) exhausted"),
+    );
+    assert.deepEqual(subjects, ["LLM judge pool exhausted (1 of 1 accounts failed)"]);
+    const stored = JSON.parse(await readFile(healthPath, "utf8")) as HealthFile;
+    assert.equal(stored.outageOpen, true);
+  });
+  it("falls back to the unsuppressed legacy alarm when the bootstrap resolve fails, and still exits 1", async () => {
+    const codes: number[] = [];
+    const { logger, warns, errors } = recordingLogger();
+    const { transport, subjects } = recordingTransport();
+    const healthPath = await tempHealthPath("bootstrap-fallback-health.json");
+    const failure = rotationExhausted([
+      { account: 1, baseUrl: "https://mock.api/v1", reason: "HTTP 401" },
+    ]);
+    await assert.rejects(
+      () =>
+        handleBootstrapFailure(failure, {
+          env: { ...BASE_ENV, LLM_ACCOUNTS: undefined },
+          logger,
+          transport,
+          judgeHealthPath: healthPath,
+          exit: failingExit(codes),
+        }),
+      /exit 1/,
+    );
+    assert.deepEqual(codes, [1]);
+    assert.equal(errors.length, 1);
+    assert.ok(warns.some((line) => line.startsWith("judge: health flush failed — ")));
+    assert.deepEqual(subjects, ["LLM judge pool exhausted (1 account failed)"]);
   });
 });

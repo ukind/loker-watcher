@@ -41,15 +41,15 @@
  *   local npm start sessions roll off after CAPTURE_KEEP_SESSIONS = 20,
  *   src/glints-capture.ts)
  */
-import { readFile, readdir } from "node:fs/promises";
+import { readdir } from "node:fs/promises";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { CAPTURE_SCHEMA_VERSION, type GlintsCaptureRecord } from "../src/glints-capture.js";
 import { type JobPostingFacts, parseJobPosting, parseSearchJobs } from "../src/glints-parser.js";
 import {
-  type ReplayNoInput,
   isReplayNoInput,
   makeReplayNoInput,
+  type ReplayNoInput,
   runReplaySkeleton,
 } from "./replay-skeleton.js";
 
@@ -70,7 +70,7 @@ const USAGE =
 //     shared via scripts/replay-skeleton.ts (F016); local to this file
 //     only in its usage line, because the gate message carries the evidence lifecycle of this replay's captures ---
 
-export { REPLAY_NO_INPUT, type ReplayNoInput, isReplayNoInput } from "./replay-skeleton.js";
+export { isReplayNoInput, REPLAY_NO_INPUT, type ReplayNoInput } from "./replay-skeleton.js";
 
 /** Thrown when runReplay receives no session directory. */
 export function replayNoInput(): ReplayNoInput {

@@ -16,7 +16,7 @@
  */
 import { rm } from "node:fs/promises";
 import { join } from "node:path";
-import { writeTextAtomic } from "./state.js";
+import { writeAtomicText } from "./state.js";
 
 /** Envelope schema for one captured body. Bumped on a shape change. */
 export const CAPTURE_SCHEMA_VERSION = 1;
@@ -77,7 +77,7 @@ export function surfaceSlug(label: string, prefix: string): string {
 
 /**
  * The shared production sink: atomic whole-file writes (via
- * writeTextAtomic, the Slice 4 helper) under
+ * writeAtomicText, the one atomic helper in src/state.ts) under
  * <root>/<session stamp>/<padded ordinal>-<slug>.json. The ordinal
  * pads to 3 digits so lexical order IS arrival order past 10 files.
  * The session stamp mints on the FIRST capture — a body-less walk
@@ -127,10 +127,10 @@ export function makeCaptureSink<
       `${String(record.ordinal).padStart(3, "0")}-${surfaceSlug(record.label, options.labelPrefix)}.json`,
     );
     try {
-      await writeTextAtomic(
+      await writeAtomicText(
         target,
-        `${JSON.stringify(record)}
-`,
+        `${JSON.stringify(record)}\n`,
+        { errorPrefix: `${options.errorPrefix}: atomic write failed` },
         options.now(),
       );
     } catch (error) {

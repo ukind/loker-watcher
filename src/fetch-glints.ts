@@ -68,21 +68,21 @@
  * npm test never writes captures/ — every suite injects).
  */
 import type { Transporter } from "nodemailer";
-import type { GlintsSurface } from "./config-file.js";
 import { GLINTS_LEG_PATH } from "./config.js";
+import type { GlintsSurface } from "./config-file.js";
 import { resolveEmailConfig, sendGlintsBlockedAlarm } from "./email.js";
 import {
   type ContextFactory,
+  chromiumContextFactory,
   type PageLike,
   type ResponseLike,
-  chromiumContextFactory,
 } from "./fetch-threads.js";
 import { type GlintsCaptureSink, makeGlintsCaptureSink } from "./glints-capture.js";
-import { type GlintsPacingGate, enrichGlintsCandidates } from "./glints-enrich.js";
+import { enrichGlintsCandidates, type GlintsPacingGate } from "./glints-enrich.js";
 import {
+  flushGlintsLeg,
   type GlintsLegLine,
   type GlintsLegStatus,
-  flushGlintsLeg,
   glintsEpisodeAlarmDue,
   loadGlintsLeg,
   nextGlintsLegFile,

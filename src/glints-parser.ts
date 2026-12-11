@@ -346,11 +346,13 @@ const LD_JSON_RE = /<script[^>]*\btype="application\/ld\+json"[^>]*>([\s\S]*?)<\
  */
 export function parseJobPosting(html: string): JobPostingFacts | null {
   const blockRe = new RegExp(LD_JSON_RE.source, "gi");
-  let match: RegExpExecArray | null;
-  while ((match = blockRe.exec(html)) !== null) {
+  let match: RegExpExecArray | null = blockRe.exec(html);
+  while (match !== null) {
+    const current = match;
+    match = blockRe.exec(html);
     let parsed: unknown;
     try {
-      parsed = JSON.parse(match[1] ?? "");
+      parsed = JSON.parse(current[1] ?? "");
     } catch {
       continue; // a malformed block is skipped, never thrown
     }

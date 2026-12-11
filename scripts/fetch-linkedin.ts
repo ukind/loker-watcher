@@ -32,21 +32,22 @@ import { readFile, rm } from "node:fs/promises";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { promisify } from "node:util";
-import { type LinkedinSurface, type WatcherConfig, loadWatcherConfig } from "../src/config-file.js";
 import { LINKEDIN_PAYLOAD_PATH, STATE_PATH } from "../src/config.js";
+import { type LinkedinSurface, loadWatcherConfig, type WatcherConfig } from "../src/config-file.js";
 import { resolveEmailConfig, sendHaltAlarm, sendLegDeadAlarm } from "../src/email.js";
 import { envWithDotEnv } from "../src/env-file.js";
 import { type CaptureSink, makeFsCaptureSink } from "../src/linkedin-capture.js";
 import {
-  type LinkedInContextFactory,
   isAllSurfacesFaulted,
   isHalt,
   isLegDead,
+  type LinkedInContextFactory,
 } from "../src/linkedin-context.js";
 import { fetchLinkedInPosts, resolveLinkedInProfileDir } from "../src/linkedin-fetch.js";
 import { writePayloadAtomic } from "../src/linkedin-payload.js";
 import { type LinkedInCookies, resolveLinkedInCookies } from "../src/linkedin-session.js";
-import { readSeenIdSet, writeTextAtomic } from "../src/state.js";
+import { defaultLogger, type Logger } from "../src/logger.js";
+import { readSeenIdSet, writeAtomicText } from "../src/state.js";
 import type { Post } from "../src/types.js";
 
 /** Injectable git runner: args → exit code + git's own merged output (never rejects). */
@@ -127,6 +128,8 @@ export interface FetchTickDeps {
   rng?: () => number;
   /** Halt-latch alarm. Default: sendHaltAlarm, best-effort (warn on failure). */
   haltAlarm?: (reason: string) => Promise<void>;
+  /** Line sink for every line this module prints (the F007 seam). Default: defaultLogger. */
+  logger?: Logger;
 }
 
 /**
@@ -157,9 +160,9 @@ async function markerExists(path: string): Promise<boolean> {
 }
 
 /**
- * Write a flag file atomically (N049): rides writeTextAtomic (the
- * writePayloadAtomic shape, src/linkedin-payload.ts).
- * A crash mid-write leaves the OLD file (or none), never a truncated one.
+ * Write a flag file atomically (N049): delegated to writeAtomicText
+ * (F003) — sibling temp, then rename. A crash mid-write leaves the OLD
+ * file (or none), never a truncated one.
  *
  * The first-write-wins CHECK stays outside this function (D14): rename(2) is
  * atomic, but "check absent then rename" is two syscalls and Node exposes no
@@ -171,12 +174,12 @@ async function markerExists(path: string): Promise<boolean> {
  * `state/*.tmp` (N056): an untracked temp would wedge guardCheckout.
  */
 async function writeFlagAtomic(path: string, content: string, now: () => number): Promise<void> {
-  try {
-    await writeTextAtomic(path, content, now());
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`fetch-linkedin: atomic flag write failed for ${path}: ${message}`);
-  }
+  await writeAtomicText(
+    path,
+    content,
+    { errorPrefix: "fetch-linkedin: atomic flag write failed" },
+    now(),
+  );
 }
 
 /**
@@ -196,26 +199,27 @@ export async function handleLegDeadEpisode(
   reason: string,
   deps: FetchTickDeps = {},
 ): Promise<void> {
+  const logger = deps.logger ?? defaultLogger;
   const marker = deps.markerPath ?? DEFAULT_MARKER;
   const env = deps.env ?? process.env;
   if (await markerExists(marker)) {
-    console.warn(`fetch-linkedin: leg still dead — ${reason} (alarm already sent this episode)`);
+    logger.warn(`fetch-linkedin: leg still dead — ${reason} (alarm already sent this episode)`);
     return;
   }
-  console.error(`fetch-linkedin: LEG DEAD — ${reason}`);
+  logger.error(`fetch-linkedin: LEG DEAD — ${reason}`);
   // The default send THROWS on failure (no internal catch): this function
   // owns the episode policy. An injected deps.alam keeps the same
   // contract — reject to leave the episode open.
   const sendAlarm =
     deps.alarm ??
     (async (alarmReason: string) => {
-      await sendLegDeadAlarm(alarmReason, resolveEmailConfig(env));
+      await sendLegDeadAlarm(alarmReason, resolveEmailConfig(env), undefined, logger);
     });
   try {
     await sendAlarm(reason);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    console.warn(
+    logger.warn(
       `fetch-linkedin: alarm not sent — ${message} — episode stays open; the next dead tick retries`,
     );
     return;
@@ -231,10 +235,11 @@ export async function handleLegDeadEpisode(
 
 /** Clear a prior episode marker on a healthy tick (the dead→healthy edge). */
 async function clearEpisodeMarker(deps: FetchTickDeps): Promise<void> {
+  const logger = deps.logger ?? defaultLogger;
   const marker = deps.markerPath ?? DEFAULT_MARKER;
   if (await markerExists(marker)) {
     await rm(marker, { force: true });
-    console.log("fetch-linkedin: leg recovered — episode cleared");
+    logger.log("fetch-linkedin: leg recovered — episode cleared");
   }
 }
 
@@ -272,13 +277,14 @@ async function tripLatch(path: string, reason: string, now: () => number): Promi
  */
 function defaultHaltAlarm(
   env: Record<string, string | undefined>,
+  logger: Logger = defaultLogger,
 ): (reason: string) => Promise<void> {
   return async (reason) => {
     try {
-      await sendHaltAlarm(reason, resolveEmailConfig(env));
+      await sendHaltAlarm(reason, resolveEmailConfig(env), undefined, logger);
     } catch (error) {
       const message = error instanceof Error ? error.message : String(error);
-      console.warn(`fetch-linkedin: latch alarm not sent — ${message}`);
+      logger.warn(`fetch-linkedin: latch alarm not sent — ${message}`);
     }
   };
 }
@@ -322,11 +328,12 @@ export async function pushPayload(
   git: GitRunner,
   postCount: number,
   filePath: string = LINKEDIN_PAYLOAD_PATH,
+  logger: Logger = defaultLogger,
 ): Promise<void> {
   await git(["add", filePath]);
   const staged = await git(["diff", "--cached", "--quiet"]);
   if (staged.code === 0) {
-    console.log("git: payload unchanged; nothing to commit");
+    logger.log("git: payload unchanged; nothing to commit");
     return;
   }
   // The commit exit code IS checked: an unconfigured git identity in a
@@ -344,7 +351,7 @@ export async function pushPayload(
     const rebase = await git(["pull", "--rebase", "origin", "main"]);
     if (rebase.code !== 0) {
       lastFailure = rebase.output;
-      console.error(`git: rebase failed — aborting — git said: ${rebase.output || "(no output)"}`);
+      logger.error(`git: rebase failed — aborting — git said: ${rebase.output || "(no output)"}`);
       // N085: the abort itself can fail (e.g. no rebase in progress); its
       // exit code and output join lastFailure like every other git read —
       // the real cause is never silently discarded.
@@ -362,10 +369,11 @@ export async function pushPayload(
   if (!pushed) {
     throw new Error(`git: payload push failed twice — git said: ${lastFailure || "(no output)"}`);
   }
-  console.log("git: pushed payload commit");
+  logger.log("git: pushed payload commit");
 }
 
 export async function fetchTick(deps: FetchTickDeps = {}): Promise<FetchTickResult> {
+  const logger = deps.logger ?? defaultLogger;
   const env = deps.env ?? process.env;
   const now = deps.now ?? Date.now;
   const config = deps.config ?? (await loadWatcherConfig());
@@ -373,7 +381,7 @@ export async function fetchTick(deps: FetchTickDeps = {}): Promise<FetchTickResu
     (surface): surface is LinkedinSurface => surface.type === "linkedin",
   );
   if (surfaces.length === 0) {
-    console.log("fetch-linkedin: no linkedin surfaces configured — nothing to do");
+    logger.log("fetch-linkedin: no linkedin surfaces configured — nothing to do");
     return { wrote: false, pushed: false, postCount: 0 };
   }
   // The preflight band runs BEFORE the checkout guard: a gated no-op costs
@@ -384,7 +392,7 @@ export async function fetchTick(deps: FetchTickDeps = {}): Promise<FetchTickResu
   const latchPath = deps.latchPath ?? DEFAULT_LATCH;
   const rng = deps.rng ?? Math.random;
   if (await latchPresent(latchPath)) {
-    console.log(
+    logger.log(
       "fetch-linkedin: HALT LATCH present — fetching is blocked until the operator deletes it",
     );
     return { wrote: false, pushed: false, postCount: 0 };
@@ -433,6 +441,7 @@ export async function fetchTick(deps: FetchTickDeps = {}): Promise<FetchTickResu
       minClicks: 0, // the tick carries no click floor (the probe owns PROBE_MIN_CLICKS)
       seenIds,
       captureSink: deps.captureSink ?? makeFsCaptureSink(),
+      logger,
     });
   } catch (error) {
     // The halt arm (FR-7): a security checkpoint or login wall trips the
@@ -440,8 +449,8 @@ export async function fetchTick(deps: FetchTickDeps = {}): Promise<FetchTickResu
     // quiet-zeros no-op — the loop keeps running, fetching nothing.
     if (isHalt(error)) {
       await tripLatch(latchPath, error.reason, now);
-      console.error(`fetch-linkedin: HALT LATCH TRIPPED — ${error.reason}`);
-      await (deps.haltAlarm ?? defaultHaltAlarm(env))(error.reason);
+      logger.error(`fetch-linkedin: HALT LATCH TRIPPED — ${error.reason}`);
+      await (deps.haltAlarm ?? defaultHaltAlarm(env, logger))(error.reason);
       return { wrote: false, pushed: false, postCount: 0 };
     }
     // All-faulted walk (Phase 8, b2): an all-faulted tick is a tagged no-op
@@ -450,7 +459,7 @@ export async function fetchTick(deps: FetchTickDeps = {}): Promise<FetchTickResu
     // one. Leg-dead is NOT caught here: it re-throws and the entry/loop
     // callers own the alarm policy.
     if (isAllSurfacesFaulted(error)) {
-      console.warn(
+      logger.warn(
         `fetch-linkedin: all ${error.faulted} linkedin surface(s) faulted — payload not touched, last good payload preserved`,
       );
       return { wrote: false, pushed: false, postCount: 0 };
@@ -464,7 +473,7 @@ export async function fetchTick(deps: FetchTickDeps = {}): Promise<FetchTickResu
   // this arm now does too. The guard sits AFTER the walk's try/catch, so
   // halt, leg-dead, and all-faulted keep their precedence.
   if (posts.length === 0) {
-    console.log("fetch-linkedin: 0 posts — payload not touched, last good payload preserved");
+    logger.log("fetch-linkedin: 0 posts — payload not touched, last good payload preserved");
     // A zero-post walk is still a HEALTHY walk: clear the episode marker so a
     // later leg-dead alarms again. Skipping this would let a stale marker
     // suppress the next real alarm.
@@ -473,8 +482,8 @@ export async function fetchTick(deps: FetchTickDeps = {}): Promise<FetchTickResu
   }
   const payloadPath = deps.payloadPath ?? LINKEDIN_PAYLOAD_PATH;
   await writePayloadAtomic(posts, payloadPath, now);
-  console.log(`payload: wrote ${posts.length} post(s) — ${payloadPath}`);
-  await pushPayload(deps.git ?? realGit, posts.length, payloadPath);
+  logger.log(`payload: wrote ${posts.length} post(s) — ${payloadPath}`);
+  await pushPayload(deps.git ?? realGit, posts.length, payloadPath, logger);
   await clearEpisodeMarker(deps);
   return { wrote: true, pushed: true, postCount: posts.length };
 }
@@ -487,7 +496,7 @@ if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.a
       process.exit(1);
     }
     const message = error instanceof Error ? error.message : String(error);
-    console.error(`fetch-linkedin: FAILED — ${message}`);
+    defaultLogger.error(`fetch-linkedin: FAILED — ${message}`);
     process.exit(1);
   });
 }

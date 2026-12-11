@@ -23,9 +23,9 @@ import type { GlintsCaptureRecord } from "../src/glints-capture.js";
 import {
   ENRICHMENT_CAP,
   type EnrichGlintsDeps,
+  enrichGlintsCandidates,
   type GlintsEnrichmentResult,
   type GlintsPacingGate,
-  enrichGlintsCandidates,
   selectEnrichmentCandidates,
 } from "../src/glints-enrich.js";
 import type { GlintsCandidate } from "../src/glints-parser.js";

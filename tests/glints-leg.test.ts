@@ -17,10 +17,9 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
 import {
+  flushGlintsLeg,
   type GlintsLegFile,
   type GlintsLegLine,
-  type GlintsLegStatus,
-  flushGlintsLeg,
   glintsEpisodeAlarmDue,
   loadGlintsLeg,
   nextGlintsLegFile,

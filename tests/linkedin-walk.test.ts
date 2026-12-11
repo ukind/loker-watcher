@@ -17,8 +17,8 @@ import { describe, it } from "node:test";
 import type { LinkedinSurface } from "../src/config-file.js";
 import type { ContextLike, LocatorLike, PageLike, ResponseLike } from "../src/fetch-threads.js";
 import { buildContentSearchUrl } from "../src/linkedin-parser.js";
-import { DOM_PROBE_JS, LINKEDIN_SETTLE_MS, SCROLL_JS } from "../src/linkedin-walk-static.js";
 import { walkLinkedInSurface } from "../src/linkedin-walk.js";
+import { DOM_PROBE_JS, LINKEDIN_SETTLE_MS, SCROLL_JS } from "../src/linkedin-walk-static.js";
 
 const FLAGSHIP_SEARCH_URL = "https://www.linkedin.com/flagship-web/search/results/content/";
 
@@ -35,7 +35,8 @@ let cardSeq = 0;
 
 /** One capture-shaped card: the id row carries the urn, the marker $-refs it. */
 const cardBody = (id: string, text: string): string => {
-  const n = (cardSeq += 1) * 10;
+  cardSeq += 1;
+  const n = cardSeq * 10;
   return [
     row(String(n), { tracking: { activityUrn: { urn: `urn:li:activity:${id}` } } }),
     row(String(n + 1), [

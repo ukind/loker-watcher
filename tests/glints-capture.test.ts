@@ -7,7 +7,7 @@
  * on disk here.
  */
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
@@ -15,10 +15,10 @@ import {
   CAPTURE_KEEP_SESSIONS,
   CAPTURE_MAX_BODY_BYTES,
   CAPTURE_SCHEMA_VERSION,
+  captureOnce,
   type GlintsCaptureRecord,
   type GlintsCaptureSink,
   type GlintsCaptureWarnState,
-  captureOnce,
   makeGlintsCaptureSink,
   sessionStamp,
   surfaceSlug,

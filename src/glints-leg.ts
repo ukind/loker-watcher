@@ -47,7 +47,7 @@
  */
 import { readFile } from "node:fs/promises";
 import { GLINTS_LEG_PATH } from "./config.js";
-import { writeTextAtomic } from "./state.js";
+import { writeAtomicText } from "./state.js";
 
 /** Envelope version; bump on a shape change, keep the reader tolerant. */
 const LEG_VERSION = 1;
@@ -138,12 +138,12 @@ export async function writeGlintsLegAtomic(
   now: () => number = Date.now,
 ): Promise<void> {
   const jsonContent = `${JSON.stringify(file, null, 2)}\n`;
-  try {
-    await writeTextAtomic(filePath, jsonContent, now());
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`glints: atomic write failed for ${filePath}: ${message}`);
-  }
+  await writeAtomicText(
+    filePath,
+    jsonContent,
+    { errorPrefix: "glints: atomic write failed" },
+    now(),
+  );
 }
 
 /**

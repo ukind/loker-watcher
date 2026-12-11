@@ -41,13 +41,13 @@
  * watch job itself is the real gate for throttling.
  */
 import { pathToFileURL } from "node:url";
-import { type WatcherConfig, loadWatcherConfig } from "../src/config-file.js";
 import { JUDGE_CEILINGS_PATH } from "../src/config.js";
+import { loadWatcherConfig, type WatcherConfig } from "../src/config-file.js";
+import { resolveJudgeConfig } from "../src/judge.js";
 import type { LlmAccount } from "../src/judge-account.js";
 import { writeCeilingsAtomic } from "../src/judge-ceilings.js";
 import { buildBulkMessages } from "../src/judge-prompts.js";
-import { type ProbeOutcome, findConcurrencyCeiling, probeFetch } from "../src/judge-ramp.js";
-import { resolveJudgeConfig } from "../src/judge.js";
+import { findConcurrencyCeiling, type ProbeOutcome, probeFetch } from "../src/judge-ramp.js";
 import type { Post } from "../src/types.js";
 
 /**
@@ -169,16 +169,47 @@ async function probeAccount(
   return { probe, ceiling };
 }
 
-async function main(): Promise<void> {
+export interface ProbeJudgeDeps {
+  /** Pre-resolved config. Default: loadWatcherConfig() — fail-visible, rejects. */
+  config?: WatcherConfig;
+  /** Env record for the default account resolver. Default: process.env. Ignored when resolveAccounts is injected. */
+  env?: Record<string, string | undefined>;
+  /** Account-pool resolution. Default: resolveJudgeConfig. */
+  resolveAccounts?: typeof resolveJudgeConfig;
+  /** One account's whole probe leg. Default: probeAccount above. */
+  probeAccount?: typeof probeAccount;
+  /** Ceilings writer. Default: writeCeilingsAtomic. */
+  writeCeilings?: typeof writeCeilingsAtomic;
+  /** Millisecond clock for the probedAt stamp. Default: Date.now. */
+  now?: () => number;
+}
+
+/**
+ * The probe entry, importable for the offline suite (F014): every IO leg
+ * is injectable through ProbeJudgeDeps, defaults resolve lazily to the
+ * production legs, and the function RETURNS its exit code instead of
+ * calling process.exit — the entry guard below maps the code. The order
+ * is load-bearing and unchanged: ceilings (with probedAt) are written
+ * BEFORE the dead-account gate, so a red run still records its readings
+ * here (the Commit-ceilings step being green-only is what keeps a red
+ * probe from starting the freshness window). Account-resolution failure
+ * returns 1 before any probe or write. Config-load failure still
+ * rejects, exactly as the unguarded entry did.
+ */
+export async function main(deps: ProbeJudgeDeps = {}): Promise<number> {
   // Read once at startup; a missing or malformed file fails the probe loudly.
-  const config = await loadWatcherConfig();
+  const config = deps.config ?? (await loadWatcherConfig());
+  const resolveAccounts = deps.resolveAccounts ?? resolveJudgeConfig;
+  const runProbeAccount = deps.probeAccount ?? probeAccount;
+  const writeCeilings = deps.writeCeilings ?? writeCeilingsAtomic;
+  const now = deps.now ?? Date.now;
   let accounts: LlmAccount[];
   try {
-    accounts = [...resolveJudgeConfig(process.env)];
+    accounts = [...resolveAccounts(deps.env ?? process.env)];
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
     console.error(`probe: ${message}`);
-    process.exit(1);
+    return 1;
   }
 
   // All accounts probe CONCURRENTLY (2026-11-07, Actions run 42354544399):
@@ -188,7 +219,7 @@ async function main(): Promise<void> {
   // rejection here is an unexpected bug — containment keeps the other
   // accounts' readings alive.
   const settled = await Promise.allSettled(
-    accounts.map((account, index) => probeAccount(index, account, config)),
+    accounts.map((account, index) => runProbeAccount(index, account, config)),
   );
   const ceilings: Record<string, number> = {};
   const dead: string[] = [];
@@ -222,8 +253,8 @@ async function main(): Promise<void> {
   // gate on a stale window. The COMMIT only lands on a green gate (the
   // Commit step is skipped on failure), so a red probe never starts a
   // window.
-  ceilings.probedAt = Math.floor(Date.now() / 1000);
-  await writeCeilingsAtomic(ceilings, JUDGE_CEILINGS_PATH);
+  ceilings.probedAt = Math.floor(now() / 1000);
+  await writeCeilings(ceilings, JUDGE_CEILINGS_PATH, now);
   const ceilingCount = Object.keys(ceilings).length - 1; // minus probedAt
   console.log(`probe: committed ${ceilingCount} ceiling(s) + probedAt to ${JUDGE_CEILINGS_PATH}`);
 
@@ -232,11 +263,12 @@ async function main(): Promise<void> {
     for (const line of dead) {
       console.error(`probe:   ${line}`);
     }
-    process.exit(1);
+    return 1;
   }
   console.log("probe: all accounts verified — gating probe passed");
+  return 0;
 }
 
 if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  await main();
+  process.exit(await main());
 }

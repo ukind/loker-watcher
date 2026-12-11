@@ -43,6 +43,18 @@ and workflow wiring in
   browser storage state, or `.env` files.
 - Tests use `node:test` + `tsx`. Keep them offline: mock transports, temp
   state files, fixtures under `tests/fixture/`.
+- Ticket-shaped references in comments are per-prefix keys:
+  - `N<n>` - numbered item in the tech-debt ledger; the owning research or
+    design artifact carries the full text.
+  - `D<n>` - decision in the owning feature's design artifact; numbering
+    restarts per design.
+  - `FR-<n>` - functional requirement in the owning feature's discover
+    artifact.
+  - `Phase <n>` - phase in the owning feature's phased plan.
+  - `F<n>` - finding or feature-item number in the owning audit or feature
+    artifact; numbering restarts per artifact.
+  Keep these references verbatim; the full text lives under
+  `.rpiv/artifacts/`.
 
 ## Before you call it done
 

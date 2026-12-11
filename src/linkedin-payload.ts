@@ -19,10 +19,10 @@
  * Every class stays operator-visible in run logs; nothing is silent.
  */
 import { readFile } from "node:fs/promises";
-import type { Surface } from "./config-file.js";
 import { LINKEDIN_PAYLOAD_PATH } from "./config.js";
+import type { Surface } from "./config-file.js";
 import { ACTIVITY_ID_PATTERN } from "./linkedin-parser.js";
-import { writeTextAtomic } from "./state.js";
+import { writeAtomicText } from "./state.js";
 import type { Post } from "./types.js";
 
 /** Envelope version; bump on a shape change, keep the reader tolerant.
@@ -115,6 +115,9 @@ function isValidRow(value: unknown): value is Post {
 /**
  * Write the payload atomically (sibling unique temp + rename, the
  * writeStateAtomic shape): a crashed tick never leaves a partial payload.
+ * The filesystem body is delegated to writeAtomicText (F003) with the
+ * "payload: atomic write failed" prefix; the envelope and its JSON still
+ * build here, before the helper call.
  */
 export async function writePayloadAtomic(
   posts: readonly Post[],
@@ -126,12 +129,12 @@ export async function writePayloadAtomic(
     writtenAt: new Date(now()).toISOString(),
     posts: [...posts],
   };
-  try {
-    await writeTextAtomic(filePath, `${JSON.stringify(envelope, null, 2)}\n`, now());
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`payload: atomic write failed for ${filePath}: ${message}`);
-  }
+  await writeAtomicText(
+    filePath,
+    `${JSON.stringify(envelope, null, 2)}\n`,
+    { errorPrefix: "payload: atomic write failed" },
+    now(),
+  );
 }
 
 /**

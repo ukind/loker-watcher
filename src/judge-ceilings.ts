@@ -25,7 +25,7 @@
 import { readFile } from "node:fs/promises";
 import { JUDGE_CEILINGS_PATH } from "./config.js";
 import type { LlmAccount } from "./judge-account.js";
-import { writeTextAtomic } from "./state.js";
+import { writeAtomicText } from "./state.js";
 
 /** The committed file shape: trimmed baseUrl -> positive integer ceiling.
  *  One non-ceiling key rides along: probedAt, the freshness clock the
@@ -124,7 +124,10 @@ export async function loadAccountCeilings(
  * Write the ceilings map atomically (sibling unique temp + rename, the
  * writeStateAtomic shape): a crashed probe never leaves a partial file.
  * The probe job is the only writer (single-writer doctrine, the
- * JUDGE_CEILINGS_PATH doc-comment in src/config.ts).
+ * JUDGE_CEILINGS_PATH doc-comment in src/config.ts). The filesystem body
+ * is delegated to writeAtomicText (F003) with the
+ * "ceilings: atomic write failed" prefix; the JSON content still builds
+ * here, before the helper call.
  */
 export async function writeCeilingsAtomic(
   entries: CeilingsFile,
@@ -132,10 +135,10 @@ export async function writeCeilingsAtomic(
   now: () => number = Date.now,
 ): Promise<void> {
   const jsonContent = `${JSON.stringify(entries, null, 2)}\n`;
-  try {
-    await writeTextAtomic(filePath, jsonContent, now());
-  } catch (error) {
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`ceilings: atomic write failed for ${filePath}: ${message}`);
-  }
+  await writeAtomicText(
+    filePath,
+    jsonContent,
+    { errorPrefix: "ceilings: atomic write failed" },
+    now(),
+  );
 }

@@ -31,7 +31,7 @@
     "nextjs",
     "typescript",
     "javascript",
-    "web devoper",
+    "web developer",
     "software engineer",
     "web engineer",
     "lead",
@@ -52,7 +52,8 @@
     "Dikshatek",
     "remote india",
     "Liferay",
-    "QA Quality Assurance"
+    "QA Quality Assurance",
+    "techjobs360"
   ],
   "surfaces": [
     {
@@ -159,23 +160,45 @@
       "type": "linkedin",
       "value": "developer jakarta"
     },
-      {
-         "type":"linkedin",
-         "value":"graphic indonesia"
-      },
-      {
-         "type":"glints",
-         "value":"react jakarta"
-      },
-      {
-         "type":"glints",
-         "value":"developer indonesia"
-      },
-      {
-         "type":"glints",
-         "value":"all"
-      }
-   ],
+    {
+      "type": "linkedin",
+      "value": "graphic indonesia",
+      "keywords": [
+        "graphic designer",
+        "graphic design",
+        "desainer grafis",
+        "ui designer",
+        "ux designer",
+        "product designer",
+        "visual designer"
+      ]
+    },
+    {
+      "type": "linkedin",
+      "value": "design jakarta",
+      "keywords": [
+        "graphic designer",
+        "graphic design",
+        "desainer grafis",
+        "ui designer",
+        "ux designer",
+        "product designer",
+        "visual designer"
+      ]
+    },
+    {
+      "type": "glints",
+      "value": "react jakarta"
+    },
+    {
+      "type": "glints",
+      "value": "developer indonesia"
+    },
+    {
+      "type": "glints",
+      "value": "all"
+    }
+  ],
   "scrollRounds": 100,
   "linkedinWakeMinMinutes": 15,
   "linkedinWakeMaxMinutes": 45,

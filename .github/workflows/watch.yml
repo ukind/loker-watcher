@@ -10,9 +10,6 @@ on:
         type: boolean
         default: false
 
-permissions:
-  contents: write
-
 concurrency:
   group: watch
   # Cancel keeps at most one run alive: a run that parks on judge
@@ -46,10 +43,12 @@ jobs:
     # schedule-tick path. A red probe commits nothing (Commit ceilings is
     # skipped on failure), so the next dispatch re-probes. inputs.force
     # re-probes immediately (rotated keys).
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         # The Commit ceilings step rebases onto the checkout branch's remote
         # head (the same
         # commit-state-rebase.sh body as the watch job): a shallow clone
@@ -79,7 +78,7 @@ jobs:
             echo "fresh=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         if: steps.freshness.outputs.fresh != 'true'
         with:
           node-version: 22
@@ -119,6 +118,8 @@ jobs:
   watch:
     needs: [probe]
     if: ${{ !cancelled() && (github.event_name == 'schedule' || needs.probe.result == 'success') }}
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     # Serialization (2026-11-07): on dispatch runs this job WAITS for a
     # green probe and starts on the ceilings it just committed — the
@@ -153,14 +154,14 @@ jobs:
     # cap (WAIT_BUDGET_MS), leaving minutes for the commit-back.
     timeout-minutes: 8
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         # The Commit state step rebases onto the checkout branch's remote
         # head; a shallow clone cannot
         # find the merge base and add/add-conflicts the whole tree.
         with:
           fetch-depth: 0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
@@ -173,7 +174,7 @@ jobs:
         # (2026-10-27). runner.os separates OS-specific builds. The install
         # step stays unconditional: a cache miss self-heals, a hit makes it
         # a fast no-op.
-        uses: actions/cache@v4
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.cache/ms-playwright
           key: ms-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}

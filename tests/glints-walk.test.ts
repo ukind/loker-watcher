@@ -25,23 +25,22 @@ import type { ContextLike, PageLike, ResponseLike } from "../src/fetch-threads.j
 import { CAPTURE_SCHEMA_VERSION, type GlintsCaptureRecord } from "../src/glints-capture.js";
 import type { GlintsPacingGate } from "../src/glints-enrich.js";
 import {
+  buildSearchJobsVariables,
   GLINTS_GRAPHQL_URL,
   SEARCH_JOBS_QUERY,
-  buildSearchJobsVariables,
 } from "../src/glints-parser.js";
 import {
-  FALLBACK_LIVENESS_MS,
-  GLINTS_ORIGIN_URL,
-  type GlintsAllFaulted,
-  type GlintsBlocked,
-  type WalkGlintsDeps,
   buildExploreUrl,
   buildSearchEvaluateScript,
   buildSearchRequestBody,
+  FALLBACK_LIVENESS_MS,
+  GLINTS_ORIGIN_URL,
+  type GlintsBlocked,
   glintsAllFaulted,
   glintsBlocked,
   isGlintsAllFaulted,
   isGlintsBlocked,
+  type WalkGlintsDeps,
   walkGlintsSurface,
 } from "../src/glints-walk.js";
 

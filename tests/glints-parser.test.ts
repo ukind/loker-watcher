@@ -26,21 +26,21 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import type { GlintsSurface } from "../src/config-file.js";
 import {
+  buildDetailUrl,
+  buildGlintsText,
+  buildSearchJobsVariables,
   DESCRIPTION_MAX_CHARS,
   GLINTS_GRAPHQL_URL,
   type GlintsCandidate,
   type GlintsSalary,
   type JobPostingFacts,
+  mintGlintsPost,
+  parseJobPosting,
+  parseSearchJobs,
   SEARCH_JOBS_OPERATION,
   SEARCH_JOBS_QUERY,
   type SearchJobsResult,
   type SearchJobsVariables,
-  buildDetailUrl,
-  buildGlintsText,
-  buildSearchJobsVariables,
-  mintGlintsPost,
-  parseJobPosting,
-  parseSearchJobs,
 } from "../src/glints-parser.js";
 
 const here = dirname(fileURLToPath(import.meta.url));

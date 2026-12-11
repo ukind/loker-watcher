@@ -9,7 +9,7 @@
  * is green.
  */
 import assert from "node:assert/strict";
-import { mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
@@ -70,6 +70,23 @@ describe("writePayloadAtomic / readPayloadPosts round trip", () => {
     await writePayloadAtomic([post(3)], path, () => T0);
     const entries = await readdir(join(path, ".."));
     assert.ok(entries.every((entry) => !entry.endsWith(".tmp")));
+  });
+
+  it("removes the temp file and names the target when rename fails", async () => {
+    const path = await payloadPath("rename-target-is-a-directory");
+    await mkdir(path); // a directory at the target path forces rename to fail
+
+    await assert.rejects(
+      () => writePayloadAtomic([post(1)], path, () => T0),
+      (error: unknown) => {
+        assert.ok(error instanceof Error);
+        assert.match(error.message, /^payload: atomic write failed for /);
+        assert.ok(error.message.includes("rename-target-is-a-directory"));
+        return true;
+      },
+    );
+    const leftovers = (await readdir(join(path, ".."))).filter((name) => name.endsWith(".tmp"));
+    assert.deepEqual(leftovers, []); // cleanup ran — no orphan temp file
   });
 
   it("uses the fixed repo path beside STATE_PATH by default", () => {

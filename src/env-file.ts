@@ -14,7 +14,7 @@
 import { readFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
-import { writeTextAtomic } from "./state.js";
+import { writeAtomicText } from "./state.js";
 
 /** The convenience file the PC scripts read beside the working directory. */
 export const DOT_ENV_PATH = ".env";
@@ -99,6 +99,8 @@ export async function upsertDotEnvLine(
   if (index >= 0 && lines[index] === line) return false;
   if (index >= 0) lines[index] = line;
   else lines.push(line);
-  await writeTextAtomic(filePath, `${lines.join("\n")}\n`);
+  await writeAtomicText(filePath, `${lines.join("\n")}\n`, {
+    errorPrefix: "env-file: atomic write failed",
+  });
   return true;
 }

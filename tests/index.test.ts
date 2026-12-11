@@ -22,8 +22,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
 import type { Transporter } from "nodemailer";
-import type { Surface, WatcherConfig } from "../src/config-file.js";
 import { LINKEDIN_PAYLOAD_PATH } from "../src/config.js";
+import type { Surface, WatcherConfig } from "../src/config-file.js";
 import type {
   ContextFactory,
   ContextLike,
@@ -32,11 +32,12 @@ import type {
   ResponseLike,
 } from "../src/fetch-threads.js";
 import { runWatcher, timeStage } from "../src/index.js";
+import type { LlmAccount } from "../src/judge-account.js";
 import type { AvailabilityResult } from "../src/judge-availability.js";
 import { isRotationExhausted } from "../src/judge-rotation.js";
 import type { PayloadRead } from "../src/linkedin-payload.js";
 import { dedupePosts } from "../src/pipeline-helpers.js";
-import type { AppState } from "../src/state.js";
+import { type AppState, CURRENT_STATE_VERSION } from "../src/state.js";
 import type { JudgeVerdict, Post } from "../src/types.js";
 
 // Pinned clock (UTC): 2026-10-26T09:14:00.000Z — every stage reads it
@@ -332,6 +333,26 @@ async function tempStatePath(name: string, seed?: AppState): Promise<string> {
   return path;
 }
 
+async function _tempHealthPath(name: string): Promise<string> {
+  dir ??= await mkdtemp(join(tmpdir(), "lw-index-"));
+  return join(dir, name);
+}
+
+const _THREE_ACCOUNT_ENV: Record<string, string | undefined> = {
+  ...BASE_ENV,
+  LLM_ACCOUNTS: JSON.stringify([
+    { baseUrl: "https://one.api/v1", apiKey: "k1", model: "m1" },
+    { baseUrl: "https://two.api/v1", apiKey: "k2", model: "m2" },
+    { baseUrl: "https://three.api/v1", apiKey: "k3", model: "m3" },
+  ]),
+};
+
+const _threeAccounts: LlmAccount[] = [
+  { baseUrl: "https://one.api/v1", apiKey: "k1", model: "m1" },
+  { baseUrl: "https://two.api/v1", apiKey: "k2", model: "m2" },
+  { baseUrl: "https://three.api/v1", apiKey: "k3", model: "m3" },
+];
+
 describe("runWatcher", () => {
   it("persists judged ids on a zero-match run and still sends the heartbeat (Gate 2)", async () => {
     const posts = [
@@ -354,10 +375,100 @@ describe("runWatcher", () => {
 
     assert.deepEqual(run, { judged: 2, matches: 0, skipped: 0, saved: true });
     const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
-    assert.equal(stored.version, 2);
+    assert.equal(stored.version, CURRENT_STATE_VERSION);
     assert.deepEqual(Object.keys(stored.seenPostIds).sort(), [id19(1), id19(2)]);
     assert.equal(subjects.length, 1); // Gate 2 skips neither email nor write
     assert.match(subjects[0] ?? "", /0 new matches/);
+  });
+
+  it("persists judged ids even when the Gate 2 heartbeat email fails", async () => {
+    const posts = [
+      { id: id19(1), text: "Looking for work as a frontend developer" },
+      { id: id19(2), text: "Selling an ergonomic chair, barely used" },
+    ];
+    const statePath = await tempStatePath("gate2-heartbeat-failure.json");
+    let sendAttempts = 0;
+    let stateAbsentAtNotify = false;
+    const transport = {
+      sendMail: async () => {
+        sendAttempts += 1;
+        stateAbsentAtNotify = await readFile(statePath, "utf8").then(
+          () => false,
+          () => true,
+        );
+        throw new Error("smtp died on heartbeat");
+      },
+    } as unknown as Transporter;
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: CONFIG,
+      contextFactory: singlePageContextFactory(graphqlBody(posts)),
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.equal(sendAttempts, 1); // heartbeat attempted exactly once
+    assert.equal(stateAbsentAtNotify, true); // notify runs before persist
+    assert.deepEqual(run, { judged: 2, matches: 0, skipped: 0, saved: true });
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.equal(stored.version, CURRENT_STATE_VERSION);
+    assert.deepEqual(Object.keys(stored.seenPostIds).sort(), [id19(1), id19(2)]);
+  });
+
+  it("routes runWatcher lines to the injected logger and keeps them off the console", async (t) => {
+    const logs = t.mock.method(console, "log", console.log.bind(console));
+    const consoleWarns = t.mock.method(console, "warn", console.warn.bind(console));
+    const lines: string[] = [];
+    const warns: string[] = [];
+    const errors: string[] = [];
+    const logger = {
+      log: (message: string) => {
+        lines.push(message);
+      },
+      warn: (message: string) => {
+        warns.push(message);
+      },
+      error: (message: string) => {
+        errors.push(message);
+      },
+    };
+    const posts = [
+      { id: id19(1), text: "Looking for work as a frontend developer" },
+      { id: id19(2), text: "Selling an ergonomic chair, barely used" },
+    ];
+    const statePath = await tempStatePath("logger-seam.json");
+    const { transport, subjects } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: CONFIG,
+      logger,
+      contextFactory: singlePageContextFactory(graphqlBody(posts)),
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.deepEqual(run, { judged: 2, matches: 0, skipped: 0, saved: true });
+    assert.equal(subjects.length, 1);
+    assert.ok(lines.includes("watch: platforms: linkedin=on, threads=on, glints=off"));
+    assert.ok(lines.includes("watch: surfaces: tag/hiring"));
+    assert.ok(lines.includes("state: 2 new seen post id(s)"));
+    assert.ok(lines.includes("no new matches"));
+    assert.ok(lines.some((line) => line.startsWith("timing: notify ")));
+    const consoleLines = [...logs.mock.calls, ...consoleWarns.mock.calls].map((call) =>
+      call.arguments.join(" "),
+    );
+    assert.ok(consoleLines.every((line) => !line.startsWith("watch: platforms")));
+    assert.ok(consoleLines.every((line) => !line.startsWith("watch: surfaces")));
+    assert.ok(consoleLines.every((line) => line !== "no new matches"));
+    assert.deepEqual(errors, []);
   });
 
   it("sends the digest and persists judged ids when posts match", async () => {
@@ -434,6 +545,7 @@ describe("runWatcher", () => {
     const seed: AppState = {
       version: 2,
       seenPostIds: { [id19(5)]: iso(NOW - HOUR), [id19(6)]: iso(NOW - HOUR) },
+      judgedPairs: {},
     };
     const statePath = await tempStatePath("gate1-all-seen.json", seed);
     const before = await readFile(statePath, "utf8");
@@ -822,6 +934,7 @@ describe("runWatcher", () => {
     const statePath = await tempStatePath("linkedin-only-subject.json", {
       version: 2,
       seenPostIds: { [id19(41)]: iso(NOW - HOUR) }, // the Threads post is already seen — it never reaches the judge
+      judgedPairs: {},
     });
     const { transport, subjects } = recordingTransport();
     const run = await runWatcher({
