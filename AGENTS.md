@@ -27,7 +27,7 @@ failure path).
 - `npm test` - unit tests (node:test runner via tsx, offline and deterministic)
 - `npm run typecheck` - `tsc --noEmit` over `src/`, `tests/`, and `scripts/`
 - `npx tsx scripts/probe-judge.ts` - measure how long the LLM endpoint takes to answer, ramp concurrent calls to find each account's ceiling, and write `state/judge-ceilings.json` (the probe job commits it; needs `LLM_*` env vars)
-- `npm run lint` - Biome check over `src/`, `tests/`, `scripts/probe-judge.ts`, `scripts/fetch-linkedin.ts`, `scripts/watch-linkedin.ts`, `scripts/probe-linkedin.ts`, `scripts/login-linkedin.ts`, `scripts/reset-linkedin.ts`, `scripts/linkedin-chain.ts`, `scripts/replay-linkedin.ts`, and `scripts/hooks`
+- `npm run lint` - Biome check over `src/`, `tests/`, and `scripts/`
 - `npm run format` - Biome format in place
 - `npm start` - run the watcher locally (needs LLM_* and GMAIL_* env vars;
   an absent or stale `state/linkedin-posts.json` degrades to a
@@ -65,8 +65,8 @@ failure path).
 ## Architecture
 
 Pipeline entry point is `src/index.ts`:
-fetch surfaces, dedupe posts, drop stale posts, drop seen posts, LLM judge
-against the configured keywords, email digest, commit state.
+fetch surfaces, dedupe posts, drop stale posts, drop posts with no pending
+keyword pair, LLM judge per effective surface pair, email digest, commit state.
 
 - `src/fetch-threads.ts`, `src/threads-session.ts` - Playwright loading of tag,
   profile, and search surfaces; signed-in via `THREADS_SESSION_STATE` with a
@@ -141,11 +141,17 @@ against the configured keywords, email digest, commit state.
   the browser profile, and the halt latch, in that order
 - `src/extract.ts` - parses posts from graphql XHR responses or `data-sjs` blobs
 - `src/recency.ts` - drops posts outside the `recencyHours` window
-- `src/state.ts` - seen-post state; writes are atomic (temp file + rename)
+- `src/state.ts` - seen-post state (schema v3: `seenPostIds` plus per-post `judgedPairs` for partially judged posts); writes are atomic (temp file + rename)
 - `src/judge.ts` - the judge's orchestration: env parsing, the ~10-post
-  batch split, the two pools, and the drain-then-throw terminal; accounts
-  come from the `LLM_ACCOUNTS` pool, dispatches spread across it, and an
-  exhausted pool throws a typed error that sends one alarm email and exits 1
+  batch split (tasks group by keyword pair before slicing), the two pools,
+  and the drain-then-throw terminal; accounts come from the `LLM_ACCOUNTS`
+  pool, dispatches spread across it, and an exhausted pool throws a typed
+  error that sends one alarm email and exits 1
+- `src/judge-tasks.ts` - pure per-surface task resolver: joins post surface
+  stamps to configured surfaces, applies per-key fallback to the top-level
+  lists, emits one task per distinct effective pair (`pairKey` = exact JSON
+  of `[keywords, negativeKeywords]`), and drops already-judged pairs
+  (legacy seen posts count as done for the global pair only)
 - `src/judge-prompts.ts` - the judge's system message and the two message
   builders (single-post and bulk), so the two prompts cannot drift
 - `src/judge-dispatch.ts` - the judge's dispatch core: the shared HTTP retry
@@ -186,7 +192,7 @@ against the configured keywords, email digest, commit state.
 - `src/email.ts` - nodemailer transport for the digest and the leg-dead/halt
   alarms
 - `src/heartbeat.ts` - zero-match status email so quiet runs stay legible
-- `src/config.ts`, `src/config-file.ts` - `watcher.config.json` validation (negativeKeywords is the judge's veto list: absent or [] means no veto)
+- `src/config.ts`, `src/config-file.ts` - `watcher.config.json` validation (negativeKeywords is the judge's veto list: absent or [] means no veto; a surface entry may carry its own keywords/negativeKeywords, absent or [] falling back to the top-level list per key)
 
 ## Conventions and non-negotiables
 
@@ -201,6 +207,18 @@ against the configured keywords, email digest, commit state.
   browser storage state, or `.env` files.
 - Tests use `node:test` + `tsx`. Keep them offline: mock transports, temp
   state files, fixtures under `tests/fixture/`.
+- Ticket-shaped references in comments are per-prefix keys:
+  - `N<n>` - numbered item in the tech-debt ledger; the owning research or
+    design artifact carries the full text.
+  - `D<n>` - decision in the owning feature's design artifact; numbering
+    restarts per design.
+  - `FR-<n>` - functional requirement in the owning feature's discover
+    artifact.
+  - `Phase <n>` - phase in the owning feature's phased plan.
+  - `F<n>` - finding or feature-item number in the owning audit or feature
+    artifact; numbering restarts per artifact.
+  Keep these references verbatim; the full text lives under
+  `.rpiv/artifacts/`.
 
 ## Before you call it done
 

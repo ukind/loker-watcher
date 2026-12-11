@@ -24,13 +24,14 @@ import {
 } from "./linkedin-capture.js";
 import { halt, legDead } from "./linkedin-context.js";
 import {
-  LINKEDIN_RESPONSE_RE,
   buildContentSearchUrl,
   collectLinkedInPosts,
+  LINKEDIN_RESPONSE_RE,
 } from "./linkedin-parser.js";
 import {
   ACTIVITY_ID_RE,
   DOM_PROBE_JS,
+  isPageCloseRace,
   LINKEDIN_CHECKPOINT_URL_RE,
   LINKEDIN_FIRST_RESPONSE_POLL_MS,
   LINKEDIN_FIRST_RESPONSE_TIMEOUT_MS,
@@ -44,9 +45,9 @@ import {
   LOAD_MORE_SELECTOR,
   SCROLL_JS,
   SEEN_STOP_CONSECUTIVE,
-  isPageCloseRace,
 } from "./linkedin-walk-static.js";
 import type { Post } from "./types.js";
+
 /**
  * Walk one LinkedIn surface in the shared browser context: navigate the
  * content-search URL, wait for the first flagship-web response, then
@@ -230,7 +231,8 @@ export async function walkLinkedInSurface(
     // Mint the stream-order sequence SYNCHRONOUSLY, before the try and
     // before the await: this is the body's FIRE order, not its completion
     // order (N046).
-    const seq = (seenSeq += 1);
+    seenSeq += 1;
+    const seq = seenSeq;
     void (async () => {
       try {
         const body = await response.text();

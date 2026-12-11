@@ -31,7 +31,7 @@
       "nextjs",
       "typescript",
       "javascript",
-      "web devoper",
+      "web developer",
       "software engineer",
       "web engineer",
       "lead",
@@ -162,11 +162,29 @@
       },
       {
          "type":"linkedin",
-         "value":"graphic indonesia"
+         "value":"graphic indonesia",
+         "keywords":[
+            "graphic designer",
+            "graphic design",
+            "desainer grafis",
+            "ui designer",
+            "ux designer",
+            "product designer",
+            "visual designer"
+         ]
       },
       {
          "type":"linkedin",
-         "value":"design jakarta"
+         "value":"design jakarta",
+         "keywords":[
+            "graphic designer",
+            "graphic design",
+            "desainer grafis",
+            "ui designer",
+            "ux designer",
+            "product designer",
+            "visual designer"
+         ]
       }
    ],
    "scrollRounds":100,

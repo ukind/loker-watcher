@@ -7,7 +7,7 @@
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
-import { runPool } from "../src/pool.js";
+import { runPool, runPoolSettled } from "../src/pool.js";
 
 describe("runPool", () => {
   it("delivers the ORIGINAL index with each item", async () => {
@@ -87,6 +87,68 @@ describe("runPool", () => {
           if (item === 2) throw new Error("worker fault");
         }),
       /worker fault/,
+    );
+  });
+});
+
+describe("runPoolSettled", () => {
+  it("returns per-index fulfilled and rejected outcomes without rejecting", async () => {
+    const outcomes = await runPoolSettled(["a", "b", "c"], 2, async (item) => {
+      if (item === "b") throw new Error("worker fault");
+      return item.toUpperCase();
+    });
+    assert.deepEqual(
+      outcomes.map((outcome) => outcome.status),
+      ["fulfilled", "rejected", "fulfilled"],
+    );
+    assert.deepEqual(
+      outcomes.map((outcome) => (outcome.status === "fulfilled" ? outcome.value : null)),
+      ["A", null, "C"],
+    );
+    const rejected = outcomes[1];
+    if (rejected?.status !== "rejected") assert.fail("expected outcomes[1] rejected");
+    assert.match((rejected.reason as Error).message, /worker fault/);
+  });
+
+  it("keeps input order when workers finish out of order", async () => {
+    const resolvers: Array<() => void> = [];
+    const pending = runPoolSettled([0, 1, 2], 3, async (item, index) => {
+      await new Promise<void>((resolve) => {
+        resolvers[index] = () => resolve();
+      });
+      return item * 10;
+    });
+    await new Promise<void>((resolve) => {
+      setImmediate(() => resolve());
+    });
+    resolvers[2]?.();
+    resolvers[1]?.();
+    resolvers[0]?.();
+    const outcomes = await pending;
+    assert.deepEqual(
+      outcomes.map((outcome) => (outcome.status === "fulfilled" ? outcome.value : null)),
+      [0, 10, 20],
+    );
+  });
+
+  it("rejects every item as never claimed at width 0 and runs nothing", async () => {
+    let calls = 0;
+    const outcomes = await runPoolSettled([1, 2, 3], 0, async () => {
+      calls += 1;
+      return 0;
+    });
+    assert.equal(calls, 0);
+    assert.deepEqual(
+      outcomes.map((outcome) => outcome.status),
+      ["rejected", "rejected", "rejected"],
+    );
+    assert.ok(
+      outcomes.every(
+        (outcome) =>
+          outcome.status === "rejected" &&
+          outcome.reason instanceof Error &&
+          /never claimed/.test(outcome.reason.message),
+      ),
     );
   });
 });

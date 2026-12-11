@@ -50,3 +50,35 @@ export async function runPool<T>(
   };
   await Promise.all(Array.from({ length: Math.min(width, items.length) }, run));
 }
+
+/**
+ * Settled sibling of runPool (F004): same claim order and width clamp --
+ * both inherited by composing runPool itself, so the claim window stays
+ * single-sourced -- but each input position resolves to its own
+ * PromiseSettledResult. Worker faults never reject the join; the caller
+ * reads per-index outcomes in input order. An item the pool never
+ * claimed (width 0 spawns no workers, or an undefined slot runPool
+ * skips) rejects explicitly with a `never claimed` reason, so the
+ * result stays index-aligned instead of sparse. The width floor stays
+ * the caller's, exactly as runPool's (judgePosts wraps Math.max(1, ...)).
+ */
+export async function runPoolSettled<T, R>(
+  items: readonly T[],
+  width: number,
+  worker: (item: T, index: number) => Promise<R>,
+): Promise<PromiseSettledResult<R>[]> {
+  const settled: Array<PromiseSettledResult<R> | undefined> = Array.from({
+    length: items.length,
+  });
+  await runPool(items, width, async (item, index) => {
+    try {
+      settled[index] = { status: "fulfilled", value: await worker(item, index) };
+    } catch (reason) {
+      settled[index] = { status: "rejected", reason };
+    }
+  });
+  return settled.map(
+    (outcome): PromiseSettledResult<R> =>
+      outcome ?? { status: "rejected", reason: new Error("pool: item was never claimed") },
+  );
+}

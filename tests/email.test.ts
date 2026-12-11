@@ -3,11 +3,11 @@ import { describe, it } from "node:test";
 import type { Transporter } from "nodemailer";
 import type { Surface } from "../src/config-file.js";
 import {
-  type EmailConfig,
   buildExhaustionText,
   buildHaltAlarmText,
   buildSurfaceDigest,
   buildSurfaceSubject,
+  type EmailConfig,
   groupMatchesBySurface,
   renderSurface,
   resolveEmailConfig,
@@ -196,7 +196,7 @@ describe("groupMatchesBySurface (email-per-surface grouping)", () => {
     const shared = postFor("1", [tagHiring, linkedinReact]);
     const onlyTag = postFor("2", [tagHiring]);
     const { groups, orphans } = groupMatchesBySurface(
-      [shared, onlyTag],
+      [{ post: shared }, { post: onlyTag }],
       [tagHiring, linkedinReact],
     );
     assert.deepEqual(
@@ -211,7 +211,7 @@ describe("groupMatchesBySurface (email-per-surface grouping)", () => {
 
   it("keeps a post once per group even when its stamps list the surface twice (FR5)", () => {
     const stamped = postFor("1", [tagHiring, { type: "tag", value: "hiring" }]);
-    const { groups, orphans } = groupMatchesBySurface([stamped], [tagHiring]);
+    const { groups, orphans } = groupMatchesBySurface([{ post: stamped }], [tagHiring]);
     assert.equal(groups.length, 1);
     assert.equal(groups[0]?.posts.length, 1);
     assert.deepEqual(orphans, []);
@@ -220,7 +220,7 @@ describe("groupMatchesBySurface (email-per-surface grouping)", () => {
   it("collapses duplicate configured surfaces to one group (D7)", () => {
     const stamped = postFor("1", [linkedinReact]);
     const { groups } = groupMatchesBySurface(
-      [stamped],
+      [{ post: stamped }],
       [linkedinReact, { type: "linkedin", value: "hiring react" }],
     );
     assert.equal(groups.length, 1);
@@ -229,7 +229,7 @@ describe("groupMatchesBySurface (email-per-surface grouping)", () => {
 
   it("keeps group order following the surfaces argument (config order, D6)", () => {
     const stamped = postFor("1", [tagLoker, tagHiring]);
-    const { groups } = groupMatchesBySurface([stamped], [tagHiring, tagLoker]);
+    const { groups } = groupMatchesBySurface([{ post: stamped }], [tagHiring, tagLoker]);
     assert.deepEqual(
       groups.map((group) => group.surface.value),
       ["hiring", "loker"],
@@ -239,7 +239,10 @@ describe("groupMatchesBySurface (email-per-surface grouping)", () => {
   it("returns posts whose stamps name no configured surface as orphans (D3)", () => {
     const orphaned = postFor("1", [{ type: "tag", value: "removed-tag" }]);
     const placed = postFor("2", [tagHiring]);
-    const { groups, orphans } = groupMatchesBySurface([orphaned, placed], [tagHiring]);
+    const { groups, orphans } = groupMatchesBySurface(
+      [{ post: orphaned }, { post: placed }],
+      [tagHiring],
+    );
     assert.deepEqual(
       orphans.map((post) => post.id),
       ["1"],
@@ -252,7 +255,7 @@ describe("groupMatchesBySurface (email-per-surface grouping)", () => {
 
   it("returns an unstamped post as an orphan (legacy payload rows)", () => {
     const unstamped = postFor("1");
-    const { groups, orphans } = groupMatchesBySurface([unstamped], [tagHiring]);
+    const { groups, orphans } = groupMatchesBySurface([{ post: unstamped }], [tagHiring]);
     assert.deepEqual(
       orphans.map((post) => post.id),
       ["1"],
@@ -602,5 +605,67 @@ describe("halt-latch alarm (design 2026-11-09)", () => {
     const mail = captured as { subject: string; text: string };
     assert.match(mail.subject, /halted — clear the latch/i);
     assert.ok(mail.text.includes("budget spent"));
+  });
+});
+
+describe("groupMatchesBySurface per-verdict records (Slice 4)", () => {
+  const tagHiring: Surface = { type: "tag", value: "hiring" };
+  const designLinkedin: Surface = { type: "linkedin", value: "design jakarta" };
+  const postFor = (id: string, surfaces?: Surface[]): Post => ({
+    platform: "threads",
+    id,
+    text: `post ${id}`,
+    author: "author",
+    permalink: `https://www.threads.com/@author/post/${id}`,
+    timestamp: "2026-10-24T00:00:00.000Z",
+    ...(surfaces !== undefined ? { surfaces } : {}),
+  });
+
+  it("places a post only in the digest of the surfaces sharing its verdict pair", () => {
+    const post = postFor("1", [tagHiring, designLinkedin]);
+    const { groups, orphans } = groupMatchesBySurface(
+      [{ post, surfaces: [designLinkedin] }],
+      [tagHiring, designLinkedin],
+    );
+    assert.deepEqual(
+      groups.map((group) => group.posts.map((placed) => placed.id)),
+      [[], ["1"]],
+    );
+    assert.deepEqual(orphans, []);
+  });
+
+  it("places one post in two groups when two verdict records share different surfaces", () => {
+    const post = postFor("1", [tagHiring, designLinkedin]);
+    const { groups, orphans } = groupMatchesBySurface(
+      [
+        { post, surfaces: [tagHiring] },
+        { post, surfaces: [designLinkedin] },
+      ],
+      [tagHiring, designLinkedin],
+    );
+    assert.deepEqual(
+      groups.map((group) => group.posts.map((placed) => placed.id)),
+      [["1"], ["1"]],
+    );
+    assert.deepEqual(orphans, []);
+  });
+
+  it("places a post once per group even when a record lists the surface twice", () => {
+    const post = postFor("1", [tagHiring]);
+    const { groups } = groupMatchesBySurface(
+      [{ post, surfaces: [tagHiring, { type: "tag", value: "hiring" }] }],
+      [tagHiring],
+    );
+    assert.equal(groups[0]?.posts.length, 1);
+  });
+
+  it("returns an orphan when the record carries no sharing surfaces, even if stamps name a configured surface", () => {
+    const post = postFor("1", [tagHiring]);
+    const { groups, orphans } = groupMatchesBySurface([{ post, surfaces: [] }], [tagHiring]);
+    assert.deepEqual(
+      orphans.map((orphan) => orphan.id),
+      ["1"],
+    );
+    assert.equal(groups[0]?.posts.length, 0);
   });
 });

@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
 import { readFile, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { dirname, join } from "node:path";
+import { basename, dirname, join } from "node:path";
 import { describe, it } from "node:test";
+import { fileURLToPath } from "node:url";
 import { cleanupSessionDir, isValidStorageState, resolveSession } from "../src/threads-session.js";
 
 const VALID = Buffer.from(
@@ -66,5 +67,13 @@ describe("cleanupSessionDir", () => {
     const missing = join(tmpdir(), "loker-session-gone", "storage-state.json");
     await cleanupSessionDir(missing); // resolves — force ignores ENOENT
     assert.equal(warns.mock.calls.length, 0); // silence is part of the contract
+  });
+});
+
+describe("suite identity (F012)", () => {
+  it("keeps the grandfathered session name and no renamed sibling", async () => {
+    const suitePath = fileURLToPath(import.meta.url);
+    assert.equal(basename(suitePath), "session.test.ts");
+    await assert.rejects(() => stat(join(dirname(suitePath), "threads-session.test.ts")), /ENOENT/);
   });
 });

@@ -28,11 +28,10 @@
  * index.ts's success tail and main's entry-module catch
  * (src/index.ts:393-406), which no test reaches.
  */
-import { mkdir, readFile, rename, unlink, writeFile } from "node:fs/promises";
-import { dirname } from "node:path";
+import { readFile } from "node:fs/promises";
 import { JUDGE_HEALTH_PATH } from "./config.js";
 import type { LlmAccount } from "./judge-account.js";
-import { stateTempPath } from "./state.js";
+import { writeAtomicText } from "./state.js";
 import type { AccountFailure } from "./types.js";
 
 /** Envelope version; bump on a shape change, keep the reader tolerant. */
@@ -303,29 +302,23 @@ function canonicalHealthJson(file: HealthFile): string {
 /**
  * Write the health envelope atomically (sibling unique temp + rename, the
  * writeStateAtomic shape): a crashed run never leaves a partial file.
- * Throws fail-visible — the flush wrappers own the best-effort policy.
+ * Throws fail-visible — the flush wrappers own the best-effort policy. The
+ * filesystem body is delegated to writeAtomicText (F003) with the
+ * "health: atomic write failed" prefix; the JSON content still builds
+ * here, before the helper call.
  */
 export async function writeHealthAtomic(
   file: HealthFile,
   filePath: string = JUDGE_HEALTH_PATH,
   now: () => number = Date.now,
 ): Promise<void> {
-  const dir = dirname(filePath);
-  const tempPath = stateTempPath(dir, now());
   const jsonContent = `${JSON.stringify(file, null, 2)}\n`;
-  try {
-    await mkdir(dir, { recursive: true });
-    await writeFile(tempPath, jsonContent, "utf8");
-    await rename(tempPath, filePath);
-  } catch (error) {
-    try {
-      await unlink(tempPath);
-    } catch {
-      // Best-effort cleanup of temp file
-    }
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`health: atomic write failed for ${filePath}: ${message}`);
-  }
+  await writeAtomicText(
+    filePath,
+    jsonContent,
+    { errorPrefix: "health: atomic write failed" },
+    now(),
+  );
 }
 
 /** A parsed value this module's gate can canonicalize: right version, object-shaped marks. */

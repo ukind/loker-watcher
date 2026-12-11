@@ -19,8 +19,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
 import type { Transporter } from "nodemailer";
-import type { Surface, WatcherConfig } from "../src/config-file.js";
 import { LINKEDIN_PAYLOAD_PATH } from "../src/config.js";
+import type { Surface, WatcherConfig } from "../src/config-file.js";
 import type {
   ContextFactory,
   ContextLike,
@@ -28,14 +28,20 @@ import type {
   PageLike,
   ResponseLike,
 } from "../src/fetch-threads.js";
-import { flushAndSendExhaustionAlarm, runWatcher, timeStage } from "../src/index.js";
+import {
+  flushAndSendExhaustionAlarm,
+  handleBootstrapFailure,
+  runWatcher,
+  timeStage,
+} from "../src/index.js";
 import type { LlmAccount } from "../src/judge-account.js";
 import type { AvailabilityResult } from "../src/judge-availability.js";
 import { type HealthFile, loadAccountHealth } from "../src/judge-health.js";
-import { isRotationExhausted } from "../src/judge-rotation.js";
+import { isRotationExhausted, rotationExhausted } from "../src/judge-rotation.js";
+import { pairKey } from "../src/judge-tasks.js";
 import type { PayloadRead } from "../src/linkedin-payload.js";
 import { dedupePosts } from "../src/pipeline-helpers.js";
-import type { AppState } from "../src/state.js";
+import { type AppState, CURRENT_STATE_VERSION } from "../src/state.js";
 import type { AccountFailure, JudgeVerdict, Post } from "../src/types.js";
 
 // Pinned clock (UTC): 2026-10-26T09:14:00.000Z — every stage reads it
@@ -375,10 +381,100 @@ describe("runWatcher", () => {
 
     assert.deepEqual(run, { judged: 2, matches: 0, skipped: 0, saved: true });
     const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
-    assert.equal(stored.version, 2);
+    assert.equal(stored.version, CURRENT_STATE_VERSION);
     assert.deepEqual(Object.keys(stored.seenPostIds).sort(), [id19(1), id19(2)]);
     assert.equal(subjects.length, 1); // Gate 2 skips neither email nor write
     assert.match(subjects[0] ?? "", /0 new matches/);
+  });
+
+  it("persists judged ids even when the Gate 2 heartbeat email fails", async () => {
+    const posts = [
+      { id: id19(1), text: "Looking for work as a frontend developer" },
+      { id: id19(2), text: "Selling an ergonomic chair, barely used" },
+    ];
+    const statePath = await tempStatePath("gate2-heartbeat-failure.json");
+    let sendAttempts = 0;
+    let stateAbsentAtNotify = false;
+    const transport = {
+      sendMail: async () => {
+        sendAttempts += 1;
+        stateAbsentAtNotify = await readFile(statePath, "utf8").then(
+          () => false,
+          () => true,
+        );
+        throw new Error("smtp died on heartbeat");
+      },
+    } as unknown as Transporter;
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: CONFIG,
+      contextFactory: singlePageContextFactory(graphqlBody(posts)),
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.equal(sendAttempts, 1); // heartbeat attempted exactly once
+    assert.equal(stateAbsentAtNotify, true); // notify runs before persist
+    assert.deepEqual(run, { judged: 2, matches: 0, skipped: 0, saved: true });
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.equal(stored.version, CURRENT_STATE_VERSION);
+    assert.deepEqual(Object.keys(stored.seenPostIds).sort(), [id19(1), id19(2)]);
+  });
+
+  it("routes runWatcher lines to the injected logger and keeps them off the console", async (t) => {
+    const logs = t.mock.method(console, "log", console.log.bind(console));
+    const consoleWarns = t.mock.method(console, "warn", console.warn.bind(console));
+    const lines: string[] = [];
+    const warns: string[] = [];
+    const errors: string[] = [];
+    const logger = {
+      log: (message: string) => {
+        lines.push(message);
+      },
+      warn: (message: string) => {
+        warns.push(message);
+      },
+      error: (message: string) => {
+        errors.push(message);
+      },
+    };
+    const posts = [
+      { id: id19(1), text: "Looking for work as a frontend developer" },
+      { id: id19(2), text: "Selling an ergonomic chair, barely used" },
+    ];
+    const statePath = await tempStatePath("logger-seam.json");
+    const { transport, subjects } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: CONFIG,
+      logger,
+      contextFactory: singlePageContextFactory(graphqlBody(posts)),
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.deepEqual(run, { judged: 2, matches: 0, skipped: 0, saved: true });
+    assert.equal(subjects.length, 1);
+    assert.ok(lines.includes("watch: platforms: linkedin=on, threads=on"));
+    assert.ok(lines.includes("watch: surfaces: tag/hiring"));
+    assert.ok(lines.includes("state: 2 new seen post id(s)"));
+    assert.ok(lines.includes("no new matches"));
+    assert.ok(lines.some((line) => line.startsWith("timing: notify ")));
+    const consoleLines = [...logs.mock.calls, ...consoleWarns.mock.calls].map((call) =>
+      call.arguments.join(" "),
+    );
+    assert.ok(consoleLines.every((line) => !line.startsWith("watch: platforms")));
+    assert.ok(consoleLines.every((line) => !line.startsWith("watch: surfaces")));
+    assert.ok(consoleLines.every((line) => line !== "no new matches"));
+    assert.deepEqual(errors, []);
   });
 
   it("sends the digest and persists judged ids when posts match", async () => {
@@ -455,6 +551,7 @@ describe("runWatcher", () => {
     const seed: AppState = {
       version: 2,
       seenPostIds: { [id19(5)]: iso(NOW - HOUR), [id19(6)]: iso(NOW - HOUR) },
+      judgedPairs: {},
     };
     const statePath = await tempStatePath("gate1-all-seen.json", seed);
     const before = await readFile(statePath, "utf8");
@@ -843,6 +940,7 @@ describe("runWatcher", () => {
     const statePath = await tempStatePath("linkedin-only-subject.json", {
       version: 2,
       seenPostIds: { [id19(41)]: iso(NOW - HOUR) }, // the Threads post is already seen — it never reaches the judge
+      judgedPairs: {},
     });
     const { transport, subjects } = recordingTransport();
     const run = await runWatcher({
@@ -1241,6 +1339,7 @@ describe("provider health (the entry wiring)", () => {
     const seed: AppState = {
       version: 2,
       seenPostIds: { [id19(22)]: iso(NOW - HOUR) },
+      judgedPairs: {},
     };
     const statePath = await tempStatePath("gate1-degraded.json", seed);
     const before = await readFile(statePath, "utf8");
@@ -1272,7 +1371,11 @@ describe("provider health (the entry wiring)", () => {
 
   it("never flushes health on Gate 1 — zero dispatches cannot clear marks (FR7)", async () => {
     const posts = [{ id: id19(23), text: "Hiring: elm developer, remote" }];
-    const seed: AppState = { version: 2, seenPostIds: { [id19(23)]: iso(NOW - HOUR) } };
+    const seed: AppState = {
+      version: 2,
+      seenPostIds: { [id19(23)]: iso(NOW - HOUR) },
+      judgedPairs: {},
+    };
     const statePath = await tempStatePath("gate1-no-flush.json", seed);
     const healthPath = await tempHealthPath("gate1-no-flush-health.json");
     const { transport } = recordingTransport();
@@ -1554,6 +1657,109 @@ describe("availability pre-check (the entry wiring)", () => {
   });
 });
 
+describe("handleBootstrapFailure (F030)", () => {
+  const failingExit =
+    (codes: number[]) =>
+    (code: number): never => {
+      codes.push(code);
+      throw new Error(`exit ${code}`);
+    };
+  function recordingLogger() {
+    const lines: string[] = [];
+    const warns: string[] = [];
+    const errors: string[] = [];
+    return {
+      lines,
+      warns,
+      errors,
+      logger: {
+        log: (m: string) => {
+          lines.push(m);
+        },
+        warn: (m: string) => {
+          warns.push(m);
+        },
+        error: (m: string) => {
+          errors.push(m);
+        },
+      },
+    };
+  }
+  it("logs the failure once and exits 1 for a plain error, with no alarm sent", async () => {
+    const codes: number[] = [];
+    const { logger, warns, errors } = recordingLogger();
+    const { transport, subjects } = recordingTransport();
+    await assert.rejects(
+      () =>
+        handleBootstrapFailure(new Error("config: watcher.config.json missing"), {
+          env: BASE_ENV,
+          logger,
+          transport,
+          exit: failingExit(codes),
+        }),
+      /exit 1/,
+    );
+    assert.deepEqual(codes, [1]);
+    assert.deepEqual(errors, ["watch: FAILED — config: watcher.config.json missing"]);
+    assert.deepEqual(warns, []);
+    assert.deepEqual(subjects, []);
+  });
+  it("flushes health, sends one exhaustion alarm through the injected transport, and exits 1", async () => {
+    const codes: number[] = [];
+    const { logger, errors } = recordingLogger();
+    const transportSubjects = recordingTransport();
+    const { transport, subjects } = transportSubjects;
+    const healthPath = await tempHealthPath("bootstrap-exhaustion-health.json");
+    const failure = rotationExhausted(
+      [{ account: 1, baseUrl: "https://mock.api/v1", reason: "HTTP 401" }],
+      { ok: [], failed: new Map([[0, "HTTP 401"]]) },
+    );
+    await assert.rejects(
+      () =>
+        handleBootstrapFailure(failure, {
+          env: BASE_ENV,
+          logger,
+          transport,
+          judgeHealthPath: healthPath,
+          exit: failingExit(codes),
+        }),
+      /exit 1/,
+    );
+    assert.deepEqual(codes, [1]);
+    assert.equal(errors.length, 1);
+    assert.ok(
+      errors[0]?.startsWith("watch: FAILED — judge: all 1 LLM_ACCOUNTS account(s) exhausted"),
+    );
+    assert.deepEqual(subjects, ["LLM judge pool exhausted (1 of 1 accounts failed)"]);
+    const stored = JSON.parse(await readFile(healthPath, "utf8")) as HealthFile;
+    assert.equal(stored.outageOpen, true);
+  });
+  it("falls back to the unsuppressed legacy alarm when the bootstrap resolve fails, and still exits 1", async () => {
+    const codes: number[] = [];
+    const { logger, warns, errors } = recordingLogger();
+    const { transport, subjects } = recordingTransport();
+    const healthPath = await tempHealthPath("bootstrap-fallback-health.json");
+    const failure = rotationExhausted([
+      { account: 1, baseUrl: "https://mock.api/v1", reason: "HTTP 401" },
+    ]);
+    await assert.rejects(
+      () =>
+        handleBootstrapFailure(failure, {
+          env: { ...BASE_ENV, LLM_ACCOUNTS: undefined },
+          logger,
+          transport,
+          judgeHealthPath: healthPath,
+          exit: failingExit(codes),
+        }),
+      /exit 1/,
+    );
+    assert.deepEqual(codes, [1]);
+    assert.equal(errors.length, 1);
+    assert.ok(warns.some((line) => line.startsWith("judge: health flush failed — ")));
+    assert.deepEqual(subjects, ["LLM judge pool exhausted (1 account failed)"]);
+  });
+});
+
 describe("timeStage", () => {
   it("returns the stage value and its duration under an injected clock", async () => {
     let tick = 100;
@@ -1608,5 +1814,215 @@ describe("dedupePosts (email-per-surface union merge)", () => {
       { type: "tag", value: "hiring" },
       { type: "tag", value: "loker" },
     ]);
+  });
+});
+
+describe("per-surface keyword tasks (Slice 4)", () => {
+  const DESIGN_KEYWORDS = [
+    "graphic designer",
+    "graphic design",
+    "desainer grafis",
+    "ui designer",
+    "ux designer",
+    "product designer",
+    "visual designer",
+  ];
+  const DESIGN_CONFIG: WatcherConfig = {
+    ...CONFIG,
+    surfaces: [
+      { type: "tag", value: "hiring" },
+      { type: "linkedin", value: "design jakarta", keywords: DESIGN_KEYWORDS },
+    ],
+  };
+  // Both-pairs LinkedIn config: the post carries both stamps, so it is
+  // judged once under the design list and once under the global pair.
+  const BOTH_PAIRS_CONFIG: WatcherConfig = {
+    ...CONFIG,
+    surfaces: [
+      { type: "linkedin", value: "design jakarta", keywords: DESIGN_KEYWORDS },
+      { type: "linkedin", value: "#hiring" },
+    ],
+  };
+  const GLOBAL_KEY = pairKey({
+    keywords: CONFIG.keywords,
+    negativeKeywords: CONFIG.negativeKeywords,
+  });
+  const DESIGN_KEY = pairKey({
+    keywords: DESIGN_KEYWORDS,
+    negativeKeywords: CONFIG.negativeKeywords,
+  });
+  const bothStampedPost = (): Post =>
+    linkedinPost(linkedinIdNow, [
+      { type: "linkedin", value: "design jakarta" },
+      { type: "linkedin", value: "#hiring" },
+    ]);
+
+  /** Bulk double answering by the system message's keyword pair. */
+  function verdictByPair(relevantForDesign: boolean, relevantForGlobal: boolean): typeof fetch {
+    return (async (_url: unknown, options?: unknown): Promise<Response> => {
+      const body = JSON.parse((options as { body: string }).body) as {
+        messages: Array<{ content: string }>;
+      };
+      const system = body.messages[0]?.content ?? "";
+      const content = body.messages[1]?.content ?? "";
+      const relevant = system.includes("graphic designer") ? relevantForDesign : relevantForGlobal;
+      if (content.includes("Judge each post below")) {
+        const ids = content.match(/\b(?:urn:li:activity:)?\d{16,}\b/g) ?? [];
+        const answer: Record<string, JudgeVerdict> = {};
+        for (const id of ids) answer[id] = { relevant, locationOk: true };
+        return ok(JSON.stringify(answer));
+      }
+      return ok(JSON.stringify({ relevant, locationOk: true }));
+    }) as unknown as typeof fetch;
+  }
+
+  it("emails a design-only relevant post only to the design surface digest", async () => {
+    const statePath = await tempStatePath("per-surface-design-digest.json");
+    const { transport, subjects, texts } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: DESIGN_CONFIG,
+      contextFactory: singlePageContextFactory(
+        graphqlBody([{ id: id19(70), text: "Hiring: frontend developer in Jakarta" }]),
+      ),
+      linkedinFetch: async () =>
+        payloadRead(
+          [linkedinPost(linkedinIdNow, [{ type: "linkedin", value: "design jakarta" }])],
+          "ok",
+        ),
+      fetchFn: verdictByPair(true, false),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    // The design post is relevant only under the design list; the threads
+    // post is irrelevant under the global pair. Matches count distinct
+    // posts (D6): one.
+    assert.deepEqual(run, { judged: 2, matches: 1, skipped: 0, saved: true });
+    assert.deepEqual(subjects, [`1 new job post — linkedin: "design jakarta"`]);
+    assert.ok(texts[0]?.includes("[linkedin]"));
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(
+      Object.keys(stored.seenPostIds).sort(),
+      [id19(70), `urn:li:activity:${linkedinIdNow}`].sort(),
+    );
+    assert.deepEqual(stored.judgedPairs[id19(70)], { [GLOBAL_KEY]: iso(NOW) });
+    assert.deepEqual(stored.judgedPairs[`urn:li:activity:${linkedinIdNow}`], {
+      [DESIGN_KEY]: iso(NOW),
+    });
+  });
+
+  it("re-judges only the missing pair on the next run and does not re-email the landed pair", async () => {
+    const statePath = await tempStatePath("per-surface-partial-retry.json");
+    const first = recordingTransport();
+    // Run 1: the design-pair bulk call defers whole (403, non-retryable);
+    // the global-pair bulk answers relevant.
+    const deferDesignFetch = (async (_url: unknown, options?: unknown): Promise<Response> => {
+      const body = JSON.parse((options as { body: string }).body) as {
+        messages: Array<{ content: string }>;
+      };
+      const system = body.messages[0]?.content ?? "";
+      if (system.includes("graphic designer")) {
+        return new Response("Forbidden", { status: 403 });
+      }
+      const content = body.messages[1]?.content ?? "";
+      const ids = content.match(/\b(?:urn:li:activity:)?\d{16,}\b/g) ?? [];
+      const answer: Record<string, JudgeVerdict> = {};
+      for (const id of ids) answer[id] = { relevant: true, locationOk: true };
+      return ok(JSON.stringify(answer));
+    }) as unknown as typeof fetch;
+    const baseDeps = {
+      env: BASE_ENV,
+      config: BOTH_PAIRS_CONFIG,
+      contextFactory: singlePageContextFactory(graphqlBody([])), // never driven: no threads surfaces
+      linkedinFetch: async () => payloadRead([bothStampedPost()], "ok"),
+      judgeAvailability: availabilityPassAll,
+      statePath,
+    };
+
+    const run1 = await runWatcher({
+      ...baseDeps,
+      fetchFn: deferDesignFetch,
+      transport: first.transport,
+      now: () => NOW,
+    });
+    assert.deepEqual(run1, { judged: 1, matches: 1, skipped: 1, saved: true });
+    assert.deepEqual(first.subjects, [`1 new job post — linkedin: "#hiring"`]);
+    const stored1 = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(stored1.judgedPairs[`urn:li:activity:${linkedinIdNow}`], {
+      [GLOBAL_KEY]: iso(NOW),
+    });
+
+    // Run 2 (+1h): only the design pair is pending, so only it is judged.
+    const systems2: string[] = [];
+    const second = recordingTransport();
+    const designOnlyFetch = (async (_url: unknown, options?: unknown): Promise<Response> => {
+      const body = JSON.parse((options as { body: string }).body) as {
+        messages: Array<{ content: string }>;
+      };
+      systems2.push(body.messages[0]?.content ?? "");
+      const content = body.messages[1]?.content ?? "";
+      const ids = content.match(/\b(?:urn:li:activity:)?\d{16,}\b/g) ?? [];
+      const answer: Record<string, JudgeVerdict> = {};
+      for (const id of ids) answer[id] = { relevant: true, locationOk: true };
+      return ok(JSON.stringify(answer));
+    }) as unknown as typeof fetch;
+    const run2 = await runWatcher({
+      ...baseDeps,
+      fetchFn: designOnlyFetch,
+      transport: second.transport,
+      now: () => NOW + HOUR,
+    });
+    assert.deepEqual(run2, { judged: 1, matches: 1, skipped: 0, saved: true });
+    assert.equal(systems2.length, 1); // exactly one bulk call: the missing pair
+    assert.match(systems2[0] ?? "", /"graphic designer"/);
+    assert.doesNotMatch(systems2[0] ?? "", /"hiring"/);
+    // The landed global pair is not re-emailed; only the design digest goes out.
+    assert.deepEqual(second.subjects, [`1 new job post — linkedin: "design jakarta"`]);
+    const stored2 = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    // Seen stamp never moves; the landing pair stamps at run 2's clock.
+    assert.equal(stored2.seenPostIds[`urn:li:activity:${linkedinIdNow}`], iso(NOW));
+    assert.deepEqual(stored2.judgedPairs[`urn:li:activity:${linkedinIdNow}`], {
+      [GLOBAL_KEY]: iso(NOW),
+      [DESIGN_KEY]: iso(NOW + HOUR),
+    });
+  });
+
+  it("counts distinct matching posts when both pairs are relevant, and emails both digests", async () => {
+    const statePath = await tempStatePath("per-surface-both-relevant.json");
+    const { transport, subjects, texts } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: BOTH_PAIRS_CONFIG,
+      contextFactory: singlePageContextFactory(graphqlBody([])), // never driven: no threads surfaces
+      linkedinFetch: async () => payloadRead([bothStampedPost()], "ok"),
+      fetchFn: verdictByPair(true, true),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    // Two relevant verdicts, one post: matches counts the post once (D6).
+    assert.deepEqual(run, { judged: 1, matches: 1, skipped: 0, saved: true });
+    assert.deepEqual(subjects, [
+      `1 new job post — linkedin: "design jakarta"`,
+      `1 new job post — linkedin: "#hiring"`,
+    ]);
+    for (const text of texts) {
+      assert.equal(
+        text?.indexOf("LinkedIn hiring post"),
+        text?.lastIndexOf("LinkedIn hiring post"),
+      );
+    }
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(stored.judgedPairs[`urn:li:activity:${linkedinIdNow}`], {
+      [GLOBAL_KEY]: iso(NOW),
+      [DESIGN_KEY]: iso(NOW),
+    });
   });
 });

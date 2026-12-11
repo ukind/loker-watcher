@@ -24,10 +24,10 @@
  * fresh) are OMITTED via conditional spread — never undefined-assigned
  * (the surfaces-stamp precedent, src/types.ts:28).
  */
-import { mkdir, readdir, rename, rm, unlink, writeFile } from "node:fs/promises";
+import { readdir, rm } from "node:fs/promises";
 import { join } from "node:path";
 import { LINKEDIN_CAPTURES_ROOT } from "./config.js";
-import { stateTempPath } from "./state.js";
+import { writeAtomicText } from "./state.js";
 
 /** Envelope schema for one captured response body. Bumped on a shape change. */
 export const CAPTURE_SCHEMA_VERSION = 1;
@@ -146,7 +146,7 @@ export function surfaceSlug(label: string): string {
 
 /**
  * The production sink: atomic whole-file writes (sibling temp via
- * stateTempPath + rename, the writePayloadAtomic shape) under
+ * writeAtomicText (sibling temp + rename), the writePayloadAtomic shape) under
  * <root>/<session stamp>/<padded ordinal>-<slug>.json. The ordinal pads to
  * 3 digits so lexical order IS arrival order past 10 files. The session
  * stamp mints on the FIRST capture — a body-less walk creates no directory.
@@ -195,20 +195,12 @@ export function makeFsCaptureSink(
       dir,
       `${String(record.ordinal).padStart(3, "0")}-${surfaceSlug(record.label)}.json`,
     );
-    const tempPath = stateTempPath(dir, now());
-    try {
-      await mkdir(dir, { recursive: true });
-      await writeFile(tempPath, `${JSON.stringify(record)}\n`, "utf8");
-      await rename(tempPath, target);
-    } catch (error) {
-      try {
-        await unlink(tempPath);
-      } catch {
-        // Best-effort temp cleanup (the writePayloadAtomic arm)
-      }
-      const message = error instanceof Error ? error.message : String(error);
-      throw new Error(`capture: atomic write failed for ${target}: ${message}`);
-    }
+    await writeAtomicText(
+      target,
+      `${JSON.stringify(record)}\n`,
+      { errorPrefix: "capture: atomic write failed" },
+      now(),
+    );
     // Retention (follow-up 2026-11-13): keep only the newest
     // CAPTURE_KEEP_SESSIONS session stamps. A failed prune NEVER fails the
     // capture — the write already landed (the best-effort temp-cleanup

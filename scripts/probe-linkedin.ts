@@ -34,17 +34,18 @@
  * runs from the repo root — it loads watcher.config.json at startup)
  */
 import { pathToFileURL } from "node:url";
-import { type LinkedinSurface, type WatcherConfig, loadWatcherConfig } from "../src/config-file.js";
+import { type LinkedinSurface, loadWatcherConfig, type WatcherConfig } from "../src/config-file.js";
 import { envWithDotEnv } from "../src/env-file.js";
 import { type CaptureSink, makeFsCaptureSink } from "../src/linkedin-capture.js";
 import {
-  type LinkedInContextFactory,
   isAllSurfacesFaulted,
   isHalt,
   isLegDead,
+  type LinkedInContextFactory,
 } from "../src/linkedin-context.js";
 import { fetchLinkedInPosts, resolveLinkedInProfileDir } from "../src/linkedin-fetch.js";
 import { resolveLinkedInCookies } from "../src/linkedin-session.js";
+import { defaultLogger, type Logger } from "../src/logger.js";
 import type { Post } from "../src/types.js";
 
 /**
@@ -124,6 +125,8 @@ export interface ProbeDeps {
   minClicks?: number;
   /** Clock for the elapsed report. Default: Date.now. */
   now?: () => number;
+  /** Line sink for every line this module prints (the F007 seam). Default: defaultLogger. */
+  logger?: Logger;
 }
 
 /** What a passed probe reports to its caller (the chain, the offline suite). */
@@ -160,6 +163,7 @@ interface SkippedSurface {
  * model).
  */
 export async function runProbe(deps: ProbeDeps = {}): Promise<ProbeResult> {
+  const logger = deps.logger ?? defaultLogger;
   const config = deps.config ?? (await loadWatcherConfig());
   const surfaces = config.surfaces.filter(
     (surface): surface is LinkedinSurface => surface.type === "linkedin",
@@ -184,9 +188,9 @@ export async function runProbe(deps: ProbeDeps = {}): Promise<ProbeResult> {
   const skipped: SkippedSurface[] = [];
   // Duplicates walk as listed (D4): a repeated keyword reuses its capture
   // slug and overwrites the earlier capture — accepted;
-  // warnDuplicateSurfaces already warns at config load.
+  // loadWatcherConfig's duplicate-surface warning sink already warned at load.
   for (const surface of surfaces) {
-    console.log(
+    logger.log(
       `probe: browser walk — content search for "${surface.value}" (scrollRounds ${config.scrollRounds}, minClicks ${minClicks}, headed on the persistent profile)`,
     );
     // Per-keyword clock: elapsedMs is the WINNING attempt's duration.
@@ -209,6 +213,7 @@ export async function runProbe(deps: ProbeDeps = {}): Promise<ProbeResult> {
         // seenIds stays unset: the probe never stops on seen ids, it needs the
         // full walk. sleepFn and rng stay unset: the production defaults.
         captureSink,
+        logger,
       });
     } catch (error) {
       // Halt and leg-dead abort the run instantly, and a plain error
@@ -219,21 +224,21 @@ export async function runProbe(deps: ProbeDeps = {}): Promise<ProbeResult> {
       }
       // Fault-skip: one line naming the keyword and the aggregate, then
       // the next keyword.
-      console.log(`probe: ${surface.value} faulted — ${error.message}; trying the next surface`);
+      logger.log(`probe: ${surface.value} faulted — ${error.message}; trying the next surface`);
       skipped.push({ value: surface.value, count: 0, faulted: true });
       continue;
     }
     if (posts.length < PROBE_MIN_POSTS) {
       // Thin-skip: a normal return below the floor is not a fault — one
       // line naming the keyword and its count, then the next keyword.
-      console.log(
+      logger.log(
         `probe: ${surface.value} — ${posts.length} post(s), below the ${PROBE_MIN_POSTS}-post floor; trying the next surface`,
       );
       skipped.push({ value: surface.value, count: posts.length, faulted: false });
       continue;
     }
-    console.log(`probe: ${posts.length} post(s)`);
-    console.log("probe: all checks passed");
+    logger.log(`probe: ${posts.length} post(s)`);
+    logger.log("probe: all checks passed");
     return { postCount: posts.length, elapsedMs: now() - started };
   }
   // The floor terminal: every keyword thin or faulted. The probeFloor tag
@@ -253,27 +258,27 @@ if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.a
   // — and the fallback keeps the FAILED wrapper.
   runProbe().catch((error: unknown) => {
     if (isHalt(error)) {
-      console.error(`probe: HALT — ${error.reason}`);
+      defaultLogger.error(`probe: HALT — ${error.reason}`);
       process.exit(1);
     }
     if (isLegDead(error)) {
-      console.error(`probe: LEG DEAD — ${error.reason}`);
+      defaultLogger.error(`probe: LEG DEAD — ${error.reason}`);
       process.exit(1);
     }
     if (isAllSurfacesFaulted(error)) {
-      console.error(`probe: FAILED — ${error.message}`);
+      defaultLogger.error(`probe: FAILED — ${error.message}`);
       process.exit(1);
     }
     if (isProbeNoSurfaces(error)) {
-      console.error(error.message);
+      defaultLogger.error(error.message);
       process.exit(1);
     }
     if (isProbeFloor(error)) {
-      console.error(error.message);
+      defaultLogger.error(error.message);
       process.exit(1);
     }
     const message = error instanceof Error ? error.message : String(error);
-    console.error(`probe: FAILED — ${message}`);
+    defaultLogger.error(`probe: FAILED — ${message}`);
     process.exit(1);
   });
 }

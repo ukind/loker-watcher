@@ -11,14 +11,14 @@
  * lands.)
  */
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, readdir, rm } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
 import {
-  type LoginContext,
   findSessionCookies,
   keepOpenForArgv,
+  type LoginContext,
   runLoginHelper,
   writeCookieFile,
 } from "../scripts/login-linkedin.js";
@@ -85,6 +85,43 @@ describe("writeCookieFile", () => {
       jsessionid: '"ajax:1"',
       harvestedAt: STAMP,
     });
+  });
+
+  it("removes the temp file and names the target when rename fails", async () => {
+    const path = await workPath("rename-target-is-a-directory");
+    await mkdir(path); // a directory at the target path forces rename to fail
+
+    await assert.rejects(
+      () =>
+        writeCookieFile(
+          { liAt: "AQE-live-li-at", jsessionid: '"ajax:0123456789012345678"' },
+          path,
+          STAMP,
+        ),
+      (error: unknown) => {
+        assert.ok(error instanceof Error);
+        assert.match(error.message, /^login-linkedin: cookie write failed for /);
+        assert.ok(error.message.includes("rename-target-is-a-directory"));
+        return true;
+      },
+    );
+    const leftovers = (await readdir(dirname(path))).filter((name) => name.endsWith(".tmp"));
+    assert.deepEqual(leftovers, []); // cleanup ran — no orphan temp file
+  });
+
+  it("writes the cookie file with mode 0o600 on POSIX (F023) — gated off win32", async (t) => {
+    if (process.platform === "win32") {
+      t.skip("POSIX mode bits are not enforced on win32");
+      return;
+    }
+    const path = await workPath("cookie-mode.json");
+    await writeCookieFile(
+      { liAt: "AQE-live-li-at", jsessionid: '"ajax:0123456789012345678"' },
+      path,
+      STAMP,
+    );
+    const { mode } = await stat(path);
+    assert.equal(mode & 0o777, 0o600);
   });
 });
 

@@ -36,8 +36,7 @@ export function codeFromPk(pk: string): string {
 export function extractPosts(html: string): Post[] {
   const rawItems: unknown[] = [];
   const blobRe = new RegExp(SCRIPT_BLOB_RE.source, "g");
-  let match: RegExpExecArray | null;
-  while ((match = blobRe.exec(html)) !== null) {
+  for (const match of html.matchAll(blobRe)) {
     let parsed: unknown;
     try {
       parsed = JSON.parse(match[1] ?? "");

@@ -20,14 +20,14 @@
  * Entry-guarded main (index.ts idiom): importing the module stays
  * side-effect free — no browser opens on import.
  */
-import { mkdir, rename, unlink, writeFile } from "node:fs/promises";
-import { dirname, join } from "node:path";
+import { join } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { pathToFileURL } from "node:url";
 import { ENV_NAMES } from "../src/config.js";
 import { envWithDotEnv, upsertDotEnvLine } from "../src/env-file.js";
 import { resolveLinkedInProfileDir } from "../src/linkedin-fetch.js";
-import { stateTempPath } from "../src/state.js";
+import { defaultLogger, type Logger } from "../src/logger.js";
+import { writeAtomicText } from "../src/state.js";
 
 /** Where the cookie pair lands when LINKEDIN_COOKIES_FILE is unset everywhere. */
 export const DEFAULT_COOKIE_PATH = "C:/loker-secrets/linkedin-cookies.json";
@@ -79,42 +79,25 @@ export function findSessionCookies(
 /**
  * Atomic cookie-file write (sibling unique temp + rename, the state.ts
  * precedent): a crashed harvest never leaves a partial cookie file for
- * the next command to misread.
- */
-/**
- * Atomic cookie-file write (sibling unique temp + rename, the state.ts
- * precedent): a crashed harvest never leaves a partial cookie file for
  * the next command to misread. `harvestedAt` is the machine-written FR-0
  * provenance stamp — an ISO-8601 instant the CALLER computes from its own
  * clock (pinned-clock rule: the clock never enters this writer), recorded
  * verbatim beside the pair. The fetchTick gate requires it; nothing here
- * or in the session resolver age-checks it.
+ * or in the session resolver age-checks it. The filesystem body is
+ * delegated to writeAtomicText (F003) with the verbatim
+ * "login-linkedin: cookie write failed" prefix (no "atomic", D8) and
+ * temp-creation mode 0o600 (F023): the mode rides the inode through the
+ * rename — no post-rename chmod window.
  */
 export async function writeCookieFile(
   pair: LinkedInCookiePair,
   filePath: string,
   harvestedAt: string,
 ): Promise<void> {
-  const dir = dirname(filePath);
-  const tempPath = stateTempPath(dir, Date.now());
-  try {
-    await mkdir(dir, { recursive: true });
-    await writeFile(
-      tempPath,
-      `${JSON.stringify({ ...pair, harvestedAt }, null, 2)}
-`,
-      "utf8",
-    );
-    await rename(tempPath, filePath);
-  } catch (error) {
-    try {
-      await unlink(tempPath);
-    } catch {
-      // Best-effort temp cleanup
-    }
-    const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`login-linkedin: cookie write failed for ${filePath}: ${message}`);
-  }
+  await writeAtomicText(filePath, `${JSON.stringify({ ...pair, harvestedAt }, null, 2)}\n`, {
+    errorPrefix: "login-linkedin: cookie write failed",
+    mode: 0o600,
+  });
 }
 
 export interface LoginHelperDeps {
@@ -134,6 +117,8 @@ export interface LoginHelperDeps {
   keepOpen?: boolean;
   /** The Enter wait for keep-open. Default: a stdin readline (production only — tests inject). */
   enterWait?: () => Promise<void>;
+  /** Line sink for every line this module prints (the F007 seam). Default: defaultLogger. */
+  logger?: Logger;
 }
 
 export interface LoginHelperResult {
@@ -186,6 +171,7 @@ async function waitForEnter(): Promise<void> {
  * closed window surfaces as a poll error with the same contract.
  */
 export async function runLoginHelper(deps: LoginHelperDeps = {}): Promise<LoginHelperResult> {
+  const logger = deps.logger ?? defaultLogger;
   const env = deps.env ?? envWithDotEnv();
   const fromEnv = env[ENV_NAMES.linkedinCookiesFile]?.trim();
   const cookiePath =
@@ -206,7 +192,7 @@ export async function runLoginHelper(deps: LoginHelperDeps = {}): Promise<LoginH
 
   const context = await openContext();
   try {
-    console.log(
+    logger.log(
       "login-linkedin: browser open — log in to LinkedIn by hand (2FA included); waiting for the session...",
     );
     const deadline = now() + timeoutMs;
@@ -221,13 +207,13 @@ export async function runLoginHelper(deps: LoginHelperDeps = {}): Promise<LoginH
       pair = findSessionCookies(await context.cookies("https://www.linkedin.com"));
     }
     await writeCookieFile(pair, cookiePath, new Date(now()).toISOString());
-    console.log(`login-linkedin: pair captured — ${cookiePath}`);
+    logger.log(`login-linkedin: pair captured — ${cookiePath}`);
     const dotEnvUpdated = await upsertDotEnvLine(
       dotEnvPath,
       ENV_NAMES.linkedinCookiesFile,
       cookiePath,
     );
-    console.log(
+    logger.log(
       dotEnvUpdated
         ? `login-linkedin: ${dotEnvPath} updated with ${ENV_NAMES.linkedinCookiesFile}`
         : `login-linkedin: ${dotEnvPath} already carries the ${ENV_NAMES.linkedinCookiesFile} line`,
@@ -239,20 +225,20 @@ export async function runLoginHelper(deps: LoginHelperDeps = {}): Promise<LoginH
     // never discards a good harvest (the cookie file is already written).
     const gotoFeed = context.gotoFeed;
     if (gotoFeed !== undefined) {
-      console.log("login-linkedin: mandatory feed warm-up — loading the feed before close");
+      logger.log("login-linkedin: mandatory feed warm-up — loading the feed before close");
       try {
         await gotoFeed();
       } catch (error) {
         const message = error instanceof Error ? error.message : String(error);
-        console.warn(`login-linkedin: feed warm-up FAILED — ${message} (harvest kept)`);
+        logger.warn(`login-linkedin: feed warm-up FAILED — ${message} (harvest kept)`);
       }
     }
     if (keepOpen) {
-      console.log("login-linkedin: browser stays OPEN — search and scroll LinkedIn by hand now");
-      console.log(
+      logger.log("login-linkedin: browser stays OPEN — search and scroll LinkedIn by hand now");
+      logger.log(
         "login-linkedin: while this window is open the profile is LOCKED — do NOT run probe/fetch/watch",
       );
-      console.log("login-linkedin: press Enter in this terminal to close the browser");
+      logger.log("login-linkedin: press Enter in this terminal to close the browser");
       const enterWait = deps.enterWait ?? waitForEnter;
       try {
         await enterWait();
@@ -277,7 +263,7 @@ export async function runLoginHelper(deps: LoginHelperDeps = {}): Promise<LoginH
 if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {
   runLoginHelper({ keepOpen: keepOpenForArgv(process.argv) }).catch((error: unknown) => {
     const message = error instanceof Error ? error.message : String(error);
-    console.error(`login-linkedin: FAILED — ${message}`);
+    defaultLogger.error(`login-linkedin: FAILED — ${message}`);
     process.exit(1);
   });
 }

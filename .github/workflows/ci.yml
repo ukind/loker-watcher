@@ -18,9 +18,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: 22
           cache: npm
@@ -36,5 +36,36 @@ jobs:
       - name: Test
         run: npm test
 
+      - name: Coverage report (non-gating)
+        continue-on-error: true
+        run: npm run coverage
+
       - name: Unused exports
         run: npm run knip
+
+      - name: No runtime import cycles
+        # F020: freezes the zero-runtime-cycle property comments alone
+        # enforced. .madgerc sets detectiveOptions.ts.skipTypeImports, so
+        # type-only back-edges (erased by verbatimModuleSyntax, e.g.
+        # src/judge-rotation.ts:44) stay invisible and the first runtime
+        # cycle fails this step. Measured 2026-12-09 on src/ (37 files;
+        # 38 after Phase 13 adds src/logger.ts): Processed 37 files, exit 0
+        # with .madgerc; synthetic runtime cycle exits 1 with .madgerc,
+        # synthetic type-only cycle exits 1 only without it. Without
+        # --extensions ts madge processes 0 files and still exits 0
+        # (TECH_DEBT_AUDIT.md F020), so the step asserts a nonzero
+        # Processed count. The npm script runs the pinned devDependency,
+        # never npx - the lockfile is the pin.
+        run: |
+          out=$(npm run cycles 2>&1) || { echo "$out"; exit 1; }
+          echo "$out"
+          echo "$out" | grep -Eq "Processed [1-9][0-9]* files"
+
+      - name: Audit dependencies (fails on critical)
+        # F020: dev dependencies included - the F017 cross-spawn chain
+        # (lint-staged > execa > cross-spawn) is dev-only, so excluding
+        # dev dependencies cannot catch it and an advisory
+        # (non-blocking) step cannot fail on it. Lands after the
+        # Slice 11 lockfile fix; at the pre-fix lock this step reports
+        # 1 critical and fails by design.
+        run: npm audit --audit-level=critical

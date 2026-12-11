@@ -16,8 +16,8 @@
  * Run from a dedicated clone of main: `npm run watch-linkedin`.
  */
 import { pathToFileURL } from "node:url";
-import { type WatcherConfig, loadWatcherConfig } from "../src/config-file.js";
 import { CONFIG_PATH } from "../src/config.js";
+import { loadWatcherConfig, type WatcherConfig } from "../src/config-file.js";
 import { envWithDotEnv } from "../src/env-file.js";
 import {
   DEFAULT_WAKE_MAX_MS,
@@ -29,6 +29,7 @@ import {
 import { isLegDead } from "../src/linkedin-context.js";
 import type { SleepFn } from "../src/linkedin-fetch.js";
 import { PAYLOAD_MAX_AGE_MS } from "../src/linkedin-payload.js";
+import { defaultLogger, type Logger } from "../src/logger.js";
 import { fetchTick, handleLegDeadEpisode } from "./fetch-linkedin.js";
 
 /** Injectables for the offline suite; production defaults run the real tick. */
@@ -51,6 +52,8 @@ export interface RunLoopDeps {
   env?: Record<string, string | undefined>;
   /** Tick cap for the offline suite; undefined (the default) loops forever. */
   maxIterations?: number;
+  /** Line sink for every line this module prints (the F007 seam). Default: defaultLogger. */
+  logger?: Logger;
 }
 
 /**
@@ -74,8 +77,9 @@ export interface StartLoopDeps extends RunLoopDeps {
  * quiet overnight stretch stays legible in the run log.
  */
 export async function runLoop(deps: RunLoopDeps = {}): Promise<void> {
+  const logger = deps.logger ?? defaultLogger;
   const env = deps.env ?? envWithDotEnv();
-  const tick = deps.tick ?? (() => fetchTick({ env }));
+  const tick = deps.tick ?? (() => fetchTick({ env, logger }));
   const sleepFn =
     deps.sleepFn ??
     ((ms: number): Promise<void> =>
@@ -86,7 +90,8 @@ export async function runLoop(deps: RunLoopDeps = {}): Promise<void> {
   const rng: RandomFn = deps.rng ?? Math.random;
   const wakeMinMs = deps.linkedinWakeMinMs ?? DEFAULT_WAKE_MIN_MS;
   const wakeMaxMs = deps.linkedinWakeMaxMs ?? DEFAULT_WAKE_MAX_MS;
-  const onLegDead = deps.onLegDead ?? ((reason: string) => handleLegDeadEpisode(reason));
+  const onLegDead =
+    deps.onLegDead ?? ((reason: string) => handleLegDeadEpisode(reason, { logger }));
 
   const max = deps.maxIterations;
 
@@ -103,11 +108,11 @@ export async function runLoop(deps: RunLoopDeps = {}): Promise<void> {
         } catch (handlerError) {
           const handlerMessage =
             handlerError instanceof Error ? handlerError.message : String(handlerError);
-          console.warn(`watch-linkedin: leg-dead handler FAILED — ${handlerMessage}`);
+          logger.warn(`watch-linkedin: leg-dead handler FAILED — ${handlerMessage}`);
         }
       } else {
         const message = error instanceof Error ? error.message : String(error);
-        console.warn(`watch-linkedin: tick FAILED — ${message}`);
+        logger.warn(`watch-linkedin: tick FAILED — ${message}`);
       }
     }
     const delayMs = sampleTickDelayMs(wakeMinMs, wakeMaxMs, rng);
@@ -116,7 +121,7 @@ export async function runLoop(deps: RunLoopDeps = {}): Promise<void> {
     const mm = String(wakeAt.getMinutes()).padStart(2, "0");
     const bandMin = Math.round(wakeMinMs / 60_000);
     const bandMax = Math.round(wakeMaxMs / 60_000);
-    console.log(
+    logger.log(
       `watch-linkedin: next wake in ~${Math.round(delayMs / 60_000)} min (${hh}:${mm} local) (band ${bandMin}-${bandMax} min)`,
     );
     await sleepFn(delayMs);
@@ -133,6 +138,7 @@ export async function runLoop(deps: RunLoopDeps = {}): Promise<void> {
  * injected bounds deps.
  */
 export async function startLoop(deps: StartLoopDeps = {}): Promise<void> {
+  const logger = deps.logger ?? defaultLogger;
   const { config, ...loopDeps } = deps;
   const resolved = config ?? (await loadWatcherConfig());
   const band = resolveLinkedInWakeBand(
@@ -146,7 +152,7 @@ export async function startLoop(deps: StartLoopDeps = {}): Promise<void> {
   // bound is operator-frozen (src/linkedin-payload.ts) and the band is
   // deliberate pacing (FRD D8) — the crossing is documented, not fixed.
   if (resolved.linkedinWakeMinMinutes * 60_000 >= PAYLOAD_MAX_AGE_MS) {
-    console.warn(
+    logger.warn(
       `watch-linkedin: wake band floor ${resolved.linkedinWakeMinMinutes} min reaches PAYLOAD_MAX_AGE_MS (${Math.round(PAYLOAD_MAX_AGE_MS / 60_000)} min) — wakes in the ${resolved.linkedinWakeMinMinutes}-${resolved.linkedinWakeMaxMinutes} min band can read the pushed payload stale (freshness rule: the payload must be younger than PAYLOAD_MAX_AGE_MS to count ok)`,
     );
   }
@@ -160,7 +166,7 @@ export async function startLoop(deps: StartLoopDeps = {}): Promise<void> {
 if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {
   startLoop().catch((error: unknown) => {
     const message = error instanceof Error ? error.message : String(error);
-    console.error(`watch-linkedin: FAILED — ${message}`);
+    defaultLogger.error(`watch-linkedin: FAILED — ${message}`);
     process.exit(1);
   });
 }

@@ -5,7 +5,7 @@
  * mkdtemp dirs only; the production root constant is never exercised here.
  */
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
@@ -255,6 +255,28 @@ describe("makeFsCaptureSink", () => {
         return true;
       },
     );
+  });
+
+  it("removes the temp file and names the target when rename fails", async () => {
+    const root = await tempRoot();
+    const sessionDir = join(
+      root,
+      sessionStamp(() => NOW),
+    );
+    const target = join(sessionDir, "001-hiring-indonesia.json");
+    await mkdir(target, { recursive: true }); // a directory at the target path forces rename to fail
+    const sink = makeFsCaptureSink(root, () => NOW);
+    await assert.rejects(
+      () => sink(record()),
+      (error: unknown) => {
+        assert.ok(error instanceof Error);
+        assert.match(error.message, /^capture: atomic write failed for /);
+        assert.ok(error.message.includes("001-hiring-indonesia.json"));
+        return true;
+      },
+    );
+    const leftovers = (await readdir(sessionDir)).filter((name) => name.endsWith(".tmp"));
+    assert.deepEqual(leftovers, []); // cleanup ran — no orphan temp file
   });
 
   it("omits minted/fresh from the file when the producer leaves them off", async () => {

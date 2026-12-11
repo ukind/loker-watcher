@@ -9,10 +9,9 @@
  * The join itself is the PARSER'S (src/linkedin-parser.ts exports
  * joinCards/CardJoin + the $L-strict graph forms + the urn-string
  * form): this file imports them instead of copying — the frozen-copy
- * era ended when the parser shipped the join. One local instrument
- * remains: the text walk mirrors the parser's PRIVATE textFromChildren
- * rule for rule with drop counting, so it carries its own $L-optional
- * forms.
+ * era ended when the parser shipped the join. The text harvest also
+ * rides the parser: textFromChildren's optional drop callback counts
+ * missing/seen/pathMiss per row, so the walk is never copied here.
  *
  * Per body, every line rides the stable `replay:` prefix (the
  * oracle-channel doctrine — distinct outcomes never share a line):
@@ -62,10 +61,13 @@ import {
   type CardJoin,
   GRAPH_PATH_RE,
   GRAPH_WHOLE_RE,
-  URN_ANYWHERE_RE,
   joinCards,
   parseFlightRows,
+  textFromChildren,
+  URN_ANYWHERE_RE,
 } from "../src/linkedin-parser.js";
+import { defaultLogger, type Logger } from "../src/logger.js";
+import { printBodyAnalysis } from "./replay-report.js";
 
 /**
  * The usage line — the zero-argv gate's message, printed bare by the CLI
@@ -104,7 +106,10 @@ export function isReplayNoInput(error: unknown): error is ReplayNoInput {
   );
 }
 
-/** $-refs the instrumented text walk dropped during one text harvest. */
+/**
+ * $-refs the parser text walk dropped during one text harvest
+ * (counted through the drop callback in the marker arm below).
+ */
 interface TextDrops {
   /** Whole-ref to a row the stream never carried. */
   missing: number;
@@ -182,8 +187,8 @@ function ctaShape(text: string): string | null {
  * The junk-cause signal for one row (evidence, never a verdict).
  * CTA-suspect: the marker specs are byte-identical between CTA
  * components and real posts, so only the text shape can name Cause A.
- * Shrink-suspect / text lost: the $-refs the instrumented walk had to
- * drop name Cause B (the parser's silent branches).
+ * Shrink-suspect / text lost: the $-refs the parser walk dropped,
+ * counted through its drop callback, name Cause B.
  */
 function junkCause(bestText: string | null, drops: TextDrops): string | null {
   const dropped = drops.missing + drops.seen + drops.pathMiss;
@@ -198,99 +203,13 @@ function junkCause(bestText: string | null, drops: TextDrops): string | null {
 }
 
 /**
- * The parser's text walk (textFromChildren), copied rule for rule with
- * one addition: every silent drop site counts into `drops` — the whole-
- * ref to a missing row, the whole-ref to a row this harvest already
- * consumed, the path-ref that resolved to nothing. Those drops are
- * Cause B ($-ref shrink); the parser hides them, the replay names them.
- * The walk carries its OWN $L-optional reference forms ($-prefixed,
- * optional L — the historical text-walk shapes): the parser keeps its
- * text-walk forms module-private by design, and the GRAPH forms above
- * are the shared $L-strict edges (bare hex-ish data strings are never
- * references — the phantom-edge guard, fresh corpus 2026-11-14).
+ * The census walk's $L-optional whole-ref form (the historical
+ * text-walk shape): collectRowCensus follows whole refs across rows
+ * to gather ids and texts, so this form stays local to the replay.
+ * The text harvest itself is the parser's textFromChildren — its
+ * identical $L-optional forms carry the drop counting (F002).
  */
 const TEXT_WHOLE_REF_RE = /^\$L?([0-9a-f]+)$/;
-const TEXT_PATH_REF_RE = /^\$L?([0-9a-f]+):(.+)$/;
-
-function textFromChildrenInstrumented(
-  children: unknown,
-  rows: Map<string, unknown>,
-  drops: TextDrops,
-): string {
-  const parts: string[] = [];
-  const seenRows = new Set<string>();
-  const memo = new Map<string, unknown>();
-  const resolve = (id: string, path: string): unknown => {
-    const root: unknown = rows.get(id);
-    if (root === undefined) return undefined;
-    const key = `${id}:${path}`;
-    const cached: unknown = memo.get(key);
-    if (cached !== undefined) return cached;
-    let current: unknown = root;
-    for (const segment of path.split(":")) {
-      if (current === null || typeof current !== "object") return undefined;
-      current = Array.isArray(current)
-        ? current[Number(segment)]
-        : (current as Record<string, unknown>)[segment];
-      if (current === undefined) return undefined;
-    }
-    memo.set(key, current);
-    return current;
-  };
-  const walk = (node: unknown): void => {
-    if (typeof node === "string") {
-      const whole = TEXT_WHOLE_REF_RE.exec(node);
-      if (whole !== null) {
-        const id: string = whole[1] ?? "";
-        if (!rows.has(id)) {
-          drops.missing += 1;
-          return;
-        }
-        if (seenRows.has(id)) {
-          drops.seen += 1;
-          return;
-        }
-        seenRows.add(id);
-        walk(rows.get(id));
-        return;
-      }
-      const scoped = TEXT_PATH_REF_RE.exec(node);
-      if (scoped !== null) {
-        const resolved = resolve(scoped[1] ?? "", scoped[2] ?? "");
-        if (resolved === undefined) drops.pathMiss += 1;
-        walk(resolved);
-        return;
-      }
-      parts.push(node);
-      return;
-    }
-    if (Array.isArray(node)) {
-      if (node.length > 0 && node[0] === "$") {
-        if (node[1] === "br") {
-          parts.push("\n");
-          return;
-        }
-        const props: unknown = node[3];
-        if (props !== null && typeof props === "object" && !Array.isArray(props)) {
-          const record = props as Record<string, unknown>;
-          if (record.children !== undefined) walk(record.children);
-          if (record.textProps !== undefined) walk(record.textProps);
-        }
-        return;
-      }
-      for (const child of node) walk(child);
-      return;
-    }
-    if (node === null || typeof node !== "object") return;
-    const record = node as Record<string, unknown>;
-    if (record.children !== undefined) walk(record.children);
-  };
-  walk(children);
-  return parts
-    .join("")
-    .replace(/\n{3,}/g, "\n\n")
-    .trim();
-}
 
 /** Every $L-strict graph edge one row's subtree names (the join's own edge forms). */
 function refTargets(payload: unknown, rows: Map<string, unknown>, into: Set<string>): void {
@@ -414,7 +333,9 @@ function collectRowCensus(
       markerShapes.push(specShape(specRecord));
       if (specRecord.legacyControlName === "commentary_text") {
         hasMarker = true;
-        const text = textFromChildrenInstrumented(record.children, rows, drops);
+        const text = textFromChildren(record.children, rows, (reason) => {
+          drops[reason] += 1;
+        });
         if (text.length > 0) rowTexts.push(text);
         return; // the commentary subtree is text; it carries no ids
       }
@@ -557,74 +478,6 @@ export function analyzeBody(record: CaptureRecord): BodyAnalysis {
   };
 }
 
-function rowClassification(row: RowCensus): string {
-  if (row.ids.length > 0 && row.textCount > 0) return "BOTH";
-  if (row.ids.length > 0) return "IDS-ONLY";
-  if (row.textCount > 0) return "TEXTS-ONLY";
-  return "EMPTY";
-}
-
-function rowLine(row: RowCensus): string {
-  let note: string;
-  if (row.disposition !== null) {
-    note = ` (${row.disposition})`;
-  } else if (row.ids.length > 0) {
-    note = " (no text harvest)";
-  } else {
-    note = " (empty row)";
-  }
-  const cause = row.cause === null ? "" : ` — text ${row.cause}`;
-  return `replay: row ${row.hex} — ids=${row.ids.length} texts=${row.textCount} — ${rowClassification(row)}${note}${cause}`;
-}
-
-function probeLine(analysis: BodyAnalysis): string {
-  return (
-    `replay: probe — forwardBFS from ${analysis.markerRowCount} marker row(s): ` +
-    `${analysis.forwardReached} id row(s) reached; reverse from ${analysis.idRowCount} id row(s): ` +
-    `${analysis.reverseReached} marker row(s) reached`
-  );
-}
-
-function trackingLine(analysis: BodyAnalysis): string {
-  if (analysis.tracking.values === 0) return "replay: tracking — no contentTrackingId found";
-  const listLevel =
-    analysis.tracking.values === 1 && analysis.tracking.largest === analysis.rootRows;
-  const suffix = listLevel ? " (list-level)" : "";
-  return (
-    `replay: tracking — ${analysis.tracking.values} value(s); ` +
-    `largest group ${analysis.tracking.largest} of ${analysis.rootRows} row(s)${suffix}`
-  );
-}
-
-function markersLine(analysis: BodyAnalysis): string {
-  if (analysis.markerTally.size === 0) return "replay: markers — none";
-  const parts = [...analysis.markerTally.entries()].map(([shape, count]) => `${shape}: ${count}`);
-  return `replay: markers — ${parts.join(", ")}`;
-}
-
-function verdictLine(analysis: BodyAnalysis): string {
-  return (
-    `replay: verdict — ${analysis.cards.linked} card(s) linked, ${analysis.cards.dropped} dropped ` +
-    `(forward ${analysis.forwardReached}, reverse ${analysis.reverseReached}); ` +
-    `${analysis.idsOnly}/${analysis.rootRows} row(s) ids-only`
-  );
-}
-
-/** Print one body's evidence block — every line under the `replay:` prefix. */
-export function printBodyAnalysis(analysis: BodyAnalysis): void {
-  console.log(
-    `replay: body ${analysis.ordinal} — ${analysis.rootRows} root row(s), ${analysis.distinctTexts} distinct text(s), ${analysis.distinctIds} distinct id(s)`,
-  );
-  for (const row of analysis.rows) console.log(rowLine(row));
-  console.log(probeLine(analysis));
-  console.log(trackingLine(analysis));
-  console.log(
-    `replay: adjacency — marker→id distance within 1: ${analysis.adjacency.within1}, at 2: ${analysis.adjacency.at2}, further: ${analysis.adjacency.further}`,
-  );
-  console.log(markersLine(analysis));
-  console.log(verdictLine(analysis));
-}
-
 function isCaptureRecord(value: unknown): value is CaptureRecord {
   if (typeof value !== "object" || value === null) return false;
   const record = value as Partial<CaptureRecord>;
@@ -665,6 +518,8 @@ export interface ReplayDeps {
   argv?: readonly string[];
   /** Reads one capture file. Default: readFile(path, "utf8"). */
   readText?: (path: string) => Promise<string>;
+  /** Line sink for every line this module prints (the F007 seam). Default: defaultLogger. */
+  logger?: Logger;
 }
 
 export interface ReplayResult {
@@ -680,13 +535,14 @@ export interface ReplayResult {
  * own message for the FAILED wrapper.
  */
 export async function runReplay(deps: ReplayDeps = {}): Promise<ReplayResult> {
+  const logger = deps.logger ?? defaultLogger;
   const argv = deps.argv ?? process.argv.slice(2);
   if (argv.length === 0) throw replayNoInput();
   const readText = deps.readText ?? (async (path: string) => readFile(path, "utf8"));
   const reports: BodyAnalysis[] = [];
   for (const path of argv) {
     const analysis = analyzeBody(await readCapture(path, readText));
-    printBodyAnalysis(analysis);
+    printBodyAnalysis(analysis, logger);
     reports.push(analysis);
   }
   return { reports };
@@ -697,11 +553,11 @@ if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.a
   // failure wrapped as `replay: FAILED — <message>`, exit 1 either way.
   runReplay().catch((error: unknown) => {
     if (isReplayNoInput(error)) {
-      console.error(error.message);
+      defaultLogger.error(error.message);
       process.exit(1);
     }
     const message = error instanceof Error ? error.message : String(error);
-    console.error(`replay: FAILED — ${message}`);
+    defaultLogger.error(`replay: FAILED — ${message}`);
     process.exit(1);
   });
 }

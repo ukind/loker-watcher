@@ -2,13 +2,16 @@
  * Persistence state management (FRD #6, #8, #9, D6, D7, D8).
  *
  * Persists seen Threads post ids in state/seen-posts.json to deduplicate
- * future runs. Schema v2 (D6/D7): seenPostIds maps every post id to the ISO
- * instant it was first seen, so zero-match runs can persist judged ids and
- * prune-on-load keeps the map bounded. v1 files (a bare id array) migrate on
- * load with every firstSeenAt stamped at the migration moment. Guarantees
- * atomic writes via sibling temp-file + rename. Gated by NEW ids: the disk
- * write is strictly skipped when there is nothing unseen to add, keeping the
- * state file byte-identical on those runs (FRD #9, D8).
+ * future runs. Schema v3 (design 2026-12-09 D5): seenPostIds maps every
+ * post id to the ISO instant it was first seen, and judgedPairs maps a
+ * post id to one ISO instant per judged keyword pair (pair key = exact
+ * JSON of [keywords, negativeKeywords], recorded by the judge persist
+ * path), so a partially judged post retries only its missing pairs.
+ * v1 files (a bare id array) and v2 files (no judgedPairs) migrate on
+ * load with judgedPairs empty. Guarantees atomic writes via sibling
+ * temp-file + rename. Gated by NEW ids or NEW pair records: the disk
+ * write is strictly skipped when there is nothing unseen to add,
+ * keeping the state file byte-identical on those runs (FRD #9, D8).
  */
 import { mkdir, readFile, rename, stat, unlink, writeFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
@@ -17,12 +20,14 @@ import type { Post } from "./types.js";
 
 /**
  * Persistence state schema for loker-watcher (FRD #6, D6-D8).
- * version 2: seenPostIds maps a post id to the ISO instant it was first
- * seen. Carries version for forward schema migrations.
+ * version 3: seenPostIds maps a post id to the ISO instant it was first
+ * seen; judgedPairs maps a post id to pairKey -> ISO instant judged.
+ * Carries version for forward schema migrations.
  */
 export interface AppState {
   version: number;
   seenPostIds: Record<string, string>;
+  judgedPairs: Record<string, Record<string, string>>;
 }
 
 /** Result of a saveState operation indicating if disk was modified. */
@@ -32,13 +37,14 @@ interface SaveStateResult {
   addedCount: number;
 }
 
-export const CURRENT_STATE_VERSION = 2;
+export const CURRENT_STATE_VERSION = 3;
 
 /** Return a fresh empty initial state object. */
 function createInitialState(): AppState {
   return {
     version: CURRENT_STATE_VERSION,
     seenPostIds: {},
+    judgedPairs: {},
   };
 }
 
@@ -47,12 +53,56 @@ function toIso(ms: number): string {
   return new Date(ms).toISOString();
 }
 
+/** Validated seenPostIds map (the v2/v3 object shape) or a throw naming the fault. */
+function readSeenMap(value: unknown): Record<string, string> {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error("state: seenPostIds must be an object");
+  }
+  const seenPostIds: Record<string, string> = {};
+  for (const [id, stamp] of Object.entries(value)) {
+    if (typeof stamp !== "string" || Number.isNaN(Date.parse(stamp))) {
+      throw new Error(`state: invalid seenPostIds entry for post ID "${id}"`);
+    }
+    seenPostIds[id] = stamp;
+  }
+  return seenPostIds;
+}
+
+/**
+ * Validated judgedPairs map (the v3 shape): outer object, one inner
+ * object per post id, every pair value a parseable ISO instant. Throws
+ * naming the post id (and the pair key for a bad timestamp), mirroring
+ * the seenPostIds v2 branch. Pair keys are opaque strings here — this
+ * module never parses them.
+ */
+function readJudgedPairs(value: unknown): Record<string, Record<string, string>> {
+  if (value === null || typeof value !== "object" || Array.isArray(value)) {
+    throw new Error("state: judgedPairs must be an object");
+  }
+  const judgedPairs: Record<string, Record<string, string>> = {};
+  for (const [id, rawPairs] of Object.entries(value)) {
+    if (rawPairs === null || typeof rawPairs !== "object" || Array.isArray(rawPairs)) {
+      throw new Error(`state: invalid judgedPairs entry for post ID "${id}"`);
+    }
+    const pairs: Record<string, string> = {};
+    for (const [pairKey, stamp] of Object.entries(rawPairs)) {
+      if (typeof stamp !== "string" || Number.isNaN(Date.parse(stamp))) {
+        throw new Error(`state: invalid judgedPairs entry for post ID "${id}" pair "${pairKey}"`);
+      }
+      pairs[pairKey] = stamp;
+    }
+    judgedPairs[id] = pairs;
+  }
+  return judgedPairs;
+}
+
 /**
  * Validate and migrate raw parsed JSON to the current AppState schema.
- * v1 (an id array) migrates to a v2 map with every firstSeenAt stamped at
- * the injected migration moment; a valid v2 map round-trips unchanged.
- * Throws when data is corrupted or cannot be safely migrated — every
- * message names the fault.
+ * v1 (an id array) migrates to a v3 map with every firstSeenAt stamped
+ * at the injected migration moment; v2 (no judgedPairs) migrates with
+ * an empty judgedPairs; a valid v3 file round-trips unchanged. Throws
+ * when data is corrupted or cannot be safely migrated — every message
+ * names the fault.
  */
 export function migrateState(raw: unknown, nowMs: number): AppState {
   if (raw === null || typeof raw !== "object" || Array.isArray(raw)) {
@@ -85,22 +135,23 @@ export function migrateState(raw: unknown, nowMs: number): AppState {
       }
       seenPostIds[id] = firstSeenAt;
     }
-    return { version: CURRENT_STATE_VERSION, seenPostIds };
+    return { version: CURRENT_STATE_VERSION, seenPostIds, judgedPairs: {} };
   }
 
   if (version === 2) {
-    const rawMap = record.seenPostIds;
-    if (rawMap === null || typeof rawMap !== "object" || Array.isArray(rawMap)) {
-      throw new Error("state: seenPostIds must be an object");
-    }
-    const seenPostIds: Record<string, string> = {};
-    for (const [id, value] of Object.entries(rawMap)) {
-      if (typeof value !== "string" || Number.isNaN(Date.parse(value))) {
-        throw new Error(`state: invalid seenPostIds entry for post ID "${id}"`);
-      }
-      seenPostIds[id] = value;
-    }
-    return { version: CURRENT_STATE_VERSION, seenPostIds };
+    return {
+      version: CURRENT_STATE_VERSION,
+      seenPostIds: readSeenMap(record.seenPostIds),
+      judgedPairs: {},
+    };
+  }
+
+  if (version === 3) {
+    return {
+      version: CURRENT_STATE_VERSION,
+      seenPostIds: readSeenMap(record.seenPostIds),
+      judgedPairs: readJudgedPairs(record.judgedPairs),
+    };
   }
 
   throw new Error(`state: unsupported schema version: ${version}`);
@@ -110,7 +161,11 @@ export function migrateState(raw: unknown, nowMs: number): AppState {
  * Drop seen entries strictly older than the recency window (D6): an entry
  * survives when its firstSeenAt is at or after now - recencyHours. An
  * undefined, non-finite, or non-positive window keeps everything — a caller
- * without a window never loses data to pruning.
+ * without a window never loses data to pruning. judgedPairs rides the
+ * same cutoff (design 2026-12-09 D5): a pair record drops whole when its
+ * seen entry is pruned (or was never seen), aged pairs drop from a
+ * surviving record, and a record emptied that way drops too — an empty
+ * record would disable the legacy global-pair rule in pendingJudgeTasks.
  */
 export function pruneState(
   state: AppState,
@@ -122,18 +177,36 @@ export function pruneState(
   }
   const cutoff = nowMs - recencyHours * 3_600_000;
   const seenPostIds: Record<string, string> = {};
+  const keptIds = new Set<string>();
   for (const [id, firstSeenAt] of Object.entries(state.seenPostIds)) {
     const seenAtMs = Date.parse(firstSeenAt);
     if (Number.isFinite(seenAtMs) && seenAtMs >= cutoff) {
       seenPostIds[id] = firstSeenAt;
+      keptIds.add(id);
     }
   }
-  return { version: state.version, seenPostIds };
+  const judgedPairs: Record<string, Record<string, string>> = {};
+  for (const [id, pairs] of Object.entries(state.judgedPairs)) {
+    if (!keptIds.has(id)) {
+      continue;
+    }
+    const kept: Record<string, string> = {};
+    for (const [pairKey, judgedAt] of Object.entries(pairs)) {
+      const judgedAtMs = Date.parse(judgedAt);
+      if (Number.isFinite(judgedAtMs) && judgedAtMs >= cutoff) {
+        kept[pairKey] = judgedAt;
+      }
+    }
+    if (Object.keys(kept).length > 0) {
+      judgedPairs[id] = kept;
+    }
+  }
+  return { version: state.version, seenPostIds, judgedPairs };
 }
 
 /**
  * Load the state file from disk, then migrate and prune (D6/D7).
- * Returns the empty v2 state when the file does not exist (ENOENT).
+ * Returns the empty v3 state when the file does not exist (ENOENT).
  * Throws when the file cannot be read or contains invalid JSON/schema.
  */
 export async function loadState(
@@ -240,25 +313,43 @@ export function stateTempPath(dir: string, nowMs: number = Date.now()): string {
 }
 
 /**
- * Write state to disk atomically using a sibling temporary file and rename.
- * Guarantees that a crash or error during write leaves the target file
- * byte-identical (FRD #9, D8). The temp name comes only from stateTempPath —
- * a distinct sibling per write — and every failure path (directory creation,
- * content write, rename) cleans the temp file up and rejects naming the
- * target.
+ * Options for writeAtomicText: the named error head and the temp-file mode.
+ * errorPrefix is the complete leading text of the failure message — the
+ * throw reads `${errorPrefix} for ${filePath}: ${message}` — so the cookie
+ * writer's "login-linkedin: cookie write failed" (no "atomic", D8) and the
+ * flag writer's "fetch-linkedin: atomic flag write failed" both fit verbatim.
  */
-export async function writeStateAtomic(
-  state: AppState,
-  filePath: string = STATE_PATH,
+interface WriteAtomicTextOptions {
+  errorPrefix: string;
+  /** Temp-file mode at creation; omitted keeps the plain "utf8" write form. The cookie writer passes 0o600 (F023, Slice 18). */
+  mode?: number;
+}
+
+/**
+ * Write text atomically (F003): mkdir, sibling-temp write, rename — the
+ * body all seven writers repeated. Every failure path (directory creation,
+ * content write, rename) cleans the temp file up best-effort and rejects
+ * naming the target. The temp name comes only from stateTempPath. Content
+ * is built by the caller before the call, so a serialization fault escapes
+ * unwrapped, exactly as the writer bodies behaved. Mode, when given,
+ * applies at temp creation and rides the inode through the rename — no
+ * post-rename chmod window.
+ */
+export async function writeAtomicText(
+  filePath: string,
+  content: string,
+  options: WriteAtomicTextOptions,
   nowMs: number = Date.now(),
 ): Promise<void> {
   const dir = dirname(filePath);
   const tempPath = stateTempPath(dir, nowMs);
-  const jsonContent = `${JSON.stringify(state, null, 2)}\n`;
-
   try {
     await mkdir(dir, { recursive: true });
-    await writeFile(tempPath, jsonContent, "utf8");
+    if (options.mode === undefined) {
+      await writeFile(tempPath, content, "utf8");
+    } else {
+      await writeFile(tempPath, content, { encoding: "utf8", mode: options.mode });
+    }
     await rename(tempPath, filePath);
   } catch (error) {
     try {
@@ -267,27 +358,72 @@ export async function writeStateAtomic(
       // Best-effort cleanup of temp file
     }
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`state: atomic write failed for ${filePath}: ${message}`);
+    throw new Error(`${options.errorPrefix} for ${filePath}: ${message}`);
   }
 }
 
 /**
- * Save new post IDs to the state file (FRD #6, #9, D6-D8).
+ * Write state to disk atomically using a sibling temporary file and rename.
+ * Guarantees that a crash or error during write leaves the target file
+ * byte-identical (FRD #9, D8). The filesystem body is delegated to
+ * writeAtomicText (F003) with the "state: atomic write failed" prefix;
+ * the JSON content still builds here, before the helper call.
+ */
+export async function writeStateAtomic(
+  state: AppState,
+  filePath: string = STATE_PATH,
+  nowMs: number = Date.now(),
+): Promise<void> {
+  const jsonContent = `${JSON.stringify(state, null, 2)}\n`;
+  await writeAtomicText(
+    filePath,
+    jsonContent,
+    { errorPrefix: "state: atomic write failed" },
+    nowMs,
+  );
+}
+/**
+ * Save new post IDs and (optionally) newly judged keyword pairs to the
+ * state file (FRD #6, #9, D6-D8, design 2026-12-09 D5).
  *
  * Fresh ids are stamped with the injected clock (firstSeenAt) and merged
- * into the v2 map. GATED: writes to disk only when newIds contains at least
- * one unseen id; an empty or all-seen list performs NO disk write. Returns
- * SaveStateResult indicating whether a write took place and the updated state.
+ * into the v3 map. Pairs in `newPairs` (post id -> pair keys judged this
+ * run) land beside the ids: already-recorded pairs are skipped, landing
+ * pairs stamp at `nowMs`, and a landing pair on an unseen post also
+ * stamps its firstSeenAt — a judged pair implies a judged post, and
+ * existing firstSeenAt stamps never move. GATED: writes to disk only
+ * when a fresh id OR a landing pair exists; an empty, all-seen, and
+ * all-recorded call performs NO disk write. `addedCount` counts fresh
+ * ids from `newIds` only, as before.
  */
 export async function saveState(
   currentState: AppState,
   newIds: readonly string[],
   filePath: string = STATE_PATH,
   nowMs: number = Date.now(),
+  newPairs?: Readonly<Record<string, readonly string[]>>,
 ): Promise<SaveStateResult> {
   const freshIds = diffNewIds(currentState, newIds);
 
-  if (freshIds.length === 0) {
+  // Landing pairs per post: named pair keys with no record yet, deduped.
+  // Only landing pairs (beside fresh ids) open the write gate.
+  const landingPairs: Record<string, string[]> = {};
+  if (newPairs !== undefined) {
+    for (const [postId, pairKeys] of Object.entries(newPairs)) {
+      const recorded = currentState.judgedPairs[postId];
+      const landing: string[] = [];
+      for (const pairKey of pairKeys) {
+        if (recorded?.[pairKey] === undefined && !landing.includes(pairKey)) {
+          landing.push(pairKey);
+        }
+      }
+      if (landing.length > 0) {
+        landingPairs[postId] = landing;
+      }
+    }
+  }
+
+  if (freshIds.length === 0 && Object.keys(landingPairs).length === 0) {
     return {
       saved: false,
       state: currentState,
@@ -296,11 +432,28 @@ export async function saveState(
   }
 
   const seenPostIds: Record<string, string> = { ...currentState.seenPostIds };
+  const judgedPairs: Record<string, Record<string, string>> = {};
+  for (const [postId, pairs] of Object.entries(currentState.judgedPairs)) {
+    judgedPairs[postId] = { ...pairs };
+  }
   const firstSeenAt = toIso(nowMs);
   for (const id of freshIds) {
     seenPostIds[id] = firstSeenAt;
   }
-  const nextState: AppState = { version: CURRENT_STATE_VERSION, seenPostIds };
+  for (const [postId, pairKeys] of Object.entries(landingPairs)) {
+    if (seenPostIds[postId] === undefined) {
+      seenPostIds[postId] = firstSeenAt;
+    }
+    let pairs = judgedPairs[postId];
+    if (pairs === undefined) {
+      pairs = {};
+      judgedPairs[postId] = pairs;
+    }
+    for (const pairKey of pairKeys) {
+      pairs[pairKey] = firstSeenAt;
+    }
+  }
+  const nextState: AppState = { version: CURRENT_STATE_VERSION, seenPostIds, judgedPairs };
 
   await writeStateAtomic(nextState, filePath, nowMs);
 

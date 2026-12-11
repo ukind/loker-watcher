@@ -8,9 +8,9 @@
  * fixtures live in OS temp.
  */
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
 import { ENV_NAMES } from "../src/config.js";
 import { DOT_ENV_PATH, envWithDotEnv, parseDotEnv, upsertDotEnvLine } from "../src/env-file.js";
@@ -121,5 +121,22 @@ describe("upsertDotEnvLine", () => {
     );
     const text = await readFile(path, "utf8");
     assert.equal(text.match(new RegExp(ENV_NAMES.linkedinCookiesFile, "g"))?.length, 1);
+  });
+
+  it("removes the temp file and names the target when rename fails", async () => {
+    const path = await workPath("rename-target-is-a-directory");
+    await mkdir(path); // a directory at the target path forces rename to fail
+
+    await assert.rejects(
+      () => upsertDotEnvLine(path, ENV_NAMES.linkedinCookiesFile, "C:/x/cook.json"),
+      (error: unknown) => {
+        assert.ok(error instanceof Error);
+        assert.match(error.message, /^env-file: atomic write failed for /);
+        assert.ok(error.message.includes("rename-target-is-a-directory"));
+        return true;
+      },
+    );
+    const leftovers = (await readdir(dirname(path))).filter((name) => name.endsWith(".tmp"));
+    assert.deepEqual(leftovers, []); // cleanup ran — no orphan temp file
   });
 });

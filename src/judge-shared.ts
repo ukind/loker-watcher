@@ -10,7 +10,7 @@
  * imported by rotation; the one-way runtime edges run into rotation (the
  * blocked-pick policy in judge-exhaustion.ts composes rotation primitives).
  */
-import { HARD_FAIL_TICKS_TO_CAP, buildFailuresFromLedger } from "./judge-health.js";
+import { buildFailuresFromLedger, HARD_FAIL_TICKS_TO_CAP } from "./judge-health.js";
 import type { RotationState } from "./judge-rotation.js";
 import type { AccountFailure, JudgeVerdict } from "./types.js";
 
@@ -35,6 +35,25 @@ export function normalizeEndpoint(baseUrl: string): string {
  */
 export function terminalFailureReason(status: number): string {
   return status === 401 || status === 403 ? `HTTP ${status} — key dead` : `HTTP ${status}`;
+}
+
+/**
+ * The choices field of a parsed chat-completions body, read off an
+ * unknown value (F009): the one guard chain the dispatch core and the
+ * probe ramp share. A non-object (or an array) carries no choices and
+ * reads undefined; an object returns its choices field as unknown.
+ * Each caller keeps its OWN acceptance predicate on the result: the
+ * ramp gate stays weak (any non-undefined choices passes), and the
+ * dispatch core narrows further to a string content. A top-level null
+ * THROWS the native property-access TypeError, exactly as the direct
+ * reads did before F009 — do not add null to the guard: the dispatch
+ * core's transport catch stamps that throw as a network error, and the
+ * ramp catch reads it as a failed leg. Narrowing null to undefined
+ * would silently change both outcomes (locked D11).
+ */
+export function readChoices(value: unknown): unknown {
+  if (typeof value !== "object" || Array.isArray(value)) return undefined;
+  return (value as Record<string, unknown>).choices;
 }
 
 /**
