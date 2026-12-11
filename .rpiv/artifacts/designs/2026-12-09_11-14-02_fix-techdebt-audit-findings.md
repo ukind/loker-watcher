@@ -1585,7 +1585,7 @@ Slice 10 scope extension (skeleton listed `package.json` only; audit F015:45 "Pu
 +      - name: Coverage report (non-gating)
 +        continue-on-error: true
 +        run: npm run coverage
- 
+
       - name: Unused exports
         run: npm run knip
 +
@@ -3727,7 +3727,7 @@ Slice 35 addition (same file, merged fence): glossary bullet at end of Conventio
 +    artifact; numbering restarts per artifact.
 +  Keep these references verbatim; the full text lives under
 +  `.rpiv/artifacts/`.
- 
+
  ## Before you call it done
 ```
 

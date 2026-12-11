@@ -1503,7 +1503,7 @@ Non-gating Node built-in coverage report (D16). Separate coverage script; test g
 +      - name: Coverage report (non-gating)
 +        continue-on-error: true
 +        run: npm run coverage
- 
+
       - name: Unused exports
         run: npm run knip
 ```
@@ -4183,7 +4183,7 @@ Replay calls parser walker drop callback. Instrumented mirror deleted. Acceptanc
 
 #### 1. scripts/replay-linkedin.ts — MODIFY
 **File**: `scripts/replay-linkedin.ts`
-**Changes**: Slice 23 addition (same file, merged fence): the instrumented text-walk mirror (HEAD scripts/replay-linkedin.ts:199-293) is deleted; the marker-arm harvest calls the parser's exported textFromChildren (Slice 2) whose drop callback feeds the same TextDrops counters. TEXT_WHOLE_REF_RE stays local for 
+**Changes**: Slice 23 addition (same file, merged fence): the instrumented text-walk mirror (HEAD scripts/replay-linkedin.ts:199-293) is deleted; the marker-arm harvest calls the parser's exported textFromChildren (Slice 2) whose drop callback feeds the same TextDrops counters. TEXT_WHOLE_REF_RE stays local for
 
 Slice 23 addition (same file, merged fence): the instrumented text-walk mirror (HEAD scripts/replay-linkedin.ts:199-293) is deleted; the marker-arm harvest calls the parser's exported textFromChildren (Slice 2) whose drop callback feeds the same TextDrops counters. TEXT_WHOLE_REF_RE stays local for collectRowCensus (HEAD :394). Diff vs HEAD + Slice 14 state:
 
@@ -4909,7 +4909,7 @@ if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.a
 
 #### 2. tests/index.test.ts — MODIFY
 **File**: `tests/index.test.ts`
-**Changes**: Slice 29 addition (same file, merged fence): import changes — add `handleBootstrapFailure` to the `../src/index.js` import (after `flushAndSendExhaustionAlarm`) and `rotationExhausted` to the `../src/judge-rotation.js` import (`isRotationExhausted` stays). Insert the new describe after the describe 
+**Changes**: Slice 29 addition (same file, merged fence): import changes — add `handleBootstrapFailure` to the `../src/index.js` import (after `flushAndSendExhaustionAlarm`) and `rotationExhausted` to the `../src/judge-rotation.js` import (`isRotationExhausted` stays). Insert the new describe after the describe
 
 Slice 29 addition (same file, merged fence): import changes — add `handleBootstrapFailure` to the `../src/index.js` import (after `flushAndSendExhaustionAlarm`) and `rotationExhausted` to the `../src/judge-rotation.js` import (`isRotationExhausted` stays). Insert the new describe after the describe block holding the `flushAndSendExhaustionAlarm` wording test, before `describe("timeStage", () => {`. Scope extension ratified at the Slice 29 checkpoint (skeleton listed `src/index.ts` only; the exported handler needs this importer in-slice for knip):
 
@@ -5174,7 +5174,7 @@ Per TECH_DEBT_AUDIT.md F026 row.
 
 #### 1. README.md — MODIFY
 **File**: `README.md`
-**Changes**: Slice 33 addition (same file, merged fence — second diff block under this heading; Slice 32 diff above retained byte-identical): replaces Pipeline steps 5-6 first paragraphs at README.md:31-36, ending at the byte-identical `Accounts come from the LLM_ACCOUNTS pool: an HTTP 429` line boundary; lines 
+**Changes**: Slice 33 addition (same file, merged fence — second diff block under this heading; Slice 32 diff above retained byte-identical): replaces Pipeline steps 5-6 first paragraphs at README.md:31-36, ending at the byte-identical `Accounts come from the LLM_ACCOUNTS pool: an HTTP 429` line boundary; lines
 
 Slice 33 addition (same file, merged fence — second diff block under this heading; Slice 32 diff above retained byte-identical): replaces Pipeline steps 5-6 first paragraphs at README.md:31-36, ending at the byte-identical `Accounts come from the LLM_ACCOUNTS pool: an HTTP 429` line boundary; lines 37-57 (account pool + health) and steps 7-10 stay untouched:
 
@@ -5301,7 +5301,7 @@ Slice 35 addition (same file, merged fence): glossary bullet at end of Conventio
 +    artifact; numbering restarts per artifact.
 +  Keep these references verbatim; the full text lives under
 +  `.rpiv/artifacts/`.
- 
+
  ## Before you call it done
 ```
 
