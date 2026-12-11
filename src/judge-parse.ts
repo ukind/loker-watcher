@@ -28,20 +28,11 @@ export function parseVerdict(content: string): JudgeVerdict | null {
     }
 
     const jsonStr = cleaned.slice(start, end + 1);
-    const parsed = JSON.parse(jsonStr) as Record<string, unknown>;
-
-    if (
-      typeof parsed === "object" &&
-      parsed !== null &&
-      typeof parsed.relevant === "boolean" &&
-      typeof parsed.locationOk === "boolean"
-    ) {
-      return {
-        relevant: parsed.relevant,
-        locationOk: parsed.locationOk,
-      };
+    const parsed = JSON.parse(jsonStr) as unknown;
+    if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
+      return null;
     }
-    return null;
+    return readVerdict(parsed);
   } catch {
     return null;
   }

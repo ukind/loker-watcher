@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
 import type { LlmAccount } from "../src/judge-account.js";
 import {
@@ -220,6 +220,23 @@ describe("writeCeilingsAtomic + loadAccountCeilings", () => {
         return true;
       },
     );
+  });
+
+  it("removes the temp file and names the target when rename fails", async () => {
+    const target = await path("rename-target-is-a-directory");
+    await mkdir(target); // a directory at the target path forces rename to fail
+
+    await assert.rejects(
+      () => writeCeilingsAtomic({ "https://account-one.api/v1": 1 }, target),
+      (error: unknown) => {
+        assert.ok(error instanceof Error);
+        assert.match(error.message, /^ceilings: atomic write failed for /);
+        assert.ok(error.message.includes("rename-target-is-a-directory"));
+        return true;
+      },
+    );
+    const leftovers = (await readdir(dirname(target))).filter((name) => name.endsWith(".tmp"));
+    assert.deepEqual(leftovers, []); // cleanup ran — no orphan temp file
   });
 
   it("writeCeilingsAtomic round-trips a file that carries probedAt", async () => {

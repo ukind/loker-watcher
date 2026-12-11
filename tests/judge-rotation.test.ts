@@ -6,31 +6,32 @@
  */
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { judgePosts } from "../src/judge.js";
 import type { LlmAccount } from "../src/judge-account.js";
 import { judgePost } from "../src/judge-dispatch.js";
+import { HARD_FAIL_TICKS_TO_CAP } from "../src/judge-health.js";
 import {
-  type RotationExhausted,
   claimAccount,
   coolAccount,
   earliestCooldown,
   hasOutstandingRelease,
   isRotationExhausted,
   pickEligibleAccount,
+  type RotationExhausted,
   releaseAccount,
   rotationExhausted,
   waitCeilingSlot,
 } from "../src/judge-rotation.js";
 import { type JudgeTask, pairKey } from "../src/judge-tasks.js";
-import { judgePosts } from "../src/judge.js";
 import type { AccountFailure, Post } from "../src/types.js";
 import {
-  KEYWORDS,
   bulkContent,
   bulkPost,
   fakeFetch,
   fiveAccounts,
   freshState,
   id19,
+  KEYWORDS,
   ok,
   recordingSleep,
   singleAccount,
@@ -871,6 +872,29 @@ describe("health-circuit pick: the inline half-open probe", () => {
     state.cooldownUntil.set(1, 10_000); // block the other seat
     const picked = pickEligibleAccount(state, 0);
     assert.equal(picked?.index, 0); // still dispatchable at the committed ceiling
+  });
+
+  it("pins the twin cap threshold to HARD_FAIL_TICKS_TO_CAP — the value caps and probes, the value minus one does neither", () => {
+    // Seed both arms with the SYMBOL, not literals: if the local
+    // HEALTH_CAP_STREAK drifts off HARD_FAIL_TICKS_TO_CAP in either
+    // direction, one arm fails.
+    const cappedState = freshState(twoAccounts(), new Map([[0, 4]]));
+    cappedState.healthMarks.set(0, HARD_FAIL_TICKS_TO_CAP);
+    const first = pickEligibleAccount(cappedState, 0);
+    assert.equal(first?.index, 0); // the probe seat is open
+    claimAccount(cappedState, 0);
+    assert.equal(cappedState.probedThisTick.has(0), true); // the claim registers the probe
+    cappedState.cooldownUntil.set(1, 10_000); // block the only other seat
+    assert.equal(pickEligibleAccount(cappedState, 0), undefined); // half-open: probe spent
+
+    // Uncapped arm, one tick below the symbol.
+    const uncappedState = freshState(twoAccounts(), new Map([[0, 4]]));
+    uncappedState.healthMarks.set(0, HARD_FAIL_TICKS_TO_CAP - 1);
+    claimAccount(uncappedState, 0);
+    assert.equal(uncappedState.probedThisTick.has(0), false); // below the threshold: no probe registered
+    uncappedState.cooldownUntil.set(1, 10_000); // block the other seat
+    const picked = pickEligibleAccount(uncappedState, 0);
+    assert.equal(picked?.index, 0); // still dispatchable at the committed ceiling 4 (in-flight 1 < 4)
   });
 });
 

@@ -12,14 +12,16 @@
  * terminal. The dispatch core, both wrappers, the prompt builders, and the
  * sleep seam live in judge-dispatch.ts and judge-prompts.ts.
  */
-import type { ReasoningEffort, Surface } from "./config-file.js";
+
 import { ENV_NAMES } from "./config.js";
+import type { ReasoningEffort, Surface } from "./config-file.js";
 import type { LlmAccount } from "./judge-account.js";
 import { judgeBatch, judgePost } from "./judge-dispatch.js";
-import { HARD_FAIL_TICKS_TO_CAP, type TickOutcomes, readTickOutcomes } from "./judge-health.js";
-import { type RotationState, isRotationExhausted, rotationExhausted } from "./judge-rotation.js";
+import { HARD_FAIL_TICKS_TO_CAP, readTickOutcomes, type TickOutcomes } from "./judge-health.js";
+import { isRotationExhausted, type RotationState, rotationExhausted } from "./judge-rotation.js";
 import { type BatchOutcome, exhaustionRecord } from "./judge-shared.js";
 import { type JudgeTask, pairKey } from "./judge-tasks.js";
+import { defaultLogger, type Logger } from "./logger.js";
 import { runPool } from "./pool.js";
 import { type SleepFn, sleep } from "./sleep.js";
 import type { JudgeVerdict, Post } from "./types.js";
@@ -212,6 +214,7 @@ export async function judgePosts(
   blocked: ReadonlyMap<number, string> = new Map(),
   negativeKeywords: readonly string[] = [],
   tasks?: readonly JudgeTask[],
+  logger: Logger = defaultLogger,
 ): Promise<JudgeBatchResult> {
   const state: RotationState = {
     accounts,
@@ -336,7 +339,7 @@ export async function judgePosts(
       // unanswered (deferred: spent backoff, non-retryable status, or
       // transport error). The exhausted arm cannot appear here — it is
       // thrown after the bulk join above — but the union keeps it typed.
-      console.warn(
+      logger.warn(
         `judge: skipped batch ${index} of ${batch.items.length} post(s) after an unanswered bulk call; they stay unseen and retry next run`,
       );
       continue;
@@ -384,7 +387,7 @@ export async function judgePosts(
         if (verdict !== null) {
           slots[item.slot] = verdict;
         } else {
-          console.warn(`judge: skipped post ${item.task.post.id} after bulk miss and retry`);
+          logger.warn(`judge: skipped post ${item.task.post.id} after bulk miss and retry`);
         }
       } catch (error) {
         if (isRotationExhausted(error)) {
@@ -403,7 +406,7 @@ export async function judgePosts(
     }
     const starved = Math.max(0, fallbackWork.length - FALLBACK_CALL_BUDGET);
     if (starved > 0) {
-      console.warn(
+      logger.warn(
         `judge: fallback call budget ${FALLBACK_CALL_BUDGET} spent — ${starved} task(s) never fell back; their pairs stay pending and retry next run`,
       );
     }
@@ -423,9 +426,19 @@ export async function judgePosts(
         pairKey: task.pairKey,
         ...(suppliedTasks ? { surfaces: task.surfaces } : {}),
       });
-      (judgedPairs[task.post.id] ??= []).push(task.pairKey);
+      let judgedForPost = judgedPairs[task.post.id];
+      if (judgedForPost === undefined) {
+        judgedForPost = [];
+        judgedPairs[task.post.id] = judgedForPost;
+      }
+      judgedForPost.push(task.pairKey);
     } else {
-      (pendingPairs[task.post.id] ??= []).push(task.pairKey);
+      let pendingForPost = pendingPairs[task.post.id];
+      if (pendingForPost === undefined) {
+        pendingForPost = [];
+        pendingPairs[task.post.id] = pendingForPost;
+      }
+      pendingForPost.push(task.pairKey);
       if (!skippedSeen.has(task.post.id)) {
         skippedSeen.add(task.post.id);
         skippedPostIds.push(task.post.id);

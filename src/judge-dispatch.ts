@@ -30,26 +30,28 @@ import { stampFailure, stampSuccess } from "./judge-health.js";
 import { parseBulkVerdicts, parseVerdict } from "./judge-parse.js";
 import { buildBulkMessages, buildMessages } from "./judge-prompts.js";
 import {
-  type RotationState,
   claimAccount,
   coolAccount,
   pickEligibleAccount,
+  type RotationState,
   releaseAccount,
   rotationExhausted,
 } from "./judge-rotation.js";
 import {
   type AttemptDirective,
+  allAvailabilityBlocked,
   type BatchOutcome,
   type ContentDecision,
   type DispatchOutcome,
   type DispatchWarns,
-  allAvailabilityBlocked,
   exhaustionRecord,
   normalizeEndpoint,
+  readChoices,
   terminalFailureReason,
 } from "./judge-shared.js";
 import { type SleepFn, sleep } from "./sleep.js";
 import type { JudgeVerdict, Post } from "./types.js";
+
 /**
  * Per-request timeout. 15s was never validated from a GitHub runner: run
  * 40264368939 timed out every batch and every fallback call at exactly
@@ -65,6 +67,49 @@ const REQUEST_TIMEOUT_MS = 60_000;
 const RETRYABLE_STATUSES = new Set([500, 502, 503, 504]);
 /** Bounded backoff for a retryable status. Total added latency: 7s. */
 const RETRY_DELAYS_MS = [1_000, 2_000, 4_000] as const;
+
+/**
+ * Pure per-attempt response classification (F006): ok vs non-ok, the 429
+ * membership, and the retryable set — nothing else. There is no header
+ * parameter (D11): response-header values carry nothing today — no
+ * cooldown read of them exists anywhere in src/, and the cooldown stays
+ * the flat 60s in judge-rotation.ts. Actions stay in the loop: cool/warn/stamp, the
+ * backoff gate (backoff5xx + attempt bound), delay selection, pinning, and
+ * the sleep all keep their current sites and order. Content is not
+ * consulted here: the ok path still parses the body in the loop, so an
+ * error body is never parsed (F009: the ok path parses the body as
+ * unknown and narrows it in the loop).
+ */
+type AttemptClassification =
+  | { kind: "ok" }
+  | { kind: "rateLimited" }
+  | { kind: "retryable" }
+  | { kind: "terminal" };
+
+function classifyAttemptResponse(response: { ok: boolean; status: number }): AttemptClassification {
+  if (response.ok) return { kind: "ok" };
+  if (response.status === 429) return { kind: "rateLimited" };
+  if (RETRYABLE_STATUSES.has(response.status)) return { kind: "retryable" };
+  return { kind: "terminal" };
+}
+
+/**
+ * The string message content of a choices field (F009), narrowed from
+ * unknown with the same reads the old cast plus optional chain performed:
+ * index 0, then message, then content. Every non-object step and every
+ * non-string content reads undefined, so the wrappers' existing typeof
+ * guard owns the outcome (warn plus defer/retry, no stamp) exactly as
+ * before — this helper never throws and never stamps.
+ */
+function messageContentOf(choices: unknown): string | undefined {
+  if (choices === null || typeof choices !== "object") return undefined;
+  const first: unknown = (choices as Record<string, unknown>)[0];
+  if (first === null || typeof first !== "object") return undefined;
+  const message: unknown = (first as Record<string, unknown>).message;
+  if (message === null || typeof message !== "object") return undefined;
+  const content: unknown = (message as Record<string, unknown>).content;
+  return typeof content === "string" ? content : undefined;
+}
 /**
  * The shared HTTP retry loop behind judgeBatch and judgePost (F008).
  * Per attempt, in order: pool scan at the loop top BEFORE the first await
@@ -167,29 +212,26 @@ async function dispatchLlmCall<T>(options: {
           signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
         });
 
-        if (!response.ok) {
-          if (response.status === 429) {
-            coolAccount(state, attemptIndex, now());
-            warns.cooling(attemptIndex + 1);
-            // Rewind AFTER the finally frees the slot (D7). The pick
-            // cannot return a cooling account, so each 429 iteration
-            // cools a distinct account; once the pool is fully cooling-
-            // or-at-ceiling the loop-top flavor split takes over, bounded
-            // by the park budget or by release wakes (the request timeout
-            // bounds every wait).
-            return { action: "rewind" };
-          }
-          if (
-            backoff5xx &&
-            RETRYABLE_STATUSES.has(response.status) &&
-            attempt < RETRY_DELAYS_MS.length
-          ) {
-            // Busy upstream, same account: report the backoff, sleep
-            // AFTER the finally frees the slot (D7).
-            const delay = RETRY_DELAYS_MS[attempt] ?? 0;
-            warns.backingOff?.(attemptIndex + 1, response.status, delay, attempt + 1);
-            return { action: "backoff", delayMs: delay };
-          }
+        const classification = classifyAttemptResponse(response);
+        if (classification.kind === "rateLimited") {
+          coolAccount(state, attemptIndex, now());
+          warns.cooling(attemptIndex + 1);
+          // Rewind AFTER the finally frees the slot (D7). The pick
+          // cannot return a cooling account, so each 429 iteration
+          // cools a distinct account; once the pool is fully cooling-
+          // or-at-ceiling the loop-top flavor split takes over, bounded
+          // by the park budget or by release wakes (the request timeout
+          // bounds every wait).
+          return { action: "rewind" };
+        }
+        if (classification.kind === "retryable" && backoff5xx && attempt < RETRY_DELAYS_MS.length) {
+          // Busy upstream, same account: report the backoff, sleep
+          // AFTER the finally frees the slot (D7).
+          const delay = RETRY_DELAYS_MS[attempt] ?? 0;
+          warns.backingOff?.(attemptIndex + 1, response.status, delay, attempt + 1);
+          return { action: "backoff", delayMs: delay };
+        }
+        if (classification.kind !== "ok") {
           warns.statusFailure(attemptIndex + 1, attempt + 1, response.status, response.statusText);
           // Terminal for this call: spent backoff or a non-retryable
           // status. The stamp records the REAL cause (the mid-backoff
@@ -203,11 +245,9 @@ async function dispatchLlmCall<T>(options: {
           return backoff5xx ? { action: "defer" } : { action: "retry" };
         }
 
-        const data = (await response.json()) as {
-          choices?: Array<{ message?: { content?: string } }>;
-        };
+        const data: unknown = await response.json();
         const decision = onContent(
-          data.choices?.[0]?.message?.content,
+          messageContentOf(readChoices(data)),
           attemptIndex + 1,
           attempt + 1,
         );

@@ -1,20 +1,20 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import type { Surface } from "../src/config-file.js";
+import { judgePosts, parseLlmAccounts, resolveJudgeConfig } from "../src/judge.js";
 import type { LlmAccount } from "../src/judge-account.js";
 import { judgePost } from "../src/judge-dispatch.js";
 import { buildBulkMessages } from "../src/judge-prompts.js";
-import { type RotationExhausted, isRotationExhausted } from "../src/judge-rotation.js";
+import { isRotationExhausted, type RotationExhausted } from "../src/judge-rotation.js";
 import { type JudgeTask, pairKey, resolveJudgeTasks } from "../src/judge-tasks.js";
-import { judgePosts, parseLlmAccounts, resolveJudgeConfig } from "../src/judge.js";
 import type { Post } from "../src/types.js";
 import {
-  KEYWORDS,
   bulkContent,
   bulkPost,
   fakeFetch,
   freshState,
   id19,
+  KEYWORDS,
   ok,
   singleAccount,
 } from "./judge-helpers.js";
@@ -356,15 +356,11 @@ describe("judgePosts", () => {
     assert.equal(result.judged.length, 40); // FALLBACK_CALL_BUDGET posts judged
     assert.deepEqual(
       result.judged.map((j) => j.post.id),
-      posts
-        .slice(0, 40)
-        .map((p) => p.id), // the budget feeds the head of the input order
+      posts.slice(0, 40).map((p) => p.id), // the budget feeds the head of the input order
     );
     assert.deepEqual(
       result.skippedPostIds,
-      posts
-        .slice(40)
-        .map((p) => p.id), // the tail starves, in order
+      posts.slice(40).map((p) => p.id), // the tail starves, in order
     );
   });
 
@@ -817,6 +813,22 @@ describe("health ledger stamps (the four branch sites)", () => {
       kind: "hard-failed",
       reason: "network error: socket hang up",
     });
+  });
+
+  it("a JSON null body keeps the transport-error stamp (F009)", async (t) => {
+    const warns = t.mock.method(console, "warn", console.warn.bind(console));
+    const state = freshState(singleAccount);
+    const mockFetch = fakeFetch(() => new Response("null", { status: 200 }));
+    const verdict = await judgePost(bulkPost(id19(1)), state, KEYWORDS, mockFetch);
+    assert.equal(verdict, null);
+    assert.deepEqual(state.outcomeLedger.get(0), {
+      kind: "hard-failed",
+      reason: "network error: Cannot read properties of null (reading 'choices')",
+    });
+    const requestErrors = warns.mock.calls.filter((call) =>
+      call.arguments.join(" ").includes("request error: Cannot read properties of null"),
+    );
+    assert.equal(requestErrors.length, 2); // both post attempts hit the transport catch
   });
 
   it("a 429 never stamps the ledger and the standalone throw carries no health payload", async () => {
