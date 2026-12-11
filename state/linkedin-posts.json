@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-11T05:17:19.088Z",
+  "writtenAt": "2026-12-11T05:56:25.757Z",
   "posts": [
     {
       "platform": "linkedin",
@@ -32,20 +32,6 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7537000782718590976",
-      "text": "BESS for AI Data Centers in Indonesia: How Battery Storage Buffers Millisecond Compute Spikes on Powered-Land Hubs\n\nAcross Greater Jakarta, West Java’s industrial corridors, and KEK Nongsa (Batam), hyperscale and AI data centers (30–100+ MW) are redefining power-grid demands. \n\nUnlike steady enterprise workloads, AI training and inference clusters generate rapid, millisecond compute spikes and load swings that strain local distribution feeders and challenge conventional backup generation.\n\nBattery Energy Storage Systems (BESS) offer fast-response voltage/frequency support and peak-shaving, yet high rack power density, strict thermal-runaway fire rules, and grid-interconnection queues test project bankability. \n\nFrom an energy investment origination and enterprise risk governance perspective, BESS on powered-land AI hubs achieves institutional bankability only when fast-response power electronics, dedicated grid access, and creditworthy off-take agreements are structured upfront.\n\nTreating AI data center power like legacy colocation—without sub-second BESS load-buffering, clean-energy matching, and Independent Engineer (IE) grid studies—exposes developers to tripping events, delays, and unbankable CAPEX.\n\nSix core pillars define institutional origination for bankable BESS supporting AI data centers in Indonesia:\n\n 1. Firm Grid, Wilayah Usaha & Clean Baseload Integration: Pairing dedicated PLN 150 kV bays, Wilayah Usaha power, and solar-plus-BESS delivers reliable, low-carbon electricity for high-density compute campuses.\n\n 2. Closed-Loop Thermal & Fast-Response BESS Protection: Deploying liquid-cooled LFP systems with grid-forming inverters and active thermal control prevents overheating and SoH loss in tropical heat.\n\n 3. 100-Year Flood & High-Voltage Resilience: Engineering elevated BESS pads, IP67 protection, and flood drainage safeguards critical power assets during extreme monsoon rainfall.\n\n 4. Pragmatic TKDN, *UL 9540A Safety & SLO Compliance: Aligning TKDN rules, UL 9540A fire/thermal-runaway standards, and Sertifikat Laik Operasi (SLO) inspections satisfies technical and insurance audits.\n\n 5. Bankable Off-Take, EaaS Leasing & DFI/ECA Finance: Structuring Energy-as-a-Service (EaaS) or tolling contracts backed by investment-grade off-takers and DFI/ECA capital de-risks CAPEX.\n\n 6. Clean HGB/KKPR/PBG Tenure & Zero-Tolerance ABAC Controls: Enforcing verified industrial-estate titles, OSS-RBA permits, and uncompromising anti-bribery and anti-corruption (ABAC) governance satisfies institutional lenders.",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7537000782718590976",
-      "timestamp": "2026-12-11T03:50:17.303Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
       "id": "urn:li:activity:7537004049485737984",
       "text": "BESS with Ultra-Fast EV Charging (200–350 kW) in Indonesia: How Battery Storage Prevents Toll-Corridor Grid Bottlenecks\n\nAcross Greater Jakarta, West Java’s industrial corridors, and KEK Nongsa (Batam), deploying 200–350 kW SPKLU ultra-fast chargers along toll roads and logistics hubs transforms EV turnaround times—yet creates sharp power-grid stress.\n\nSimultaneous high-power charging sessions trigger steep peak-demand spikes, voltage sags, and transformer overloads on distribution feeders that were never built for concentrated fast-charging bursts.\n\nPairing SPKLU hubs with Battery Energy Storage Systems (BESS) absorbs peak draw, lowers maximum-demand charges, and accelerates site energization. \n\nFrom an energy investment origination and enterprise risk governance perspective, BESS-backed ultra-fast charging achieves institutional bankability only when peak-shaving dispatch, grid/solar integration, and reliable off-take cash flows are structured upfront.\n\nInstalling 200–350 kW chargers onto constrained feeders—without BESS peak buffering, Independent Engineer (IE) load studies, and tariff protection—risks grid delays, demand-charge penalties, and stalled returns.\n\nSix core pillars define institutional origination for bankable BESS and ultra-fast EV charging hubs in Indonesia:\n\n 1. Firm Grid, Wilayah Usaha & Solar-Plus-BESS Integration: Pairing dedicated PLN connections, Wilayah Usaha power, and solar-plus-BESS smooths high-power charging bursts and trims grid carbon intensity.\n\n 2. Closed-Loop Thermal & High-C-Rate BESS Protection: Deploying liquid-cooled LFP systems rated for high charge/discharge C-rates prevents thermal stress and SoH loss in tropical heat.\n\n 3. 100-Year Flood & High-Voltage Resilience: Engineering elevated BESS pads, IP67 enclosures, and flood drainage safeguards roadside hubs during extreme monsoon rainfall.\n\n 4. Pragmatic TKDN, UL 9540A Safety & SLO Compliance: Aligning TKDN rules, UL 9540A fire/thermal-runaway standards, and Sertifikat Laik Operasi (SLO) inspections satisfies technical and insurance audits.\n\n 5. Bankable Off-Take, BaaS/EaaS & DFI/ECA Finance: Combining fleet/corridor charging volumes with BaaS/EaaS structures and DFI/ECA capital de-risks upfront CAPEX.\n\n 6. Clean *HGB/KKPR/PBG Tenure & Zero-Tolerance ABAC Controls: Enforcing verified site/corridor titles, OSS-RBA permits, and uncompromising anti-bribery and anti-corruption (ABAC) controls satisfies institutional lenders.",
       "author": "linkedin-member",
@@ -55,6 +41,20 @@
         {
           "type": "linkedin",
           "value": "engineer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7537007427414700032",
+      "text": "🚀 Discover, Build & Delegate with Agentic AI!\nGlad to be part of the UiPath Hands-on Bootcamp at AYANA Midplaza Jakarta.\nIt was a great opportunity to explore and get hands-on experience with:\n🤖UiPath Delegate - Exploring AI-powered task delegation.\n🗺️UiPath Cartographer - Discovering and mapping business processes.\n💻UiPath Coding Agents - Building and testing AI-powered agents.\n\nAs someone working in Backend Development and RPA, this experience gave me new insights into how Agentic AI can transform the future of automation.\n\nExcited to keep learning and exploring more! 🙌\nThank you,UiPath, for the insightful experience!\n#UiPath #AgenticAI #RPA #IntelligentAutomation #BackendDevelopment\nUiPath Developers",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537007426571603968",
+      "timestamp": "2026-12-11T04:16:41.522Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer jakarta"
         }
       ]
     },
