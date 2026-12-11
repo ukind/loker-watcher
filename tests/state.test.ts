@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
+import { mkdir, mkdtemp, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { basename, dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
@@ -14,6 +14,7 @@ import {
   readSeenIdSet,
   saveState,
   stateTempPath,
+  writeAtomicText,
   writeStateAtomic,
 } from "../src/state.js";
 import type { Post } from "../src/types.js";
@@ -327,6 +328,46 @@ describe("writeStateAtomic", () => {
         return true;
       },
     );
+  });
+});
+
+describe("writeAtomicText", () => {
+  it("writes the content through a sibling temp and leaves no temp behind", async () => {
+    const target = await tempStateFile("helper-round-trip.txt");
+    await writeAtomicText(
+      target,
+      "hello helper\n",
+      { errorPrefix: "state: atomic write failed", mode: 0o600 },
+      NOW,
+    );
+    assert.equal(await readFile(target, "utf8"), "hello helper\n");
+    const leftovers = (await readdir(dirname(target))).filter((name) => name.endsWith(".tmp"));
+    assert.deepEqual(leftovers, []); // no temp litter — the rename consumed it
+  });
+
+  it("removes the temp file and names the target with the caller prefix when rename fails", async () => {
+    const seeded = await tempStateFile("helper-rename-fail.txt", STATE);
+    const base = dirname(seeded);
+    const target = join(base, "helper-target-is-a-directory");
+    await mkdir(target); // a directory at the target path forces rename to fail
+
+    await assert.rejects(
+      () =>
+        writeAtomicText(
+          target,
+          "never lands\n",
+          { errorPrefix: "state: atomic write failed" },
+          NOW,
+        ),
+      (error: unknown) => {
+        assert.ok(error instanceof Error);
+        assert.match(error.message, /^state: atomic write failed for /);
+        assert.ok(error.message.includes("helper-target-is-a-directory"));
+        return true;
+      },
+    );
+    const leftovers = (await readdir(base)).filter((name) => name.endsWith(".tmp"));
+    assert.deepEqual(leftovers, []); // cleanup ran — no orphan temp file
   });
 });
 

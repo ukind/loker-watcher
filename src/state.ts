@@ -313,25 +313,43 @@ export function stateTempPath(dir: string, nowMs: number = Date.now()): string {
 }
 
 /**
- * Write state to disk atomically using a sibling temporary file and rename.
- * Guarantees that a crash or error during write leaves the target file
- * byte-identical (FRD #9, D8). The temp name comes only from stateTempPath —
- * a distinct sibling per write — and every failure path (directory creation,
- * content write, rename) cleans the temp file up and rejects naming the
- * target.
+ * Options for writeAtomicText: the named error head and the temp-file mode.
+ * errorPrefix is the complete leading text of the failure message — the
+ * throw reads `${errorPrefix} for ${filePath}: ${message}` — so the cookie
+ * writer's "login-linkedin: cookie write failed" (no "atomic", D8) and the
+ * flag writer's "fetch-linkedin: atomic flag write failed" both fit verbatim.
  */
-export async function writeStateAtomic(
-  state: AppState,
-  filePath: string = STATE_PATH,
+interface WriteAtomicTextOptions {
+  errorPrefix: string;
+  /** Temp-file mode at creation; omitted keeps the plain "utf8" write form. The cookie writer passes 0o600 (F023, Slice 18). */
+  mode?: number;
+}
+
+/**
+ * Write text atomically (F003): mkdir, sibling-temp write, rename — the
+ * body all seven writers repeated. Every failure path (directory creation,
+ * content write, rename) cleans the temp file up best-effort and rejects
+ * naming the target. The temp name comes only from stateTempPath. Content
+ * is built by the caller before the call, so a serialization fault escapes
+ * unwrapped, exactly as the writer bodies behaved. Mode, when given,
+ * applies at temp creation and rides the inode through the rename — no
+ * post-rename chmod window.
+ */
+export async function writeAtomicText(
+  filePath: string,
+  content: string,
+  options: WriteAtomicTextOptions,
   nowMs: number = Date.now(),
 ): Promise<void> {
   const dir = dirname(filePath);
   const tempPath = stateTempPath(dir, nowMs);
-  const jsonContent = `${JSON.stringify(state, null, 2)}\n`;
-
   try {
     await mkdir(dir, { recursive: true });
-    await writeFile(tempPath, jsonContent, "utf8");
+    if (options.mode === undefined) {
+      await writeFile(tempPath, content, "utf8");
+    } else {
+      await writeFile(tempPath, content, { encoding: "utf8", mode: options.mode });
+    }
     await rename(tempPath, filePath);
   } catch (error) {
     try {
@@ -340,10 +358,30 @@ export async function writeStateAtomic(
       // Best-effort cleanup of temp file
     }
     const message = error instanceof Error ? error.message : String(error);
-    throw new Error(`state: atomic write failed for ${filePath}: ${message}`);
+    throw new Error(`${options.errorPrefix} for ${filePath}: ${message}`);
   }
 }
 
+/**
+ * Write state to disk atomically using a sibling temporary file and rename.
+ * Guarantees that a crash or error during write leaves the target file
+ * byte-identical (FRD #9, D8). The filesystem body is delegated to
+ * writeAtomicText (F003) with the "state: atomic write failed" prefix;
+ * the JSON content still builds here, before the helper call.
+ */
+export async function writeStateAtomic(
+  state: AppState,
+  filePath: string = STATE_PATH,
+  nowMs: number = Date.now(),
+): Promise<void> {
+  const jsonContent = `${JSON.stringify(state, null, 2)}\n`;
+  await writeAtomicText(
+    filePath,
+    jsonContent,
+    { errorPrefix: "state: atomic write failed" },
+    nowMs,
+  );
+}
 /**
  * Save new post IDs and (optionally) newly judged keyword pairs to the
  * state file (FRD #6, #9, D6-D8, design 2026-12-09 D5).
@@ -406,7 +444,11 @@ export async function saveState(
     if (seenPostIds[postId] === undefined) {
       seenPostIds[postId] = firstSeenAt;
     }
-    const pairs = (judgedPairs[postId] ??= {});
+    let pairs = judgedPairs[postId];
+    if (pairs === undefined) {
+      pairs = {};
+      judgedPairs[postId] = pairs;
+    }
     for (const pairKey of pairKeys) {
       pairs[pairKey] = firstSeenAt;
     }
