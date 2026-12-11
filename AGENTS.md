@@ -27,7 +27,7 @@ failure path).
 - `npm test` - unit tests (node:test runner via tsx, offline and deterministic)
 - `npm run typecheck` - `tsc --noEmit` over `src/`, `tests/`, and `scripts/`
 - `npx tsx scripts/probe-judge.ts` - measure how long the LLM endpoint takes to answer, ramp concurrent calls to find each account's ceiling, and write `state/judge-ceilings.json` (the probe job commits it; needs `LLM_*` env vars)
-- `npm run lint` - Biome check over `src/`, `tests/`, `scripts/probe-judge.ts`, `scripts/fetch-linkedin.ts`, `scripts/watch-linkedin.ts`, `scripts/probe-linkedin.ts`, `scripts/login-linkedin.ts`, `scripts/reset-linkedin.ts`, `scripts/linkedin-chain.ts`, `scripts/replay-linkedin.ts`, and `scripts/hooks`
+- `npm run lint` - Biome check over `src/`, `tests/`, and `scripts/`
 - `npm run format` - Biome format in place
 - `npm start` - run the watcher locally (needs LLM_* and GMAIL_* env vars;
   an absent or stale `state/linkedin-posts.json` degrades to a
@@ -207,6 +207,18 @@ keyword pair, LLM judge per effective surface pair, email digest, commit state.
   browser storage state, or `.env` files.
 - Tests use `node:test` + `tsx`. Keep them offline: mock transports, temp
   state files, fixtures under `tests/fixture/`.
+- Ticket-shaped references in comments are per-prefix keys:
+  - `N<n>` - numbered item in the tech-debt ledger; the owning research or
+    design artifact carries the full text.
+  - `D<n>` - decision in the owning feature's design artifact; numbering
+    restarts per design.
+  - `FR-<n>` - functional requirement in the owning feature's discover
+    artifact.
+  - `Phase <n>` - phase in the owning feature's phased plan.
+  - `F<n>` - finding or feature-item number in the owning audit or feature
+    artifact; numbering restarts per artifact.
+  Keep these references verbatim; the full text lives under
+  `.rpiv/artifacts/`.
 
 ## Before you call it done
 

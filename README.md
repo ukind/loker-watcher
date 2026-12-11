@@ -7,10 +7,15 @@ roles), and emails new matches as a plain-text digest. LinkedIn posts ride a
 separate always-on loop on the developer's PC: a real browser walks the
 LinkedIn content-search page for each surface and pushes
 `state/linkedin-posts.json`, which the hosted run reads. No
-web UI; persistence is three committed state files: `state/seen-posts.json`
-(seen ids), `state/judge-ceilings.json` (the judge's per-account ceilings),
-and `state/judge-health.json` (per-account provider health: hard-failure
-streaks and the outage-episode bit).
+web UI; persistence is four committed state files, one writer each:
+`state/seen-posts.json` (schema v3: `seenPostIds` maps each post id to its
+first-seen ISO instant, and `judgedPairs` records the keyword pairs already
+judged per post; committed back by the watch job),
+`state/judge-ceilings.json` (the judge's per-account ceilings, committed by
+the probe job), `state/judge-health.json` (per-account provider health:
+hard-failure streaks and the outage-episode bit, committed back by the watch
+job), and `state/linkedin-posts.json` (written and pushed by the always-on
+PC loop; the hosted run only reads it).
 
 ## Pipeline
 
@@ -28,12 +33,24 @@ surface (signed in via the harvested cookie session, one paced page
    payload (PC off) degrades to a threads-only run with one log line.
 3. Posts are deduplicated across surfaces and platforms.
 4. Posts older than `recencyHours` are dropped.
-5. Posts already in `state/seen-posts.json` are dropped.
-6. Every surviving post goes to the LLM judge in ~10-post bulk calls. The
-   `keywords` list is sent as the relevance criterion; a post the bulk
-   response misses falls back to a single-post call. A batch the endpoint
-   does not answer is deferred whole. Those posts stay unseen and retry
-   on the next run. Accounts come from the `LLM_ACCOUNTS` pool: an HTTP 429
+5. Posts are resolved to judge tasks, one per post per distinct
+   effective keyword pair. A post takes the pair of each surface that
+   collected it: that surface's `keywords` and `negativeKeywords`, each
+   falling back to the top-level list for that key when absent or empty,
+   and the top-level pair when no surface stamp resolves. A task drops
+   when its pair is already recorded for that post in
+   `state/seen-posts.json` (`judgedPairs`); a legacy seen post with no
+   such record counts as done for the top-level pair only, so a seen
+   post with a new custom pair re-enters judging for that pair. Posts
+   with no pending task drop here.
+6. Every pending task goes to the LLM judge in ~10-post bulk calls.
+   Tasks group by pair before slicing, so each bulk call carries
+   exactly one pair: its `keywords` are the relevance criterion and its
+   `negativeKeywords` are the veto list. A task the bulk response
+   misses falls back to a single-post call under the same pair. A batch
+   the endpoint does not answer is deferred whole; its pairs stay
+   pending and retry on the next run. Accounts come from the
+   `LLM_ACCOUNTS` pool: an HTTP 429
    cools that account for 60 seconds and dispatches re-scan past cooling
    accounts; when every account is cooling, calls park up to a shared
    3-minute wait budget, then an exhausted pool sends one alarm email and

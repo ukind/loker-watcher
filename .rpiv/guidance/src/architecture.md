@@ -26,7 +26,7 @@ judge-dispatch.ts, judge-availability.ts,#   the pre-dispatch availability check
 judge-rotation.ts, judge-parse.ts,       #   bounded shared runPool (zero imports) |
 judge-shared.ts, judge-exhaustion.ts     #   the shared wire vocabulary + the blocked-pick policy (N060)
 pool.ts
-email.ts, heartbeat.ts, state.ts         # NOTIFY + PERSIST: digest/alarm/heartbeat via sendText | v2 atomic save
+email.ts, heartbeat.ts, state.ts         # NOTIFY + PERSIST: digest/alarm/heartbeat via sendText | v3 atomic save (seenPostIds + judgedPairs)
 ```
 
 ## Funnel gates fix the ordering (the correctness invariant)
@@ -174,13 +174,13 @@ RotationExhausted carries .health (TickOutcomes) to the catch for that flush.
 ## State: load → migrate → prune → gated atomic save
 ```typescript
 return pruneState(migrateState(parsed, nowMs), recencyHours, nowMs);  // ENOENT ⇒ fresh; anything else throws
-// migrateState: v1 id[] → v2 Record<id, ISO firstSeenAt> from the INJECTED clock; bad version throws.
+// migrateState: v1 id[] → v3 seenPostIds stamped from the INJECTED clock; v2 gains empty judgedPairs; v3 round-trips; bad version throws.
 // pruneState: keeps firstSeenAt >= now - window; unset/non-positive window keeps everything.
 function stateTempPath(dir: string, nowMs = Date.now()): string {
   return join(dir, `.\${nowMs}.<random>.tmp`);  // unique sibling temp — never a shared literal, never os.tmpdir
 }
 // writeStateAtomic: mkdir inside try → write temp → rename; failure unlinks temp, rejects
-// `state: atomic write failed for <target>`. saveState gate: zero new ids ⇒ {saved:false}, file untouched.
+// `state: atomic write failed for <target>`. saveState gate: no new ids and no new pair records ⇒ {saved:false}, file untouched.
 ```
 
 ## Architectural Boundaries
