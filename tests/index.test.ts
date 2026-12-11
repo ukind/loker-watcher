@@ -19,8 +19,8 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { after, describe, it } from "node:test";
 import type { Transporter } from "nodemailer";
-import type { Surface, WatcherConfig } from "../src/config-file.js";
 import { LINKEDIN_PAYLOAD_PATH } from "../src/config.js";
+import type { Surface, WatcherConfig } from "../src/config-file.js";
 import type {
   ContextFactory,
   ContextLike,
@@ -28,11 +28,16 @@ import type {
   PageLike,
   ResponseLike,
 } from "../src/fetch-threads.js";
-import { flushAndSendExhaustionAlarm, runWatcher, timeStage } from "../src/index.js";
+import {
+  flushAndSendExhaustionAlarm,
+  handleBootstrapFailure,
+  runWatcher,
+  timeStage,
+} from "../src/index.js";
 import type { LlmAccount } from "../src/judge-account.js";
 import type { AvailabilityResult } from "../src/judge-availability.js";
 import { type HealthFile, loadAccountHealth } from "../src/judge-health.js";
-import { isRotationExhausted } from "../src/judge-rotation.js";
+import { isRotationExhausted, rotationExhausted } from "../src/judge-rotation.js";
 import { pairKey } from "../src/judge-tasks.js";
 import type { PayloadRead } from "../src/linkedin-payload.js";
 import { dedupePosts } from "../src/pipeline-helpers.js";
@@ -380,6 +385,96 @@ describe("runWatcher", () => {
     assert.deepEqual(Object.keys(stored.seenPostIds).sort(), [id19(1), id19(2)]);
     assert.equal(subjects.length, 1); // Gate 2 skips neither email nor write
     assert.match(subjects[0] ?? "", /0 new matches/);
+  });
+
+  it("persists judged ids even when the Gate 2 heartbeat email fails", async () => {
+    const posts = [
+      { id: id19(1), text: "Looking for work as a frontend developer" },
+      { id: id19(2), text: "Selling an ergonomic chair, barely used" },
+    ];
+    const statePath = await tempStatePath("gate2-heartbeat-failure.json");
+    let sendAttempts = 0;
+    let stateAbsentAtNotify = false;
+    const transport = {
+      sendMail: async () => {
+        sendAttempts += 1;
+        stateAbsentAtNotify = await readFile(statePath, "utf8").then(
+          () => false,
+          () => true,
+        );
+        throw new Error("smtp died on heartbeat");
+      },
+    } as unknown as Transporter;
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: CONFIG,
+      contextFactory: singlePageContextFactory(graphqlBody(posts)),
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.equal(sendAttempts, 1); // heartbeat attempted exactly once
+    assert.equal(stateAbsentAtNotify, true); // notify runs before persist
+    assert.deepEqual(run, { judged: 2, matches: 0, skipped: 0, saved: true });
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.equal(stored.version, CURRENT_STATE_VERSION);
+    assert.deepEqual(Object.keys(stored.seenPostIds).sort(), [id19(1), id19(2)]);
+  });
+
+  it("routes runWatcher lines to the injected logger and keeps them off the console", async (t) => {
+    const logs = t.mock.method(console, "log", console.log.bind(console));
+    const consoleWarns = t.mock.method(console, "warn", console.warn.bind(console));
+    const lines: string[] = [];
+    const warns: string[] = [];
+    const errors: string[] = [];
+    const logger = {
+      log: (message: string) => {
+        lines.push(message);
+      },
+      warn: (message: string) => {
+        warns.push(message);
+      },
+      error: (message: string) => {
+        errors.push(message);
+      },
+    };
+    const posts = [
+      { id: id19(1), text: "Looking for work as a frontend developer" },
+      { id: id19(2), text: "Selling an ergonomic chair, barely used" },
+    ];
+    const statePath = await tempStatePath("logger-seam.json");
+    const { transport, subjects } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: CONFIG,
+      logger,
+      contextFactory: singlePageContextFactory(graphqlBody(posts)),
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.deepEqual(run, { judged: 2, matches: 0, skipped: 0, saved: true });
+    assert.equal(subjects.length, 1);
+    assert.ok(lines.includes("watch: platforms: linkedin=on, threads=on"));
+    assert.ok(lines.includes("watch: surfaces: tag/hiring"));
+    assert.ok(lines.includes("state: 2 new seen post id(s)"));
+    assert.ok(lines.includes("no new matches"));
+    assert.ok(lines.some((line) => line.startsWith("timing: notify ")));
+    const consoleLines = [...logs.mock.calls, ...consoleWarns.mock.calls].map((call) =>
+      call.arguments.join(" "),
+    );
+    assert.ok(consoleLines.every((line) => !line.startsWith("watch: platforms")));
+    assert.ok(consoleLines.every((line) => !line.startsWith("watch: surfaces")));
+    assert.ok(consoleLines.every((line) => line !== "no new matches"));
+    assert.deepEqual(errors, []);
   });
 
   it("sends the digest and persists judged ids when posts match", async () => {
@@ -1559,6 +1654,109 @@ describe("availability pre-check (the entry wiring)", () => {
     const reloaded = await loadAccountHealth(threeAccounts, healthPath);
     await flushAndSendExhaustionAlarm({ ...alarmDeps, health: reloaded });
     assert.equal(subjects.length, 1);
+  });
+});
+
+describe("handleBootstrapFailure (F030)", () => {
+  const failingExit =
+    (codes: number[]) =>
+    (code: number): never => {
+      codes.push(code);
+      throw new Error(`exit ${code}`);
+    };
+  function recordingLogger() {
+    const lines: string[] = [];
+    const warns: string[] = [];
+    const errors: string[] = [];
+    return {
+      lines,
+      warns,
+      errors,
+      logger: {
+        log: (m: string) => {
+          lines.push(m);
+        },
+        warn: (m: string) => {
+          warns.push(m);
+        },
+        error: (m: string) => {
+          errors.push(m);
+        },
+      },
+    };
+  }
+  it("logs the failure once and exits 1 for a plain error, with no alarm sent", async () => {
+    const codes: number[] = [];
+    const { logger, warns, errors } = recordingLogger();
+    const { transport, subjects } = recordingTransport();
+    await assert.rejects(
+      () =>
+        handleBootstrapFailure(new Error("config: watcher.config.json missing"), {
+          env: BASE_ENV,
+          logger,
+          transport,
+          exit: failingExit(codes),
+        }),
+      /exit 1/,
+    );
+    assert.deepEqual(codes, [1]);
+    assert.deepEqual(errors, ["watch: FAILED — config: watcher.config.json missing"]);
+    assert.deepEqual(warns, []);
+    assert.deepEqual(subjects, []);
+  });
+  it("flushes health, sends one exhaustion alarm through the injected transport, and exits 1", async () => {
+    const codes: number[] = [];
+    const { logger, errors } = recordingLogger();
+    const transportSubjects = recordingTransport();
+    const { transport, subjects } = transportSubjects;
+    const healthPath = await tempHealthPath("bootstrap-exhaustion-health.json");
+    const failure = rotationExhausted(
+      [{ account: 1, baseUrl: "https://mock.api/v1", reason: "HTTP 401" }],
+      { ok: [], failed: new Map([[0, "HTTP 401"]]) },
+    );
+    await assert.rejects(
+      () =>
+        handleBootstrapFailure(failure, {
+          env: BASE_ENV,
+          logger,
+          transport,
+          judgeHealthPath: healthPath,
+          exit: failingExit(codes),
+        }),
+      /exit 1/,
+    );
+    assert.deepEqual(codes, [1]);
+    assert.equal(errors.length, 1);
+    assert.ok(
+      errors[0]?.startsWith("watch: FAILED — judge: all 1 LLM_ACCOUNTS account(s) exhausted"),
+    );
+    assert.deepEqual(subjects, ["LLM judge pool exhausted (1 of 1 accounts failed)"]);
+    const stored = JSON.parse(await readFile(healthPath, "utf8")) as HealthFile;
+    assert.equal(stored.outageOpen, true);
+  });
+  it("falls back to the unsuppressed legacy alarm when the bootstrap resolve fails, and still exits 1", async () => {
+    const codes: number[] = [];
+    const { logger, warns, errors } = recordingLogger();
+    const { transport, subjects } = recordingTransport();
+    const healthPath = await tempHealthPath("bootstrap-fallback-health.json");
+    const failure = rotationExhausted([
+      { account: 1, baseUrl: "https://mock.api/v1", reason: "HTTP 401" },
+    ]);
+    await assert.rejects(
+      () =>
+        handleBootstrapFailure(failure, {
+          env: { ...BASE_ENV, LLM_ACCOUNTS: undefined },
+          logger,
+          transport,
+          judgeHealthPath: healthPath,
+          exit: failingExit(codes),
+        }),
+      /exit 1/,
+    );
+    assert.deepEqual(codes, [1]);
+    assert.equal(errors.length, 1);
+    assert.ok(warns.some((line) => line.startsWith("judge: health flush failed — ")));
+    assert.deepEqual(subjects, ["LLM judge pool exhausted (1 account failed)"]);
   });
 });
 

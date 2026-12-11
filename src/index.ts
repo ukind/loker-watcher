@@ -1,14 +1,14 @@
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Transporter } from "nodemailer";
+import { isHeartbeatEnabled, LINKEDIN_PAYLOAD_PATH, runUrlFromEnv, STATE_PATH } from "./config.js";
 import {
   type LinkedinSurface,
-  type ResolvedSurface,
-  type WatcherConfig,
   loadWatcherConfig,
+  type ResolvedSurface,
   resolveSurfaces,
+  type WatcherConfig,
 } from "./config-file.js";
-import { LINKEDIN_PAYLOAD_PATH, STATE_PATH, isHeartbeatEnabled, runUrlFromEnv } from "./config.js";
 import {
   groupMatchesBySurface,
   resolveEmailConfig,
@@ -38,22 +38,23 @@ import {
 import { extractPosts } from "./extract.js";
 import { type ContextFactory, fetchSurfaces, fetchSurfacesAuthenticated } from "./fetch-threads.js";
 import { type HeartbeatStats, selectCandidates, sendHeartbeat } from "./heartbeat.js";
+import { type JudgedPost, judgePosts, resolveJudgeConfig } from "./judge.js";
 import type { LlmAccount } from "./judge-account.js";
 import { type AvailabilityResult, checkJudgeAvailability } from "./judge-availability.js";
 import { loadAccountCeilings } from "./judge-ceilings.js";
 import {
-  type HealthRead,
-  type TickOutcomes,
   buildDegradedAccountsLine,
   episodeAlarmDue,
   flushExhaustionHealth,
   flushTickHealth,
+  type HealthRead,
   loadAccountHealth,
+  type TickOutcomes,
 } from "./judge-health.js";
 import { isRotationExhausted } from "./judge-rotation.js";
 import { pairKey, pendingJudgeTasks, resolveJudgeTasks } from "./judge-tasks.js";
-import { type JudgedPost, judgePosts, resolveJudgeConfig } from "./judge.js";
 import { type LegLine, type PayloadRead, readPayloadPosts } from "./linkedin-payload.js";
+import { defaultLogger, type Logger } from "./logger.js";
 import { dedupePosts, surfaceLabel } from "./pipeline-helpers.js";
 import { filterRecent } from "./recency.js";
 import { sleep } from "./sleep.js";
@@ -78,9 +79,10 @@ async function heartbeat(
   env: Record<string, string | undefined>,
   now: () => number,
   transport?: Transporter,
+  logger: Logger = defaultLogger,
 ): Promise<void> {
   if (!isHeartbeatEnabled(env)) {
-    console.log("heartbeat: disabled by HEARTBEAT_ENABLED");
+    logger.log("heartbeat: disabled by HEARTBEAT_ENABLED");
     return;
   }
   try {
@@ -89,7 +91,7 @@ async function heartbeat(
     await sendHeartbeat(stats, candidates, config, now(), transport);
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    console.warn(`heartbeat: not sent — ${message}`);
+    logger.warn(`heartbeat: not sent — ${message}`);
   }
 }
 
@@ -125,11 +127,14 @@ export async function flushAndSendExhaustionAlarm(deps: {
   readonly env: Record<string, string | undefined>;
   readonly transport: Transporter | undefined;
   readonly judgeHealthPath: string | undefined;
+  /** Line sink for the suppression and alarm-failure warns. Default: defaultLogger. */
+  readonly logger?: Logger;
 }): Promise<void> {
+  const logger = deps.logger ?? defaultLogger;
   const episodeAlreadyOpen = !episodeAlarmDue(deps.health.file);
   await flushExhaustionHealth(deps.accounts, deps.health.file, deps.outcomes, deps.judgeHealthPath);
   if (episodeAlreadyOpen) {
-    console.warn(
+    logger.warn(
       "watch: outage episode already open — exhaustion alarm suppressed (one per episode)",
     );
     return;
@@ -140,10 +145,11 @@ export async function flushAndSendExhaustionAlarm(deps: {
       resolveEmailConfig(deps.env),
       deps.transport,
       deps.accounts.length,
+      deps.logger,
     );
   } catch (error) {
     const message = error instanceof Error ? error.message : String(error);
-    console.warn(`email: exhaustion alarm not sent — ${message}`);
+    logger.warn(`email: exhaustion alarm not sent — ${message}`);
   }
 }
 
@@ -210,6 +216,10 @@ export interface WatcherDeps {
   readonly now?: () => number;
   /** Park wait for the judge's cooldown parking. Default: the judge module's sleep. */
   readonly sleepFn?: (ms: number) => Promise<void>;
+  /** Line sink for every line this module prints (the F007 seam). Default:
+   *  defaultLogger - call-time console wrappers, so lines stay byte-identical
+   *  and console spies in tests keep capturing them. */
+  readonly logger?: Logger;
 }
 
 /** Funnel outcome of one run: the summary handle tests assert on. */
@@ -232,6 +242,7 @@ export interface WatcherRun {
  */
 export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   const env = deps.env ?? process.env;
+  const logger = deps.logger ?? defaultLogger;
   const config = deps.config ?? (await loadWatcherConfig());
   const now = deps.now ?? Date.now;
   const sleepFn = deps.sleepFn ?? sleep;
@@ -243,7 +254,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   const judgeHealthPath = deps.judgeHealthPath ?? join(dirname(statePath), "judge-health.json");
   const startedAt = now();
   const linkedinFetch = deps.linkedinFetch ?? readPayloadPosts;
-  console.log(
+  logger.log(
     `watch: platforms: linkedin=${config.platforms.linkedin ? "on" : "off"}, threads=${config.platforms.threads ? "on" : "off"}`,
   );
   // D14: labels come from the RAW config partition, not the resolved array,
@@ -251,7 +262,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   // watcher.config.json surfaces array, linkedin included. The platforms
   // line above carries what this run enables. Labels: tag/<value>, url
   // verbatim, linkedin/<value>.
-  console.log(`watch: surfaces: ${config.surfaces.map(surfaceLabel).join(", ")}`);
+  logger.log(`watch: surfaces: ${config.surfaces.map(surfaceLabel).join(", ")}`);
   // Raw partition, gated by the platforms flags: a false flag empties its arm —
   // the fetch stage existing empty-guards then skip the platform with no new
   // skip machinery. The PC leg payload reader takes the fixed repo path (no
@@ -271,64 +282,30 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   // the duration line. Threads keeps its Playwright walks; LinkedIn reads
   // the PC leg's pushed payload (D6/D13 — the reader is total, absent and
   // stale degrade to a logged threads-only run).
-  let linkedinLeg: LegLine | undefined;
-  const { value: collected, durationMs: fetchMs } = await timeStage(async () => {
-    const threadsSessionPath = await resolveSession(env);
-    try {
-      let threadsPosts: Post[] = [];
-      // An empty threads partition never reaches the walker: its all-fail
-      // gate throws on zero surfaces (fetch-threads.ts:397-409). D13 keeps
-      // the LinkedIn arm alive regardless of the Threads partition shape.
-      if (threadsSessionPath !== null && surfaces.length > 0) {
-        threadsPosts = await fetchSurfacesAuthenticated(
-          surfaces,
-          threadsSessionPath,
-          deps.contextFactory,
-          { scrollRounds: config.scrollRounds },
-        );
-      } else if (threadsSessionPath === null && surfaces.length > 0) {
-        threadsPosts = await fetchLoggedOutPosts(surfaces, deps.contextFactory);
-      }
-      let linkedinPosts: Post[] = [];
-      if (linkedinSurfaces.length > 0) {
-        // D6/D13: the arm reads the PC leg's pushed payload. The reader is
-        // total — absent/stale/malformed all degrade to a logged
-        // threads-only run, never a nonzero exit — so this belt catches
-        // only unanticipated faults and throwing injected stubs (D12).
-        try {
-          const read = await linkedinFetch(LINKEDIN_PAYLOAD_PATH, now);
-          linkedinPosts = read.posts;
-          linkedinLeg =
-            read.detail !== undefined
-              ? { status: read.leg, detail: read.detail }
-              : { status: read.leg };
-        } catch (error) {
-          const message = error instanceof Error ? error.message : String(error);
-          console.warn(`fetch: linkedin payload FAILED — ${message}`);
-          linkedinLeg = { status: "malformed", detail: message };
-        }
-      }
-      // D13: ONE return. The old early returns (empty-pool guard, logged-out
-      // arm) silently dropped LinkedIn posts on a linkedin-only config with
-      // a Threads secret.
-      return [...threadsPosts, ...linkedinPosts];
-    } finally {
-      // F019 pairing: the Threads session dir dies with the run. The
-      // payload reader keeps no session dir (cookies ride the PC leg).
-      if (threadsSessionPath !== null) await cleanupSessionDir(threadsSessionPath);
-    }
-  });
-  console.log(`timing: fetch ${fetchMs}ms`);
-  const posts = dedupePosts(collected);
-  console.log(
-    `extract: ${posts.length} unique post(s) across ${config.surfaces.length} surface(s)`,
+  const {
+    value: { collected, linkedinLeg },
+    durationMs: fetchMs,
+  } = await timeStage(() =>
+    acquirePosts(
+      env,
+      surfaces,
+      linkedinSurfaces,
+      config.scrollRounds,
+      deps.contextFactory,
+      linkedinFetch,
+      now,
+      logger,
+    ),
   );
+  logger.log(`timing: fetch ${fetchMs}ms`);
+  const posts = dedupePosts(collected);
+  logger.log(`extract: ${posts.length} unique post(s) across ${config.surfaces.length} surface(s)`);
   // (the extract line counts config.surfaces.length — the raw-config mirror per
   // D14; per-platform enabled state rides the startup platforms line)
 
   const recencyHours = config.recencyHours;
   const recent = filterRecent(posts, recencyHours, now());
-  console.log(`recency: ${recent.length} post(s) within ${recencyHours}h`);
+  logger.log(`recency: ${recent.length} post(s) within ${recencyHours}h`);
 
   // exactOptionalPropertyTypes: attach runUrl only when the ambient
   // GITHUB_* variables are present (a local run has none).
@@ -351,7 +328,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   )(judgeAccounts);
   const degradedLine = buildDegradedAccountsLine(judgeAccounts, health.marks);
   if (degradedLine !== undefined) {
-    console.warn(degradedLine);
+    logger.warn(degradedLine);
   }
 
   // Both platforms off: the parked run. The secret resolve above already ran
@@ -360,7 +337,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   // no state read, no heartbeat, no state write. The Gate-1 return shape keeps
   // the parked tick indistinguishable from a no-pending-pair tick to callers.
   if (!config.platforms.linkedin && !config.platforms.threads) {
-    console.log("watch: platforms off — parked");
+    logger.log("watch: platforms off — parked");
     return { judged: 0, matches: 0, skipped: 0, saved: false };
   }
 
@@ -406,13 +383,22 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
     // Gate 1 (no pending pair): nothing was judged, so nothing persists —
     // the state file stays byte-identical. The heartbeat still runs (timed).
     const { durationMs: notifyMs } = await timeStage(() =>
-      heartbeat(stats, recent, candidatePosts, config.candidateTerms, env, now, deps.transport),
+      heartbeat(
+        stats,
+        recent,
+        candidatePosts,
+        config.candidateTerms,
+        env,
+        now,
+        deps.transport,
+        logger,
+      ),
     );
-    console.log(`timing: notify ${notifyMs}ms`);
-    console.log("no new matches");
+    logger.log(`timing: notify ${notifyMs}ms`);
+    logger.log("no new matches");
     return { judged: 0, matches: 0, skipped: 0, saved: false };
   }
-  console.log(
+  logger.log(
     `state: ${candidatePosts.length} candidate post(s) (${pendingTasks.length} pending pair(s))`,
   );
 
@@ -422,13 +408,13 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   const { value: availability, durationMs: availabilityMs } = await timeStage(() =>
     checkAvailability(judgeAccounts),
   );
-  console.log(`timing: availability ${availabilityMs}ms`);
+  logger.log(`timing: availability ${availabilityMs}ms`);
   const availableCount = judgeAccounts.length - availability.failures.length;
-  console.log(`availability: ${availableCount} of ${judgeAccounts.length} account(s) available`);
+  logger.log(`availability: ${availableCount} of ${judgeAccounts.length} account(s) available`);
   // One sit-out line per refused account: the run's visibility into who
   // sits out and why (the mask below carries the same reasons).
   for (const failure of availability.failures) {
-    console.log(
+    logger.log(
       `availability: account ${failure.account} (${failure.baseUrl}) sits out — ${failure.reason}`,
     );
   }
@@ -442,7 +428,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
     !availability.degraded &&
     availability.failures.length === judgeAccounts.length
   ) {
-    console.log(
+    logger.log(
       `availability: skipping the judge stage — every account refused, ${pendingTasks.length} pending pair(s) stay pending`,
     );
     await flushAndSendExhaustionAlarm({
@@ -453,6 +439,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
       env,
       transport: deps.transport,
       judgeHealthPath,
+      logger,
     });
     return { judged: 0, matches: 0, skipped: pendingTasks.length, saved: false };
   }
@@ -482,9 +469,10 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
       blocked,
       config.negativeKeywords,
       pendingTasks,
+      logger,
     );
   });
-  console.log(`timing: judge ${judgeMs}ms`);
+  logger.log(`timing: judge ${judgeMs}ms`);
   // Provider-health flush (best-effort — never throws): the tick's outcomes
   // land in the health file; the episode bit clears only when some account
   // dispatched ok. Gate 1 never dispatches and never flushes (FR7).
@@ -507,7 +495,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   );
   stats.relevantLocated = matches.length;
   stats.skipped = pendingPairCount;
-  console.log(
+  logger.log(
     `judge: ${candidatePosts.length} candidate(s) judged, ${pendingTasks.length} task(s), ${matches.length} relevant+located, skipped: ${pendingPairCount} pending pair(s)`,
   );
 
@@ -517,20 +505,29 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
     // mirroring the notification-before-persistence convention — so the
     // next run never re-feeds a pair that already ran. Skipped pairs stay
     // pending and retry next run (D3/D5).
-    const { durationMs: notifyMs } = await timeStage(() =>
-      heartbeat(stats, recent, candidatePosts, config.candidateTerms, env, now, deps.transport),
+    const run = await finishAfterJudge(
+      () =>
+        heartbeat(
+          stats,
+          recent,
+          candidatePosts,
+          config.candidateTerms,
+          env,
+          now,
+          deps.transport,
+          logger,
+        ),
+      state,
+      judged,
+      judgedPairs,
+      statePath,
+      now,
+      { judged: candidatePosts.length, matches: 0, skipped: pendingPairCount },
+      logger,
     );
-    console.log(`timing: notify ${notifyMs}ms`);
-    const saved = await persistJudged(state, judged, judgedPairs, statePath, now());
-    console.log("no new matches");
-    return {
-      judged: candidatePosts.length,
-      matches: 0,
-      skipped: pendingPairCount,
-      saved,
-    };
+    logger.log("no new matches");
+    return run;
   }
-
   // Email before state: a failed send exits non-zero and leaves state
   // untouched, so the next run re-judges and re-sends these matches (D3, D8).
   // The per-surface loop (D6) replaces the single combined-digest
@@ -541,48 +538,50 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   // entirely). Surfaces iterate in config order, disabled platforms
   // filtered out (FR6); duplicate configured surfaces collapse to one
   // group key, one email (D7 — the load already warned).
-  const { durationMs: notifyMs } = await timeStage(async () => {
-    const notifySurfaces = config.surfaces.filter((surface) =>
-      surface.type === "linkedin" ? config.platforms.linkedin : config.platforms.threads,
-    );
-    const { groups, orphans } = groupMatchesBySurface(relevantRecords, notifySurfaces);
-    for (const orphan of orphans) {
-      const stamps = orphan.surfaces ?? [];
-      if (stamps.length === 0) {
-        // Legacy payload row (no stamps): the fetcher that produced it
-        // predates stamping — the PC loop running old code. The remedy
-        // is updating that clone, not the config.
-        console.warn(
-          `notify: match ${orphan.id} carries no surface stamp — the payload row predates stamping; update the PC loop's clone of main (git pull) and restart watch-linkedin so rows carry stamps`,
+  return await finishAfterJudge(
+    async () => {
+      const notifySurfaces = config.surfaces.filter((surface) =>
+        surface.type === "linkedin" ? config.platforms.linkedin : config.platforms.threads,
+      );
+      const { groups, orphans } = groupMatchesBySurface(relevantRecords, notifySurfaces);
+      for (const orphan of orphans) {
+        const stamps = orphan.surfaces ?? [];
+        if (stamps.length === 0) {
+          // Legacy payload row (no stamps): the fetcher that produced it
+          // predates stamping — the PC loop running old code. The remedy
+          // is updating that clone, not the config.
+          logger.warn(
+            `notify: match ${orphan.id} carries no surface stamp — the payload row predates stamping; update the PC loop's clone of main (git pull) and restart watch-linkedin so rows carry stamps`,
+          );
+          continue;
+        }
+        const labels = stamps.map(surfaceLabel).join(", ");
+        logger.warn(
+          `notify: match ${orphan.id} carries no configured surface (${labels}) — skipped from every email; re-add the surface if it left watcher.config.json, or enable its platform in "platforms" if the platform switch is off`,
         );
-        continue;
       }
-      const labels = stamps.map(surfaceLabel).join(", ");
-      console.warn(
-        `notify: match ${orphan.id} carries no configured surface (${labels}) — skipped from every email; re-add the surface if it left watcher.config.json, or enable its platform in "platforms" if the platform switch is off`,
-      );
-    }
-    const emailConfig = resolveEmailConfig(env);
-    for (const group of groups) {
-      if (group.posts.length === 0) continue;
-      await sendSurfaceDigest(
-        group.surface,
-        group.posts,
-        emailConfig,
-        deps.transport,
-        linkedinLeg,
-        degradedLine,
-      );
-    }
-  });
-  console.log(`timing: notify ${notifyMs}ms`);
-  const saved = await persistJudged(state, judged, judgedPairs, statePath, now());
-  return {
-    judged: candidatePosts.length,
-    matches: matches.length,
-    skipped: pendingPairCount,
-    saved,
-  };
+      const emailConfig = resolveEmailConfig(env);
+      for (const group of groups) {
+        if (group.posts.length === 0) continue;
+        await sendSurfaceDigest(
+          group.surface,
+          group.posts,
+          emailConfig,
+          deps.transport,
+          linkedinLeg,
+          degradedLine,
+          logger,
+        );
+      }
+    },
+    state,
+    judged,
+    judgedPairs,
+    statePath,
+    now,
+    { judged: candidatePosts.length, matches: matches.length, skipped: pendingPairCount },
+    logger,
+  );
 }
 
 // --- New: the shared persistence tail (D8) ---
@@ -600,10 +599,11 @@ async function persistJudged(
   judgedPairs: Record<string, string[]>,
   filePath: string,
   nowMs: number,
+  logger: Logger = defaultLogger,
 ): Promise<boolean> {
   const judgedIds = judged.map((entry) => entry.post.id);
   const result = await saveState(state, judgedIds, filePath, nowMs, judgedPairs);
-  console.log(`state: ${result.addedCount} new seen post id(s)`);
+  logger.log(`state: ${result.addedCount} new seen post id(s)`);
   return result.saved;
 }
 
@@ -611,8 +611,9 @@ async function persistJudged(
 async function fetchLoggedOutPosts(
   surfaces: readonly ResolvedSurface[],
   contextFactory?: ContextFactory,
+  logger: Logger = defaultLogger,
 ): Promise<Post[]> {
-  const fetched = await fetchSurfaces(surfaces, contextFactory);
+  const fetched = await fetchSurfaces(surfaces, contextFactory, logger);
   const posts: Post[] = [];
   for (const page of fetched) {
     // Stamp from the page own pair (design D2): the successes filter
@@ -621,60 +622,171 @@ async function fetchLoggedOutPosts(
       ...post,
       surfaces: [{ type: page.type, value: page.value }],
     }));
-    console.log(`extract: ${page.label}: ${extracted.length} post(s)`);
+    logger.log(`extract: ${page.label}: ${extracted.length} post(s)`);
     posts.push(...extracted);
   }
   return posts;
+}
+
+/**
+ * The acquisition arm (F001): resolve the Threads session, run the
+ * authenticated or logged-out Threads walk, read the LinkedIn payload
+ * arm, and return both post lists plus the LinkedIn leg line. The body
+ * is the former timeStage closure moved verbatim; the caller keeps the
+ * timeStage wrap, the fetch timing line, and the dedupe/extract count
+ * lines. The session directory dies in the finally on every path.
+ */
+async function acquirePosts(
+  env: Record<string, string | undefined>,
+  surfaces: readonly ResolvedSurface[],
+  linkedinSurfaces: readonly LinkedinSurface[],
+  scrollRounds: number,
+  contextFactory: ContextFactory | undefined,
+  linkedinFetch: (payloadPath: string, now: () => number) => Promise<PayloadRead>,
+  now: () => number,
+  logger: Logger = defaultLogger,
+): Promise<{ collected: Post[]; linkedinLeg: LegLine | undefined }> {
+  const threadsSessionPath = await resolveSession(env);
+  let linkedinLeg: LegLine | undefined;
+  try {
+    let threadsPosts: Post[] = [];
+    // An empty threads partition never reaches the walker: its all-fail
+    // gate throws on zero surfaces (fetch-threads.ts:361-372). D13 keeps
+    // the LinkedIn arm alive regardless of the Threads partition shape.
+    if (threadsSessionPath !== null && surfaces.length > 0) {
+      threadsPosts = await fetchSurfacesAuthenticated(
+        surfaces,
+        threadsSessionPath,
+        contextFactory,
+        {
+          scrollRounds,
+          logger,
+        },
+      );
+    } else if (threadsSessionPath === null && surfaces.length > 0) {
+      threadsPosts = await fetchLoggedOutPosts(surfaces, contextFactory, logger);
+    }
+    let linkedinPosts: Post[] = [];
+    if (linkedinSurfaces.length > 0) {
+      // D6/D13: the arm reads the PC leg's pushed payload. The reader is
+      // total — absent/stale/malformed all degrade to a logged
+      // threads-only run, never a nonzero exit — so this belt catches
+      // only unanticipated faults and throwing injected stubs (D12).
+      try {
+        const read = await linkedinFetch(LINKEDIN_PAYLOAD_PATH, now);
+        linkedinPosts = read.posts;
+        linkedinLeg =
+          read.detail !== undefined
+            ? { status: read.leg, detail: read.detail }
+            : { status: read.leg };
+      } catch (error) {
+        const message = error instanceof Error ? error.message : String(error);
+        logger.warn(`fetch: linkedin payload FAILED — ${message}`);
+        linkedinLeg = { status: "malformed", detail: message };
+      }
+    }
+    // D13: ONE return. The old early returns (empty-pool guard, logged-out
+    // arm) silently dropped LinkedIn posts on a linkedin-only config with
+    // a Threads secret.
+    return { collected: [...threadsPosts, ...linkedinPosts], linkedinLeg };
+  } finally {
+    // F019 pairing: the Threads session dir dies with the run. The
+    // payload reader keeps no session dir (cookies ride the PC leg).
+    if (threadsSessionPath !== null) await cleanupSessionDir(threadsSessionPath);
+  }
+}
+
+/**
+ * The shared finish-after-judge tail (F001): run the caller's notify
+ * closure under timeStage, log the notify duration, then persist every
+ * judged id and build the run summary. The notify closures stay at the
+ * call sites verbatim — Gate 2 passes the heartbeat call, the match path
+ * passes its per-surface digest loop — and there is NO catch here: a
+ * failed digest throws through timeStage and blocks persist (the state
+ * stays untouched), while a failed heartbeat never reaches this helper
+ * as an error because heartbeat swallows its own send failure. The
+ * clock is timeStage's default Date.now (D6); the persist stamp reads
+ * now() only after notify completes.
+ */
+async function finishAfterJudge(
+  notify: () => Promise<void>,
+  state: AppState,
+  judged: readonly JudgedPost[],
+  judgedPairs: Record<string, string[]>,
+  statePath: string,
+  now: () => number,
+  counts: { judged: number; matches: number; skipped: number },
+  logger: Logger = defaultLogger,
+): Promise<WatcherRun> {
+  const { durationMs: notifyMs } = await timeStage(notify);
+  logger.log(`timing: notify ${notifyMs}ms`);
+  const saved = await persistJudged(state, judged, judgedPairs, statePath, now(), logger);
+  return { judged: counts.judged, matches: counts.matches, skipped: counts.skipped, saved };
+}
+
+export async function handleBootstrapFailure(
+  error: unknown,
+  deps: {
+    readonly env?: Record<string, string | undefined>;
+    readonly logger?: Logger;
+    readonly transport?: Transporter;
+    readonly judgeHealthPath?: string;
+    readonly exit?: (code: number) => never;
+  } = {},
+): Promise<void> {
+  const env = deps.env ?? process.env;
+  const logger = deps.logger ?? defaultLogger;
+  const exit = deps.exit ?? ((code: number): never => process.exit(code));
+  if (isRotationExhausted(error)) {
+    logger.error(`watch: FAILED — ${error.message}`);
+    let episodeHandled = false;
+    try {
+      const bootstrapAccounts = resolveJudgeConfig(env);
+      const healthRead = await loadAccountHealth(bootstrapAccounts, deps.judgeHealthPath);
+      await flushAndSendExhaustionAlarm({
+        accounts: bootstrapAccounts,
+        health: healthRead,
+        outcomes: error.health ?? { ok: [], failed: new Map<number, string>() },
+        failures: error.failures,
+        env,
+        transport: deps.transport,
+        judgeHealthPath: deps.judgeHealthPath,
+        logger,
+      });
+      episodeHandled = true;
+    } catch (healthError) {
+      const healthMessage =
+        healthError instanceof Error ? healthError.message : String(healthError);
+      logger.warn(`judge: health flush failed — ${healthMessage}`);
+      // episodeHandled stays false → the fallback below sends the alarm
+      // unsuppressed (fail-visible: a duplicate alarm costs one email, a
+      // suppressed alarm costs the outage). Pool size unknowable on a
+      // bootstrap fault — the legacy wording stands (D9).
+    }
+    if (!episodeHandled) {
+      try {
+        await sendExhaustionEmail(
+          error.failures,
+          resolveEmailConfig(env),
+          deps.transport,
+          undefined,
+          logger,
+        );
+      } catch (emailError) {
+        const emailMessage = emailError instanceof Error ? emailError.message : String(emailError);
+        logger.warn(`email: exhaustion alarm not sent — ${emailMessage}`);
+      }
+    }
+    exit(1);
+  }
+  const message = error instanceof Error ? error.message : String(error);
+  logger.error(`watch: FAILED — ${message}`);
+  exit(1);
 }
 
 // Pipeline entry: the run starts only when this file IS the entry module
 // (npm start, watch.yml). Importing the module — as tests/index.test.ts
 // does — stays side-effect free.
 if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  runWatcher().catch(async (error: unknown) => {
-    // Pool exhausted: one alarm email, then the standard failed-run exit.
-    // The email is best-effort — a broken GMAIL_* configuration must not
-    // mask the exit code the run already earned. State was never reached
-    // (the throw happened in the judge stage), so no post is marked seen
-    // (D3, D8).
-    if (isRotationExhausted(error)) {
-      console.error(`watch: FAILED — ${error.message}`);
-      let episodeHandled = false;
-      try {
-        const bootstrapAccounts = resolveJudgeConfig(process.env);
-        const healthRead = await loadAccountHealth(bootstrapAccounts);
-        await flushAndSendExhaustionAlarm({
-          accounts: bootstrapAccounts,
-          health: healthRead,
-          outcomes: error.health ?? { ok: [], failed: new Map<number, string>() },
-          failures: error.failures,
-          env: process.env,
-          transport: undefined,
-          judgeHealthPath: undefined,
-        });
-        episodeHandled = true;
-      } catch (healthError) {
-        const healthMessage =
-          healthError instanceof Error ? healthError.message : String(healthError);
-        console.warn(`judge: health flush failed — ${healthMessage}`);
-        // episodeHandled stays false → the fallback below sends the alarm
-        // unsuppressed (fail-visible: a duplicate alarm costs one email, a
-        // suppressed alarm costs the outage). Pool size unknowable on a
-        // bootstrap fault — the legacy wording stands (D9).
-      }
-      if (!episodeHandled) {
-        try {
-          await sendExhaustionEmail(error.failures, resolveEmailConfig(process.env));
-        } catch (emailError) {
-          const emailMessage =
-            emailError instanceof Error ? emailError.message : String(emailError);
-          console.warn(`email: exhaustion alarm not sent — ${emailMessage}`);
-        }
-      }
-      process.exit(1);
-    }
-    const message = error instanceof Error ? error.message : String(error);
-    console.error(`watch: FAILED — ${message}`);
-    process.exit(1);
-  });
+  runWatcher().catch((error: unknown) => handleBootstrapFailure(error));
 }

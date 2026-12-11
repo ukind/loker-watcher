@@ -6,9 +6,10 @@
  * email.
  */
 import nodemailer, { type Transporter } from "nodemailer";
-import type { Surface } from "./config-file.js";
 import { ENV_NAMES } from "./config.js";
+import type { Surface } from "./config-file.js";
 import type { LegLine } from "./linkedin-payload.js";
+import { defaultLogger, type Logger } from "./logger.js";
 import type { AccountFailure, Post } from "./types.js";
 
 export interface EmailConfig {
@@ -34,18 +35,17 @@ export function resolveEmailConfig(
   const user = env[ENV_NAMES.gmailUser]?.trim();
   const pass = env[ENV_NAMES.gmailAppPassword]?.trim();
 
-  const missing: string[] = [];
-  if (!user) missing.push(ENV_NAMES.gmailUser);
-  if (!pass) missing.push(ENV_NAMES.gmailAppPassword);
-
-  if (missing.length > 0) {
+  if (!user || !pass) {
+    const missing: string[] = [];
+    if (!user) missing.push(ENV_NAMES.gmailUser);
+    if (!pass) missing.push(ENV_NAMES.gmailAppPassword);
     throw new Error(`email: missing required environment variables: ${missing.join(", ")}`);
   }
 
   return {
-    user: user!,
-    pass: pass!,
-    to: user!,
+    user,
+    pass,
+    to: user,
   };
 }
 
@@ -226,6 +226,7 @@ export async function sendSurfaceDigest(
   transport?: Transporter,
   leg?: LegLine,
   degradedAccounts?: string,
+  logger: Logger = defaultLogger,
 ): Promise<SendDigestResult> {
   const text = buildSurfaceDigest(surface, posts, leg, degradedAccounts);
   if (text === null) {
@@ -238,7 +239,7 @@ export async function sendSurfaceDigest(
   const subject = buildSurfaceSubject(surface, posts.length);
   const messageId = await sendText(subject, text, config, transport);
   const recipient = config.to ?? config.user;
-  console.log(
+  logger.log(
     `email: sent digest for ${renderSurface(surface)} with ${posts.length} post(s) to ${recipient}`,
   );
 
@@ -283,8 +284,7 @@ export function buildExhaustionText(
       if (!failed.has(seat)) survivors.push(seat);
     }
     if (survivors.length > 0) {
-      const label =
-        survivors.length === 1 ? `account ${survivors[0]!}` : `accounts ${survivors.join(", ")}`;
+      const label = `account${survivors.length === 1 ? "" : "s"} ${survivors.join(", ")}`;
       parts.push("", `Still working this run: ${label}.`);
     }
   }
@@ -310,6 +310,7 @@ export async function sendExhaustionEmail(
   config: EmailConfig,
   transport?: Transporter,
   poolSize?: number,
+  logger: Logger = defaultLogger,
 ): Promise<string | undefined> {
   const text = buildExhaustionText(failures, poolSize);
   if (text === null) return undefined;
@@ -319,7 +320,7 @@ export async function sendExhaustionEmail(
       : `${failures.length} of ${poolSize} accounts failed`;
   const subject = `LLM judge pool exhausted (${counts})`;
   const messageId = await sendText(subject, text, config, transport);
-  console.log(`email: sent exhaustion alarm for ${failures.length} account(s)`);
+  logger.log(`email: sent exhaustion alarm for ${failures.length} account(s)`);
   return messageId;
 }
 
@@ -350,6 +351,7 @@ export async function sendLegDeadAlarm(
   reason: string,
   config: EmailConfig,
   transport?: Transporter,
+  logger: Logger = defaultLogger,
 ): Promise<string | undefined> {
   const messageId = await sendText(
     "LinkedIn fetch leg is dead — refresh the cookie file",
@@ -357,7 +359,7 @@ export async function sendLegDeadAlarm(
     config,
     transport,
   );
-  console.log("email: sent leg-dead alarm");
+  logger.log("email: sent leg-dead alarm");
   return messageId;
 }
 
@@ -393,6 +395,7 @@ export async function sendHaltAlarm(
   reason: string,
   config: EmailConfig,
   transport?: Transporter,
+  logger: Logger = defaultLogger,
 ): Promise<string | undefined> {
   const messageId = await sendText(
     "LinkedIn fetch leg halted — clear the latch to resume",
@@ -400,6 +403,6 @@ export async function sendHaltAlarm(
     config,
     transport,
   );
-  console.log("email: sent halt-latch alarm");
+  logger.log("email: sent halt-latch alarm");
   return messageId;
 }

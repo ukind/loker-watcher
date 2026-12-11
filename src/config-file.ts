@@ -100,7 +100,10 @@ const THREADS_HOST = "www.threads.com";
  * Read and validate the config file. Throws with the path and the offending
  * key when the file is missing, unparsable, or fails any rule below.
  */
-export async function loadWatcherConfig(filePath: string = CONFIG_PATH): Promise<WatcherConfig> {
+export async function loadWatcherConfig(
+  filePath: string = CONFIG_PATH,
+  warn: (message: string) => void = (message) => console.warn(message),
+): Promise<WatcherConfig> {
   let raw: string;
   try {
     raw = await readFile(filePath, "utf8");
@@ -122,10 +125,15 @@ export async function loadWatcherConfig(filePath: string = CONFIG_PATH): Promise
     throw new Error(`config: ${filePath} is not valid JSON: ${message}`);
   }
 
-  return validateConfig(parsed, filePath);
+  const { config, warnings } = validateConfig(parsed, filePath);
+  for (const warning of warnings) warn(warning);
+  return config;
 }
 
-function validateConfig(parsed: unknown, filePath: string): WatcherConfig {
+function validateConfig(
+  parsed: unknown,
+  filePath: string,
+): { config: WatcherConfig; warnings: string[] } {
   if (parsed === null || typeof parsed !== "object" || Array.isArray(parsed)) {
     throw new Error(`config: ${filePath} must contain a JSON object`);
   }
@@ -142,7 +150,7 @@ function validateConfig(parsed: unknown, filePath: string): WatcherConfig {
   const keywords = readStringArray(record.keywords, "keywords", filePath, true);
   const candidateTerms = readStringArray(record.candidateTerms, "candidateTerms", filePath, false);
   const negativeKeywords = readNegativeKeywords(record.negativeKeywords, filePath);
-  const surfaces = readSurfaces(record.surfaces, filePath);
+  const { surfaces, warnings } = readSurfaces(record.surfaces, filePath);
   const platforms = readPlatforms(record.platforms, filePath);
   const recencyHours = readRecencyHours(record.recencyHours, filePath);
   const reasoningEffort = readReasoningEffort(record.reasoningEffort, filePath);
@@ -159,16 +167,19 @@ function validateConfig(parsed: unknown, filePath: string): WatcherConfig {
   );
 
   return {
-    keywords,
-    candidateTerms,
-    negativeKeywords,
-    surfaces,
-    platforms,
-    recencyHours,
-    reasoningEffort,
-    scrollRounds,
-    linkedinWakeMinMinutes,
-    linkedinWakeMaxMinutes,
+    config: {
+      keywords,
+      candidateTerms,
+      negativeKeywords,
+      surfaces,
+      platforms,
+      recencyHours,
+      reasoningEffort,
+      scrollRounds,
+      linkedinWakeMinMinutes,
+      linkedinWakeMaxMinutes,
+    },
+    warnings,
   };
 }
 
@@ -194,7 +205,10 @@ function readStringArray(
   return out;
 }
 
-function readSurfaces(value: unknown, filePath: string): Surface[] {
+function readSurfaces(
+  value: unknown,
+  filePath: string,
+): { surfaces: Surface[]; warnings: string[] } {
   if (!Array.isArray(value)) {
     throw new Error(`config: ${filePath} "surfaces" must be an array`);
   }
@@ -260,8 +274,8 @@ function readSurfaces(value: unknown, filePath: string): Surface[] {
       `config: ${filePath} has ${linkedinCount} linkedin surfaces — at least 1 is required`,
     );
   }
-  warnDuplicateSurfaces(out, filePath);
-  return out;
+  const warnings = duplicateSurfaceWarnings(out, filePath);
+  return { surfaces: out, warnings };
 }
 
 /**
@@ -297,10 +311,14 @@ function readSurfaceList(
 
 /**
  * Duplicate configured surfaces (design D7): two identical entries produce
- * one group key downstream, hence one email. The load stays valid — the
- * warn names the duplicate so the operator can clean the config.
+ * one group key downstream, hence one email. The load stays valid — each
+ * duplicated key yields one warning string naming the duplicate so the
+ * operator can clean the config. Pure: strings are returned, not printed;
+ * loadWatcherConfig owns the printing (the resolveCeilings split,
+ * src/judge-ceilings.ts:55,119).
  */
-function warnDuplicateSurfaces(surfaces: readonly Surface[], filePath: string): void {
+function duplicateSurfaceWarnings(surfaces: readonly Surface[], filePath: string): string[] {
+  const warnings: string[] = [];
   const seen = new Set<string>();
   const warned = new Set<string>();
   for (const surface of surfaces) {
@@ -311,10 +329,11 @@ function warnDuplicateSurfaces(surfaces: readonly Surface[], filePath: string): 
     }
     if (warned.has(key)) continue;
     warned.add(key);
-    console.warn(
+    warnings.push(
       `config: ${filePath} duplicate surface ${surface.type} "${surface.value}" — watched once; delete the extra entry from "surfaces"`,
     );
   }
+  return warnings;
 }
 
 /**

@@ -526,6 +526,25 @@ describe("duplicate surfaces (email-per-surface: the notify loop groups on type|
     const lines = warns.mock.calls.map((call) => call.arguments.join(" "));
     assert.ok(lines.every((line) => !/duplicate surface/.test(line)));
   });
+
+  it("routes duplicate warnings to the injected sink and keeps them off the console", async (t) => {
+    const warns = t.mock.method(console, "warn", console.warn.bind(console));
+    const sunk: string[] = [];
+    const path = await writeConfig({
+      ...VALID,
+      surfaces: [...VALID.surfaces, { type: "tag", value: "hiring" }],
+    });
+    const config = await loadWatcherConfig(path, (message) => {
+      sunk.push(message);
+    });
+    assert.deepEqual(config.surfaces, [...VALID.surfaces, { type: "tag", value: "hiring" }]);
+    assert.equal(sunk.length, 1);
+    assert.match(sunk[0] ?? "", /duplicate surface tag "hiring"/);
+    const consoleDupes = warns.mock.calls
+      .map((call) => call.arguments.join(" "))
+      .filter((line) => /duplicate surface/.test(line));
+    assert.deepEqual(consoleDupes, []);
+  });
 });
 
 describe("per-surface keyword lists", () => {
