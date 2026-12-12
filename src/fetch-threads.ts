@@ -249,7 +249,8 @@ export const chromiumContextFactory: ContextFactory = makeChromiumContextFactory
  * on the shared factory seam (D5). First consumer: the authenticated
  * Glints 'all' walk (src/fetch-glints.ts selects it only when a session
  * path resolves). The Slice 3 runner probe proves the channel launch
- * under the --only-shell install before Slice 5 enables production.
+ * under the full Chromium install in both workflows (cache key suffix
+ * -full). Run 48935006517 showed --only-shell cannot serve that channel.
  */
 export const hardenedChromiumContextFactory: ContextFactory = makeChromiumContextFactory(
   true,
