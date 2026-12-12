@@ -13,6 +13,14 @@
 /** Environment variable names; values never appear in the repo. */
 export const ENV_NAMES = {
   threadsSession: "THREADS_SESSION_STATE",
+  /**
+   * Glints authenticated session (base64 storageState document). The
+   * probe gate maps it first (probe-glints.yml, Slice 3); the watch.yml
+   * mapping lands with production enable (Slice 5). Absent or unusable
+   * degrades to the anonymous walk (D8) — except the Actions probe,
+   * whose preflight fails before the walk starts when it is unset.
+   */
+  glintsSession: "GLINTS_SESSION_STATE",
   linkedinCookiesFile: "LINKEDIN_COOKIES_FILE",
   /**
    * PC-only profile override (N053). Never mapped in watch.yml — the hosted

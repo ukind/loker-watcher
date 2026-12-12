@@ -1,11 +1,13 @@
 name: probe-glints
 
-# The Glints transport spike (design 2026-12-05, D9): the gate before the
-# first hosted glints run. Dispatch-only — no cron, no freshness window:
-# the spike is re-run on any suspected schema break (the FAULTED gate) or
-# challenge (the BLOCKED gate), and every run is independent because it
-# commits no state. The production watch.yml stays untouched until the
-# flag flip (platforms.glints: true) is earned.
+# The Glints transport spike (design 2026-12-05, D9; authenticated gate
+# Slice 3): the gate before the first hosted glints run. Dispatch-only —
+# no cron, no freshness window: the spike is re-run on any suspected
+# schema break (the FAULTED gate) or challenge (the BLOCKED gate), and
+# every run is independent because it commits no state. Authenticated
+# mode reads ONE step-scoped secret (GLINTS_SESSION_STATE on the probe
+# step only); production watch.yml stays untouched until this probe
+# proves runner supply (D9).
 on:
   workflow_dispatch:
 
@@ -23,12 +25,13 @@ concurrency:
 jobs:
   spike:
     runs-on: ubuntu-latest
-    # Envelope: one origin navigation (30s timeout) + one paced POST per
-    # surface (the 5-15s band) + up to PROBE_ENRICHMENT_CAP detail
-    # navigations (same band) + browser launch. The committed config's
-    # 3 surfaces + cap 3 = 7 paced actions ~= 2-3 min worst case; 15
-    # minutes covers a much larger surface list. No cron backs this up —
-    # a red run is read, not retried.
+    # Envelope: the authenticated all walk is up to
+    # AUTHENTICATED_ALL_MAX_PAGES (16) paced page POSTs (5-15s band,
+    # ~4 min worst case) + one paced POST per keyword surface + up to
+    # PROBE_ENRICHMENT_CAP detail navigations (same band) + browser
+    # launch. Local evidence: 12 pages in 112.8 s. 15 minutes covers the
+    # worst case with headroom. No cron backs this up — a red run is
+    # read, not retried.
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -57,15 +60,28 @@ jobs:
         # The walk is headless-only; the runner image carries the chromium
         # shared libraries, so --only-shell is enough (the watch.yml
         # measured evidence: --with-deps costs ~2-4 minutes per run).
+        # Slice 3 proves the hardened factory's channel: "chromium"
+        # launch under this install before Slice 5 enables production.
         run: npx playwright install --only-shell chromium
 
       - name: Run glints probe
-        # No secrets: the walk is anonymous (no cookies, no session) and
-        # the blocked alarm cannot send — the probe passes an empty env,
-        # so resolveEmailConfig throws inside the fetch's best-effort
-        # catch and degrades to one warn line. The leg file lands in
-        # os.tmpdir(), never state/glints-leg.json.
-        run: npx tsx scripts/probe-glints.ts
+        # Step-scoped secret (Slice 3): the authenticated all walk. The
+        # preflight fails the run when the secret is unset — an unset
+        # secret maps to an empty string, which would otherwise degrade
+        # this gate to a green anonymous walk. Local runs
+        # (npm run probe-glints) keep the anonymous path (D8). The walk
+        # still cannot send the blocked alarm: the probe passes env: {}
+        # to fetchGlintsPosts, so resolveEmailConfig throws inside the
+        # fetch's best-effort catch and degrades to one warn line. The
+        # leg file lands in os.tmpdir(), never state/glints-leg.json.
+        env:
+          GLINTS_SESSION_STATE: ${{ secrets.GLINTS_SESSION_STATE }}
+        run: |
+          if [ -z "${GLINTS_SESSION_STATE:-}" ]; then
+            echo "::error::GLINTS_SESSION_STATE secret is not set — set the repo secret (base64 storageState) before dispatching this gate"
+            exit 1
+          fi
+          npx tsx scripts/probe-glints.ts
 
       - name: Upload captures
         # The captures are the spike's evidence: a red run's bodies are
