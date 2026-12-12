@@ -26,6 +26,7 @@ import { describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import type { GlintsSurface } from "../src/config-file.js";
 import {
+  AUTHENTICATED_SEARCH_PAGE_SIZE,
   buildDetailUrl,
   buildGlintsText,
   buildSearchJobsVariables,
@@ -177,6 +178,41 @@ describe("buildSearchJobsVariables", () => {
     assert.equal(data.CountryCode, "ID");
     assert.equal(data.includeExternalJobs, true);
   });
+
+  it("pins the anonymous default shape: page 1, size 30 (no explicit pagination)", () => {
+    const { data } = buildSearchJobsVariables(keyword("all"));
+    assert.equal(data.page, 1);
+    assert.equal(data.pageSize, 30);
+    assert.equal(data.CountryCode, "ID");
+    assert.equal(data.includeExternalJobs, true);
+  });
+
+  it("passes an explicit page and pageSize through for the authenticated all walk", () => {
+    const expected: SearchJobsVariables = {
+      data: {
+        SearchTerm: "",
+        CountryCode: "ID",
+        includeExternalJobs: true,
+        pageSize: 50,
+        page: 3,
+      },
+    };
+    assert.deepEqual(
+      buildSearchJobsVariables(keyword("all"), 3, AUTHENTICATED_SEARCH_PAGE_SIZE),
+      expected,
+    );
+  });
+
+  it("keeps the keyword SearchTerm verbatim on an explicit later page", () => {
+    const { data } = buildSearchJobsVariables(keyword("react jakarta"), 2, 50);
+    assert.equal(data.SearchTerm, "react jakarta");
+    assert.equal(data.page, 2);
+    assert.equal(data.pageSize, 50);
+  });
+
+  it("pins the authenticated page size at the measured cap of 50 (2026-12-11 probe)", () => {
+    assert.equal(AUTHENTICATED_SEARCH_PAGE_SIZE, 50);
+  });
 });
 
 describe("SEARCH_JOBS_QUERY + GLINTS_GRAPHQL_URL", () => {
@@ -201,7 +237,28 @@ describe("parseSearchJobs", () => {
     assert.deepEqual(parseSearchJobs(searchResponse), {
       kind: "rows",
       candidates: [senior, backend, analyst],
+      hasMore: false,
     });
+  });
+
+  it("surfaces hasMore true from the payload (the authenticated pagination stop signal)", () => {
+    const result = parseSearchJobs(
+      JSON.stringify({ data: { searchJobsV3: { jobsInPage: [], expInfo: null, hasMore: true } } }),
+    );
+    assert.equal(result.kind, "rows");
+    if (result.kind !== "rows") throw new Error("expected rows");
+    assert.equal(result.hasMore, true);
+  });
+
+  it("reads hasMore false when the payload omits it or carries a non-boolean", () => {
+    const omitted = parseSearchJobs(
+      JSON.stringify({ data: { searchJobsV3: { jobsInPage: [], expInfo: null } } }),
+    );
+    const wrongType = parseSearchJobs(
+      JSON.stringify({ data: { searchJobsV3: { jobsInPage: [], expInfo: null, hasMore: "yes" } } }),
+    );
+    assert.equal(omitted.kind === "rows" && omitted.hasMore, false);
+    assert.equal(wrongType.kind === "rows" && wrongType.hasMore, false);
   });
 
   it("normalizes the microsecond createdAt to ms-precision ISO (the .481345Z truncation)", () => {

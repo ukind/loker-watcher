@@ -14,13 +14,19 @@
  */
 
 import assert from "node:assert/strict";
-import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { mkdtemp, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
-import { join } from "node:path";
+import { dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
 import type { Transporter } from "nodemailer";
+import { ENV_NAMES } from "../src/config.js";
 import type { GlintsSurface, Surface, WatcherConfig } from "../src/config-file.js";
-import { type GlintsFetchResult, glintsAllFaulted, glintsBlocked } from "../src/fetch-glints.js";
+import {
+  type FetchGlintsDeps,
+  type GlintsFetchResult,
+  glintsAllFaulted,
+  glintsBlocked,
+} from "../src/fetch-glints.js";
 import type {
   ContextFactory,
   ContextLike,
@@ -157,6 +163,40 @@ const glintsPost = (id: string, surfaces?: Surface[]): Post => ({
 /** The glints test surface, stamped as the walk stamps at slot write. */
 const stampedGlintsPost = (id: string): Post =>
   glintsPost(id, [{ type: "glints", value: "react jakarta" }]);
+
+const GLINTS_ALL_ID_A = "cc9fa0b2-3661-4094-bf6c-1a081f2ce125";
+const GLINTS_ALL_ID_B = "cc9fa0b2-3661-4094-bf6c-1a081f2ce126";
+const GLINTS_ALL_ID_C = "cc9fa0b2-3661-4094-bf6c-1a081f2ce127";
+const GLINTS_ALL_ID_INSIDE = "cc9fa0b2-3661-4094-bf6c-1a081f2ce128";
+const GLINTS_ALL_ID_OUTSIDE = "cc9fa0b2-3661-4094-bf6c-1a081f2ce129";
+const GLINTS_SESSION_ENV: Record<string, string | undefined> = {
+  [ENV_NAMES.glintsSession]: Buffer.from(
+    JSON.stringify({ cookies: [{ name: "session", value: "x", domain: ".glints.com" }] }),
+  ).toString("base64"),
+};
+const ALL_ONLY_CONFIG: WatcherConfig = {
+  ...CONFIG,
+  surfaces: [
+    { type: "glints", value: "all" },
+    { type: "glints", value: "react jakarta" },
+  ],
+  platforms: { linkedin: false, threads: false, glints: true },
+  scrollRounds: 2,
+};
+const stampedAllPost = (id: string): Post => glintsPost(id, [{ type: "glints", value: "all" }]);
+const stampedKeywordPost = (id: string): Post =>
+  glintsPost(id, [{ type: "glints", value: "react jakarta" }]);
+
+/** A glintsFetch double that also records the deps it received (Slice 5 forwarding pins). */
+function recordingDepsGlintsFetch(
+  result: GlintsFetchResult,
+  depsSeen: FetchGlintsDeps[] = [],
+): (surfaces: readonly GlintsSurface[], deps: FetchGlintsDeps) => Promise<GlintsFetchResult> {
+  return async (_surfaces, deps) => {
+    depsSeen.push(deps);
+    return result;
+  };
+}
 
 /** A glintsFetch double (the linkedinFetch seam shape): records the
  *  surfaces it received so a test can pin the partition. */
@@ -692,5 +732,308 @@ describe("glints wiring (the third acquisition arm)", () => {
     );
     const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
     assert.deepEqual(Object.keys(stored.seenPostIds), [id19(57)]);
+  });
+});
+describe("glints all target reporting (Slice 5)", () => {
+  const allWalk = { target: 2, recentDistinct: 3, pages: 1, stopReason: "target" } as const;
+
+  it("counts distinct pending all ids (overlap credited, proxy ignored), logs the met target, and appends the evidence to the Gate-2 heartbeat leg", async (t) => {
+    const logs = t.mock.method(console, "log", console.log.bind(console));
+    const warns = t.mock.method(console, "warn", console.warn.bind(console));
+    const statePath = await tempStatePath("glints-all-target-met.json");
+    const { transport, texts } = recordingTransport();
+    const run = await runWatcher({
+      env: { ...BASE_ENV, ...GLINTS_SESSION_ENV },
+      config: ALL_ONLY_CONFIG,
+      contextFactory: async () => {
+        throw new Error("no browser walk runs in this test");
+      },
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: recordingDepsGlintsFetch({
+        posts: [
+          stampedAllPost(GLINTS_ALL_ID_A),
+          stampedKeywordPost(GLINTS_ALL_ID_B),
+          stampedKeywordPost(GLINTS_ALL_ID_C),
+        ],
+        leg: { status: "ok", detail: "1 surface(s) walked, 2 enriched of 3 candidates" },
+        allWalk: { ...allWalk },
+        allSurfaceIds: new Set([GLINTS_ALL_ID_A, GLINTS_ALL_ID_B]),
+      }),
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+    assert.deepEqual(run, { judged: 3, matches: 0, skipped: 0, saved: true });
+    assert.ok(
+      texts[0]?.includes(
+        "Glints leg: ok — 1 surface(s) walked, 2 enriched of 3 candidates — all target 2 actual 2 shortfall 0",
+      ),
+    );
+    const logLines = logs.mock.calls.map((call) => call.arguments.join(" "));
+    const warnLines = warns.mock.calls.map((call) => call.arguments.join(" "));
+    assert.ok(
+      logLines.some(
+        (line) =>
+          line === "glints all: target 2, actual 2, shortfall 0 (recent distinct, pending pairs)",
+      ),
+    );
+    assert.ok(!warnLines.some((line) => line.includes("glints all:")));
+  });
+
+  it("a seen-pair post leaves the actual count (pending pairs only) and the shortfall warns", async (t) => {
+    const warns = t.mock.method(console, "warn", console.warn.bind(console));
+    const globalPairKey = JSON.stringify([["hiring"], []]);
+    const statePath = await tempStatePath("glints-all-seen.json", {
+      version: 3,
+      seenPostIds: { [GLINTS_ALL_ID_B]: iso(NOW) },
+      judgedPairs: { [GLINTS_ALL_ID_B]: { [globalPairKey]: iso(NOW) } },
+    });
+    const { transport, texts } = recordingTransport();
+    const run = await runWatcher({
+      env: { ...BASE_ENV, ...GLINTS_SESSION_ENV },
+      config: ALL_ONLY_CONFIG,
+      contextFactory: async () => {
+        throw new Error("no browser walk runs in this test");
+      },
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: recordingDepsGlintsFetch({
+        posts: [
+          stampedAllPost(GLINTS_ALL_ID_A),
+          stampedKeywordPost(GLINTS_ALL_ID_B),
+          stampedKeywordPost(GLINTS_ALL_ID_C),
+        ],
+        leg: { status: "ok", detail: "1 surface(s) walked, 2 enriched of 3 candidates" },
+        allWalk: { ...allWalk },
+        allSurfaceIds: new Set([GLINTS_ALL_ID_A, GLINTS_ALL_ID_B]),
+      }),
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+    assert.equal(run.judged, 2);
+    assert.ok(texts[0]?.includes("all target 2 actual 1 shortfall 1"));
+    const warnLines = warns.mock.calls.map((call) => call.arguments.join(" "));
+    assert.ok(
+      warnLines.some(
+        (line) =>
+          line === "glints all: target 2, actual 1, shortfall 1 (recent distinct, pending pairs)",
+      ),
+    );
+  });
+
+  it("one captured instant feeds both the forwarded cutoff and the recency boundary", async () => {
+    let tick = 0;
+    const now = (): number => {
+      const value = NOW + tick * 1000;
+      tick += 1;
+      return value;
+    };
+    let capturedCutoff: number | undefined;
+    const statePath = await tempStatePath("glints-all-same-clock.json");
+    const { transport, texts } = recordingTransport();
+    const glintsFetch = async (
+      _surfaces: readonly GlintsSurface[],
+      deps: FetchGlintsDeps,
+    ): Promise<GlintsFetchResult> => {
+      capturedCutoff = deps.recentCutoffMs;
+      const cutoff = deps.recentCutoffMs ?? NOW;
+      return {
+        posts: [
+          { ...stampedAllPost(GLINTS_ALL_ID_INSIDE), timestamp: iso(cutoff) },
+          { ...stampedAllPost(GLINTS_ALL_ID_OUTSIDE), timestamp: iso(cutoff - 1) },
+        ],
+        leg: { status: "ok", detail: "1 surface(s) walked, 0 enriched of 2 candidates" },
+        allWalk: { target: 1, recentDistinct: 2, pages: 1, stopReason: "target" },
+        allSurfaceIds: new Set([GLINTS_ALL_ID_INSIDE, GLINTS_ALL_ID_OUTSIDE]),
+      };
+    };
+    const run = await runWatcher({
+      env: { ...BASE_ENV, ...GLINTS_SESSION_ENV },
+      config: { ...ALL_ONLY_CONFIG, surfaces: [{ type: "glints", value: "all" }], scrollRounds: 1 },
+      contextFactory: async () => {
+        throw new Error("no browser walk runs in this test");
+      },
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch,
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now,
+    });
+    assert.ok(capturedCutoff !== undefined);
+    assert.equal(run.judged, 1);
+    assert.ok(texts[0]?.includes("all target 1 actual 1 shortfall 0"));
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(Object.keys(stored.seenPostIds), [GLINTS_ALL_ID_INSIDE]);
+  });
+
+  it("authenticated blocked leg reports unknown (never zero), keeps its detail, and cleans the session dir", async (t) => {
+    const warns = t.mock.method(console, "warn", console.warn.bind(console));
+    const depsSeen: FetchGlintsDeps[] = [];
+    const statePath = await tempStatePath("glints-all-blocked.json");
+    const { transport, texts } = recordingTransport();
+    const run = await runWatcher({
+      env: { ...BASE_ENV, ...GLINTS_SESSION_ENV },
+      config: ALL_ONLY_CONFIG,
+      contextFactory: async () => {
+        throw new Error("no browser walk runs in this test");
+      },
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: async (_surfaces: readonly GlintsSurface[], deps: FetchGlintsDeps) => {
+        depsSeen.push(deps);
+        throw glintsBlocked("HTTP 403 — the firewall page");
+      },
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+    assert.deepEqual(run, { judged: 0, matches: 0, skipped: 0, saved: false });
+    const warnLines = warns.mock.calls.map((call) => call.arguments.join(" "));
+    assert.ok(
+      warnLines.some(
+        (line) =>
+          line ===
+          "glints all: target 2, actual unknown, shortfall unknown (recent distinct, pending pairs)",
+      ),
+    );
+    assert.ok(texts[0]?.includes("Glints leg: BLOCKED — HTTP 403 — the firewall page"));
+    assert.ok(!texts[0]?.includes("all target"));
+    const sessionPath = depsSeen[0]?.sessionStatePath;
+    assert.ok(sessionPath?.endsWith("storage-state.json"));
+    await assert.rejects(() => stat(dirname(sessionPath ?? "")), /ENOENT/);
+  });
+
+  it("a faulted all surface under a surviving keyword surface reports unknown and keeps the ok leg detail", async (t) => {
+    const warns = t.mock.method(console, "warn", console.warn.bind(console));
+    const depsSeen: FetchGlintsDeps[] = [];
+    const statePath = await tempStatePath("glints-all-partial-fault.json");
+    const { transport, texts } = recordingTransport();
+    const run = await runWatcher({
+      env: { ...BASE_ENV, ...GLINTS_SESSION_ENV },
+      config: ALL_ONLY_CONFIG,
+      contextFactory: async () => {
+        throw new Error("no browser walk runs in this test");
+      },
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: recordingDepsGlintsFetch(
+        {
+          posts: [stampedKeywordPost(GLINTS_ALL_ID_C)],
+          leg: { status: "ok", detail: "1 surface(s) walked, 1 enriched of 1 candidates" },
+        },
+        depsSeen,
+      ),
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+    assert.equal(run.judged, 1);
+    assert.ok(depsSeen[0]?.sessionStatePath?.endsWith("storage-state.json"));
+    const warnLines = warns.mock.calls.map((call) => call.arguments.join(" "));
+    assert.ok(
+      warnLines.some(
+        (line) =>
+          line ===
+          "glints all: target 2, actual unknown, shortfall unknown (recent distinct, pending pairs)",
+      ),
+    );
+    assert.ok(
+      texts[0]?.includes("Glints leg: ok — 1 surface(s) walked, 1 enriched of 1 candidates"),
+    );
+    assert.ok(!texts[0]?.includes("all target"));
+  });
+
+  it("sidecar present but every post already seen: actual 0, shortfall warns, and the append lands before Gate 1", async (t) => {
+    const warns = t.mock.method(console, "warn", console.warn.bind(console));
+    const globalPairKey = JSON.stringify([["hiring"], []]);
+    const statePath = await tempStatePath("glints-all-gate1.json", {
+      version: 3,
+      seenPostIds: { [GLINTS_ALL_ID_A]: iso(NOW), [GLINTS_ALL_ID_B]: iso(NOW) },
+      judgedPairs: {
+        [GLINTS_ALL_ID_A]: { [globalPairKey]: iso(NOW) },
+        [GLINTS_ALL_ID_B]: { [globalPairKey]: iso(NOW) },
+      },
+    });
+    const { transport, texts } = recordingTransport();
+    const run = await runWatcher({
+      env: { ...BASE_ENV, ...GLINTS_SESSION_ENV },
+      config: ALL_ONLY_CONFIG,
+      contextFactory: async () => {
+        throw new Error("no browser walk runs in this test");
+      },
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: recordingDepsGlintsFetch({
+        posts: [stampedAllPost(GLINTS_ALL_ID_A), stampedKeywordPost(GLINTS_ALL_ID_B)],
+        leg: { status: "ok", detail: "1 surface(s) walked, 1 enriched of 2 candidates" },
+        allWalk: { ...allWalk },
+        allSurfaceIds: new Set([GLINTS_ALL_ID_A, GLINTS_ALL_ID_B]),
+      }),
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+    assert.deepEqual(run, { judged: 0, matches: 0, skipped: 0, saved: false });
+    const warnLines = warns.mock.calls.map((call) => call.arguments.join(" "));
+    assert.ok(
+      warnLines.some(
+        (line) =>
+          line === "glints all: target 2, actual 0, shortfall 2 (recent distinct, pending pairs)",
+      ),
+    );
+    assert.ok(
+      texts[0]?.includes(
+        "Glints leg: ok — 1 surface(s) walked, 1 enriched of 2 candidates — all target 2 actual 0 shortfall 2",
+      ),
+    );
+  });
+
+  it("anonymous ok walk (no secret) reports nothing and forwards no target deps", async (t) => {
+    const logs = t.mock.method(console, "log", console.log.bind(console));
+    const warns = t.mock.method(console, "warn", console.warn.bind(console));
+    const depsSeen: FetchGlintsDeps[] = [];
+    const statePath = await tempStatePath("glints-all-anonymous.json");
+    const { transport, texts } = recordingTransport();
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: ALL_ONLY_CONFIG,
+      contextFactory: async () => {
+        throw new Error("no browser walk runs in this test");
+      },
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: recordingDepsGlintsFetch(
+        {
+          posts: [stampedAllPost(GLINTS_ALL_ID_A)],
+          leg: { status: "ok", detail: "1 surface(s) walked, 1 enriched of 1 candidates" },
+        },
+        depsSeen,
+      ),
+      fetchFn: judgeFetch({ relevant: false, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+    assert.equal(run.judged, 1);
+    assert.equal(depsSeen[0]?.sessionStatePath, undefined);
+    assert.equal(depsSeen[0]?.allTarget, undefined);
+    assert.equal(depsSeen[0]?.recentCutoffMs, undefined);
+    assert.ok(
+      texts[0]?.includes("Glints leg: ok — 1 surface(s) walked, 1 enriched of 1 candidates"),
+    );
+    assert.ok(!texts[0]?.includes("all target"));
+    const allLines = [...logs.mock.calls, ...warns.mock.calls].map((call) =>
+      call.arguments.join(" "),
+    );
+    assert.ok(!allLines.some((line) => line.includes("glints all:")));
   });
 });

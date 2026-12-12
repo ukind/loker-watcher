@@ -25,11 +25,13 @@ import type { ContextLike, PageLike, ResponseLike } from "../src/fetch-threads.j
 import { CAPTURE_SCHEMA_VERSION, type GlintsCaptureRecord } from "../src/glints-capture.js";
 import type { GlintsPacingGate } from "../src/glints-enrich.js";
 import {
+  AUTHENTICATED_SEARCH_PAGE_SIZE,
   buildSearchJobsVariables,
   GLINTS_GRAPHQL_URL,
   SEARCH_JOBS_QUERY,
 } from "../src/glints-parser.js";
 import {
+  AUTHENTICATED_ALL_MAX_PAGES,
   buildExploreUrl,
   buildSearchEvaluateScript,
   buildSearchRequestBody,
@@ -63,6 +65,26 @@ const keyword = (value: string): GlintsSurface => ({ type: "glints", value });
 const searchBody = (jobs: unknown[]): string =>
   JSON.stringify({ data: { searchJobsV3: { jobsInPage: jobs, expInfo: null, hasMore: false } } });
 
+/** NOW minus 72h — the recencyHours=72 cutoff the pagination deps carry. */
+const RECENT_CUTOFF = Date.UTC(2026, 11, 3, 3, 10, 0);
+const RECENT_AT = "2026-12-06T03:02:17.481345Z";
+const OLD_AT = "2026-11-01T03:02:17.000Z";
+const jobId = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+const jobRow = (n: number, createdAt: string): Record<string, unknown> => ({
+  id: jobId(n),
+  title: `Job ${n}`,
+  company: { name: "PT Example" },
+  city: { name: "Jakarta" },
+  salaries: [],
+  createdAt,
+});
+const pagedBody = (jobs: unknown[], hasMore: boolean): string =>
+  JSON.stringify({ data: { searchJobsV3: { jobsInPage: jobs, expInfo: null, hasMore } } });
+const pageAnswer = (jobs: unknown[], hasMore: boolean): EvaluateResult => ({
+  status: 200,
+  body: pagedBody(jobs, hasMore),
+});
+
 /** One evaluate result the origin page answers with: a pair, a throw, or nothing. */
 type EvaluateResult = { status: number; body: string } | { error: Error } | null;
 
@@ -77,6 +99,8 @@ class FakePage implements PageLike {
   public readonly evaluateScripts: string[] = [];
   public readonly gotoUrls: string[] = [];
   private readonly evaluateResult: EvaluateResult;
+  private readonly evaluateQueue: readonly EvaluateResult[];
+  private evaluateIndex = 0;
   private readonly xhrs: readonly ResponseLike[];
   private readonly gotoError: Error | undefined;
   private listener: ((response: ResponseLike) => void) | undefined;
@@ -84,10 +108,12 @@ class FakePage implements PageLike {
     evaluateResult: EvaluateResult,
     xhrs: readonly ResponseLike[] = [],
     gotoError?: Error,
+    evaluateQueue: readonly EvaluateResult[] = [],
   ) {
     this.evaluateResult = evaluateResult;
     this.xhrs = xhrs;
     this.gotoError = gotoError;
+    this.evaluateQueue = evaluateQueue;
   }
   async goto(
     url: string,
@@ -105,9 +131,14 @@ class FakePage implements PageLike {
   }
   async evaluate(script: string): Promise<unknown> {
     this.evaluateScripts.push(script);
-    if (this.evaluateResult === null) return null;
-    if ("error" in this.evaluateResult) throw this.evaluateResult.error;
-    return { status: this.evaluateResult.status, body: this.evaluateResult.body };
+    let result: EvaluateResult = this.evaluateResult;
+    if (this.evaluateIndex < this.evaluateQueue.length) {
+      result = this.evaluateQueue[this.evaluateIndex] ?? this.evaluateResult;
+    }
+    this.evaluateIndex += 1;
+    if (result === null) return null;
+    if ("error" in result) throw result.error;
+    return { status: result.status, body: result.body };
   }
   url(): string {
     return GLINTS_ORIGIN_URL;
@@ -172,6 +203,7 @@ interface WalkHarness {
 const harness = (
   overrides: {
     originEvaluate?: EvaluateResult | null;
+    originEvaluateQueue?: readonly EvaluateResult[];
     fallbackXhrs?: readonly ResponseLike[];
     fallbackGotoError?: Error;
     deps?: Partial<WalkGlintsDeps>;
@@ -185,7 +217,12 @@ const harness = (
     overrides.originEvaluate !== undefined
       ? overrides.originEvaluate
       : { status: 200, body: searchResponse };
-  const originPage = new FakePage(originEvaluate);
+  const originPage = new FakePage(
+    originEvaluate,
+    [],
+    undefined,
+    overrides.originEvaluateQueue ?? [],
+  );
   const fallbackPage =
     overrides.fallbackGotoError !== undefined
       ? new FakePage(null, [], overrides.fallbackGotoError)
@@ -250,7 +287,9 @@ describe("buildSearchRequestBody + buildSearchEvaluateScript", () => {
 describe("walkGlintsSurface — the evaluate arm", () => {
   it("parses the search payload's candidates from the origin page's evaluate response", async () => {
     const { context, originPage, deps } = harness();
-    const candidates = await walkGlintsSurface(context, originPage, keyword("react jakarta"), deps);
+    const candidates = (
+      await walkGlintsSurface(context, originPage, keyword("react jakarta"), deps)
+    ).candidates;
     assert.deepEqual(
       candidates.map((candidate) => candidate.id),
       CANDIDATE_IDS,
@@ -264,7 +303,8 @@ describe("walkGlintsSurface — the evaluate arm", () => {
     const { context, originPage, deps } = harness({
       originEvaluate: { status: 200, body: searchBody([]) },
     });
-    const candidates = await walkGlintsSurface(context, originPage, keyword("all"), deps);
+    const candidates = (await walkGlintsSurface(context, originPage, keyword("all"), deps))
+      .candidates;
     assert.deepEqual(candidates, []);
     const line = logs.mock.calls
       .map((call) => call.arguments.join(" "))
@@ -339,7 +379,9 @@ describe("walkGlintsSurface — the evaluate arm", () => {
 
   it("no sink captures nothing and the walk still returns the candidates", async () => {
     const { context, originPage, deps, records } = harness({ deps: { captureSink: undefined } });
-    const candidates = await walkGlintsSurface(context, originPage, keyword("react jakarta"), deps);
+    const candidates = (
+      await walkGlintsSurface(context, originPage, keyword("react jakarta"), deps)
+    ).candidates;
     assert.equal(records.length, 0);
     assert.equal(candidates.length, 3);
   });
@@ -373,7 +415,9 @@ describe("walkGlintsSurface — the explore-capture fallback arm", () => {
       originEvaluate: { status: 403, body: "<html><title>Just a moment...</title></html>" },
       fallbackXhrs: [xhr(200, searchResponse)],
     });
-    const candidates = await walkGlintsSurface(context, originPage, keyword("react jakarta"), deps);
+    const candidates = (
+      await walkGlintsSurface(context, originPage, keyword("react jakarta"), deps)
+    ).candidates;
     assert.deepEqual(
       candidates.map((candidate) => candidate.id),
       CANDIDATE_IDS,
@@ -533,5 +577,203 @@ describe("module constants (the pre-spike planning values, lesson 8)", () => {
 
   it("pins the fallback liveness window", () => {
     assert.equal(FALLBACK_LIVENESS_MS, 30_000);
+  });
+});
+
+describe("walkGlintsSurface — the authenticated all pagination", () => {
+  const paginated = { allTarget: 5, recentCutoffMs: RECENT_CUTOFF };
+
+  it("paginates at pageSize 50 until the recent-distinct target, per-page gate and capture", async () => {
+    const { context, originPage, deps, gate, records } = harness({
+      originEvaluateQueue: [
+        pageAnswer([jobRow(1, RECENT_AT), jobRow(2, RECENT_AT), jobRow(3, RECENT_AT)], true),
+        pageAnswer([jobRow(4, RECENT_AT), jobRow(5, RECENT_AT), jobRow(6, RECENT_AT)], true),
+      ],
+      deps: paginated,
+    });
+    const walked = await walkGlintsSurface(context, originPage, keyword("all"), deps);
+    assert.deepEqual(
+      walked.candidates.map((c) => c.id),
+      [1, 2, 3, 4, 5, 6].map(jobId),
+    );
+    assert.deepEqual(walked.pagination, {
+      target: 5,
+      recentDistinct: 6,
+      pages: 2,
+      stopReason: "target",
+    });
+    assert.equal(originPage.evaluateScripts.length, 2);
+    assert.ok(
+      originPage.evaluateScripts[0]?.includes(
+        JSON.stringify(buildSearchRequestBody(keyword("all"), 1, AUTHENTICATED_SEARCH_PAGE_SIZE)),
+      ),
+    );
+    assert.ok(
+      originPage.evaluateScripts[1]?.includes(
+        JSON.stringify(buildSearchRequestBody(keyword("all"), 2, AUTHENTICATED_SEARCH_PAGE_SIZE)),
+      ),
+    );
+    assert.equal(gate.calls, 2);
+    assert.deepEqual(
+      records.map((r) => r.ordinal),
+      [1, 2],
+    );
+  });
+
+  it("stops on hasMore false before the target", async () => {
+    const { originPage, deps } = harness({
+      originEvaluateQueue: [pageAnswer([jobRow(1, RECENT_AT), jobRow(2, RECENT_AT)], false)],
+      deps: { allTarget: 100, recentCutoffMs: RECENT_CUTOFF },
+    });
+    const context = new FakeContext([]);
+    const walked = await walkGlintsSurface(context, originPage, keyword("all"), deps);
+    assert.equal(walked.candidates.length, 2);
+    assert.deepEqual(walked.pagination, {
+      target: 100,
+      recentDistinct: 2,
+      pages: 1,
+      stopReason: "hasMore-exhausted",
+    });
+    assert.equal(originPage.evaluateScripts.length, 1);
+  });
+
+  it("stops after 3 consecutive dry pages (recent gain < 2)", async () => {
+    const { originPage, deps } = harness({
+      originEvaluateQueue: [
+        pageAnswer([jobRow(1, RECENT_AT)], true),
+        pageAnswer([jobRow(2, OLD_AT)], true),
+        pageAnswer([jobRow(3, OLD_AT)], true),
+        pageAnswer([jobRow(4, OLD_AT)], true),
+      ],
+      deps: { allTarget: 100, recentCutoffMs: RECENT_CUTOFF },
+    });
+    const walked = await walkGlintsSurface(new FakeContext([]), originPage, keyword("all"), deps);
+    assert.deepEqual(walked.pagination, {
+      target: 100,
+      recentDistinct: 1,
+      pages: 3,
+      stopReason: "dry",
+    });
+    assert.equal(originPage.evaluateScripts.length, 3);
+  });
+
+  it("a page gaining >= 2 recent resets the dry counter", async () => {
+    const { originPage, deps } = harness({
+      originEvaluateQueue: [
+        pageAnswer([jobRow(1, RECENT_AT)], true),
+        pageAnswer([jobRow(2, RECENT_AT), jobRow(3, RECENT_AT)], true),
+        pageAnswer([jobRow(4, OLD_AT)], true),
+        pageAnswer([jobRow(5, OLD_AT)], true),
+        pageAnswer([jobRow(6, OLD_AT)], false),
+      ],
+      deps: { allTarget: 100, recentCutoffMs: RECENT_CUTOFF },
+    });
+    const walked = await walkGlintsSurface(new FakeContext([]), originPage, keyword("all"), deps);
+    assert.deepEqual(walked.pagination, {
+      target: 100,
+      recentDistinct: 3,
+      pages: 5,
+      stopReason: "hasMore-exhausted",
+    });
+  });
+
+  it("stops at the page ceiling while pages keep gaining", async () => {
+    const queue = Array.from({ length: AUTHENTICATED_ALL_MAX_PAGES }, (_, p) =>
+      pageAnswer([jobRow(2 * p + 1, RECENT_AT), jobRow(2 * p + 2, RECENT_AT)], true),
+    );
+    const { originPage, deps } = harness({
+      originEvaluateQueue: queue,
+      deps: { allTarget: 10_000, recentCutoffMs: RECENT_CUTOFF },
+    });
+    const walked = await walkGlintsSurface(new FakeContext([]), originPage, keyword("all"), deps);
+    assert.equal(walked.candidates.length, AUTHENTICATED_ALL_MAX_PAGES * 2);
+    assert.equal(walked.pagination?.stopReason, "page-ceiling");
+    assert.equal(walked.pagination?.pages, AUTHENTICATED_ALL_MAX_PAGES);
+    assert.equal(originPage.evaluateScripts.length, AUTHENTICATED_ALL_MAX_PAGES);
+  });
+
+  it("duplicate ids across pages count once toward the recent-distinct proxy", async () => {
+    const { originPage, deps } = harness({
+      originEvaluateQueue: [
+        pageAnswer([jobRow(1, RECENT_AT), jobRow(2, RECENT_AT)], true),
+        pageAnswer([jobRow(2, RECENT_AT), jobRow(3, RECENT_AT)], true),
+      ],
+      deps: { allTarget: 3, recentCutoffMs: RECENT_CUTOFF },
+    });
+    const walked = await walkGlintsSurface(new FakeContext([]), originPage, keyword("all"), deps);
+    assert.equal(walked.candidates.length, 3);
+    assert.deepEqual(walked.pagination, {
+      target: 3,
+      recentDistinct: 3,
+      pages: 2,
+      stopReason: "target",
+    });
+  });
+
+  it("keyword surfaces and incomplete dep pairs never paginate", async () => {
+    const keywordHarness = harness({
+      originEvaluateQueue: [pageAnswer([jobRow(1, RECENT_AT)], true)],
+      deps: paginated,
+    });
+    const keywordWalked = await walkGlintsSurface(
+      new FakeContext([]),
+      keywordHarness.originPage,
+      keyword("react jakarta"),
+      keywordHarness.deps,
+    );
+    assert.equal(keywordWalked.pagination, undefined);
+    assert.equal(keywordHarness.originPage.evaluateScripts.length, 1);
+    const noCutoff = harness({
+      originEvaluateQueue: [pageAnswer([jobRow(1, RECENT_AT)], true)],
+      deps: { allTarget: 5 },
+    });
+    const noCutoffWalked = await walkGlintsSurface(
+      new FakeContext([]),
+      noCutoff.originPage,
+      keyword("all"),
+      noCutoff.deps,
+    );
+    assert.equal(noCutoffWalked.pagination, undefined);
+    assert.equal(noCutoff.originPage.evaluateScripts.length, 1);
+  });
+
+  it("a 403 mid-pagination merges the fallback recovery into the accumulated set", async () => {
+    const { context, originPage, deps } = harness({
+      originEvaluateQueue: [
+        pageAnswer([jobRow(1, RECENT_AT), jobRow(2, RECENT_AT), jobRow(3, RECENT_AT)], true),
+        { status: 403, body: "challenge" },
+      ],
+      fallbackXhrs: [xhr(200, searchResponse)],
+      deps: { allTarget: 100, recentCutoffMs: RECENT_CUTOFF },
+    });
+    const walked = await walkGlintsSurface(context, originPage, keyword("all"), deps);
+    assert.deepEqual(
+      walked.candidates.map((c) => c.id),
+      [...[1, 2, 3].map(jobId), ...CANDIDATE_IDS],
+    );
+    assert.deepEqual(walked.pagination, {
+      target: 100,
+      recentDistinct: 6,
+      pages: 2,
+      stopReason: "fallback",
+    });
+  });
+
+  it("a shape fault on a later page throws the plain schema-break fault", async () => {
+    const { originPage, deps } = harness({
+      originEvaluateQueue: [
+        pageAnswer([jobRow(1, RECENT_AT)], true),
+        { status: 200, body: JSON.stringify({ data: { searchJobsV3: { hasMore: true } } }) },
+      ],
+      deps: paginated,
+    });
+    await assert.rejects(
+      () => walkGlintsSurface(new FakeContext([]), originPage, keyword("all"), deps),
+      /shape fault — data\.searchJobsV3\.jobsInPage missing/,
+    );
+  });
+
+  it("pins the authenticated all page ceiling at the developer-chosen 16 (measured bound 12 + headroom)", () => {
+    assert.equal(AUTHENTICATED_ALL_MAX_PAGES, 16);
   });
 });

@@ -17,17 +17,20 @@
  */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { mkdtemp, readFile, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm, stat } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { after, describe, it } from "node:test";
 import { fileURLToPath } from "node:url";
 import {
   isProbeNoSurfaces,
+  isProbeSessionRequired,
+  isProbeShortfall,
   PROBE_ENRICHMENT_CAP,
   PROBE_LEG_PATH,
   runProbe,
 } from "../scripts/probe-glints.js";
+import { ENV_NAMES } from "../src/config.js";
 import type { WatcherConfig } from "../src/config-file.js";
 import {
   type GlintsAllFaulted,
@@ -37,7 +40,8 @@ import {
 } from "../src/fetch-glints.js";
 import type { ContextLike, PageLike, ResponseLike } from "../src/fetch-threads.js";
 import type { GlintsCaptureRecord } from "../src/glints-capture.js";
-import { GLINTS_ORIGIN_URL } from "../src/glints-walk.js";
+import { AUTHENTICATED_SEARCH_PAGE_SIZE } from "../src/glints-parser.js";
+import { buildSearchRequestBody, GLINTS_ORIGIN_URL } from "../src/glints-walk.js";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const searchResponse = readFileSync(join(here, "fixture", "glints-search-response.json"), "utf8");
@@ -62,6 +66,31 @@ const configWithSurfaces = (...values: readonly string[]): WatcherConfig => ({
   linkedinWakeMinMinutes: 60,
   linkedinWakeMaxMinutes: 60,
 });
+
+/** A usable base64 storageState secret (one cookie — isValidStorageState floor). */
+const SESSION_SECRET = Buffer.from(
+  JSON.stringify({ cookies: [{ name: "session", value: "x", domain: ".glints.com" }] }),
+  "utf8",
+).toString("base64");
+const authEnv = (): Record<string, string | undefined> => ({
+  [ENV_NAMES.glintsSession]: SESSION_SECRET,
+});
+const RECENT_AT = "2026-12-06T03:02:00.000Z";
+const pagedRow = (n: number, createdAt: string): Record<string, unknown> => ({
+  id: `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`,
+  title: `Job ${n}`,
+  company: { name: "PT Example" },
+  city: { name: "Jakarta" },
+  salaries: [],
+  createdAt,
+});
+const pagedBody = (rows: readonly unknown[], hasMore: boolean): string =>
+  JSON.stringify({ data: { searchJobsV3: { jobsInPage: rows, expInfo: null, hasMore } } });
+/** The session temp dir must not survive the probe (cleanupSessionDir in finally). */
+const assertSessionCleaned = async (sessionPath: string | undefined): Promise<void> => {
+  if (sessionPath === undefined) throw new Error("expected a resolved session path");
+  await assert.rejects(() => stat(dirname(sessionPath)), /ENOENT/);
+};
 
 /** One evaluate result the origin page answers with. */
 type EvaluateResult = { status: number; body: string } | { error: Error } | null;
@@ -179,6 +208,10 @@ describe("constants", () => {
   it("the default leg file lands in os.tmpdir() scratch — never the committed state file", () => {
     assert.equal(PROBE_LEG_PATH, join(tmpdir(), "probe-glints-leg.json"));
     assert.notEqual(PROBE_LEG_PATH, "state/glints-leg.json");
+  });
+
+  it("the glints session env name is GLINTS_SESSION_STATE — the single source of truth (src/config.ts)", () => {
+    assert.equal(ENV_NAMES.glintsSession, "GLINTS_SESSION_STATE");
   });
 });
 
@@ -357,5 +390,213 @@ describe("runProbe tagged arms", () => {
         }),
       /browser launch failed/,
     );
+  });
+});
+
+describe("runProbe authenticated mode (Slice 3 gate)", () => {
+  it("resolves the session, forwards target + cutoff, returns allWalk, and cleans up", async (t) => {
+    const log = t.mock.method(console, "log", console.log.bind(console));
+    const originPage = new FakePage({
+      status: 200,
+      body: pagedBody(
+        [pagedRow(1, RECENT_AT), pagedRow(2, RECENT_AT), pagedRow(3, RECENT_AT)],
+        false,
+      ),
+    });
+    const detailPages = [
+      new FakePage(undefined, detailPage),
+      new FakePage(undefined, detailPage),
+      new FakePage(undefined, detailPage),
+    ];
+    const context = new FakeContext([originPage, ...detailPages]);
+    const seenPaths: (string | undefined)[] = [];
+    const result = await runProbe({
+      config: { ...configWithSurfaces("all"), scrollRounds: 2 },
+      env: authEnv(),
+      requireSession: true,
+      contextFactory: async (storageStatePath?: string) => {
+        seenPaths.push(storageStatePath);
+        return context;
+      },
+      captureSink: async () => {},
+      ...offlinePacing(),
+    });
+    assert.equal(result.postCount, 3);
+    assert.deepEqual(result.allWalk, {
+      target: 2,
+      recentDistinct: 3,
+      pages: 1,
+      stopReason: "target",
+    });
+    const sessionPath = seenPaths[0];
+    assert.ok(sessionPath?.endsWith("storage-state.json"));
+    await assertSessionCleaned(sessionPath);
+    assert.ok(
+      originPage.evaluateScripts[0]?.includes(
+        JSON.stringify(
+          buildSearchRequestBody(
+            { type: "glints", value: "all" },
+            1,
+            AUTHENTICATED_SEARCH_PAGE_SIZE,
+          ),
+        ),
+      ),
+    );
+    const lines = log.mock.calls.map((call) => call.arguments.join(" "));
+    assert.ok(
+      lines.some((line) =>
+        /probe: glints all — target 2, recent distinct 3, pages 1, stop target, elapsed 0ms/.test(
+          line,
+        ),
+      ),
+    );
+    assert.ok(lines.some((line) => line === "probe: all checks passed"));
+  });
+
+  it("fails under target (ProbeShortfall) and still cleans up — no all-checks line", async (t) => {
+    const log = t.mock.method(console, "log", console.log.bind(console));
+    const originPage = new FakePage({
+      status: 200,
+      body: pagedBody([pagedRow(1, RECENT_AT), pagedRow(2, RECENT_AT)], false),
+    });
+    const context = new FakeContext([
+      originPage,
+      new FakePage(undefined, detailPage),
+      new FakePage(undefined, detailPage),
+    ]);
+    const seenPaths: (string | undefined)[] = [];
+    await assert.rejects(
+      () =>
+        runProbe({
+          config: { ...configWithSurfaces("all"), scrollRounds: 5 },
+          env: authEnv(),
+          requireSession: true,
+          contextFactory: async (storageStatePath?: string) => {
+            seenPaths.push(storageStatePath);
+            return context;
+          },
+          captureSink: async () => {},
+          ...offlinePacing(),
+        }),
+      (error: unknown) => {
+        assert.ok(isProbeShortfall(error));
+        assert.match(
+          (error as Error).message,
+          /glints all SHORTFALL — target 5, recent distinct 2, shortfall 3/,
+        );
+        return true;
+      },
+    );
+    await assertSessionCleaned(seenPaths[0]);
+    const lines = log.mock.calls.map((call) => call.arguments.join(" "));
+    assert.ok(!lines.some((line) => line === "probe: all checks passed"));
+  });
+
+  it("requireSession with no secret throws before any browser launch", async () => {
+    const built = { value: 0 };
+    await assert.rejects(
+      () =>
+        runProbe({
+          config: configWithSurfaces("all"),
+          env: {},
+          requireSession: true,
+          contextFactory: async () => {
+            built.value += 1;
+            throw new Error("the probe must not launch a browser");
+          },
+          ...offlinePacing(),
+        }),
+      (error: unknown) => {
+        assert.ok(isProbeSessionRequired(error));
+        assert.match((error as Error).message, /GLINTS_SESSION_STATE did not resolve/);
+        return true;
+      },
+    );
+    assert.equal(built.value, 0);
+  });
+
+  it("requireSession with an invalid secret throws and names the variable", async (t) => {
+    const warn = t.mock.method(console, "warn", console.warn.bind(console));
+    await assert.rejects(
+      () =>
+        runProbe({
+          config: configWithSurfaces("all"),
+          env: { [ENV_NAMES.glintsSession]: "not base64 {{{" },
+          requireSession: true,
+          contextFactory: async () => {
+            throw new Error("the probe must not launch a browser");
+          },
+          ...offlinePacing(),
+        }),
+      (error: unknown) => isProbeSessionRequired(error),
+    );
+    const warned = warn.mock.calls.map((call) => call.arguments.join(" ")).join("\n");
+    assert.match(warned, /session: GLINTS_SESSION_STATE is not valid base64 JSON/);
+  });
+
+  it("cleans up the session dir even when the walk throws", async () => {
+    const seenPaths: (string | undefined)[] = [];
+    await assert.rejects(
+      () =>
+        runProbe({
+          config: configWithSurfaces("all"),
+          env: authEnv(),
+          contextFactory: async (storageStatePath?: string) => {
+            seenPaths.push(storageStatePath);
+            throw new Error("browser launch failed");
+          },
+          ...offlinePacing(),
+        }),
+      /browser launch failed/,
+    );
+    await assertSessionCleaned(seenPaths[0]);
+  });
+
+  it("authenticated without an all surface fails as unknown supply, never a silent pass", async () => {
+    const originPage = new FakePage({
+      status: 200,
+      body: pagedBody([pagedRow(1, RECENT_AT)], false),
+    });
+    const context = new FakeContext([originPage]);
+    await assert.rejects(
+      () =>
+        runProbe({
+          config: { ...configWithSurfaces("react jakarta"), scrollRounds: 2 },
+          env: authEnv(),
+          requireSession: true,
+          contextFactory: async () => context,
+          captureSink: async () => {},
+          enrichmentCap: 0,
+          ...offlinePacing(),
+        }),
+      (error: unknown) => {
+        assert.ok(isProbeShortfall(error));
+        assert.match((error as Error).message, /recent distinct unknown \(no all surface walked\)/);
+        return true;
+      },
+    );
+  });
+
+  it("anonymous default stays unchanged: undefined factory path, no allWalk", async () => {
+    const originPage = new FakePage({
+      status: 200,
+      body: pagedBody([pagedRow(1, RECENT_AT)], true),
+    });
+    const context = new FakeContext([originPage, new FakePage(undefined, detailPage)]);
+    const seenPaths: (string | undefined)[] = [];
+    const result = await runProbe({
+      config: { ...configWithSurfaces("all"), scrollRounds: 2 },
+      env: {},
+      contextFactory: async (storageStatePath?: string) => {
+        seenPaths.push(storageStatePath);
+        return context;
+      },
+      captureSink: async () => {},
+      enrichmentCap: 1,
+      ...offlinePacing(),
+    });
+    assert.deepEqual(seenPaths, [undefined]);
+    assert.equal(result.allWalk, undefined);
+    assert.equal(result.postCount, 1);
   });
 });

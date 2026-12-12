@@ -428,3 +428,98 @@ describe("enrichGlintsCandidates", () => {
     assert.equal(ENRICHMENT_CAP, 16);
   });
 });
+describe("the card-only cohort (Slice 4)", () => {
+  it("card-only candidates mint exact card text with no extra page or gate wait; the summary names both counts", async (t) => {
+    const logs = t.mock.method(console, "log", console.log.bind(console));
+    const { deps, gate, records } = harness({
+      enrichmentCap: 3,
+      cardOnlyIds: new Set([ID_BACKEND, ID_ANALYST]),
+    });
+    const context = new FakeContext(okPages(1));
+    const result = await enrichGlintsCandidates(
+      context,
+      [
+        candidate({ id: ID_ANALYST, title: "Analyst", createdAt: "2026-12-06T01:30:00.000Z" }),
+        candidate({ id: ID_SENIOR }),
+        candidate({
+          id: ID_BACKEND,
+          title: "Backend Engineer",
+          createdAt: "2026-12-06T02:45:00.000Z",
+        }),
+        candidate({
+          id: ID_BACKEND,
+          title: "Backend Engineer duplicate",
+          createdAt: "2026-12-06T02:45:00.000Z",
+        }),
+      ],
+      deps,
+    );
+    assert.deepEqual(
+      result.posts.map((post) => post.id),
+      [ID_SENIOR, ID_BACKEND, ID_ANALYST],
+    );
+    assert.equal(result.candidateCount, 3);
+    assert.equal(gate.calls, 1);
+    assert.equal(context.pages.length, 1);
+    assert.equal(records.length, 1);
+    assert.equal(records[0]?.kind, "detail");
+    const backend = result.posts.find((post) => post.id === ID_BACKEND);
+    assert.equal(
+      backend?.text,
+      "Backend Engineer — PT Example\nJakarta · Salary: Rp 5000000-7000000",
+    );
+    assert.match(result.posts[0]?.text ?? "", /Skills:/);
+    const summary = logs.mock.calls
+      .map((call) => call.arguments.join(" "))
+      .find((line) => /OK —/.test(line));
+    assert.match(
+      summary ?? "",
+      /glints\/detail OK — 1\/3 candidate\(s\) enriched, 2 card-only, 1 with detail facts, 0 faulted/,
+    );
+  });
+
+  it("card-only candidates leave the detail pool before the cap — newest cards do not consume detail slots", async () => {
+    const { deps, gate } = harness({
+      enrichmentCap: 1,
+      cardOnlyIds: new Set([ID_SENIOR, ID_EXTRA]),
+    });
+    const context = new FakeContext(okPages(1));
+    const result = await enrichGlintsCandidates(
+      context,
+      [
+        candidate({ id: ID_SENIOR }),
+        candidate({ id: ID_EXTRA, createdAt: "2026-12-06T02:50:00.000Z" }),
+        candidate({ id: ID_BACKEND, createdAt: "2026-12-06T02:45:00.000Z" }),
+      ],
+      deps,
+    );
+    assert.deepEqual(
+      result.posts.map((post) => post.id),
+      [ID_SENIOR, ID_EXTRA, ID_BACKEND],
+    );
+    assert.equal(gate.calls, 1);
+    assert.equal(context.pages.length, 1);
+    assert.match(result.posts[2]?.text ?? "", /Skills:/);
+    assert.doesNotMatch(result.posts[0]?.text ?? "", /Skills:/);
+  });
+
+  it("a cardOnlyIds set with no matching candidate changes nothing — the default summary stays byte-identical", async (t) => {
+    const logs = t.mock.method(console, "log", console.log.bind(console));
+    const { deps, gate } = harness({ cardOnlyIds: new Set([ID_OLDEST]) });
+    const context = new FakeContext(okPages(2));
+    const result = await enrichGlintsCandidates(
+      context,
+      [candidate(), candidate({ id: ID_BACKEND, createdAt: "2026-12-06T02:45:00.000Z" })],
+      deps,
+    );
+    assert.equal(result.posts.length, 2);
+    assert.equal(gate.calls, 2);
+    const summary = logs.mock.calls
+      .map((call) => call.arguments.join(" "))
+      .find((line) => /OK —/.test(line));
+    assert.match(
+      summary ?? "",
+      /glints\/detail OK — 2\/2 candidate\(s\) enriched, 2 with detail facts, 0 faulted/,
+    );
+  });
+});

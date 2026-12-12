@@ -225,6 +225,21 @@ const shapeFaultAnswer = (): EvaluateAnswer => ({
   body: JSON.stringify({ data: { searchJobsV3: { hasMore: false } } }),
 });
 
+/** One paginated search body with an explicit hasMore (the authenticated all walk). */
+const pagedBody = (jobs: unknown[], hasMore: boolean): string =>
+  JSON.stringify({ data: { searchJobsV3: { jobsInPage: jobs, expInfo: null, hasMore } } });
+const fetchJobId = (n: number): string => `00000000-0000-4000-8000-${String(n).padStart(12, "0")}`;
+const fetchRow = (n: number, createdAt: string): Record<string, unknown> => ({
+  id: fetchJobId(n),
+  title: `Job ${n}`,
+  company: { name: "PT Example" },
+  city: { name: "Jakarta" },
+  salaries: [],
+  createdAt,
+});
+const RECENT_CUTOFF = Date.UTC(2026, 11, 3, 3, 10, 0);
+const SESSION_PATH = "session-storage-state.json";
+
 interface FetchHarness {
   deps: FetchGlintsDeps;
   context: FakeContext;
@@ -593,5 +608,189 @@ describe("module constants (the pre-spike planning values, lesson 8)", () => {
   it("pins the pacing band on the repo's only measured profile (the LinkedIn 5-15s band)", () => {
     assert.equal(GLINTS_PACE_MIN_MS, 5_000);
     assert.equal(GLINTS_PACE_MAX_MS, 15_000);
+  });
+});
+describe("the authenticated all walk (Slice 2 deps)", () => {
+  const page = (rows: Record<string, unknown>[], hasMore: boolean): EvaluateAnswer => ({
+    status: 200,
+    body: pagedBody(rows, hasMore),
+  });
+
+  it("forwards the session path to the factory and returns pagination evidence", async () => {
+    const h = await harness(
+      [
+        originPage([
+          page(
+            [fetchRow(1, "2026-12-06T03:02:00.000Z"), fetchRow(2, "2026-12-06T03:01:00.000Z")],
+            true,
+          ),
+          page(
+            [fetchRow(3, "2026-12-06T03:00:00.000Z"), fetchRow(4, "2026-12-06T02:59:00.000Z")],
+            false,
+          ),
+        ]),
+      ],
+      { deps: { sessionStatePath: SESSION_PATH, allTarget: 3, recentCutoffMs: RECENT_CUTOFF } },
+    );
+    const seenPaths: (string | undefined)[] = [];
+    h.deps.contextFactory = async (storageStatePath?: string) => {
+      seenPaths.push(storageStatePath);
+      return h.context;
+    };
+    const result = await fetchGlintsPosts([keyword("all")], h.deps);
+    assert.deepEqual(seenPaths, [SESSION_PATH]);
+    assert.deepEqual(result.allWalk, {
+      target: 3,
+      recentDistinct: 4,
+      pages: 2,
+      stopReason: "target",
+    });
+    assert.deepEqual(
+      result.posts.map((post) => post.id),
+      [1, 2, 3, 4].map(fetchJobId),
+    );
+    assert.deepEqual(result.leg, {
+      status: "ok",
+      detail: "1 surface(s) walked, 0 enriched, 4 card-only of 4 candidates",
+    });
+    assert.equal(h.context.pages[0]?.evaluateScripts.length, 2);
+    assert.equal(h.context.pages.length, 1);
+  });
+
+  it("absent session: target deps alone never paginate and no evidence rides (D8)", async () => {
+    const h = await harness(
+      [
+        originPage([
+          page(
+            [fetchRow(1, "2026-12-06T03:02:00.000Z"), fetchRow(2, "2026-12-06T03:01:00.000Z")],
+            true,
+          ),
+        ]),
+        ...detailPages(2),
+      ],
+      { deps: { allTarget: 1, recentCutoffMs: RECENT_CUTOFF } },
+    );
+    const seenPaths: (string | undefined)[] = [];
+    h.deps.contextFactory = async (storageStatePath?: string) => {
+      seenPaths.push(storageStatePath);
+      return h.context;
+    };
+    const result = await fetchGlintsPosts([keyword("all")], h.deps);
+    assert.deepEqual(seenPaths, [undefined]);
+    assert.equal(result.allWalk, undefined);
+    assert.equal(h.context.pages[0]?.evaluateScripts.length, 1);
+    assert.equal(result.posts.length, 2);
+  });
+
+  it("session without target/cutoff stays the single-page anonymous shape", async () => {
+    const h = await harness(
+      [originPage([page([fetchRow(1, "2026-12-06T03:02:00.000Z")], true)]), ...detailPages(1)],
+      { deps: { sessionStatePath: SESSION_PATH } },
+    );
+    const result = await fetchGlintsPosts([keyword("all")], h.deps);
+    assert.equal(result.allWalk, undefined);
+    assert.equal(h.context.pages[0]?.evaluateScripts.length, 1);
+  });
+});
+describe("the card cohort and sidecar (Slice 4)", () => {
+  const ans = (rows: Record<string, unknown>[], hasMore: boolean): EvaluateAnswer => ({
+    status: 200,
+    body: pagedBody(rows, hasMore),
+  });
+
+  it("keyword+all overlap takes the detail path; all-only mints card-only; the sidecar rides pre-stamp membership", async () => {
+    const h = await harness(
+      [
+        originPage([
+          ans(
+            [fetchRow(1, "2026-12-06T03:02:00.000Z"), fetchRow(2, "2026-12-06T03:00:00.000Z")],
+            false,
+          ),
+          ans(
+            [fetchRow(1, "2026-12-06T03:02:00.000Z"), fetchRow(3, "2026-12-06T03:03:00.000Z")],
+            false,
+          ),
+        ]),
+        ...detailPages(2),
+      ],
+      { deps: { sessionStatePath: SESSION_PATH, allTarget: 2, recentCutoffMs: RECENT_CUTOFF } },
+    );
+    const result = await fetchGlintsPosts([keyword("react jakarta"), keyword("all")], h.deps);
+    assert.deepEqual(result.allWalk, {
+      target: 2,
+      recentDistinct: 2,
+      pages: 1,
+      stopReason: "target",
+    });
+    assert.deepEqual(result.allSurfaceIds, new Set([fetchJobId(1), fetchJobId(3)]));
+    assert.deepEqual(
+      result.posts.map((post) => post.id),
+      [3, 1, 2].map(fetchJobId),
+    );
+    const byId = new Map(result.posts.map((post) => [post.id, post]));
+    assert.deepEqual(byId.get(fetchJobId(1))?.surfaces, [
+      { type: "glints", value: "react jakarta" },
+    ]);
+    assert.deepEqual(byId.get(fetchJobId(3))?.surfaces, [{ type: "glints", value: "all" }]);
+    assert.equal(
+      byId.get(fetchJobId(3))?.text,
+      "Job 3 — PT Example\nJakarta · Salary: Not Disclosed",
+    );
+    assert.match(byId.get(fetchJobId(1))?.text ?? "", /Skills:/);
+    assert.equal(h.context.pages.length, 3);
+    assert.deepEqual(result.leg, {
+      status: "ok",
+      detail: "2 surface(s) walked, 2 enriched, 1 card-only of 3 candidates",
+    });
+  });
+
+  it("absent session: an all-only post still takes the detail path and no sidecar rides (D8)", async () => {
+    const h = await harness(
+      [
+        originPage([
+          ans(
+            [fetchRow(1, "2026-12-06T03:02:00.000Z"), fetchRow(2, "2026-12-06T03:00:00.000Z")],
+            true,
+          ),
+        ]),
+        ...detailPages(2),
+      ],
+      { deps: { allTarget: 1, recentCutoffMs: RECENT_CUTOFF } },
+    );
+    const result = await fetchGlintsPosts([keyword("all")], h.deps);
+    assert.equal(result.allSurfaceIds, undefined);
+    assert.equal(result.allWalk, undefined);
+    assert.equal(result.posts.length, 2);
+    assert.match(result.posts[0]?.text ?? "", /Skills:/);
+    assert.equal(h.context.pages.length, 3);
+    assert.deepEqual(result.leg, {
+      status: "ok",
+      detail: "1 surface(s) walked, 2 enriched of 2 candidates",
+    });
+  });
+
+  it("a faulted all surface with a surviving keyword publishes no sidecar (unknown, never zero)", async () => {
+    const h = await harness(
+      [
+        originPage([
+          { error: new Error("evaluate exploded") },
+          { status: 200, body: searchBody([seniorRow()]) },
+        ]),
+        ...detailPages(1),
+      ],
+      { deps: { sessionStatePath: SESSION_PATH, allTarget: 5, recentCutoffMs: RECENT_CUTOFF } },
+    );
+    const result = await fetchGlintsPosts([keyword("all"), keyword("react jakarta")], h.deps);
+    assert.equal(result.allSurfaceIds, undefined);
+    assert.equal(result.allWalk, undefined);
+    assert.deepEqual(
+      result.posts.map((post) => post.id),
+      [ID_SENIOR],
+    );
+    assert.deepEqual(result.posts[0]?.surfaces, [{ type: "glints", value: "react jakarta" }]);
+    assert.deepEqual(result.leg, {
+      status: "ok",
+      detail: "1 surface(s) walked, 1 enriched of 1 candidates",
+    });
   });
 });

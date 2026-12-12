@@ -176,6 +176,7 @@ describe("analyzeRecord (pure)", () => {
     const analysis = analyzeRecord(record());
     assert.equal(analysis.kind, "search");
     assert.equal(analysis.candidates, 3);
+    assert.equal(analysis.hasMore, false);
     assert.equal(analysis.shapeFault, undefined);
     assert.equal(analysis.jobPosting, false);
     assert.equal(analysis.facts, null);
@@ -220,7 +221,19 @@ describe("the printed evidence (the per-kind lines)", () => {
     const lines = await replayLines(t, [record()]);
     assert.deepEqual(lines, [
       "replay: body 1 — search glints/react jakarta — HTTP 200 https://glints.com/api/v2-alc/graphql",
-      "replay: search — 3 candidate(s)",
+      "replay: search — 3 candidate(s), hasMore false",
+      "replay: verdict — 1 record(s): 1 search, 0 fallback, 0 detail — 0 shape fault(s), 0 detail page(s) with JobPosting (0 without)",
+    ]);
+  });
+
+  it("search: a hasMore true body prints the flag (the pagination diagnostic)", async (t) => {
+    const body = JSON.stringify({
+      data: { searchJobsV3: { jobsInPage: [], expInfo: null, hasMore: true } },
+    });
+    const lines = await replayLines(t, [record({ body })]);
+    assert.deepEqual(lines, [
+      "replay: body 1 — search glints/react jakarta — HTTP 200 https://glints.com/api/v2-alc/graphql",
+      "replay: search — 0 candidate(s), hasMore true",
       "replay: verdict — 1 record(s): 1 search, 0 fallback, 0 detail — 0 shape fault(s), 0 detail page(s) with JobPosting (0 without)",
     ]);
   });
@@ -229,7 +242,7 @@ describe("the printed evidence (the per-kind lines)", () => {
     const lines = await replayLines(t, [record({ ordinal: 2, kind: "fallback" })]);
     assert.deepEqual(lines, [
       "replay: body 2 — fallback glints/react jakarta — HTTP 200 https://glints.com/api/v2-alc/graphql",
-      "replay: fallback — 3 candidate(s)",
+      "replay: fallback — 3 candidate(s), hasMore false",
       "replay: verdict — 1 record(s): 0 search, 1 fallback, 0 detail — 0 shape fault(s), 0 detail page(s) with JobPosting (0 without) — the fallback record(s) are the robots departure",
     ]);
   });
@@ -289,7 +302,7 @@ describe("the printed evidence (the per-kind lines)", () => {
       "replay: body 1 — search glints/react jakarta — HTTP 403 https://glints.com/api/v2-alc/graphql",
       "replay: search — SHAPE FAULT — <html>firewall</html>",
       "replay: body 2 — fallback glints/react jakarta — HTTP 200 https://glints.com/api/v2-alc/graphql",
-      "replay: fallback — 3 candidate(s)",
+      "replay: fallback — 3 candidate(s), hasMore false",
       "replay: verdict — 2 record(s): 1 search, 1 fallback, 0 detail — 1 shape fault(s), 0 detail page(s) with JobPosting (0 without) — the fallback record(s) are the robots departure",
     ]);
   });
