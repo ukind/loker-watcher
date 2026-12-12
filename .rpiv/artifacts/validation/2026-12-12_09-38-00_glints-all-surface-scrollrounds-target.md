@@ -101,3 +101,10 @@ Remaining operator-only steps (live runner; blocked at validation time):
 - Re-run /skill:validate after the green dispatch to close the three live manual items
 - Fix the pre-existing commit-state-rebase spawn failures separately (tests/commit-state-rebase.test.ts:576, status null on this Windows host); that suite is outside this plan delta
 - Ready to commit — implementation is complete and validated within the offline evidence limits recorded above
+
+## Slice 3 closure (post-merge, 2026-12-12)
+
+- Probe-glints dispatch on main: run 48938550601, head b9066ca71871d171de7c906a461236c0ab14d199, conclusion success.
+- Cache line: Cache saved with key: ms-playwright-Linux-34de13ec714dbcf0530cef6ded8593d615c885f68cb86917618774adfa093c4f-full
+- Supply line: probe: glints all — target 100, recent distinct 120, pages 13, stop target, elapsed 133207ms
+- Status: Slice 3 runner gate closed. Watch run 48936296540 supplied the production-path proof before merge. This dispatch closes the gate formally on main.
