@@ -188,15 +188,16 @@
     },
     {
       "type": "glints",
-      "value": "react jakarta"
-    },
-    {
-      "type": "glints",
-      "value": "developer indonesia"
-    },
-    {
-      "type": "glints",
-      "value": "all"
+      "value": "all",
+      "keywords": [
+        "graphic designer",
+        "graphic design",
+        "desainer grafis",
+        "ui designer",
+        "ux designer",
+        "product designer",
+        "visual designer"
+      ]
     }
   ],
   "scrollRounds": 100,

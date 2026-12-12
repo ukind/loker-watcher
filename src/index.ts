@@ -305,8 +305,22 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   // the PC leg's pushed payload (D6/D13 — the reader is total, absent and
   // stale degrade to a logged threads-only run); the hosted Glints walk
   // degrades the same way on its blocked/faulted arms.
+  // Slice 5 same-clock cutoff: ONE captured instant feeds both the
+  // Glints proxy cutoff (forwarded through acquisition) and the
+  // recency filter below, so the proxy boundary and the judge-input
+  // boundary are one value by construction — no second now() call
+  // can drift it (filterRecent keeps timestamp >= cutoff).
+  const recencyNowMs = now();
+  const recentCutoffMs = recencyNowMs - config.recencyHours * 3_600_000;
   const {
-    value: { collected, linkedinLeg, glintsLeg },
+    value: {
+      collected,
+      linkedinLeg,
+      glintsLeg,
+      glintsAllAttempted,
+      glintsAllWalk,
+      glintsAllSurfaceIds,
+    },
     durationMs: fetchMs,
   } = await timeStage(() =>
     acquireWatcherPosts({
@@ -314,6 +328,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
       linkedinSurfaces,
       glintsSurfaces,
       scrollRounds: config.scrollRounds,
+      recentCutoffMs,
       env,
       now,
       contextFactory: deps.contextFactory,
@@ -330,7 +345,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   // D14; per-platform enabled state rides the startup platforms line)
 
   const recencyHours = config.recencyHours;
-  const recent = filterRecent(posts, recencyHours, now());
+  const recent = filterRecent(posts, recencyHours, recencyNowMs);
   logger.log(`recency: ${recent.length} post(s) within ${recencyHours}h`);
 
   // exactOptionalPropertyTypes: attach runUrl only when the ambient
@@ -406,6 +421,46 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
     }
   }
   stats.judged = candidatePosts.length;
+
+  // Glints 'all' target evidence (Slice 5, D3/D4): actual counts DISTINCT
+  // pending-task post ids the pre-stamp 'all' sidecar carries. pendingTasks
+  // already applied recency (the 'recent' list) and seen-pair filtering,
+  // so this is the judge-input count — never the fetch-stage proxy
+  // (glintsAllWalk.recentDistinct). An authenticated attempt with no
+  // sidecar (blocked/faulted leg, or a faulted 'all' surface under a
+  // surviving keyword surface) reports unknown, never zero; the
+  // anonymous walk (no resolved session) reports nothing. The copied
+  // leg lands on stats BEFORE Gate 1/Gate 2 heartbeat and before every
+  // persist, so the heartbeat renders it verbatim.
+  if (glintsAllSurfaceIds !== undefined) {
+    const target = glintsAllWalk?.target ?? config.scrollRounds;
+    const pendingAllIds = new Set<string>();
+    for (const task of pendingTasks) {
+      if (glintsAllSurfaceIds.has(task.post.id)) pendingAllIds.add(task.post.id);
+    }
+    const actual = pendingAllIds.size;
+    const shortfall = Math.max(0, target - actual);
+    const line = `glints all: target ${target}, actual ${actual}, shortfall ${shortfall} (recent distinct, pending pairs)`;
+    if (shortfall > 0) {
+      logger.warn(line);
+    } else {
+      logger.log(line);
+    }
+    if (glintsLeg !== undefined) {
+      const evidence = `all target ${target} actual ${actual} shortfall ${shortfall}`;
+      stats.glintsLeg = {
+        status: glintsLeg.status,
+        detail:
+          glintsLeg.detail !== undefined && glintsLeg.detail !== ""
+            ? `${glintsLeg.detail} — ${evidence}`
+            : evidence,
+      };
+    }
+  } else if (glintsAllAttempted) {
+    logger.warn(
+      `glints all: target ${config.scrollRounds}, actual unknown, shortfall unknown (recent distinct, pending pairs)`,
+    );
+  }
   if (candidatePosts.length === 0) {
     // Gate 1 (no pending pair): nothing was judged, so nothing persists —
     // the state file stays byte-identical. The heartbeat still runs (timed).

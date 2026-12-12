@@ -191,6 +191,13 @@ jobs:
         env:
           HEARTBEAT_ENABLED: ${{ vars.HEARTBEAT_ENABLED }}   # zero-match status email kill switch; unset = enabled
           THREADS_SESSION_STATE: ${{ secrets.THREADS_SESSION_STATE }}
+          # Slice 5 production enable (D9): the authenticated Glints 'all'
+          # walk. Provision this secret only after a green Slice 3
+          # probe-glints dispatch proves runner supply. An unset secret
+          # maps to an empty string, resolveSession reads null, and the
+          # run falls back to the anonymous walk unchanged (D8) — no
+          # fail preflight here (that gate lives in probe-glints.yml).
+          GLINTS_SESSION_STATE: ${{ secrets.GLINTS_SESSION_STATE }}
           # The LinkedIn leg needs no secret here: the PC loop pushes
           # state/linkedin-posts.json and this job reads it from the
           # checkout — an absent/stale payload degrades to a threads-only

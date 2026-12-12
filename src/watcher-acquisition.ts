@@ -13,7 +13,7 @@
  * they replace.
  */
 import type { Transporter } from "nodemailer";
-import { LINKEDIN_PAYLOAD_PATH } from "./config.js";
+import { ENV_NAMES, LINKEDIN_PAYLOAD_PATH } from "./config.js";
 import type { GlintsSurface, LinkedinSurface, ResolvedSurface } from "./config-file.js";
 import { extractPosts } from "./extract.js";
 import {
@@ -24,6 +24,7 @@ import {
 } from "./fetch-glints.js";
 import { type ContextFactory, fetchSurfaces, fetchSurfacesAuthenticated } from "./fetch-threads.js";
 import type { GlintsLegLine } from "./glints-leg.js";
+import type { GlintsAllPaginationSummary } from "./glints-walk.js";
 import type { LegLine, PayloadRead } from "./linkedin-payload.js";
 import { defaultLogger, type Logger } from "./logger.js";
 import { cleanupSessionDir, resolveSession } from "./threads-session.js";
@@ -39,6 +40,14 @@ interface WatcherAcquisitionDeps {
   readonly glintsSurfaces: readonly GlintsSurface[];
   /** Threads scroll depth from watcher.config.json. */
   readonly scrollRounds: number;
+  /**
+   * Epoch-ms recency cutoff for the authenticated Glints 'all' proxy
+   * count, computed by the caller from the SAME captured instant the
+   * recency filter uses (src/index.ts: recencyNowMs - recencyHours),
+   * so the proxy boundary and the judge-input boundary are one value
+   * (Slice 5). Forwarded only with a resolved Glints session.
+   */
+  readonly recentCutoffMs: number;
   /** Environment for the Threads session resolve and the Glints alarm. */
   readonly env: Record<string, string | undefined>;
   /** Clock for the payload staleness read and the Glints walk. */
@@ -66,6 +75,20 @@ interface WatcherAcquisition {
   readonly linkedinLeg: LegLine | undefined;
   /** Glints leg line; undefined when the Glints arm never ran. */
   readonly glintsLeg: GlintsLegLine | undefined;
+  /**
+   * True only when a Glints session resolved AND an 'all' surface was
+   * configured (Slice 5): distinguishes an authenticated attempt with
+   * no sidecar (report unknown) from the quiet anonymous walk (D8).
+   */
+  readonly glintsAllAttempted: boolean;
+  /** Authenticated 'all' pagination evidence (target, recentDistinct, pages, stopReason); undefined unless the paginated walk produced it. */
+  readonly glintsAllWalk: GlintsAllPaginationSummary | undefined;
+  /**
+   * Pre-stamp 'all' membership for the judge-seam count (D7); undefined
+   * when unknown — never a false zero (absent on the anonymous path and
+   * when the 'all' surface faulted).
+   */
+  readonly glintsAllSurfaceIds: ReadonlySet<string> | undefined;
 }
 
 export async function acquireWatcherPosts(
@@ -76,6 +99,7 @@ export async function acquireWatcherPosts(
     linkedinSurfaces,
     glintsSurfaces,
     scrollRounds,
+    recentCutoffMs,
     env,
     contextFactory,
     linkedinFetch,
@@ -86,6 +110,10 @@ export async function acquireWatcherPosts(
   const logger = deps.logger ?? defaultLogger;
   let linkedinLeg: LegLine | undefined;
   let glintsLeg: GlintsLegLine | undefined;
+  let glintsAllAttempted = false;
+  let glintsAllWalk: GlintsAllPaginationSummary | undefined;
+  let glintsAllSurfaceIds: ReadonlySet<string> | undefined;
+  let glintsSessionPath: string | null = null;
   const threadsSessionPath = await resolveSession(env);
   try {
     let threadsPosts: Post[] = [];
@@ -133,15 +161,35 @@ export async function acquireWatcherPosts(
       // FR-8, a dark leg degrades the run, never fails it. Every other
       // fault stays fail-visible (the D12 mirror) — the raw propagate is
       // the hosted arm's belt business, not a silent swallow.
+      // Slice 5 (D8/D9): resolve the Glints session INSIDE the outer try
+      // so the finally below cleans its dir on every path — ok, blocked,
+      // faulted, or a raw propagate. A resolved session forwards the
+      // production target pair (scrollRounds + the caller's cutoff, one
+      // captured instant — see src/index.ts) with the REAL env and
+      // transport unchanged: no probe preflight and no env:{} here (the
+      // SessionRequired gate is the Slice 3 probe's alone). An absent or
+      // unusable secret resolves null and the walk stays anonymous (D8).
+      glintsSessionPath = await resolveSession(env, ENV_NAMES.glintsSession);
+      glintsAllAttempted =
+        glintsSessionPath !== null && glintsSurfaces.some((surface) => surface.value === "all");
       try {
         const read = await glintsFetch(glintsSurfaces, {
           contextFactory,
           env,
           transport,
           now,
+          ...(glintsSessionPath !== null
+            ? {
+                sessionStatePath: glintsSessionPath,
+                allTarget: scrollRounds,
+                recentCutoffMs,
+              }
+            : {}),
         });
         glintsPosts = read.posts;
         glintsLeg = read.leg;
+        glintsAllWalk = read.allWalk;
+        glintsAllSurfaceIds = read.allSurfaceIds;
       } catch (error) {
         if (isGlintsBlocked(error)) {
           glintsLeg = { status: "blocked", detail: error.reason };
@@ -156,11 +204,17 @@ export async function acquireWatcherPosts(
       collected: [...threadsPosts, ...linkedinPosts, ...glintsPosts],
       linkedinLeg,
       glintsLeg,
+      glintsAllAttempted,
+      glintsAllWalk,
+      glintsAllSurfaceIds,
     };
   } finally {
     // F019 pairing: the Threads session dir dies with the run. The
     // payload reader keeps no session dir (cookies ride the PC leg).
     if (threadsSessionPath !== null) await cleanupSessionDir(threadsSessionPath);
+    // Slice 5: the Glints session dir dies with the run on every path —
+    // ok, blocked/faulted (caught above), or a raw propagate.
+    if (glintsSessionPath !== null) await cleanupSessionDir(glintsSessionPath);
   }
 }
 
