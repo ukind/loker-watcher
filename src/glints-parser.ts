@@ -115,28 +115,41 @@ export interface SearchJobsVariables {
 
 /** Indonesia-only watch (the repo's scope; the career-ops default). */
 const SEARCH_COUNTRY_CODE = "ID";
-/** The career-ops measured page size. */
+/** The career-ops measured page size (the anonymous page-1 path). */
 const SEARCH_PAGE_SIZE = 30;
 /**
- * Anonymous access is page-1-only per query (the research's pagination
+ * Anonymous access is page-1-only per query (the research pagination
  * finding: the page variable is ignored past a ~50-150-job cap — a
- * designed product control), so the walk never paginates.
+ * designed product control), so the anonymous walk never paginates. The
+ * authenticated `all` walk (Slice 2) passes page/pageSize explicitly.
  */
 const SEARCH_PAGE = 1;
+/**
+ * The authenticated search page size, measured 2026-12-11: the
+ * authenticated cap is 50 rows (pageSize=100 returns 50). Slice 2
+ * paginated walk requests this size; keyword surfaces keep 30.
+ */
+export const AUTHENTICATED_SEARCH_PAGE_SIZE = 50;
 
 /**
  * Build the search variables for one configured surface. D6: the reserved
  * "all" value maps to the empty-SearchTerm main-board query; every other
- * value is the keyword verbatim.
+ * value is the keyword verbatim. The page/pageSize defaults keep the
+ * anonymous and keyword shapes byte-identical; the authenticated `all`
+ * walk passes them explicitly.
  */
-export function buildSearchJobsVariables(surface: GlintsSurface): SearchJobsVariables {
+export function buildSearchJobsVariables(
+  surface: GlintsSurface,
+  page: number = SEARCH_PAGE,
+  pageSize: number = SEARCH_PAGE_SIZE,
+): SearchJobsVariables {
   return {
     data: {
       SearchTerm: surface.value === "all" ? "" : surface.value,
       CountryCode: SEARCH_COUNTRY_CODE,
       includeExternalJobs: true,
-      pageSize: SEARCH_PAGE_SIZE,
-      page: SEARCH_PAGE,
+      pageSize,
+      page,
     },
   };
 }
@@ -171,11 +184,13 @@ export interface GlintsCandidate {
 
 /**
  * The parse verdict for one search body. "rows" holds the candidates (an
- * EMPTY array is success — defb8af); "shapeFault" is the schema-break
- * signature the walk faults on, with the body excerpt for the Actions log.
+ * EMPTY array is success — defb8af) plus the payload's hasMore flag (true
+ * only on the literal boolean true — the authenticated pagination stop
+ * signal; absent or non-boolean reads false); "shapeFault" is the
+ * schema-break signature the walk faults on, with the body excerpt.
  */
 export type SearchJobsResult =
-  | { kind: "rows"; candidates: GlintsCandidate[] }
+  | { kind: "rows"; candidates: GlintsCandidate[]; hasMore: boolean }
   | { kind: "shapeFault"; excerpt: string };
 
 /**
@@ -217,7 +232,7 @@ export function parseSearchJobs(body: string): SearchJobsResult {
     .map((candidate) => `${candidate.id.slice(0, 8)}↔"${candidate.title.slice(0, 25)}"`)
     .join(", ");
   console.log(`glints-parser: ${candidates.length} candidate(s), ${dropped} dropped — ${heads}`);
-  return { kind: "rows", candidates };
+  return { kind: "rows", candidates, hasMore: readHasMore(parsed) };
 }
 
 /** The shape-fault verdict + its Actions-log line. */
@@ -236,6 +251,16 @@ function readJobsInPage(parsed: unknown): unknown[] | null {
   if (search === null || typeof search !== "object") return null;
   const jobs = (search as Record<string, unknown>).jobsInPage;
   return Array.isArray(jobs) ? jobs : null;
+}
+
+/** Read data.searchJobsV3.hasMore; true only on the literal boolean true. */
+function readHasMore(parsed: unknown): boolean {
+  if (parsed === null || typeof parsed !== "object") return false;
+  const data = (parsed as Record<string, unknown>).data;
+  if (data === null || typeof data !== "object") return false;
+  const search = (data as Record<string, unknown>).searchJobsV3;
+  if (search === null || typeof search !== "object") return false;
+  return (search as Record<string, unknown>).hasMore === true;
 }
 
 /** Map one raw job row to a candidate, or null (drop+count) when unusable. */

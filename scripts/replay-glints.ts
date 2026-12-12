@@ -91,6 +91,8 @@ export interface BodyAnalysis {
   status: number;
   /** Parsed candidates (search/fallback only; 0 for detail). */
   candidates: number;
+  /** The search payload's hasMore flag (search/fallback rows only; false for detail bodies and shape faults). */
+  hasMore: boolean;
   /** The shape-fault excerpt when the search body shape-faulted; undefined otherwise. */
   shapeFault: string | undefined;
   /** True when a detail body carried a parseable JobPosting block. */
@@ -115,6 +117,7 @@ export function analyzeRecord(record: GlintsCaptureRecord): BodyAnalysis {
       url: record.url,
       status: record.status,
       candidates: 0,
+      hasMore: false,
       shapeFault: undefined,
       jobPosting: facts !== null,
       facts,
@@ -128,6 +131,7 @@ export function analyzeRecord(record: GlintsCaptureRecord): BodyAnalysis {
     url: record.url,
     status: record.status,
     candidates: parsed.kind === "rows" ? parsed.candidates.length : 0,
+    hasMore: parsed.kind === "rows" ? parsed.hasMore : false,
     shapeFault: parsed.kind === "shapeFault" ? parsed.excerpt : undefined,
     jobPosting: false,
     facts: null,
@@ -152,7 +156,9 @@ export function printBodyAnalysis(analysis: BodyAnalysis): void {
     console.log(`replay: ${analysis.kind} — SHAPE FAULT — ${analysis.shapeFault}`);
     return;
   }
-  console.log(`replay: ${analysis.kind} — ${analysis.candidates} candidate(s)`);
+  console.log(
+    `replay: ${analysis.kind} — ${analysis.candidates} candidate(s), hasMore ${analysis.hasMore}`,
+  );
 }
 
 /** The detail facts summary line: the enrichment tuple the page carried, one field per part. */

@@ -138,6 +138,14 @@ export interface ContextLike {
 export type ContextFactory = (storageStatePath?: string) => Promise<ContextLike>;
 
 /**
+ * The authenticated 'all' walk's probe-proven extras (measured
+ * 2026-12-11: hardening cleared the local 403). Applied only by the
+ * hardened variant; the default factory keeps its exact current shape.
+ */
+const HARDENED_TIMEZONE_ID = "Asia/Jakarta";
+const HARDENED_LAUNCH_ARGS = ["--disable-blink-features=AutomationControlled"];
+
+/**
  * Build one browser context for a walk at a fixed headless mode. The
  * dynamic await import inside is the ONLY Playwright import site, so
  * importing this module never loads Playwright — the offline suites rely
@@ -146,10 +154,13 @@ export type ContextFactory = (storageStatePath?: string) => Promise<ContextLike>
  * authenticated walk passes so the context attaches the logged-in cookies;
  * zero-arg calls (test doubles) simply build a context from no stored session.
  */
-function makeChromiumContextFactory(headless: boolean): ContextFactory {
+function makeChromiumContextFactory(headless: boolean, hardened: boolean = false): ContextFactory {
   const factory: ContextFactory = async (storageStatePath?: string): Promise<ContextLike> => {
     const { chromium } = await import("playwright");
-    const browser = await chromium.launch({ headless });
+    const browser = await chromium.launch({
+      headless,
+      ...(hardened ? { channel: "chromium", args: HARDENED_LAUNCH_ARGS } : {}),
+    });
     // F022 setup guard: a throw from newContext or addInitScript must not
     // orphan the launched Chromium. Consumers await this factory before
     // their try/finally-close blocks, so the factory owns cleanup for its
@@ -165,6 +176,7 @@ function makeChromiumContextFactory(headless: boolean): ContextFactory {
         userAgent: BROWSER_USER_AGENT,
         viewport: { width: 1366, height: 768 },
         locale: "en-US",
+        ...(hardened ? { timezoneId: HARDENED_TIMEZONE_ID } : {}),
       });
       await context.addInitScript(WEBDRIVER_PATCH);
     } catch (error) {
@@ -230,6 +242,19 @@ function makeChromiumContextFactory(headless: boolean): ContextFactory {
  * import quarantine.
  */
 export const chromiumContextFactory: ContextFactory = makeChromiumContextFactory(true);
+
+/**
+ * The hardened production factory: the probe-proven launch/context extras
+ * (channel chromium, the AutomationControlled arg, Asia/Jakarta timezone)
+ * on the shared factory seam (D5). First consumer: the authenticated
+ * Glints 'all' walk (src/fetch-glints.ts selects it only when a session
+ * path resolves). The Slice 3 runner probe proves the channel launch
+ * under the --only-shell install before Slice 5 enables production.
+ */
+export const hardenedChromiumContextFactory: ContextFactory = makeChromiumContextFactory(
+  true,
+  true,
+);
 
 /**
  * A `tag` surface logs as `tag/<value>`; a `url` surface logs as its full

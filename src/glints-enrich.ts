@@ -79,9 +79,11 @@ export interface GlintsPacingGate {
 
 /** The enricher's result — the heartbeat leg line's counts ride it. */
 export interface GlintsEnrichmentResult {
-  /** The minted posts, newest-first, at most the cap. Capped-out candidates
-   *  are ABSENT (the under-return contract). Unstamped — the orchestration
-   *  stamps at slot write. */
+  /** The minted posts, newest-first: detail-enriched posts (at most the
+   *  cap) plus every card-only post (Slice 4), merged in one
+   *  newest-first order. Detail capped-out candidates are ABSENT (the
+   *  under-return contract); card-only candidates are never capped out.
+   *  Unstamped — the orchestration stamps at slot write. */
   posts: Post[];
   /** Unique candidates after the cross-surface dedupe — the leg line's
    *  "of N candidates". */
@@ -115,6 +117,14 @@ export interface EnrichGlintsDeps {
    *  the candidates merge across surfaces, so no single surface's value
    *  names them (the parser's GlintsCandidate carries no surface field). */
   label?: string;
+  /**
+   * Ids that mint card-only (Slice 4, D2): members of the authenticated
+   * 'all' cohort that match no keyword surface. Card candidates skip
+   * the detail navigation, the pacing gate, and the detail cap entirely;
+   * every other candidate takes the detail path unchanged. Default:
+   * undefined — no card cohort (the anonymous path, D8 rollback).
+   */
+  cardOnlyIds?: ReadonlySet<string> | undefined;
 }
 
 /** One detail navigation's outcome: the document that answered, or the fault. */
@@ -172,7 +182,12 @@ export async function enrichGlintsCandidates(
   if (candidates.length === 0) {
     return { posts: [], candidateCount: 0, faultedCount: 0 };
   }
-  const selected = selectEnrichmentCandidates(candidates, cap);
+  const cardOnlyIds = deps.cardOnlyIds;
+  const detailPool =
+    cardOnlyIds === undefined || cardOnlyIds.size === 0
+      ? candidates
+      : candidates.filter((candidate) => !cardOnlyIds.has(candidate.id));
+  const selected = selectEnrichmentCandidates(detailPool, cap);
   const candidateCount = new Set(candidates.map((candidate) => candidate.id)).size;
   const posts: Post[] = [];
   const captureWarn: GlintsCaptureWarnState = { warned: false };
@@ -224,8 +239,29 @@ export async function enrichGlintsCandidates(
       await page.close();
     }
   }
+  const detailCount = posts.length;
+  const cardPool =
+    cardOnlyIds === undefined || cardOnlyIds.size === 0
+      ? []
+      : candidates.filter((candidate) => cardOnlyIds.has(candidate.id));
+  // Cap at the pool size keeps every unique card candidate (select
+  // dedupes first-wins by id, then sorts newest-first).
+  const cardCandidates = selectEnrichmentCandidates(cardPool, cardPool.length);
+  for (const candidate of cardCandidates) {
+    posts.push(mintGlintsPost(candidate, buildGlintsText(candidate, null)));
+  }
+  if (cardCandidates.length > 0) {
+    // One newest-first order across both cohorts. Post.timestamp is the
+    // candidate createdAt (mintGlintsPost, src/glints-parser.ts),
+    // so the lexical compare is the time compare (the
+    // selectEnrichmentCandidates idiom); the sort is stable, so equal
+    // timestamps keep detail-before-card input order.
+    posts.sort((a, b) => (a.timestamp < b.timestamp ? 1 : a.timestamp > b.timestamp ? -1 : 0));
+  }
   console.log(
-    `fetch: ${label} OK — ${posts.length}/${candidateCount} candidate(s) enriched, ${withFactsCount} with detail facts, ${faultedCount} faulted`,
+    cardCandidates.length > 0
+      ? `fetch: ${label} OK — ${detailCount}/${candidateCount} candidate(s) enriched, ${cardCandidates.length} card-only, ${withFactsCount} with detail facts, ${faultedCount} faulted`
+      : `fetch: ${label} OK — ${posts.length}/${candidateCount} candidate(s) enriched, ${withFactsCount} with detail facts, ${faultedCount} faulted`,
   );
   return { posts, candidateCount, faultedCount };
 }

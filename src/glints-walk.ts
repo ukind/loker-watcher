@@ -8,6 +8,7 @@ import {
 } from "./glints-capture.js";
 import type { GlintsPacingGate } from "./glints-enrich.js";
 import {
+  AUTHENTICATED_SEARCH_PAGE_SIZE,
   buildSearchJobsVariables,
   GLINTS_GRAPHQL_URL,
   type GlintsCandidate,
@@ -129,6 +130,26 @@ const FALLBACK_NAV_TIMEOUT_MS = 30_000;
  */
 export const FALLBACK_LIVENESS_MS = 30_000;
 
+/**
+ * Hard ceiling for the authenticated 'all' page loop (developer-chosen
+ * 2026-12-11): the local probe reached the target at page 12 with 103
+ * recent distinct jobs in 112.8 s, with pages 2 and 11 adding zero
+ * recent — the ceiling sits above the measured bound with headroom for
+ * erratic density. The dry and hasMore exits fire first on density
+ * collapse or supply exhaustion; this bounds the slow-burn case.
+ * PRE-LAUNCH PLANNING VALUE (lesson 8).
+ */
+export const AUTHENTICATED_ALL_MAX_PAGES = 16;
+
+/**
+ * Dry-page counting follows the Threads loop idiom adapted to the
+ * recent-distinct count (D6): a page gaining fewer than
+ * ALL_MIN_RECENT_GAIN recent-distinct jobs is dry; ALL_MAX_DRY_PAGES
+ * consecutive dry pages stop the loop (src/fetch-threads.ts).
+ */
+const ALL_MIN_RECENT_GAIN = 2;
+const ALL_MAX_DRY_PAGES = 3;
+
 /** The liveness poll tick (the LINKEDIN_FIRST_RESPONSE_POLL_MS precedent). */
 const FALLBACK_POLL_MS = 500;
 
@@ -216,11 +237,15 @@ export function buildExploreUrl(surface: GlintsSurface): string {
  * rides beside the query and the variables (the career-ops provenance —
  * the reference's `graphqlPage` sends exactly this triple).
  */
-export function buildSearchRequestBody(surface: GlintsSurface): string {
+export function buildSearchRequestBody(
+  surface: GlintsSurface,
+  page?: number,
+  pageSize?: number,
+): string {
   return JSON.stringify({
     operationName: SEARCH_JOBS_OPERATION,
     query: SEARCH_JOBS_QUERY,
-    variables: buildSearchJobsVariables(surface),
+    variables: buildSearchJobsVariables(surface, page, pageSize),
   });
 }
 
@@ -264,6 +289,45 @@ export interface WalkGlintsDeps {
   nowFn?: () => number;
   /** Log + capture label. Default: `glints/${surface.value}`. */
   label?: string;
+  /**
+   * Authenticated 'all' recent-distinct proxy target. The orchestration
+   * passes this only for the authenticated 'all' walk (session path
+   * present). Default: undefined — the single-page walk.
+   */
+  allTarget?: number | undefined;
+  /**
+   * Epoch-ms recency cutoff for the proxy count (the caller computes
+   * now - recencyHours * 3_600_000, mirroring filterRecent). Default:
+   * undefined — the single-page walk.
+   */
+  recentCutoffMs?: number | undefined;
+}
+
+/** Why an authenticated 'all' page loop stopped. */
+export type GlintsAllStopReason =
+  | "target"
+  | "dry"
+  | "hasMore-exhausted"
+  | "page-ceiling"
+  | "fallback";
+
+/**
+ * Pagination supply evidence for one authenticated 'all' walk: the proxy
+ * target, the distinct recent count at stop, the pages attempted, and
+ * the stop cause. The Slice 3 probe prints it — the enrichment cap
+ * would otherwise hide the supply.
+ */
+export interface GlintsAllPaginationSummary {
+  target: number;
+  recentDistinct: number;
+  pages: number;
+  stopReason: GlintsAllStopReason;
+}
+
+/** One surface walk's result; pagination rides only the authenticated 'all' walk. */
+interface GlintsSurfaceWalkResult {
+  candidates: GlintsCandidate[];
+  pagination?: GlintsAllPaginationSummary | undefined;
 }
 
 /** One evaluate arm's raw outcome: the {status, body} the page returned, or the fault. */
@@ -286,33 +350,35 @@ export async function walkGlintsSurface(
   originPage: PageLike,
   surface: GlintsSurface,
   deps: WalkGlintsDeps,
-): Promise<GlintsCandidate[]> {
+): Promise<GlintsSurfaceWalkResult> {
   const label = deps.label ?? `glints/${surface.value}`;
-  const captureSink = deps.captureSink;
-  const captureOrdinal = deps.captureOrdinal;
-  const nowFn = deps.nowFn ?? Date.now;
   const captureWarn: GlintsCaptureWarnState = { warned: false };
-
-  // The primary arm: one paced same-origin POST from the origin page.
-  await deps.gate.wait();
-  const primary = await evaluateSearchJobs(originPage, surface);
-  if (primary.kind === "responded" && captureSink !== undefined) {
-    captureOrdinal.value += 1;
-    captureOnce(
-      captureSink,
+  // The authenticated 'all' walk: paginate until the recent-distinct
+  // proxy target, a dry-3 page run, hasMore exhaustion, or the page
+  // ceiling. The orchestration passes the target pair only when a
+  // session path resolved; keyword and anonymous surfaces never enter.
+  if (
+    surface.value === "all" &&
+    deps.allTarget !== undefined &&
+    deps.allTarget >= 1 &&
+    deps.recentCutoffMs !== undefined
+  ) {
+    return walkPaginatedAll(
+      context,
+      originPage,
+      surface,
+      label,
       {
-        schemaVersion: CAPTURE_SCHEMA_VERSION,
-        capturedAt: new Date(nowFn()).toISOString(),
-        label,
-        ordinal: captureOrdinal.value,
-        kind: "search",
-        url: GLINTS_GRAPHQL_URL,
-        status: primary.status,
-        body: primary.body,
+        ...deps,
+        allTarget: deps.allTarget,
+        recentCutoffMs: deps.recentCutoffMs,
       },
       captureWarn,
     );
   }
+  await deps.gate.wait();
+  const primary = await evaluateSearchJobs(originPage, surface);
+  captureSearchBody(deps, captureWarn, label, primary);
   if (primary.kind === "faulted") {
     throw new Error(`glints-walk: ${label} evaluate fault — ${primary.reason}`);
   }
@@ -320,7 +386,9 @@ export async function walkGlintsSurface(
     console.warn(
       `fetch: ${label} CHALLENGED — HTTP 403 from the GraphQL endpoint; engaging the explore-capture fallback (the robots departure)`,
     );
-    return captureSearchFromExplore(context, surface, label, deps, captureWarn);
+    return {
+      candidates: await captureSearchFromExplore(context, surface, label, deps, captureWarn),
+    };
   }
   if (primary.status !== 200) {
     throw new Error(`glints-walk: ${label} evaluate fault — HTTP ${primary.status}`);
@@ -330,7 +398,129 @@ export async function walkGlintsSurface(
     throw shapeFaultError(label, parsed.excerpt);
   }
   console.log(`fetch: ${label} OK — ${parsed.candidates.length} candidate(s) via evaluate`);
-  return parsed.candidates;
+  return { candidates: parsed.candidates };
+}
+
+/** Capture one responded primary body (kind "search", shared ordinal). */
+function captureSearchBody(
+  deps: WalkGlintsDeps,
+  captureWarn: GlintsCaptureWarnState,
+  label: string,
+  outcome: EvaluateOutcome,
+): void {
+  const captureSink = deps.captureSink;
+  if (outcome.kind !== "responded" || captureSink === undefined) return;
+  const captureOrdinal = deps.captureOrdinal;
+  captureOrdinal.value += 1;
+  captureOnce(
+    captureSink,
+    {
+      schemaVersion: CAPTURE_SCHEMA_VERSION,
+      capturedAt: new Date((deps.nowFn ?? Date.now)()).toISOString(),
+      label,
+      ordinal: captureOrdinal.value,
+      kind: "search",
+      url: GLINTS_GRAPHQL_URL,
+      status: outcome.status,
+      body: outcome.body,
+    },
+    captureWarn,
+  );
+}
+
+/** Recent at the proxy cutoff (the filterRecent boundary: >= cutoff). */
+function isRecentCandidate(candidate: GlintsCandidate, cutoffMs: number): boolean {
+  const postedAt = Date.parse(candidate.createdAt);
+  return Number.isFinite(postedAt) && postedAt >= cutoffMs;
+}
+
+/**
+ * The paginated authenticated 'all' walk: one paced POST per page at
+ * pageSize 50, deduped first-wins by id, stopping at the recent-
+ * distinct target, hasMore exhaustion, three consecutive dry pages
+ * (recent gain < 2), or the page ceiling — in that check order. A 403
+ * on any page engages the explore-capture fallback; its candidates
+ * merge into the accumulated set and the stop reason reads "fallback".
+ */
+async function walkPaginatedAll(
+  context: ContextLike,
+  originPage: PageLike,
+  surface: GlintsSurface,
+  label: string,
+  deps: WalkGlintsDeps & { allTarget: number; recentCutoffMs: number },
+  captureWarn: GlintsCaptureWarnState,
+): Promise<GlintsSurfaceWalkResult> {
+  const target = deps.allTarget;
+  const cutoffMs = deps.recentCutoffMs;
+  const byId = new Map<string, GlintsCandidate>();
+  let recentDistinct = 0;
+  let dryPages = 0;
+  let pages = 0;
+  let stopReason: GlintsAllStopReason = "page-ceiling";
+  while (pages < AUTHENTICATED_ALL_MAX_PAGES) {
+    pages += 1;
+    await deps.gate.wait();
+    const primary = await evaluateSearchJobs(
+      originPage,
+      surface,
+      pages,
+      AUTHENTICATED_SEARCH_PAGE_SIZE,
+    );
+    captureSearchBody(deps, captureWarn, label, primary);
+    if (primary.kind === "faulted") {
+      throw new Error(`glints-walk: ${label} evaluate fault — ${primary.reason}`);
+    }
+    if (primary.status === 403) {
+      console.warn(
+        `fetch: ${label} CHALLENGED — HTTP 403 from the GraphQL endpoint; engaging the explore-capture fallback (the robots departure)`,
+      );
+      const recovered = await captureSearchFromExplore(context, surface, label, deps, captureWarn);
+      for (const candidate of recovered) {
+        if (byId.has(candidate.id)) continue;
+        byId.set(candidate.id, candidate);
+        if (isRecentCandidate(candidate, cutoffMs)) recentDistinct += 1;
+      }
+      return {
+        candidates: [...byId.values()],
+        pagination: { target, recentDistinct, pages, stopReason: "fallback" },
+      };
+    }
+    if (primary.status !== 200) {
+      throw new Error(`glints-walk: ${label} evaluate fault — HTTP ${primary.status}`);
+    }
+    const parsed = parseSearchJobs(primary.body);
+    if (parsed.kind === "shapeFault") {
+      throw shapeFaultError(label, parsed.excerpt);
+    }
+    let gainedRecent = 0;
+    for (const candidate of parsed.candidates) {
+      if (byId.has(candidate.id)) continue;
+      byId.set(candidate.id, candidate);
+      if (isRecentCandidate(candidate, cutoffMs)) gainedRecent += 1;
+    }
+    recentDistinct += gainedRecent;
+    dryPages = gainedRecent < ALL_MIN_RECENT_GAIN ? dryPages + 1 : 0;
+    console.log(
+      `fetch: ${label} page ${pages}: +${gainedRecent} recent (${recentDistinct}/${target}, dry ${dryPages}/${ALL_MAX_DRY_PAGES})`,
+    );
+    if (recentDistinct >= target) {
+      stopReason = "target";
+      break;
+    }
+    if (!parsed.hasMore) {
+      stopReason = "hasMore-exhausted";
+      break;
+    }
+    if (dryPages >= ALL_MAX_DRY_PAGES) {
+      stopReason = "dry";
+      break;
+    }
+  }
+  const candidates = [...byId.values()];
+  console.log(
+    `fetch: ${label} OK — ${candidates.length} candidate(s) via evaluate (${pages} page(s), stop ${stopReason})`,
+  );
+  return { candidates, pagination: { target, recentDistinct, pages, stopReason } };
 }
 
 /**
@@ -341,8 +531,10 @@ export async function walkGlintsSurface(
 async function evaluateSearchJobs(
   page: PageLike,
   surface: GlintsSurface,
+  pageNumber?: number,
+  pageSize?: number,
 ): Promise<EvaluateOutcome> {
-  const script = buildSearchEvaluateScript(buildSearchRequestBody(surface));
+  const script = buildSearchEvaluateScript(buildSearchRequestBody(surface, pageNumber, pageSize));
   try {
     const result = await page.evaluate(script);
     const responded = asEvaluateResult(result);

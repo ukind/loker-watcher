@@ -74,6 +74,7 @@ import { resolveEmailConfig, sendGlintsBlockedAlarm } from "./email.js";
 import {
   type ContextFactory,
   chromiumContextFactory,
+  hardenedChromiumContextFactory,
   type PageLike,
   type ResponseLike,
 } from "./fetch-threads.js";
@@ -91,6 +92,7 @@ import type { GlintsCandidate } from "./glints-parser.js";
 import {
   GLINTS_ORIGIN_URL,
   type GlintsAllFaulted,
+  type GlintsAllPaginationSummary,
   type GlintsBlocked,
   glintsAllFaulted,
   glintsBlocked,
@@ -165,6 +167,24 @@ export interface FetchGlintsDeps {
   sleepFn?: SleepFn;
   /** Jitter draw for the pacing gate. Default: Math.random. */
   rng?: RandomFn;
+  /**
+   * Resolved storage-state path for an authenticated Glints session
+   * (the caller resolves the secret and owns the session-dir cleanup).
+   * Default: undefined — the anonymous walk, current factory, current
+   * single-page behavior (D8).
+   */
+  sessionStatePath?: string | undefined;
+  /**
+   * Recent-distinct proxy target for the authenticated 'all' walk.
+   * Forwarded only with sessionStatePath and recentCutoffMs present.
+   * Default: undefined — no pagination.
+   */
+  allTarget?: number | undefined;
+  /**
+   * Epoch-ms recency cutoff for the proxy count (caller computes
+   * now - recencyHours * 3_600_000). Default: undefined — no pagination.
+   */
+  recentCutoffMs?: number | undefined;
 }
 
 /** The hosted glints leg's outcome (the PayloadRead shape, src/linkedin-payload.ts). */
@@ -173,6 +193,23 @@ export interface GlintsFetchResult {
   posts: Post[];
   /** The leg line (D11) for the heartbeat/digest riders; undefined ONLY on the zero-surface guard (no leg, no line — the linkedin arm precedent). */
   leg: GlintsLegLine | undefined;
+  /**
+   * Authenticated 'all' pagination evidence (target, recentDistinct,
+   * pages, stopReason); undefined on anonymous and keyword-only walks.
+   * The Slice 3 probe reads it — the enrichment cap hides supply.
+   */
+  allWalk?: GlintsAllPaginationSummary | undefined;
+  /**
+   * Pre-stamp 'all' membership (D7, Slice 4): ids the 'all' surface
+   * returned, collected at merge time before the singleton first-wins
+   * stamp. Present only when the authenticated 'all' walk produced
+   * pagination evidence ('allWalk' present — the same gate as the card
+   * cohort); an empty set is a walked 'all' with zero rows. Absent on
+   * the anonymous path and when the 'all' surface faulted (Slice 5
+   * reports unknown, never a false zero). The Slice 5 count seam
+   * intersects this set with the recent pending-pair posts.
+   */
+  allSurfaceIds?: ReadonlySet<string> | undefined;
 }
 
 /**
@@ -249,7 +286,14 @@ export async function fetchGlintsPosts(
   // invariant) and never touches the leg file ("absent" is not a file
   // state — zero configured surfaces means no leg at all, D11).
   if (surfaces.length === 0) return { posts: [], leg: undefined };
-  const contextFactory = deps.contextFactory ?? chromiumContextFactory;
+  const sessionStatePath = deps.sessionStatePath;
+  const allTarget = deps.allTarget;
+  const recentCutoffMs = deps.recentCutoffMs;
+  // The hardened variant serves only the authenticated walk (D5); the
+  // anonymous path keeps the current factory instance byte-identical.
+  const contextFactory =
+    deps.contextFactory ??
+    (sessionStatePath !== undefined ? hardenedChromiumContextFactory : chromiumContextFactory);
   const env = deps.env ?? process.env;
   const transport = deps.transport;
   const legPath = deps.legPath ?? GLINTS_LEG_PATH;
@@ -273,8 +317,10 @@ export async function fetchGlintsPosts(
   let legDetail: string | undefined;
   let tagged: GlintsBlocked | GlintsAllFaulted | undefined;
   let posts: Post[] = [];
+  let allWalk: GlintsAllPaginationSummary | undefined;
+  let allSurfaceIds: ReadonlySet<string> | undefined;
 
-  const context = await contextFactory();
+  const context = await contextFactory(sessionStatePath);
   try {
     const originPage = await context.newPage();
     try {
@@ -305,13 +351,20 @@ export async function fetchGlintsPosts(
         if (blockedReason !== undefined) return; // the drain: stop claiming
         const label = `glints/${surface.value}`;
         try {
-          perSurface[index] = await walkGlintsSurface(context, originPage, surface, {
+          const walked = await walkGlintsSurface(context, originPage, surface, {
             gate,
             captureSink,
             captureOrdinal,
             nowFn: now,
             label,
+            ...(sessionStatePath !== undefined &&
+            allTarget !== undefined &&
+            recentCutoffMs !== undefined
+              ? { allTarget, recentCutoffMs }
+              : {}),
           });
+          perSurface[index] = walked.candidates;
+          allWalk ??= walked.pagination;
         } catch (error) {
           if (isGlintsBlocked(error)) {
             blockedReason ??= error.reason;
@@ -336,19 +389,36 @@ export async function fetchGlintsPosts(
       // dedupe picks the same winner, so the stamp never fights it).
       const firstSurfaceById = new Map<string, GlintsSurface>();
       const merged: GlintsCandidate[] = [];
+      const allIds = new Set<string>();
+      const keywordIds = new Set<string>();
       for (const [index, surface] of surfaces.entries()) {
         const candidates = perSurface[index];
         if (candidates === undefined) continue;
         for (const candidate of candidates) {
           if (!firstSurfaceById.has(candidate.id)) firstSurfaceById.set(candidate.id, surface);
+          if (surface.value === "all") {
+            allIds.add(candidate.id);
+          } else {
+            keywordIds.add(candidate.id);
+          }
           merged.push(candidate);
         }
       }
+      // Slice 4 (D2/D7): the card cohort and the sidecar share one gate —
+      // a walked authenticated 'all' (allWalk present, set only by the
+      // paginated walk). A faulted 'all' surface leaves both absent:
+      // its membership is unknown, never zero (Slice 5 reports unknown).
+      const cardOnlyIds =
+        allWalk === undefined
+          ? undefined
+          : new Set([...allIds].filter((id) => !keywordIds.has(id)));
+      if (allWalk !== undefined) allSurfaceIds = allIds;
       const enriched = await enrichGlintsCandidates(context, merged, {
         gate,
         captureSink,
         captureOrdinal,
         ...(enrichmentCap !== undefined ? { enrichmentCap } : {}),
+        ...(cardOnlyIds !== undefined ? { cardOnlyIds } : {}),
         nowFn: now,
       });
       posts = enriched.posts.map((post) => ({
@@ -360,7 +430,12 @@ export async function fetchGlintsPosts(
       const walkedCount = perSurface.filter(
         (entry): entry is GlintsCandidate[] => entry !== undefined,
       ).length;
-      legDetail = `${walkedCount} surface(s) walked, ${posts.length} enriched of ${enriched.candidateCount} candidates`;
+      const cardOnlyCount =
+        cardOnlyIds === undefined ? 0 : posts.filter((post) => cardOnlyIds.has(post.id)).length;
+      legDetail =
+        cardOnlyCount > 0
+          ? `${walkedCount} surface(s) walked, ${posts.length - cardOnlyCount} enriched, ${cardOnlyCount} card-only of ${enriched.candidateCount} candidates`
+          : `${walkedCount} surface(s) walked, ${posts.length} enriched of ${enriched.candidateCount} candidates`;
     } finally {
       await originPage.close();
     }
@@ -419,5 +494,10 @@ export async function fetchGlintsPosts(
     }
   }
   if (tagged !== undefined) throw tagged;
-  return { posts, leg: { status, ...(legDetail !== undefined ? { detail: legDetail } : {}) } };
+  return {
+    posts,
+    leg: { status, ...(legDetail !== undefined ? { detail: legDetail } : {}) },
+    ...(allWalk !== undefined ? { allWalk } : {}),
+    ...(allSurfaceIds !== undefined ? { allSurfaceIds } : {}),
+  };
 }
