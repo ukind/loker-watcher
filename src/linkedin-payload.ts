@@ -74,7 +74,10 @@ function isValidStamp(stamp: unknown): stamp is Surface {
   if (stamp === null || typeof stamp !== "object") return false;
   const entry = stamp as Record<string, unknown>;
   return (
-    (entry.type === "tag" || entry.type === "url" || entry.type === "linkedin") &&
+    (entry.type === "tag" ||
+      entry.type === "url" ||
+      entry.type === "linkedin" ||
+      entry.type === "glints") &&
     typeof entry.value === "string" &&
     entry.value.length > 0
   );

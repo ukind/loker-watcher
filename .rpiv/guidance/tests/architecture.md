@@ -26,6 +26,26 @@ linkedin-context.ts / linkedin-walk.ts            # the tagged-error guards + th
 linkedin-behavior.ts → linkedin-behavior.test.ts  # pure wake-band math + rng sampler + halt reason vocabulary
 linkedin-capture.ts → linkedin-capture.test.ts    # the capture sink: atomic bodies, session stamps, warn-once
 linkedin-payload.ts → linkedin-payload.test.ts    # all four failure classes + atomic round trip
+glints-parser.ts → glints-parser.test.ts        # the variables builder, the payload parser matrix + drop+count +
+#                                              #   the shapeFault tripwire, the JSON-LD parser, the text builder,
+#                                              #   the mint (fixtures: glints-search-response.json,
+#                                              #   glints-detail-page.html — schema-shaped synths until the
+#                                              #   spike lands a real capture)
+glints-capture.ts → glints-capture.test.ts      # the mirrored sink: atomic bodies, session stamps, warn-once,
+#                                              #   retention, the kind discriminator, the off switch
+glints-enrich.ts → glints-enrich.test.ts        # the cap boundary + the under-return pin, the cross-surface
+#                                              #   dedupe + sort, the text merge, the no-block degradation,
+#                                              #   the gate seam
+glints-leg.ts → glints-leg.test.ts              # the reader degrade matrix, the writer round-trip, the
+#                                              #   next-state matrix, the change-gated flush, the episode gate
+glints-walk.ts → glints-walk.test.ts            # the evaluate arm, the fallback arm (scripted XHR doubles —
+#                                              #   the listener attaches BEFORE the navigation), the tagged
+#                                              #   errors, the pacing seam
+fetch-glints.ts → fetch-glints.test.ts          # the orchestration: pacing spacing, merge/sort, stamp, join
+#                                              #   priority, teardown, the episode sequence
+probe-glints.ts → probe-glints.test.ts          # the entry-guard pin, the floor gates, the tagged-arm
+#                                              #   propagation, the read-only posture
+replay-glints.ts → replay-glints.test.ts        # offline replay: the schema pin, the USAGE gate, never writes
 env-file.ts        → env-file.test.ts            # parser pins + merge contract (fills ONLY unset keys; real env
                                                  #   wins; missing = quiet no-op) + the hoisted upsertDotEnvLine writer pins
 login-linkedin.ts (core) → login-linkedin.test.ts  # context seam injected, sleeps/clock injected — no headed Chromium in tests

@@ -156,7 +156,8 @@ export function buildSurfaceDigest(
   const subject = buildSurfaceSubject(surface, posts.length);
   const items = posts.map((post, index) => {
     const author = post.author.replace(/^@+/, "");
-    const platformToken = post.platform === "threads" ? "" : "[linkedin] ";
+    const platformToken =
+      post.platform === "threads" ? "" : post.platform === "linkedin" ? "[linkedin] " : "[glints] ";
     return `${index + 1}. ${platformToken}${post.text}\n   — @${author}\n   ${post.permalink}`;
   });
   const legLine =
@@ -404,5 +405,50 @@ export async function sendHaltAlarm(
     transport,
   );
   logger.log("email: sent halt-latch alarm");
+  return messageId;
+}
+
+/**
+ * Build the plain-text body for the Glints blocked-leg alarm (design D5).
+ * One email per episode, sent by the hosted watch run's fetch stage when
+ * the anonymous walk is challenged (D11's blocked state — the persistent
+ * death); the committed state/glints-leg.json episode bit gates it. The
+ * body names the remedy — the probe dispatch — so the operator can act
+ * without opening the docs.
+ */
+export function buildGlintsBlockedAlarmText(reason: string): string {
+  return [
+    "The Glints fetch leg is blocked.",
+    "",
+    `Signature: ${reason}`,
+    "",
+    "The run degrades to threads+linkedin; the next tick retries the walk.",
+    "A blocked leg means Glints challenged the anonymous walk (the",
+    "datacenter-IP Cloudflare signal).",
+    "",
+    "To diagnose: dispatch the probe-glints workflow (Actions → probe-glints",
+    "→ Run workflow) and read the log; the captures artifact holds the",
+    "challenge bodies for offline replay.",
+    "The leg self-heals when the challenge clears; no restart is needed.",
+  ].join("\n");
+}
+
+/**
+ * Send the glints blocked-leg alarm through the same Gmail transport as
+ * the digest. The fetch-stage caller owns the best-effort try/catch
+ * policy — a broken GMAIL_* configuration must not fail a degraded run.
+ */
+export async function sendGlintsBlockedAlarm(
+  reason: string,
+  config: EmailConfig,
+  transport?: Transporter,
+): Promise<string | undefined> {
+  const messageId = await sendText(
+    "Glints fetch leg blocked — run degrades to threads+linkedin",
+    buildGlintsBlockedAlarmText(reason),
+    config,
+    transport,
+  );
+  console.log("email: sent glints blocked alarm");
   return messageId;
 }

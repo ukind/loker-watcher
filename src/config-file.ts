@@ -11,8 +11,10 @@ import { readFile } from "node:fs/promises";
 import { CONFIG_PATH } from "./config.js";
 
 /** One surface to sample. `tag` builds the tag-page URL; `url` is verbatim;
- * `linkedin` stays a valid config value whose raw keyword string the PC
- * fetch leg consumes directly (it never resolves to a URL here). Optional
+ * `linkedin` and `glints` stay valid config values whose raw keyword
+ * strings their fetch legs consume directly (neither ever resolves to a
+ * URL here — the PC leg takes linkedin, the hosted walk takes glints).
+ * Optional
  * per-surface judge lists: a present non-empty list replaces the top-level
  * pair for that surface's posts; absent or [] falls back per key. */
 export type Surface =
@@ -33,10 +35,20 @@ export type Surface =
       value: string;
       keywords?: readonly string[];
       negativeKeywords?: readonly string[];
+    }
+  | {
+      type: "glints";
+      value: string;
+      keywords?: readonly string[];
+      negativeKeywords?: readonly string[];
     };
 
 /** One configured linkedin surface (raw keyword string, never a URL). */
 export type LinkedinSurface = Extract<Surface, { type: "linkedin" }>;
+
+/** One configured glints surface: a search keyword, or the reserved "all"
+ *  value that maps to the empty-SearchTerm main-board query. Never a URL. */
+export type GlintsSurface = Extract<Surface, { type: "glints" }>;
 
 /** A surface resolved to the URL Playwright loads, plus its log label. */
 export interface ResolvedSurface {
@@ -56,12 +68,14 @@ export interface ResolvedSurface {
 /** Reasoning effort level for the LLM judge's chat-completions calls. */
 export type ReasoningEffort = "low" | "medium" | "high";
 
-/** Per-platform switches for the two acquisition legs. */
+/** Per-platform switches for the three acquisition legs. */
 interface PlatformFlags {
   /** Fetch + judge the PC leg pushed LinkedIn payload. */
   linkedin: boolean;
   /** Walk the Threads surfaces. */
   threads: boolean;
+  /** Walk the Glints surfaces (the hosted anonymous GraphQL walk). */
+  glints: boolean;
 }
 
 /** Shape of watcher.config.json. */
@@ -152,6 +166,30 @@ function validateConfig(
   const negativeKeywords = readNegativeKeywords(record.negativeKeywords, filePath);
   const { surfaces, warnings } = readSurfaces(record.surfaces, filePath);
   const platforms = readPlatforms(record.platforms, filePath);
+  // The flag-aware relational rule (the research checkpoint): a platform
+  // switched ON in "platforms" must list at least 1 surface of its type,
+  // or the run fails naming the platform. Threads rides the tag+url pair;
+  // every other platform maps 1:1 to its surface type. A platform switched
+  // OFF with zero of its surfaces is the legitimate parked shape — the
+  // old flag-blind >=1-linkedin rule died when a threads+glints config
+  // with zero linkedin surfaces became valid.
+  const surfaceCounts = new Map<Surface["type"], number>();
+  for (const surface of surfaces) {
+    surfaceCounts.set(surface.type, (surfaceCounts.get(surface.type) ?? 0) + 1);
+  }
+  const threadsSurfaceCount = (surfaceCounts.get("tag") ?? 0) + (surfaceCounts.get("url") ?? 0);
+  const enabledPlatforms: ReadonlyArray<readonly [name: string, flag: boolean, count: number]> = [
+    ["linkedin", platforms.linkedin, surfaceCounts.get("linkedin") ?? 0],
+    ["threads", platforms.threads, threadsSurfaceCount],
+    ["glints", platforms.glints, surfaceCounts.get("glints") ?? 0],
+  ];
+  for (const [name, flag, count] of enabledPlatforms) {
+    if (flag && count < 1) {
+      throw new Error(
+        `config: ${filePath} has ${count} ${name} surface(s) — platform "${name}" is enabled in "platforms", so at least 1 is required`,
+      );
+    }
+  }
   const recencyHours = readRecencyHours(record.recencyHours, filePath);
   const reasoningEffort = readReasoningEffort(record.reasoningEffort, filePath);
   const scrollRounds = readScrollRounds(record.scrollRounds, filePath);
@@ -225,9 +263,9 @@ function readSurfaces(
     const entry = item as Record<string, unknown>;
     const type = entry.type;
     const surfaceValue = entry.value;
-    if (type !== "tag" && type !== "url" && type !== "linkedin") {
+    if (type !== "tag" && type !== "url" && type !== "linkedin" && type !== "glints") {
       throw new Error(
-        `config: ${filePath} surface "type" must be "tag", "url", or "linkedin", got ${JSON.stringify(type)}`,
+        `config: ${filePath} surface "type" must be "tag", "url", "linkedin", or "glints", got ${JSON.stringify(type)}`,
       );
     }
     if (typeof surfaceValue !== "string" || surfaceValue.trim().length === 0) {
@@ -263,17 +301,10 @@ function readSurfaces(
       ...(negativeKeywords !== undefined ? { negativeKeywords } : {}),
     });
   }
-  // The PC leg walks every linkedin surface the operator configures (the
-  // probe: one browser launch per keyword; the tick: the production walk).
-  // The fleet size is a pacing decision, not a code invariant — any count
-  // >= 1 loads. This check owns only the non-empty, zero-linkedin shape:
-  // a fully empty surfaces array dies at the empty-array rule above.
-  const linkedinCount = out.filter((surface) => surface.type === "linkedin").length;
-  if (linkedinCount < 1) {
-    throw new Error(
-      `config: ${filePath} has ${linkedinCount} linkedin surfaces — at least 1 is required`,
-    );
-  }
+  // The per-platform >=1-surface rule moved to validateConfig (the
+  // flag-aware relational check): readSurfaces runs before readPlatforms
+  // and cannot see the flags, so a platform switched OFF with zero of its
+  // surfaces died here for nothing. Only the duplicate warn stays.
   const warnings = duplicateSurfaceWarnings(out, filePath);
   return { surfaces: out, warnings };
 }
@@ -345,7 +376,7 @@ function duplicateSurfaceWarnings(surfaces: readonly Surface[], filePath: string
 function readPlatforms(value: unknown, filePath: string): PlatformFlags {
   if (value === null || typeof value !== "object" || Array.isArray(value)) {
     throw new Error(
-      `config: ${filePath} "platforms" must be an object with "linkedin" and "threads" boolean members`,
+      `config: ${filePath} "platforms" must be an object with "linkedin", "threads", and "glints" boolean members`,
     );
   }
   const record = value as Record<string, unknown>;
@@ -371,7 +402,18 @@ function readPlatforms(value: unknown, filePath: string): PlatformFlags {
       `config: ${filePath} "platforms.threads" must be a boolean, got ${JSON.stringify(threads)}`,
     );
   }
-  return { linkedin, threads };
+  const glints = record.glints;
+  if (glints === undefined) {
+    throw new Error(
+      `config: ${filePath} "platforms.glints" is required — true watches the platform, false skips it`,
+    );
+  }
+  if (typeof glints !== "boolean") {
+    throw new Error(
+      `config: ${filePath} "platforms.glints" must be a boolean, got ${JSON.stringify(glints)}`,
+    );
+  }
+  return { linkedin, threads, glints };
 }
 
 function readRecencyHours(value: unknown, filePath: string): number {
@@ -459,15 +501,21 @@ function readNegativeKeywords(value: unknown, filePath: string): string[] {
 /**
  * Resolve configured surfaces to the URLs Playwright loads. Only threads
  * surfaces resolve: linkedin entries stay valid config, but the PC fetch
- * leg (src/linkedin-fetch.ts) consumes their raw value, so the caller
- * partitions them out first — one reaching this function is a wiring bug
- * and fails visibly.
+ * leg (src/linkedin-fetch.ts) consumes their raw value, and glints entries
+ * feed the hosted walk (src/fetch-glints.ts) — so the caller partitions
+ * both out first; one reaching this function is a wiring bug and fails
+ * visibly.
  */
 export function resolveSurfaces(surfaces: readonly Surface[]): ResolvedSurface[] {
   return surfaces.map((surface): ResolvedSurface => {
     if (surface.type === "linkedin") {
       throw new Error(
         `linkedin surface "${surface.value}" reached resolveSurfaces — a wiring bug: partition linkedin surfaces out before resolving (the PC fetch leg takes their raw value)`,
+      );
+    }
+    if (surface.type === "glints") {
+      throw new Error(
+        `glints surface "${surface.value}" reached resolveSurfaces — a wiring bug: partition glints surfaces out before resolving (the hosted walk takes their raw value)`,
       );
     }
     if (surface.type === "tag") {

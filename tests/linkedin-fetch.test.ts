@@ -119,7 +119,7 @@ const emptyBody = (): string => row("e1", { tracking: { activityUrn: { activityI
 const LONG_FLAGSHIP_URL =
   "https://www.linkedin.com/flagship-web/rsc-action/actions/component?keywords=%23hiring%20indonesia&origin=SWITCH_SEARCH_VERTICAL&searchId=flagship-noise-capture";
 
-const SEARCH_RESULT_URL = "https://www.linkedin.com/search/results/content/";
+const _SEARCH_RESULT_URL = "https://www.linkedin.com/search/results/content/";
 const FLAGSHIP_SEARCH_URL = "https://www.linkedin.com/flagship-web/search/results/content/";
 const PAGINATION_URL = "https://www.linkedin.com/flagship-web/rsc-action/actions/pagination";
 const CHECKPOINT_URL = "https://www.linkedin.com/checkpoint/challenge";

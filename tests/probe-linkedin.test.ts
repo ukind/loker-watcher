@@ -43,7 +43,7 @@ const CONFIG: WatcherConfig = {
   candidateTerms: [],
   negativeKeywords: [],
   surfaces: [{ type: "linkedin", value: "#hiring react" }],
-  platforms: { linkedin: true, threads: true },
+  platforms: { linkedin: true, threads: true, glints: false },
   recencyHours: 72,
   reasoningEffort: "low",
   scrollRounds: 8,

@@ -39,7 +39,6 @@ import {
 } from "./judge-rotation.js";
 import {
   type AttemptDirective,
-  allAvailabilityBlocked,
   type BatchOutcome,
   type ContentDecision,
   type DispatchOutcome,

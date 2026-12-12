@@ -1,233 +1,111 @@
 # loker-watcher
 
-Threads + LinkedIn #hiring Indonesia job alerts. A GitHub Actions workflow
-loads the Threads surfaces listed in `watcher.config.json` every 10 minutes,
-asks an LLM to judge posts against the configured keywords (Indonesia or remote
-roles), and emails new matches as a plain-text digest. LinkedIn posts ride a
-separate always-on loop on the developer's PC: a real browser walks the
-LinkedIn content-search page for each surface and pushes
-`state/linkedin-posts.json`, which the hosted run reads. No
-web UI; persistence is four committed state files, one writer each:
-`state/seen-posts.json` (schema v3: `seenPostIds` maps each post id to its
-first-seen ISO instant, and `judgedPairs` records the keyword pairs already
-judged per post; committed back by the watch job),
-`state/judge-ceilings.json` (the judge's per-account ceilings, committed by
-the probe job), `state/judge-health.json` (per-account provider health:
-hard-failure streaks and the outage-episode bit, committed back by the watch
-job), and `state/linkedin-posts.json` (written and pushed by the always-on
-PC loop; the hosted run only reads it).
+First run: do [Quick start](#quick-start). Time: about 2 minutes.
 
-## Pipeline
+loker-watcher emails new Indonesian tech job posts from Threads, LinkedIn, and Glints.
+A scheduled GitHub Actions run fetches posts every 10 minutes.
+An LLM judge matches posts to `watcher.config.json` keywords.
+Matches go out as one plain-text email digest.
 
-1. Playwright loads every Threads surface listed in `watcher.config.json`:
-   tag pages, profile pages and search URLs. With `THREADS_SESSION_STATE`
-   set it signs in, clicks the **Recent** tab where one exists, and reads
-   posts from the `graphql` XHR responses; otherwise it loads each surface
-   logged out and reads posts from the embedded `data-sjs` JSON blobs.
-2. LinkedIn surfaces ride the PC fetch leg: an always-on loop on the
-   developer's PC walks the LinkedIn content-search page for each linkedin
-surface (signed in via the harvested cookie session, one paced page
-   load plus up to `scrollRounds` "Load more" clicks per surface), writes
-   `state/linkedin-posts.json`, and pushes that single file to `main`. The
-   hosted run reads the payload from its checkout; an absent or stale
-   payload (PC off) degrades to a threads-only run with one log line.
-3. Posts are deduplicated across surfaces and platforms.
-4. Posts older than `recencyHours` are dropped.
-5. Posts are resolved to judge tasks, one per post per distinct
-   effective keyword pair. A post takes the pair of each surface that
-   collected it: that surface's `keywords` and `negativeKeywords`, each
-   falling back to the top-level list for that key when absent or empty,
-   and the top-level pair when no surface stamp resolves. A task drops
-   when its pair is already recorded for that post in
-   `state/seen-posts.json` (`judgedPairs`); a legacy seen post with no
-   such record counts as done for the top-level pair only, so a seen
-   post with a new custom pair re-enters judging for that pair. Posts
-   with no pending task drop here.
-6. Every pending task goes to the LLM judge in ~10-post bulk calls.
-   Tasks group by pair before slicing, so each bulk call carries
-   exactly one pair: its `keywords` are the relevance criterion and its
-   `negativeKeywords` are the veto list. A task the bulk response
-   misses falls back to a single-post call under the same pair. A batch
-   the endpoint does not answer is deferred whole; its pairs stay
-   pending and retry on the next run. Accounts come from the
-   `LLM_ACCOUNTS` pool: an HTTP 429
-   cools that account for 60 seconds and dispatches re-scan past cooling
-   accounts; when every account is cooling, calls park up to a shared
-   3-minute wait budget, then an exhausted pool sends one alarm email and
-   fails the run. Dispatches spread across the pool: each call starts at
-   the next account, every account is capped at its probe-measured
-   in-flight ceiling, and as many batches run at once as the ceilings add
-   up to (`state/judge-ceilings.json`; an account without a reading is
-   capped at 1 until the next probe run).
+## Start here
 
-   An account that hard-fails (HTTP 5xx after backoff, 401/403, or a
-   network error, never a 429) on two consecutive runs is capped at one
-   request per run: the next run's single dispatch is a half-open probe,
-   and a success restores its full ceiling for the rest of that run. The
-   marks live in `state/judge-health.json` and self-heal: a stale mark
-   costs at most the one-request probe until the first success clears it.
-   While any account is capped, the digest and the zero-match status email
-   each carry one `Degraded LLM account(s):` line, and an exhausted pool's
-   alarm names each account's real cause (`HTTP 503`, `HTTP 401 — key
-   dead`, `network error: …`) instead of a blanket 429. One alarm per
-   outage: the episode bit rides the health file, so a second all-dead run
-   stays quiet in the log and still fails the run.
-7. Each candidate gets a `{relevant, locationOk}` verdict. A judgment that
-   fails is skipped. The post stays unseen and retries on the next run.
-8. New relevant + located posts are emailed as the job digest; LinkedIn
-   item lines carry a `[linkedin]` marker and the subject appends
-   `+ LinkedIn` when at least one LinkedIn post matched.
-9. On match runs the state file is committed back as `github-actions[bot]`.
-10. Zero-match runs email a status digest instead: the scan funnel plus
-    the closest candidate posts with their permalinks, so a quiet run is
-    still legible. Set `HEARTBEAT_ENABLED=false` to turn it off.
+1. Test locally: do [Quick start](#quick-start).
+2. Run hosted: do [Hosted setup](#hosted-setup).
+3. Need LinkedIn posts: do [LinkedIn PC leg](#linkedin-pc-leg).
 
-## Requirements
+## Quick links
 
-- A public GitHub repository. Scheduled workflows on public repos run free
-  and unlimited; a private repo at this cadence would burn roughly 11,000
-  paid minutes per month.
-- A Gmail account with an
-  [app password](https://myaccount.google.com/apppasswords) (2FA required).
-- One or more OpenAI-compatible chat endpoints, configured as the `LLM_ACCOUNTS`
-  pool (see Setup). On an HTTP 429 the answering account cools for 60 seconds;
-  the judge re-scans past cooling accounts and parks when all are.
+- [Architecture, state table, commands](./.rpiv/guidance/architecture.md) — canonical reference.
+- [Pipeline guidance](./.rpiv/guidance/src/architecture.md) — funnel gates and fetchers.
+- [Watcher config](./watcher.config.json)
+- [Watch workflow](./.github/workflows/watch.yml)
+- [Probe Glints workflow](./.github/workflows/probe-glints.yml)
 
-## Setup
+## Quick start
 
-1. Push this repo as **public**.
-2. Add the secrets under **Settings → Secrets and variables → Actions**:
+Need Node 22 or more.
 
-   | Name | Example value | Purpose |
-   |---|---|---|
-   | `LLM_ACCOUNTS` | `[{"baseUrl":"https://api.openai.com/v1","apiKey":"your-key","model":"gpt-4o-mini"}]` | Judge accounts as a JSON array; a 429-cooled account sits out 60 seconds, and an exhausted pool (all accounts cooling past the wait budget) emails an alarm and fails the run |
-   | `GMAIL_USER` | `you@gmail.com` | Sender and recipient |
-   | `GMAIL_APP_PASSWORD` | your-app-password | Gmail SMTP credentials |
-   | `THREADS_SESSION_STATE` | base64 storageState | Threads login session (see below) |
-
-   The LinkedIn leg needs no GitHub secret: its cookies live only on the
-   PC (see **The LinkedIn leg on your PC**).
-
-   Optional variable (not a secret): `HEARTBEAT_ENABLED`. Set it to `false` to stop the
-   zero-match status email; the default is `true`. Surfaces, keywords,
-   candidate terms and the recency window are all configured in
-   `watcher.config.json` (see below).
-
-   Judge widths need no tuning: trigger **Actions → watch → Run workflow**
-   once and the dispatch-only probe job measures every `LLM_ACCOUNTS`
-   account (a per-account `ceiling=N` summary line; the ramp doubles
-   concurrent calls 2→32 per account and stops when the endpoint refuses;
-   a dead account fails the probe job (failed leg, HTTP 401/403, or a
-   broken ramp), writes `state/judge-ceilings.json`, and commits it. On a
-   dispatch run the watch job waits for the green probe and starts on
-   those fresh ceilings; scheduled 10-minute runs skip the probe and read
-   the committed file. Nothing to paste: watch spreads dispatches under
-   those caps. A green gate commits; a red gate skips the commit and the
-   dispatch's watch, so the file keeps its last green reading. The probe
-   runs at most once per 8 hours from its last success: a fresh window
-   skips the probe and the dispatch proceeds on the committed ceilings. A
-   failed probe starts no window; the next manual dispatch re-probes. The
-   dispatch form's force checkbox re-probes immediately (use it after
-   rotating keys).
-
-   Provider health needs no setup: the watch run writes
-   `state/judge-health.json` (on the success path and, best-effort, from
-   the failed run's own commit-back step) and the workflow commits it
-   back. The file is absent from every checkout until the first live run
-   creates it; a missing or malformed file reads as "everything healthy"
-   and never fails a run.
-   Rolling the code back past v3 requires reverting
-   `state/seen-posts.json` in the same commit: v2 code fails visibly with
-   `unsupported schema version: 3`.
-3. Commit `package-lock.json` (generated by the first `npm install`); the
-   workflow's `npm ci` step requires it.
-4. Enable Actions on the repo. The native schedule (`*/10 * * * *`) then
-   runs best-effort. For a clock you control, see External cron below.
-
-## Configure what to watch
-
-Everything the watcher samples and how it filters lives in
-[`watcher.config.json`](./watcher.config.json). Edit that file, commit, push.
-No code change and no Actions variable is involved.
-
-| Key | What it does |
-|---|---|
-| `surfaces` | What to sample. Each entry is `{ "type": "tag", "value": "hiring" }`, `{ "type": "url", "value": "https://www.threads.com/@someone" }`, or `{ "type": "linkedin", "value": "#hiring ..." }`. Tags build `threads.com/tag/<value>`; URLs are used verbatim and must be `https://www.threads.com/...`; linkedin entries feed a keywords string to the PC leg's browser walk of the content-search page; they need no GitHub secret. An entry may also carry its own `"keywords"` and/or `"negativeKeywords"` list (see below). |
-| `platforms` | Which platforms this run watches: `{ "linkedin": true, "threads": true }`. Required: an absent block, a missing member, or a non-boolean member fails the run naming the key. `false` skips that platform's fetch, judge, and digest rows; both `false` parks the run (exit 0, no email, no state read or write). The PC LinkedIn leg keeps fetching; this gates the hosted run only. |
-| `keywords` | The LLM judge's relevance criterion. A post matches only when it is a genuine job opening related to at least one of these. |
-| `candidateTerms` | The wider net that picks the "closest candidates" listed in the zero-match status email. |
-| `negativeKeywords` | Terms that veto a post the judge would otherwise accept. Absent or `[]` means no veto. |
-| `recencyHours` | How far back a post can be and still count. Required: a missing or non-positive value fails the run. |
-| `reasoningEffort` | The LLM judge's reasoning effort level: `"low"`, `"medium"`, or `"high"`. Absent defaults to `"medium"`. |
-| `scrollRounds` | Upper bound on scroll rounds per Threads surface walk, and on "Load more" clicks per LinkedIn surface walk. Must be a whole number >= 1; absent defaults to `8`. |
-| `linkedinWakeMinMinutes` | The PC loop's wake floor in minutes (`npm run watch-linkedin`). Whole number >= 1; absent defaults to `60`. |
-| `linkedinWakeMaxMinutes` | The PC loop's wake ceiling in minutes, exclusive. Whole number >= 1; absent defaults to `60`. Set both equal for a fixed cadence. |
-
-A surface entry may set its own judge lists: `"keywords"` replaces the top-level `keywords` for posts from that surface, and `"negativeKeywords"` replaces the top-level veto list. Each key falls back independently: an absent or empty (`[]`) surface list uses the top-level list for that key only. A post collected by several surfaces is judged once per distinct effective list pair, and a relevant verdict emails only the digests of the surfaces that share that pair.
-
-The two `linkedinWake*Minutes` keys set the always-on PC loop's wake band
-(`npm run watch-linkedin`): each wake delay draws uniformly from
-`[linkedinWakeMinMinutes, linkedinWakeMaxMinutes)` minutes, so equal
-values mean a fixed cadence and absent keys mean a flat 60-minute wake.
-`min > max` stops the loop at startup naming both keys; the hosted run
-and the probes stay green (the band is a PC-loop knob), and the 40-minute
-payload freshness rule on the hosted side is independent of the band.
-
-Adding a profile or a search URL is the same edit as adding a tag:
-
-```json
-{ "type": "url", "value": "https://www.threads.com/search?q=frontend&serp_type=deeplink&filter=recent" }
-```
-
-A LinkedIn search is the same kind of edit: a keywords string the PC fetch
-leg's browser walk runs on the content-search page, not a URL:
-
-```json
-{ "type": "linkedin", "value": "#hiring frontend developer indonesia" }
-```
-
-A missing file, a typo in a key, an unknown surface `type`, or a
-non-threads.com URL stops the run with an error that names the problem. The
-watcher never silently falls back to a built-in list.
-
-## Smoke run
-
-Trigger **Actions → watch → Run workflow** (workflow_dispatch). Expected:
-
-- Run logs show per-surface post counts (`extract: tag/hiring: N post(s)`).
-- A match run emails the digest and pushes a `state: N new seen post ids`
-  commit as `github-actions[bot]`.
-- An immediate re-run logs `no new matches` and sends the status digest.
-- A zero-match run emails a status digest with the funnel counts and up to 10
-  candidate permalinks. That is one email per run, whatever fires it; set
-  `HEARTBEAT_ENABLED=false` if that is too many.
-
-If the run gets no posts from Actions runner IPs, Threads is blocking
-datacenter traffic; escalate browser hardening (design decision D2) before
-trying other fixes.
-
-## External cron (cron-job.org)
-
-The native schedule is best-effort: GitHub can delay or skip runs, and it
-auto-disables schedules after 60 quiet days (see Maintenance). A
-cron-job.org job that calls the workflow trigger API makes the clock
-explicit. The workflow already accepts API triggers (`watch.yml:4-6`), so
-the setup needs no repo file changes.
-
-The token below can start runs on your behalf. Treat it like a password:
-keep it out of the repo and paste it only into cron-job.org.
-
-1. Create a fine-grained personal access token: **Settings → Developer
-   settings → Personal access tokens → Fine-grained tokens → Generate new
-   token**. Under **Repository access**, pick **Only select repositories**
-   and select this repo. Under **Permissions → Repository permissions →
-   Actions**, pick **Read and write** (Metadata read-only is added
-   automatically). Give it an expiry you will actually rotate.
-2. Pre-flight the token from a terminal. Expected: it prints `204`, because GitHub
-   answers `204 No Content` with an empty body on success:
+1. Install packages: `npm install`. Expected: `package-lock.json` exists.
+2. Install browser: `npx playwright install chromium`
+3. Set shell variables:
 
    ```bash
-   export PAT=PASTE-YOUR-TOKEN-HERE   # the token from step 1
+   export LLM_ACCOUNTS='[{"baseUrl":"https://api.openai.com/v1","apiKey":"your-key","model":"gpt-4o-mini"}]'
+   export GMAIL_USER=you@gmail.com GMAIL_APP_PASSWORD=your-app-password
+   ```
+
+4. Start watcher: `npm start`. Expected: log shows per-surface counts. Match sends digest email. Zero match sends status digest.
+
+Note: absent or stale `state/linkedin-posts.json` changes run to Threads only. Log shows one line.
+
+## How a run works
+
+1. Fetch posts. Threads and Glints in hosted run. LinkedIn from PC payload.
+2. Dedupe posts across surfaces. Drop posts older than `recencyHours`.
+3. Drop seen posts. Drop judged keyword pairs.
+4. Judge pending tasks. About 10 posts per LLM call. One keyword pair per call.
+5. Email matches. Commit state. Zero match sends status digest if heartbeat is on.
+
+Deep detail: [pipeline guidance](./.rpiv/guidance/src/architecture.md).
+
+## Hosted setup
+
+1. Push repo as **public**. Private repo at this cadence burns about 11,000 paid minutes per month.
+2. Add secrets: **Settings → Secrets and variables → Actions**.
+
+| Name | Example value | Purpose |
+|---|---|---|
+| `LLM_ACCOUNTS` | `[{"baseUrl":"https://api.openai.com/v1","apiKey":"your-key","model":"gpt-4o-mini"}]` | Judge account pool. See Judge pool below. |
+| `GMAIL_USER` | `you@gmail.com` | Sender and recipient. |
+| `GMAIL_APP_PASSWORD` | `your-app-password` | Gmail SMTP password. App password needs 2FA. |
+| `THREADS_SESSION_STATE` | base64 storageState | Threads login session. See Refresh below. |
+
+3. Edit `watcher.config.json`. See [Configuration](#configuration). Commit. Push.
+4. Commit `package-lock.json`. Workflow step `npm ci` needs file.
+5. Enable Actions. Native schedule `*/10 * * * *` runs best-effort.
+
+LinkedIn leg needs no GitHub secret. Cookies stay on PC. Glints leg needs no secret. Glints walk is anonymous.
+
+### Judge pool: no tuning
+
+- Dispatch watch once: **Actions → watch → Run workflow**. Probe job measures every account. Probe writes and commits `state/judge-ceilings.json`. Account with no reading stays capped at 1 request.
+- Probe runs at most once per 8 hours from last success. Fresh window: probe skips. Dispatch proceeds on committed ceilings. Dispatch form force checkbox re-probes now. Use force after key rotation.
+- `HTTP 429` cools account for 60 seconds. All accounts cool: calls wait up to shared 3-minute budget. Pool exhausted: one alarm email. Run fails.
+- Hard failure marks account in `state/judge-health.json`. Hard failure means HTTP 5xx after retries, HTTP 401/403, or network error. Never HTTP 429. Two consecutive bad runs cap account at 1 request per run. Digest shows `Degraded LLM account(s):` line while account is capped.
+
+### Smoke run
+
+1. Dispatch **Actions → watch → Run workflow**.
+2. Check log. Expected line per surface: `extract: tag/hiring: N post(s)`
+3. Match run: digest email arrives. Bot commits `state: N new seen post ids` as `github-actions[bot]`.
+4. Run again now. Expected: log shows `no new matches`. Status digest email arrives.
+
+Status digest shows funnel counts. Status digest lists at most 10 closest candidates with permalinks.
+Too many status emails? Set `HEARTBEAT_ENABLED=false`. Default is on.
+
+No posts from Actions IPs? Threads blocks datacenter traffic. Escalate browser hardening (design decision D2) before other fixes.
+
+### Refresh Threads session
+
+Session equals account access. Treat session as password. Keep session in secret only. Never commit session file.
+
+1. Log in to threads.com in Firefox. Export `.threads.com` cookies. Keep cookies: `sessionid`, `ds_user_id`, `csrftoken`, `mid`, `ig_did`.
+2. Convert export to storageState. **Raw export is not storageState. Raw export fails.** Map every `sameSite` value: `unspecified` and `lax` become `Lax`. `strict` becomes `Strict`. `no_restriction` becomes `None`. Wrap array as `{"cookies": [...], "origins": []}`. Base64-encode result.
+3. Set secret: `gh secret set THREADS_SESSION_STATE < storage-state.json.b64`
+
+Session lasts about 1 year. Log shows logged-out warning? Counts fall to about 19 per tag? Repeat steps. Secret unset or invalid: watcher uses logged-out fetch. Run continues.
+
+### External cron (cron-job.org)
+
+Native schedule is best-effort. GitHub can delay or skip runs. External cron makes clock explicit. Workflow accepts API triggers (see `watch.yml` lines 4 to 6). Setup needs no repo file change.
+
+Token can start runs on your behalf. Treat token as password. Keep token out of repo.
+
+1. Create fine-grained token: **Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token**. Repository access: **Only select repositories**. Select this repo. Permissions: **Actions** = **Read and write**. Metadata read-only adds automatically. Set expiry. Rotate token at expiry.
+2. Test token from terminal. Expected output: `204`.
+
+   ```bash
+   export PAT=PASTE-YOUR-TOKEN-HERE
    curl -s -o /dev/null -w '%{http_code}\n' -X POST \
      -H "Accept: application/vnd.github+json" \
      -H "Authorization: Bearer $PAT" \
@@ -236,192 +114,185 @@ keep it out of the repo and paste it only into cron-job.org.
      https://api.github.com/repos/ukind/loker-watcher/actions/workflows/watch.yml/dispatches
    ```
 
-   Check **Actions → watch** for a new run with event
-   **workflow_dispatch**. On a fork, replace `ukind/loker-watcher` with
-   your `owner/repo`, here and in step 3.
-3. Put your real token into this line in place of the placeholder.
-   cron-job.org does not expand variables, so the token must be in the
-   text before you import it:
+   Check **Actions → watch**: new run appears. Event: `workflow_dispatch`. Fork? Replace `ukind/loker-watcher` with your `owner/repo` in steps 2 and 3.
+3. Put real token in cron line. cron-job.org does not expand variables.
 
    ```
    */10 * * * * curl -X POST -H "Accept: application/vnd.github+json" -H "Authorization: Bearer PASTE-YOUR-TOKEN-HERE" -H "Content-Type: application/json" -d '{"ref":"main"}' https://api.github.com/repos/ukind/loker-watcher/actions/workflows/watch.yml/dispatches
    ```
 
-4. In cron-job.org: **Cronjobs → Create cronjob**, then open **Import from
-   cURL** at the bottom of the job editor (pasting into the URL field also
-   triggers detection) and paste the line. Expected: the URL, the POST
-   method, both headers, the `{"ref":"main"}` body, and the
-   every-10-minutes schedule all fill in. If the dialog is gone or
-   mis-parses, the same line lists every field to enter manually.
-5. Save, then trigger the job once from the dashboard. Expected: a `204` in
-   the job's execution history, and a run under **Actions → watch** with
-   event **workflow_dispatch** that reaches the Commit state step.
+4. Create job: **Cronjobs → Create cronjob**. Open **Import from cURL** at bottom of job editor. Paste line. Expected filled fields: URL, POST method, both headers, `{"ref":"main"}` body, every-10-minutes schedule. Dialog gone or mis-parses? Enter fields by hand from same line.
+5. Save job. Trigger job once from dashboard. Expected: `204` in cron-job.org execution history. Run under **Actions → watch** reaches Commit state step.
 
-If the pre-flight fails, the status code names the problem:
+#### Status codes
 
 | Status | Meaning | Fix |
 |---|---|---|
-| `401` | Token missing or wrong | Regenerate, re-run the pre-flight, update the cron-job.org job header |
-| `403` | Token lacks Actions write | Set Actions to **Read and write** (step 1) |
-| `404` | Wrong repo slug or filename | Only the filename `watch.yml` is correct; check the URL names your repo |
-| `422` | Bad ref or malformed body | The body must be exactly `{"ref":"main"}` (or your default branch) |
+| `401` | Token missing or wrong | Regenerate token. Re-run pre-flight. Update cron-job.org header. |
+| `403` | Token lacks Actions write | Set Actions permission to **Read and write** (step 1). |
+| `404` | Wrong repo slug or filename | Filename must be `watch.yml`. Check URL names your repo. |
+| `422` | Bad ref or malformed body | Body must equal `{"ref":"main"}` exactly. Use your default branch if different. |
 
-Two traps to know:
+Two traps:
 
-- Address the workflow by filename. A URL with the wrong filename can
-  still answer `204`. If the filename is `ci.yml`, every trigger
-  starts a CI run instead. The run must appear under **watch**.
-- The native schedule stays on. Both clocks share one concurrency group
-  (`watch.yml:11-13`), so overlapping triggers cancel the older run instead of racing it.
-  Two clocks also double the zero-match status emails; set
-  `HEARTBEAT_ENABLED=false` (see Setup) if that is too many, and turn on
-  cron-job.org's failure notifications so a broken trigger still alerts
-  you.
+- Filename matters. Wrong filename can still answer `204`. Filename `ci.yml` starts CI run. Run must appear under **watch**.
+- Native schedule stays on by default. Both clocks share one concurrency group (`watch.yml` lines 11 to 13). Overlap cancels older run. Two clocks double status emails: set `HEARTBEAT_ENABLED=false` if too many. Turn on cron-job.org failure notifications.
 
-## Refresh the Threads session
+## State files
 
-The watcher signs in with a browser session exported from a real login;
-no password is stored anywhere. The session is account-equivalent: treat it
-like a password, keep it in the secret only, and never commit it.
+Five files. One writer each. Canonical table: [architecture guidance](./.rpiv/guidance/architecture.md).
 
-1. Log in to threads.com in a regular Firefox session.
-2. Export the cookies for `.threads.com` as a Playwright storageState
-   document (`{ "cookies": [...], "origins": [] }`). A cookie-export
-   extension or `pire-browser cookies --json` against the logged-in tab
-   both work; keep `sessionid`, `ds_user_id`, `csrftoken`, `mid`, `ig_did`.
-   **The raw export is not a storageState document: convert it first.**
-   Playwright rejects the pire-browser cookie objects outright:
-   `browser.newContext: storageState.cookies[0].sameSite: expected one of
-   (Strict|Lax|None)`, because the export uses `unspecified` and
-   `no_restriction`. Map every `sameSite` (`unspecified`/`lax` → `Lax`,
-   `strict` → `Strict`, `no_restriction` → `None`), wrap the array as
-   `{ "cookies": [...], "origins": [] }`, then base64-encode the result.
-3. Base64-encode the file and set the secret:
+| File | Writer | Committed back by | Absent or malformed |
+|---|---|---|---|
+| `state/seen-posts.json` (schema v3: `seenPostIds` maps post id to first-seen instant; `judgedPairs` records judged pairs per post) | Watch run, after match runs | Watch job, Commit state step | Absent: fresh start. Bad schema version: run fails visibly. |
+| `state/judge-ceilings.json` | Probe job | Probe job | Degrades: every account floors at ceiling 1. One warning. |
+| `state/judge-health.json` | Watch run flush (success path; best-effort on exhaustion) | Watch job: Commit state on success, Commit health on failure | Reads as everything healthy. Never fails run. |
+| `state/glints-leg.json` | Watch run fetch stage, change-gated | Watch job, Commit state step | Reads as no episode open. Never fails run. |
+| `state/linkedin-posts.json` | PC loop, dedicated clone of `main` | PC loop push | Absent or stale: Threads-only run. One log line. Hosted run only reads file. |
 
-   ```bash
-   gh secret set THREADS_SESSION_STATE < storage-state.json.b64
-   ```
+## LinkedIn PC leg
 
-The session lasts roughly a year (`sessionid` expiry). When runs start
-logging the logged-out fallback warning or post counts drop back to ~19 per
-tag, repeat the export. With the secret unset or invalid, the watcher falls
-back to the logged-out fetch and still runs.
+Real browser on developer PC. Always-on loop walks LinkedIn content-search page per surface. Walk signs in with harvested cookie session.
 
-## The LinkedIn leg on your PC (browser walk)
+Loop writes only `state/linkedin-posts.json`. Loop pushes only that file to `main`.
+Hosted run only reads file. Loop never touches Threads, judge, digest, or seen-state.
+Checkpoint wall: leg halts. One alarm email. Operator clears wall. Dead session: one alarm per episode. Loop keeps running.
 
-LinkedIn posts come from a real browser walk of the LinkedIn content-search
-page, run on the developer's PC by an always-on npm loop, not from GitHub
-Actions. The walk signs in with the harvested cookie session, opens each
-linkedin surface's search URL, clicks **Load more** up to `scrollRounds`
-times per surface, and parses the pagination responses the page itself
-makes. A security checkpoint or login wall halts the leg with one alarm
-email (the operator clears it); a dead session sends ONE alarm per episode
-and the loop keeps running.
+### Start the loop
 
-The loop never touches Threads, the judge, the digest or seen-state. It
-only fetches the linkedin surfaces, writes `state/linkedin-posts.json`
-atomically, and pushes that single path with the same rebase+retry
-discipline the bot uses. Each file has exactly one writer, so the two
-pushes can never lose each other's commits. Run the loop from a dedicated
-clone of `main`: its `git pull --rebase` also auto-updates the loop's own
-code. One-time: set the clone's identity (`git config user.name` /
-`git config user.email`): the push discipline commits as you, and an
-unconfigured identity fails the tick loudly instead of pushing nothing.
+1. Clone `main`. Use dedicated clean clone only. Set clone identity: `git config user.name` and `git config user.email`. Push commits as you. No identity: tick fails loudly. Tick pushes nothing.
+2. Run `npm run linkedin-chain` in real terminal. Order: login hold, then probe, then exactly one fetch tick. Press Enter to close browser. Browser rests on feed before close. Feed rest keeps session alive.
+3. Check result. Probe passes. Tick pushes `state/linkedin-posts.json`.
+4. Run `npm run watch-linkedin`. Leave console open. Loop ticks, then sleeps in wake band. Default sleep: 60 minutes flat. Wake keys: [Configuration](#configuration).
 
-One command runs the whole protocol, in order: login hold, probe walk,
-exactly one fetch tick. Run `npm run linkedin-chain` (needs a real terminal;
-the login hold waits for Enter). The login and probe steps it sequences, for
-running them individually:
+### Run steps by hand
 
-1. `npm run login-linkedin`: opens a headed browser window on the persistent msedge-channel profile; log in by hand
-   (2FA included). The helper waits for the session, writes the cookie
-   file, and adds the LINKEDIN_COOKIES_FILE line to .env automatically.
-   The browser then STAYS OPEN: the mandatory feed warm-down rests the
-   session before close. Press Enter in the terminal to close it
-   (`--auto-close` restores fire-and-close, but the feed-first rest is
-   what keeps the session alive). Re-run it when the session dies: the browser profile persists, so a
-   still-signed-in jar is harvested without a new login; the loop's next
-   tick heals without a restart. Manual fallback (devtools export into
-   `{ "liAt": "...", "jsessionid": "ajax:..." }`) still works: point
-   `LINKEDIN_COOKIES_FILE` at the file in `.env` or the shell.
-   No headless re-login exists (2FA dead-ends automated login); the
-   headed helper keeps the operator in the loop.
-2. `npm run probe-linkedin`: twice, ≥6h apart, stored cookies only; walks
-   the configured linkedin keywords in config order (first to clear the floor) read-only and exits 1 on a checkpoint
-   wall (`probe: HALT`), a dead session (`probe: LEG DEAD`), a faulted
-   walk (`probe: FAILED`), or fewer than 10 posts. Re-run after every
-   `npm run login-linkedin` re-harvest.
-3. `npm run watch-linkedin`: tick, then a sleep from the configured wake
-   band (60 minutes flat by default), forever; leave the console open.
+Order matches `npm run linkedin-chain` sequence:
 
-Env setup note: the PC scripts read `.env` beside the clone root
-(`LINKEDIN_COOKIES_FILE` written by `login-linkedin`); a variable already
-set in the shell always wins and `.env` fills only unset keys, so the
-setup commands' lines work without any shell profile edit. Upgrading from
-a pre-walk checkout: the two old `.env` lines (the transport picker and
-the curl binary path) are inert; delete both. Keep or delete the old
-local tools folder. The old daily-GET ledger file
-(`state/linkedin-get-budget.json`) is orphaned; delete it. Its ignore rule
-stays, because a clone that has not deleted it yet would otherwise fail the
-tick's clean-tree preflight.
-
-### Capture retention (N052)
-
-The PC walk records every intercepted LinkedIn response body under
-`captures/<UTC session stamp>/` so `npm run replay-linkedin` can re-analyze a
-walk offline. The bodies carry post text and member identifiers verbatim.
-Treat the directory as personal data at rest.
-
-- Retention: the sink keeps the newest 20 session stamps and prunes the rest
-  after every write. At the measured ~85 MB per walk that is ~1.7 GB steady
-  state.
-- Per-body bound: a body over 8 MB is skipped whole with one warn, so a
-  single oversized response cannot dominate a session.
-- Purge by hand: `rm -rf captures/`. The directory is gitignored and never
-  committed; deleting it costs only the replay history.
-
-Troubleshooting: `git: rebase failed` / `git: payload push failed twice`.
-The tick ran from a non-dedicated or dirty checkout; the preflight (branch
-`main` + clean tree, checked BEFORE any fetch) names the branch or the
-dirty paths. Run from a dedicated clean clone of `main`, and re-run
-`npm run login-linkedin` inside the clone: it writes `<cwd>/.env`, so
-each clone carries its own line.
-
-Hosted side: the */10 cron reads the payload from its checkout, merges,
-judges, emails as usual; the heartbeat/digest render one `LinkedIn leg:`
-line (`ok` / `DARK — payload N h old` / `absent` / `malformed`) so a dark
-leg stays visible while the PC is off. One-off ticks (`npm run
-fetch-linkedin`) exit 1 on a dead leg.
-
-## Local run
-
-```bash
-npm install
-npx playwright install chromium
-export LLM_ACCOUNTS='[{"baseUrl":"https://api.openai.com/v1","apiKey":"your-key","model":"gpt-4o-mini"}]'
-export GMAIL_USER=... GMAIL_APP_PASSWORD=...
-npm start
-```
-
-The seven LinkedIn leg entries (PC only; no LLM_* or GMAIL_* needed for
-them, and the cookie file must exist):
+1. `npm run login-linkedin`: headed browser on persistent msedge-channel profile. Log in by hand. Include 2FA. Tool waits for session. Tool writes cookie file. Tool adds `LINKEDIN_COOKIES_FILE` line to `.env`. Browser stays open. Press Enter in terminal to close. Flag `--auto-close` gives fire-and-close. Feed rest before close keeps session alive. Session dead? Re-run command. Profile persists. Tool harvests signed-in jar. Next tick heals. No restart needed. Manual fallback: export devtools cookies as `{"liAt": "...", "jsessionid": "ajax:..."}`. Point `LINKEDIN_COOKIES_FILE` at file. No headless re-login exists. 2FA blocks automated login.
+2. `npm run probe-linkedin`: stored cookies only. Run twice. Space runs at least 6 hours apart. Walk tests linkedin keywords in config order. First walk over floor wins. Walk is read-only. Exit 1 cases: checkpoint wall (`probe: HALT`), dead session (`probe: LEG DEAD`), faulted walk (`probe: FAILED`), fewer than 10 posts. Re-run probe after every `login-linkedin` harvest.
+3. `npm run fetch-linkedin`: one tick only. Walk, payload, push. Exit 1 on dead leg.
 
 ```bash
 npm run linkedin-chain   # login hold -> probe -> exactly one tick, in order (real terminal)
-npm run login-linkedin   # headed login: writes the cookie file + the .env line
-npm run probe-linkedin   # browser-walk gate: exit 1 on a wall/dead/short walk
-npm run fetch-linkedin   # one tick: walk → payload → push
-npm run watch-linkedin   # the always-on loop: tick + configurable wake band
-npm run replay-linkedin  # re-run the parser over a captures/ session, offline
-npm run reset-linkedin   # delete the cookie file, the browser profile, and the halt latch
+npm run login-linkedin   # headed login: writes cookie file + .env line
+npm run probe-linkedin   # browser-walk gate: exit 1 on wall / dead / short walk
+npm run fetch-linkedin   # one tick: walk, payload, push
+npm run watch-linkedin   # always-on loop: tick + configurable wake band
+npm run replay-linkedin  # re-run parser over captures/ session, offline
+npm run reset-linkedin   # delete cookie file, browser profile, halt latch
 ```
+
+PC scripts read `.env` beside clone root. Shell variable wins. `.env` fills unset keys only.
+Upgrade from pre-walk checkout: delete two old `.env` lines (transport picker, curl binary path). Lines are inert. Delete orphaned `state/linkedin-get-budget.json`. Keep or delete old local tools folder. Ignore rule stays: clone with old file fails clean-tree preflight.
+
+Capture retention:
+
+- PC walk saves bodies under `captures/<UTC stamp>/`. Bodies contain post text verbatim. Bodies contain member identifiers verbatim. Treat folder as personal data at rest.
+- Retention policy: [Capture retention](./.rpiv/guidance/architecture.md#capture-retention-canonical). Purge by hand: `rm -rf captures/`. Folder is gitignored. Folder never commits. Deleting folder costs replay history only.
+
+Hosted side: cron reads payload from checkout. Hosted run merges, judges, emails as usual. Digest and heartbeat render `LinkedIn leg:` line: `ok`, `DARK — payload N h old`, `absent`, or `malformed`. Dark leg stays visible while PC is off.
+
+## Glints leg
+
+Hosted anonymous walk. Same Actions run as Threads. No PC loop. No session secret.
+
+One page loads `glints.com/id/lowongan-kerja`. Each glints surface sends `searchJobsV3` GraphQL POST from inside page. Newest posts open detail pages. Detail pages add salary, requirements, location. Per-tick cap applies. Capped-out posts drop entirely. Dropped posts retry next tick.
+
+Blocked leg or all-fault walk: run degrades. One log line. One alarm per episode. Episode bit lives in `state/glints-leg.json`. Run never fails from Glints leg. First good walk clears bit. No restart exists. No daemon exists.
+Fallback arm engages only when GraphQL POST answers Cloudflare 403. Fallback captures explore pages. Captured bodies land under `captures/` with arm kind.
+
+### Spike protocol
+
+Run spike before first hosted Glints run. Run spike again on suspected break.
+
+1. Dispatch **Actions → probe-glints → Run workflow**. Walk is read-only. Walk writes no state. Captures upload as `glints-captures` artifact. Exit 1 names gate: `BLOCKED` means challenge stands. `FAULTED` means every surface faulted. `FAULTED` signs schema break.
+2. Replay captures offline: `npm run replay-glints captures/<stamp>/` Command re-runs both parsers over recorded bodies.
+3. Set `platforms.glints` to `true` in `watcher.config.json`. Commit. Push.
+
+Keep `platforms.glints` at `false` until spike passes green. `false` empties arm. Walk opens no browser.
+
+```bash
+npm run probe-glints    # live spike: read-only walk, exit 1 naming gate
+npm run replay-glints   # re-run parsers over captures/ session, offline
+```
+
+Capture writing matches LinkedIn leg retention: [Capture retention](./.rpiv/guidance/architecture.md#capture-retention-canonical). Set `GLINTS_CAPTURE=off` to disable capture writing. `captures/` root shared between legs. Each leg writes from own checkout. Session folders never collide.
+
+## Configuration
+
+Edit `watcher.config.json`. Commit. Push. No code change needed. No Actions variable needed.
+Typo stops run. Error names problem. Watcher never silently falls back to built-in list.
+
+Watch:
+
+| Key | What it does |
+|---|---|
+| `surfaces` | Sample list. Tag entry: `{"type":"tag","value":"hiring"}` builds `threads.com/tag/<value>`. URL entry: `{"type":"url","value":"https://www.threads.com/@someone"}` used verbatim. URL must start `https://www.threads.com/...`. LinkedIn entry: `{"type":"linkedin","value":"#hiring ..."}` feeds keywords string to PC search walk. Glints entry: `{"type":"glints","value":"react jakarta"}` feeds keyword string to hosted GraphQL walk. Glints `"all"` watches main board. LinkedIn and Glints entries need no GitHub secret. Entry can carry own `keywords` and `negativeKeywords`. See below. |
+| `platforms` | `{"linkedin": true, "threads": true, "glints": true}`. All members required. Absent block, missing member, or non-boolean member: run fails. Error names key. `false` skips fetch, judge, digest rows for platform. All `false`: run parks. Exit 0. No email. No state read or write. PC LinkedIn leg keeps fetching. |
+| `keywords` | Judge relevance criterion. Post matches only genuine job opening related to at least one keyword. |
+| `candidateTerms` | Wider net. Picks closest candidates for zero-match status email. |
+| `negativeKeywords` | Veto terms. Absent or `[]` means no veto. |
+
+Judge and fetch:
+
+| Key | What it does |
+|---|---|
+| `recencyHours` | Max post age. Required. Missing or non-positive value fails run. |
+| `reasoningEffort` | Judge reasoning level: `"low"`, `"medium"`, or `"high"`. Absent defaults to `"medium"`. |
+| `scrollRounds` | Max scroll rounds per Threads walk. Max Load more clicks per LinkedIn walk. Whole number >= 1. Absent defaults to `8`. |
+| `linkedinWakeMinMinutes` | PC loop wake floor in minutes (`npm run watch-linkedin`). Whole number >= 1. Absent defaults to `60`. |
+| `linkedinWakeMaxMinutes` | PC loop wake ceiling in minutes, exclusive. Whole number >= 1. Absent defaults to `60`. Equal values give fixed cadence. |
+
+Per-surface judge lists: surface `keywords` replaces top-level `keywords` for posts from surface. Surface `negativeKeywords` replaces top-level veto list. Fallback works per key: absent or empty `[]` surface list uses top-level list for that key only. Post collected by several surfaces: judge once per distinct effective pair. Relevant verdict emails digests of surfaces sharing that pair only.
+
+Wake band: each wake delay draws uniformly from [`linkedinWakeMinMinutes`, `linkedinWakeMaxMinutes`) minutes. Equal values mean fixed cadence. Absent keys mean flat 60-minute wake. `min > max` stops loop at startup. Error names both keys. Hosted run and probes stay green. Hosted 40-minute payload freshness rule stays separate.
+
+Add profile or search URL (same edit as tag):
+
+```json
+{ "type": "url", "value": "https://www.threads.com/search?q=frontend&serp_type=deeplink&filter=recent" }
+```
+
+Add LinkedIn search (keywords string, not URL):
+
+```json
+{ "type": "linkedin", "value": "#hiring frontend developer indonesia" }
+```
+
+Add Glints search (keyword string for `searchJobsV3`, not URL):
+
+```json
+{ "type": "glints", "value": "react jakarta" }
+```
+
+Watch Glints main board with reserved value `"all"` (empty search term):
+
+```json
+{ "type": "glints", "value": "all" }
+```
+
+Missing file, typo in key, unknown surface `type`, or non-threads.com URL stops run. Error names problem.
+
+## Troubleshooting
+
+Match symptom. Do fix.
+
+| Symptom | Cause | Fix |
+|---|---|---|
+| Run stops. Error names config key. | Missing, typo, or wrong type in `watcher.config.json`. Missing `recencyHours` also stops run. | Fix named key. Commit. Push. |
+| `unsupported schema version: 3` | Code rolled back past v3. Seen state stays v3. | Revert `state/seen-posts.json` in same commit as code rollback. |
+| Logged-out warning. Counts fall to about 19 per tag. | Threads session expired or invalid. | [Refresh Threads session](#refresh-threads-session). |
+| Zero posts from Actions IPs. Session fresh. | Threads blocks datacenter traffic. | Escalate browser hardening (decision D2). Do this before other fixes. |
+| Zero-match status email each run. | Heartbeat on by default. Two clocks can double emails. | Set `HEARTBEAT_ENABLED=false` if too many. |
+| Cron pre-flight: `401`, `403`, `404`, or `422` | Token, permission, slug, filename, or body wrong. | Fix by status: [Status codes](#status-codes). |
+| `git: rebase failed` or `git: payload push failed twice` | PC tick ran in dirty or non-dedicated clone. | Use dedicated clean clone of `main`. Re-run `npm run login-linkedin` inside clone. Each clone carries own `.env` line. Preflight names branch or dirty paths before fetch. |
+| Digest shows `LinkedIn leg: DARK` or `absent` | PC loop off. Payload stale or missing. | Start `npm run watch-linkedin` in dedicated clone. Test leg: `npm run probe-linkedin`. |
+| Probe-glints exits `BLOCKED` | Cloudflare challenge stands. | Keep `platforms.glints` at `false`. Retry spike later. Replay artifact offline first. |
+| Probe-glints exits `FAULTED` | Every surface faulted. Schema break likely. | Replay captures offline. Fix parser. Re-run spike. Enable leg last. |
 
 ## Maintenance
 
-- Public repos auto-disable scheduled workflows after 60 days without repo
-  activity. State commit-backs usually keep it alive; after a long quiet
-  stretch, run a manual dispatch. The external cron (above) helps here too:
-  its runs commit state on matches, and those commits are the repo activity
-  GitHub counts.
-- Rollback for a bad run: `git revert` the state commit. State writes are
-  atomic, so a crashed run cannot leave a partial file.
+1. Keep schedules alive. Public repos auto-disable schedules after 60 days without repo activity. State commit-backs usually count as activity. Long quiet stretch: run manual dispatch. External cron helps too: cron runs commit state on matches.
+2. Rollback bad run: `git revert` state commit. State writes stay atomic. Crashed run leaves no partial file. Rollback past v3: revert `state/seen-posts.json` in same commit. See [Troubleshooting](#troubleshooting).
+3. Rotate on time. Rotate cron PAT at expiry. Refresh Threads session at about 1 year. Rotate judge keys, then dispatch watch with force checkbox.

@@ -154,7 +154,7 @@ describe("judgePost", () => {
   it("judgePost throws the tagged error with a pool-ordered record when every account is cooling", async () => {
     const state = freshState(twoAccounts());
     const mockFetch = fakeFetch(() => new Response("Too Many Requests", { status: 429 }));
-    const inertSleep = (ms: number): Promise<void> => Promise.resolve();
+    const inertSleep = (_ms: number): Promise<void> => Promise.resolve();
     let caught: unknown;
     try {
       await judgePost(samplePost, state, KEYWORDS, mockFetch, "medium", Date.now, inertSleep);
@@ -175,7 +175,7 @@ describe("judgePost", () => {
     const mockFetch = fakeFetch(() => new Response("Too Many Requests", { status: 429 }));
     // An expired entry is dispatchable again; the fresh 429 re-stamps it.
     state.cooldownUntil.set(0, Date.now() - 1_000);
-    const inertSleep = (ms: number): Promise<void> => Promise.resolve();
+    const inertSleep = (_ms: number): Promise<void> => Promise.resolve();
     let caught: unknown;
     try {
       await judgePost(samplePost, state, KEYWORDS, mockFetch, "medium", Date.now, inertSleep);
@@ -323,7 +323,7 @@ describe("judgePosts rotation: cooling, parking, exhaustion", () => {
       return new Response("Too Many Requests", { status: 429 }); // both accounts cool
     });
 
-    const inertSleep = (ms: number): Promise<void> => Promise.resolve();
+    const inertSleep = (_ms: number): Promise<void> => Promise.resolve();
     let caught: unknown;
     try {
       await judgePosts(
@@ -461,7 +461,7 @@ describe("judgePosts rotation: cooling, parking, exhaustion", () => {
       return new Response("Too Many Requests", { status: 429 });
     });
 
-    const inertSleep = (ms: number): Promise<void> => Promise.resolve();
+    const inertSleep = (_ms: number): Promise<void> => Promise.resolve();
     let caught: unknown;
     try {
       await judgePosts(
@@ -972,7 +972,7 @@ describe("pool-truthful exhaustion wording (D9)", () => {
       }
       return new Response("Too Many Requests", { status: 429 }); // both accounts cool
     });
-    const inertSleep = (ms: number): Promise<void> => Promise.resolve();
+    const inertSleep = (_ms: number): Promise<void> => Promise.resolve();
     let caught: unknown;
     try {
       await judgePosts(

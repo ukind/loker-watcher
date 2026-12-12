@@ -20,17 +20,17 @@ async function collectSuites(dir: string): Promise<string[]> {
 }
 
 describe("test layout", () => {
-  it("keeps every suite flat so the tests/*.test.ts glob reaches it", async () => {
+  it("keeps every suite flat so the recursive glob reaches every suite", async () => {
     const suites = await collectSuites(testsDir);
     const nested = suites.filter((suite) => suite.split(sep).length > 1);
     assert.deepEqual(nested, []);
     assert.ok(suites.length >= 37); // floor only — new top-level suites need no edit
   });
 
-  it("pins the flat test glob in package.json until a recursive glob is count-proven", async () => {
+  it("pins the recursive test glob in package.json (count-proven: every suite is flat today)", async () => {
     const pkg = JSON.parse(await readFile(join(testsDir, "..", "package.json"), "utf8")) as {
       scripts?: { test?: string };
     };
-    assert.equal(pkg.scripts?.test, "tsx --test tests/*.test.ts");
+    assert.equal(pkg.scripts?.test, 'tsx --test "tests/**/*.test.ts"');
   });
 });

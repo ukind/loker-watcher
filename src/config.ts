@@ -13,6 +13,14 @@
 /** Environment variable names; values never appear in the repo. */
 export const ENV_NAMES = {
   threadsSession: "THREADS_SESSION_STATE",
+  /**
+   * Glints authenticated session (base64 storageState document). The
+   * probe gate maps it first (probe-glints.yml, Slice 3); the watch.yml
+   * mapping lands with production enable (Slice 5). Absent or unusable
+   * degrades to the anonymous walk (D8) — except the Actions probe,
+   * whose preflight fails before the walk starts when it is unset.
+   */
+  glintsSession: "GLINTS_SESSION_STATE",
   linkedinCookiesFile: "LINKEDIN_COOKIES_FILE",
   /**
    * PC-only profile override (N053). Never mapped in watch.yml — the hosted
@@ -71,10 +79,15 @@ export const LINKEDIN_PAYLOAD_PATH = "state/linkedin-posts.json";
  * (capture-first precondition, design 2026-11-13): every intercepted
  * flagship-web response body lands under captures/<UTC session stamp>/ as
  * one atomic JSON file, read back offline by scripts/replay-linkedin.ts.
+ * Shared with the Glints leg's sink (src/glints-capture.ts, design
+ * 2026-12-05): the root stays one-writing-leg-per-checkout by
+ * construction — the PC walk writes from its dedicated clone of main,
+ * the hosted glints walk writes on the Actions runner (a fresh tree
+ * every tick; the probe-glints workflow uploads the session as an
+ * artifact) or a local npm start, so the two sinks' session stamps
+ * never share a directory.
  * Untracked scratch, NOT committed state: the one-writer-per-file doctrine
- * does not apply (the PC walk is the only writer by construction and the
- * hosted run never captures — src/index.ts imports only a type from
- * linkedin-fetch). Gitignored in the same change as the sink, because
+ * does not apply. Gitignored in the same change as the sink, because
  * guardCheckout throws on any untracked path before every tick
  * (scripts/fetch-linkedin.ts:254-261).
  */
@@ -109,6 +122,21 @@ export const JUDGE_CEILINGS_PATH = "state/judge-ceilings.json";
  * (src/judge-health.ts).
  */
 export const JUDGE_HEALTH_PATH = "state/judge-health.json";
+
+/**
+ * Glints leg episode state (single-writer doctrine, the JUDGE_HEALTH_PATH
+ * shape): the watch run's fetch stage is the ONLY writer — it opens the
+ * blocked-episode bit when the anonymous walk is challenged (D11's
+ * blocked state) and clears it on the first ok walk — and the watch
+ * workflow's Commit state step commits the file back. A
+ * {version, blockedEpisodeOpen} envelope with no timestamp: the bit is
+ * the only cross-run memory (the hosted runner is a fresh VM every 10
+ * minutes — a repo-local flag cannot survive between ticks), and the
+ * change-gated flush keeps the file byte-identical when nothing changed.
+ * A missing or malformed file degrades to the healthy default (no
+ * episode open) and never fails a run (src/glints-leg.ts).
+ */
+export const GLINTS_LEG_PATH = "state/glints-leg.json";
 
 /**
  * Location of the JSON source of truth for surfaces, keywords, candidate

@@ -1,13 +1,15 @@
 # scripts/ — production commit-back script, endpoint probe + agent hooks
 
 ## Responsibility
-Eleven files, deliberately separate from src/ (the production watcher): `commit-state-rebase.sh` is PRODUCTION RUNTIME — the body of ALL THREE commit-back steps; `probe-judge.ts` measures the LLM endpoint's latency and per-account ceiling, then writes them to `state/judge-ceilings.json`; `fetch-linkedin.ts` + `watch-linkedin.ts` + `probe-linkedin.ts` + `linkedin-chain.ts` are the PC-local LinkedIn leg (tick, loop, gate, chain); `login-linkedin.ts` is the headed cookie harvest; `reset-linkedin.ts` is the operator reset; `replay-linkedin.ts` re-analyzes a capture session offline; `hooks/gate-destructive.js` and `hooks/format-on-edit.js` are Claude Code stdin hooks. Nothing here is imported by src/ — the arrow points one way: scripts → src (the probe is a "zero-edit site" of `judge-prompts.ts`'s API, measuring the EXACT production prompt).
+Thirteen files, deliberately separate from src/ (the production watcher): `commit-state-rebase.sh` is PRODUCTION RUNTIME — the body of ALL THREE commit-back steps; `probe-judge.ts` measures the LLM endpoint's latency and per-account ceiling, then writes them to `state/judge-ceilings.json`; `fetch-linkedin.ts` + `watch-linkedin.ts` + `probe-linkedin.ts` + `linkedin-chain.ts` are the PC-local LinkedIn leg (tick, loop, gate, chain); `login-linkedin.ts` is the headed cookie harvest; `reset-linkedin.ts` is the operator reset; `replay-linkedin.ts` re-analyzes a capture session offline; `probe-glints.ts` is the Glints transport spike (the live Actions-runner gate) and `replay-glints.ts` replays a glints capture session; `hooks/gate-destructive.js` and `hooks/format-on-edit.js` are Claude Code stdin hooks. Nothing here is imported by src/ — the arrow points one way: scripts → src (the probe is a "zero-edit site" of `judge-prompts.ts`'s API, measuring the EXACT production prompt).
 
 ## Invokers
 - **commit-state-rebase.sh**: THREE invokers, one call each — watch.yml's Commit state step, the probe job's Commit ceilings step, and watch.yml's Commit health step (`bash scripts/commit-state-rebase.sh`, the bare last line; bot identity + the no-op guard stay in YAML). The single retry lives inside the script
 - **probe-judge.ts**: the dispatch-only `probe` GATE job in watch.yml, or locally `npx tsx scripts/probe-judge.ts` (needs `LLM_ACCOUNTS`; loads `watcher.config.json` at startup, so run from the repo root)
 - **fetch-linkedin.ts / watch-linkedin.ts / probe-linkedin.ts / login-linkedin.ts**: run via `npm run fetch-linkedin` / `watch-linkedin` / `probe-linkedin` / `login-linkedin` from a DEDICATED clone of main; exit contracts: tick = leg-dead exits 1 after the episode alarm (an all-faulted walk is a tagged no-op exit 0, payload untouched), loop = never exits on leg-dead, probe = gate exit 1, login = exit 1 on timeout/no session; keep-open is the DEFAULT at the CLI — the helper holds for Enter and closes the browser (--auto-close restores fire-and-close)
 - **linkedin-chain.ts**: run via `npm run linkedin-chain` from a DEDICATED clone of main (stage 3's guardCheckout enforces branch main + a clean tree BEFORE any fetch — the chain code itself must be committed first); exit contract: 0 when all three stages ran — a quiet-zero tick (halt latch, halt trip, all-faulted walk, zero surfaces) is a REPORTED NO-OP, still exit 0 (the defb8af rule) — and 1 when any stage throws (the wrapper prints `linkedin-chain: FAILED — <gate and remedy>`); INTERACTIVE: the login hold reads Enter, so a real TTY is required
+- **probe-glints.ts**: the dispatch-only `spike` job in probe-glints.yml (Actions → probe-glints → Run workflow — no cron, no state write, the captures upload as an artifact), or locally `npm run probe-glints` (anonymous: no secrets needed; read-only for tracked state — the leg file lands in os.tmpdir(), the blocked alarm cannot send under an empty env)
+- **replay-glints.ts**: `npm run replay-glints captures/<stamp>/` — offline, anywhere; the kind discriminator on each record dispatches the parser (search/fallback → parseSearchJobs, detail → parseJobPosting)
 - **hooks/**: `.claude/settings.json` only — PreToolUse matcher `Bash` → gate, PostToolUse matcher `Edit|Write` → formatter. NOT husky: husky runs only `lint-staged`
 
 ## Structure
@@ -15,7 +17,7 @@ Eleven files, deliberately separate from src/ (the production watcher): `commit-
 commit-state-rebase.sh       # bash, set -e self-owned; OUTSIDE typecheck + lint + lint-staged
                              #   (biome never sees .sh); LF-pinned by .gitattributes; offline
                              #   spawnSync-tested by tests/commit-state-rebase.test.ts; conflict
-                             #   skips = set membership over the three committed state files, bounded
+                             #   skips = set membership over the four committed state files, bounded
                              #   by a hard-coded 50-skip runaway guard that ABORTS the rebase and exits 1 on exhaustion (N062: the former fall-through pushed the partial replay); a detached HEAD exits 1 before any rebase work (N084);
                              #   rebases onto the CHECKOUT BRANCH's own remote head (branch --show-current,
                              #   NOT origin/main — run 885: a dispatched non-main branch must commit back
@@ -57,6 +59,13 @@ login-linkedin.ts            # .ts, entry-guarded (imports runLoginHelper side-e
                              #   fire-and-close; INSIDE typecheck + lint + lint-staged
 replay-linkedin.ts           # .ts, entry-guarded; reads captures/<stamp>/ and re-runs the parser over
                              #   every recorded body; INSIDE typecheck + lint + lint-staged
+probe-glints.ts              # .ts, entry-guarded (imports runProbe side-effect free); the LIVE transport spike: a read-only
+                             #   walk over the configured glints surfaces through the SAME function the pipeline calls
+                             #   (fetchGlintsPosts — the exact transport the hosted leg will use); exit 1 naming the gate
+                             #   (BLOCKED — the challenge stands; FAULTED — every surface faulted, the schema-break
+                             #   signature); read-only for tracked state; INSIDE typecheck + lint + lint-staged
+replay-glints.ts             # .ts, entry-guarded; reads captures/<stamp>/ and re-runs BOTH glints parsers over every
+                             #   recorded body (the kind discriminator dispatches); INSIDE typecheck + lint + lint-staged
 reset-linkedin.ts            # .ts, entry-guarded; deletes the cookie file, the browser profile, and the
                              #   halt latch, in that order; idempotent (a missing path lands in absent);
                              #   INSIDE typecheck + lint + lint-staged
@@ -106,7 +115,8 @@ console.log("probe: all accounts verified — gating probe passed");
 ## Exit-code contracts are the interface
 ```
 commit-state-rebase.sh      exit 0 = pushed; exit 1 = a conflict outside the committed state set
-                            (state/seen-posts.json, state/judge-ceilings.json, state/judge-health.json) or a second push
+                            (state/seen-posts.json, state/judge-ceilings.json, state/judge-health.json,
+                            state/glints-leg.json) or a second push
                             failure — ALL THREE invokers' step shells consume it with no wrapper; the rebase target is
                             the checkout branch's own remote head
 probe-judge.ts              exit 1 on any failed leg, auth-dead 401/403, or ceiling < 1 — the probe job is a gate, so this reddens the dispatch run; the ceilings write (+ the probedAt stamp) happens BEFORE the gate, so even a red run recorded its readings
@@ -122,6 +132,11 @@ linkedin-chain.ts           exit 0 when all three stages ran — a quiet-zero ti
                             `linkedin-chain: FAILED — <gate>`; INTERACTIVE (real TTY for the login hold)
 login-linkedin.ts           exit 1 on timeout (no session within the budget) or a failed poll/context — one alarm-free operator gate; keep-open DEFAULT at the CLI — Enter closes the browser (--auto-close = fire-and-close)
 replay-linkedin.ts          exit 1 on a missing capture root or an unreadable session dir
+probe-glints.ts              exit 1 naming the gate on a challenge (BLOCKED — the walk is challenged and the
+                             fallback cannot recover) or every surface faulted (FAULTED — the schema-break
+                             signature); read-only for tracked state (the leg file lands in os.tmpdir() scratch)
+replay-glints.ts             exit 1 on a missing capture root, an unreadable session dir, or a non-record envelope;
+                             the USAGE gate prints bare on zero argv
 reset-linkedin.ts           exit 1 when a deletion truly fails (naming the path); a missing path is
                             reported as absent, never an error
 gate-destructive.js         exit 2 = DENY the tool call (reason on stderr); unreadable stdin → exit 0 (fail-open, never block)

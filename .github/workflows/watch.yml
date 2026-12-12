@@ -170,27 +170,38 @@ jobs:
       - name: Cache Playwright browser
         # F020: the browser download repeats on every 10-minute tick. The
         # lockfile pins the browser build, so the key misses only on a
-        # playwright bump. Saves the measured 30-60s install cost per run
+        # playwright bump. The -full suffix invalidates shell-only entries:
+        # the hardened Glints factory needs the full Chromium build.
+        # Saves the measured 30-60s install cost per run
         # (2026-10-27). runner.os separates OS-specific builds. The install
         # step stays unconditional: a cache miss self-heals, a hit makes it
         # a fast no-op.
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: ms-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-full
 
       - name: Install Playwright browser
-        # The watcher is headless-only; the full browser build adds install
-        # minutes to every run for nothing the pipeline drives. The runner
-        # image carries the chromium shared libraries, so --with-deps (an
-        # apt-get pass measured at ~2-4 minutes per run on 2026-10-27 —
-        # most of the 8-minute budget) is not needed for the headless shell.
-        run: npx playwright install --only-shell chromium
+        # The Glints hardened factory launches with channel "chromium".
+        # That channel needs the full Chromium build, not the headless
+        # shell alone. Run 48935006517 failed under --only-shell with:
+        # Executable doesn't exist at .../chromium-1248/chrome-linux64/chrome
+        # The runner image carries the chromium shared libraries, so
+        # --with-deps (an apt-get pass measured at ~2-4 minutes per run
+        # on 2026-10-27 — most of the 8-minute budget) is still not needed.
+        run: npx playwright install chromium
 
       - name: Run watcher
         env:
           HEARTBEAT_ENABLED: ${{ vars.HEARTBEAT_ENABLED }}   # zero-match status email kill switch; unset = enabled
           THREADS_SESSION_STATE: ${{ secrets.THREADS_SESSION_STATE }}
+          # Slice 5 production enable (D9): the authenticated Glints 'all'
+          # walk. Provision this secret only after a green Slice 3
+          # probe-glints dispatch proves runner supply. An unset secret
+          # maps to an empty string, resolveSession reads null, and the
+          # run falls back to the anonymous walk unchanged (D8) — no
+          # fail preflight here (that gate lives in probe-glints.yml).
+          GLINTS_SESSION_STATE: ${{ secrets.GLINTS_SESSION_STATE }}
           # The LinkedIn leg needs no secret here: the PC loop pushes
           # state/linkedin-posts.json and this job reads it from the
           # checkout — an absent/stale payload degrades to a threads-only
@@ -244,6 +255,14 @@ jobs:
           # bash -e.
           if [ -f state/judge-health.json ]; then
             git add state/judge-health.json
+          fi
+          # The glints leg file joins the success-path commit set — guarded
+          # (the judge-health shape): a glints-off run, or a tick whose leg
+          # never opened an episode, leaves the file absent until the first
+          # live blocked tick, and an unconditional add of an absent
+          # pathspec is fatal under the step's implicit bash -e.
+          if [ -f state/glints-leg.json ]; then
+            git add state/glints-leg.json
           fi
           if git diff --cached --quiet; then
             echo "state unchanged; nothing to commit"

@@ -1,0 +1,61 @@
+{
+  "data": {
+    "searchJobsV3": {
+      "jobsInPage": [
+        {
+          "id": "cc9fa0b2-3661-4094-bf6c-1a081f2ce124",
+          "title": "Senior Frontend Engineer",
+          "company": {
+            "name": "PT Example",
+            "brandName": "Example"
+          },
+          "city": {
+            "name": "Jakarta"
+          },
+          "salaries": [
+            {
+              "salaryType": "SALARY",
+              "salaryMode": "MONTHLY",
+              "maxAmount": 7000000,
+              "minAmount": 5000000,
+              "CurrencyCode": "IDR"
+            }
+          ],
+          "createdAt": "2026-12-06T03:02:17.481345Z"
+        },
+        {
+          "id": "b1f2a3c4-1234-4d56-8e9f-0a1b2c3d4e5f",
+          "title": "Backend Engineer",
+          "company": {
+            "brandName": "Maju Bersama"
+          },
+          "city": {
+            "name": "Bandung"
+          },
+          "salaries": [],
+          "createdAt": "2026-12-06T02:45:00.000Z"
+        },
+        {
+          "id": "d5e6f7a8-9abc-4d01-a2b3-c4d5e6f7a8b9",
+          "title": "Data Analyst",
+          "company": {
+            "name": "PT Sinar Tech"
+          },
+          "city": null,
+          "salaries": [
+            {
+              "salaryType": "SALARY",
+              "salaryMode": "MONTHLY",
+              "maxAmount": 8500000,
+              "minAmount": 7000000,
+              "CurrencyCode": "IDR"
+            }
+          ],
+          "createdAt": "2026-12-06T01:30:00.000Z"
+        }
+      ],
+      "expInfo": null,
+      "hasMore": false
+    }
+  }
+}

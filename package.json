@@ -8,26 +8,35 @@
   },
   "scripts": {
     "start": "tsx src/index.ts",
-    "test": "tsx --test tests/*.test.ts",
+    "test": "tsx --test \"tests/**/*.test.ts\"",
     "coverage": "tsx --test --experimental-test-coverage tests/*.test.ts",
     "typecheck": "tsc --noEmit",
     "lint": "biome check src tests scripts",
     "knip": "knip",
     "cycles": "madge --circular --extensions ts src",
+    "check-circular": "madge --circular --extensions ts src",
+    "check-deps": "depcheck",
     "format": "biome format --write src tests scripts",
     "fetch-linkedin": "tsx scripts/fetch-linkedin.ts",
     "watch-linkedin": "tsx scripts/watch-linkedin.ts",
     "probe-linkedin": "tsx scripts/probe-linkedin.ts",
+    "probe-glints": "tsx scripts/probe-glints.ts",
     "login-linkedin": "tsx scripts/login-linkedin.ts",
     "reset-linkedin": "tsx scripts/reset-linkedin.ts",
     "linkedin-chain": "tsx scripts/linkedin-chain.ts",
     "replay-linkedin": "tsx scripts/replay-linkedin.ts",
+    "replay-glints": "tsx scripts/replay-glints.ts",
     "prepare": "husky"
   },
   "lint-staged": {
     "*.ts": [
       "biome check --write --no-errors-on-unmatched"
     ]
+  },
+  "overrides": {
+    "depcheck": {
+      "@babel/traverse": "^7.23.2"
+    }
   },
   "dependencies": {
     "nodemailer": "^10.3.0",
@@ -36,6 +45,7 @@
   "devDependencies": {
     "@biomejs/biome": "^2.6.10",
     "@types/node": "^22.10.1",
+    "depcheck": "1.4.6",
     "husky": "^9.1.7",
     "knip": "^5.88.1",
     "lint-staged": "^15.3.0",

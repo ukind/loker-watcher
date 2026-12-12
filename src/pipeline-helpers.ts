@@ -15,6 +15,7 @@ import type { Post } from "./types.js";
 /** D14 log label for one raw config surface. */
 export function surfaceLabel(surface: Surface): string {
   if (surface.type === "linkedin") return `linkedin/${surface.value}`;
+  if (surface.type === "glints") return `glints/${surface.value}`;
   if (surface.type === "tag") return `tag/${surface.value}`;
   return surface.value; // url surfaces log verbatim
 }

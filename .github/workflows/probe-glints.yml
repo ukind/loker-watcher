@@ -1,0 +1,99 @@
+name: probe-glints
+
+# The Glints transport spike (design 2026-12-05, D9; authenticated gate
+# Slice 3): the gate before the first hosted glints run. Dispatch-only —
+# no cron, no freshness window: the spike is re-run on any suspected
+# schema break (the FAULTED gate) or challenge (the BLOCKED gate), and
+# every run is independent because it commits no state. Authenticated
+# mode reads ONE step-scoped secret (GLINTS_SESSION_STATE on the probe
+# step only); production watch.yml stays untouched until this probe
+# proves runner supply (D9).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: probe-glints
+  # Two spikes would double the request rate against the anonymous
+  # endpoint the walk's pacing gate is being gentle with. Queue instead
+  # of cancel: a spike is a diagnostic, not a schedule — the next one
+  # waits its turn.
+  cancel-in-progress: false
+
+jobs:
+  spike:
+    runs-on: ubuntu-latest
+    # Envelope: the authenticated all walk is up to
+    # AUTHENTICATED_ALL_MAX_PAGES (16) paced page POSTs (5-15s band,
+    # ~4 min worst case) + one paced POST per keyword surface + up to
+    # PROBE_ENRICHMENT_CAP detail navigations (same band) + browser
+    # launch. Local evidence: 12 pages in 112.8 s. 15 minutes covers the
+    # worst case with headroom. No cron backs this up — a red run is
+    # read, not retried.
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        # The spike commits no state (D9) and uploads no repo file: a
+        # shallow clone is enough — the watch job's fetch-depth: 0 exists
+        # for the rebase+push this workflow never does.
+        with:
+          fetch-depth: 1
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+      - run: npm ci
+      - name: Cache Playwright browser
+        # Same shape as watch.yml: the lockfile pins the browser build, so
+        # the key misses only on a playwright bump. The -full suffix
+        # invalidates shell-only entries: the authenticated walk drives
+        # the same full Chromium build the hosted walk uses.
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ms-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-full
+
+      - name: Install Playwright browser
+        # The hardened factory launches with channel "chromium" and
+        # needs the full Chromium build. Run 48935006517 proved the
+        # headless shell alone cannot serve that channel. The runner
+        # image carries the chromium shared libraries, so --with-deps
+        # is still not needed (the watch.yml measured evidence:
+        # --with-deps costs ~2-4 minutes per run).
+        run: npx playwright install chromium
+
+      - name: Run glints probe
+        # Step-scoped secret (Slice 3): the authenticated all walk. The
+        # preflight fails the run when the secret is unset — an unset
+        # secret maps to an empty string, which would otherwise degrade
+        # this gate to a green anonymous walk. Local runs
+        # (npm run probe-glints) keep the anonymous path (D8). The walk
+        # still cannot send the blocked alarm: the probe passes env: {}
+        # to fetchGlintsPosts, so resolveEmailConfig throws inside the
+        # fetch's best-effort catch and degrades to one warn line. The
+        # leg file lands in os.tmpdir(), never state/glints-leg.json.
+        env:
+          GLINTS_SESSION_STATE: ${{ secrets.GLINTS_SESSION_STATE }}
+        run: |
+          if [ -z "${GLINTS_SESSION_STATE:-}" ]; then
+            echo "::error::GLINTS_SESSION_STATE secret is not set — set the repo secret (base64 storageState) before dispatching this gate"
+            exit 1
+          fi
+          npx tsx scripts/probe-glints.ts
+
+      - name: Upload captures
+        # The captures are the spike's evidence: a red run's bodies are
+        # what the operator replays offline (npm run replay-glints) to
+        # debug the parser. if: always() uploads them from red runs too;
+        # if-no-files-found: ignore covers a walk that died before any
+        # body landed (e.g. blocked at the origin navigation).
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: glints-captures
+          path: captures/
+          if-no-files-found: ignore

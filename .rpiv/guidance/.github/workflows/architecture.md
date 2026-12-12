@@ -1,7 +1,7 @@
 # .github/workflows/ — CI gate + scheduled production run
 
 ## Responsibility
-Two workflows: `ci.yml` verifies changes (typecheck, lint, test — read-only, no secrets); `watch.yml` runs the pipeline every 10 minutes with secrets, then commits `state/seen-posts.json` (+ the health file) back as `github-actions[bot]`. A dispatch-only `probe` job inside watch.yml measures the LLM endpoint and commits `state/judge-ceilings.json`.
+Three workflows: `ci.yml` verifies changes (typecheck, lint, test — read-only, no secrets); `watch.yml` runs the pipeline every 10 minutes with secrets, then commits `state/seen-posts.json` (+ the health file + the glints leg file) back as `github-actions[bot]`. A dispatch-only `probe` job inside watch.yml measures the LLM endpoint and commits `state/judge-ceilings.json`. `probe-glints.yml` is the dispatch-only Glints transport spike: no cron, no state write, no secrets — it runs the same anonymous walk the hosted leg will use and uploads `captures/` as an artifact.
 
 ## Sync points (break these and the workflow silently misbehaves)
 - Step `env:` keys ↔ `ENV_NAMES` in `src/config.ts` — watch.yml maps 5 of the 7 ENV_NAMES (`HEARTBEAT_ENABLED` via `vars.` — the one non-secret knob); the LinkedIn names (`LINKEDIN_COOKIES_FILE`, `LINKEDIN_PROFILE_DIR`) are deliberately NOT mapped — PC-only, never enter Actions; unset means enabled
@@ -75,11 +75,17 @@ Secrets exist only inside this step; the commit-back steps run secret-free. Play
     git config user.name "github-actions[bot]"
     git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
     git add state/seen-posts.json                                  # the jq-delta subject file
-    # The health file joins the success-path commit set — guarded: a Gate-1 tick (nothing unseen)
-    # never flushes, so the file can be absent until the first live run creates it, and an
-    # unconditional add of an absent pathspec is fatal under the step's implicit bash -e.
+    # The health file and the glints leg file join the success-path
+    # commit set — guarded: a Gate-1 tick (nothing unseen) never flushes
+    # the health file, and a tick whose glints leg never opened an
+    # episode leaves the leg file absent until the first live blocked
+    # tick; an unconditional add of an absent pathspec is fatal under
+    # the step's implicit bash -e.
     if [ -f state/judge-health.json ]; then
       git add state/judge-health.json
+    fi
+    if [ -f state/glints-leg.json ]; then
+      git add state/glints-leg.json
     fi
     if git diff --cached --quiet; then echo "state unchanged; nothing to commit"; exit 0; fi
     PREV=$(git show HEAD:state/seen-posts.json | jq '.seenPostIds | length' 2>/dev/null || echo 0)
@@ -130,11 +136,11 @@ A red gate skips this step (fail-fast): the ceilings file lands only from a gree
     git commit -m "judge: provider health marks"
     bash scripts/commit-state-rebase.sh   # third invocation — same body, no jq delta
 ```
-The skip-set grows to the three committed state files
-(`state/seen-posts.json`, `state/judge-ceilings.json`, `state/judge-health.json`).
+The skip-set grows to the four committed state files
+(`state/seen-posts.json`, `state/judge-ceilings.json`, `state/judge-health.json`, `state/glints-leg.json`).
 
-The script re-establishes errexit itself and exits 0 on push, 1 on a conflict outside the committed state set (`state/seen-posts.json`, `state/judge-ceilings.json`, `state/judge-health.json`) or a second push failure. Each invoker calls it once; the single retry lives inside it. The rebase target is the CHECKOUT BRANCH's own remote head (`git branch --show-current`), not origin/main — a dispatch of a non-main branch must land its commit-back on its own remote head, or its push fights the sibling job's push (run 885). Any conflicted path outside that set aborts the run loudly.
-Accepted cost (F021): a skipped state conflict means the next run re-judges — or the next green probe overwrites the ceilings; the audit tolerates one duplicate digest or one stale-ceiling stretch. The commit-back steps are the only production writers to `state/`: the watch job owns `state/seen-posts.json` AND `state/judge-health.json` (success path + the guarded failure-path step), the probe job owns `state/judge-ceilings.json`.
+The script re-establishes errexit itself and exits 0 on push, 1 on a conflict outside the committed state set (`state/seen-posts.json`, `state/judge-ceilings.json`, `state/judge-health.json`, `state/glints-leg.json`) or a second push failure. Each invoker calls it once; the single retry lives inside it. The rebase target is the CHECKOUT BRANCH's own remote head (`git branch --show-current`), not origin/main — a dispatch of a non-main branch must land its commit-back on its own remote head, or its push fights the sibling job's push (run 885). Any conflicted path outside that set aborts the run loudly.
+Accepted cost (F021): a skipped state conflict means the next run re-judges — or the next green probe overwrites the ceilings; the audit tolerates one duplicate digest or one stale-ceiling stretch. The commit-back steps are the only production writers to `state/`: the watch job owns `state/seen-posts.json`, `state/judge-health.json`, AND `state/glints-leg.json` (the success-path Commit state step + the guarded failure-path Commit health step), the probe job owns `state/judge-ceilings.json`.
 
 State history growth (N017): accepted and documented (2026-11-03). Every match run rewrites the ~1.6 MB seen-state file; prune keeps the file bounded to the 72h window, but git history accumulates one near-full-file rewrite per run, so clone size and CI checkout cost grow without bound. The policy is (a) accept and document. Revisit at 150 MiB loose objects or a 30 s checkout (the N043 threshold): (b) periodic squash of state/ commits via git-filter-repo, or (c) move seen-state out of git (cache/artifact; a redesign).
 

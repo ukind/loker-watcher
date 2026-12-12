@@ -11,8 +11,13 @@ import type { Surface } from "./config-file.js";
 export interface Post {
   /** Stable dedup key: numeric post id, e.g. "3388928313420694692". */
   id: string;
-  /** Which platform minted the post; drives digest marking (src/email.ts). Colons in urn ids cannot collide with Threads digit ids. */
-  platform: "threads" | "linkedin";
+  /** Which platform minted the post; drives digest marking (src/email.ts).
+   *  dedupePosts (src/pipeline-helpers.ts) keys by post.id alone across
+   *  platforms, so an id from one platform must provably not collide with
+   *  another's: Threads ids are pure digits, LinkedIn ids carry the
+   *  urn:li:activity: prefix, and Glints ids are UUIDv4 — the three sets
+   *  are disjoint by construction. */
+  platform: "threads" | "linkedin" | "glints";
   /** Full post text (caption). May contain newlines. */
   text: string;
   /** Author handle without the leading "@". */

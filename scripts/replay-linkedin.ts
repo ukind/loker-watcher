@@ -1,60 +1,3 @@
-/**
- * Offline replay for the LinkedIn raw-body captures (the card-join
- * harness, design 2026-11-14): read one or more CaptureRecord files
- * written by the walk's capture sink (src/linkedin-capture.ts),
- * re-analyze each body per root row, and print the evidence the
- * shipped join produced (the census names the row-level facts and
- * drops the join swallows; this script decides nothing).
- *
- * The join itself is the PARSER'S (src/linkedin-parser.ts exports
- * joinCards/CardJoin + the $L-strict graph forms + the urn-string
- * form): this file imports them instead of copying — the frozen-copy
- * era ended when the parser shipped the join. The text harvest also
- * rides the parser: textFromChildren's optional drop callback counts
- * missing/seen/pathMiss per row, so the walk is never copied here.
- *
- * Per body, every line rides the stable `replay:` prefix (the
- * oracle-channel doctrine — distinct outcomes never share a line):
- * - the census header: root rows, distinct texts, distinct urn digits
- *   (re-derived row by row);
- * - one line per root row: ids=, texts=, the classification (BOTH /
- *   IDS-ONLY / TEXTS-ONLY / EMPTY), what the CARD JOIN did with the
- *   row's text (card-linked ↔ <urn tail> / card-dropped (<cause>) /
- *   join-unlinked), and the junk-cause signal — cta-suspect names the
- *   text shape (the marker specs are byte-identical between CTA
- *   components and real posts, so the text is the only signal);
- *   shrink-suspect counts the $-refs the text walk dropped (missing
- *   targets, already-consumed rows, path misses); text lost names the
- *   empty-harvest case;
- * - the six-point probe summary: forward BFS from the commentary
- *   marker rows over the SAME $L-strict graph the join climbs,
- *   reverse BFS from the id rows over the same edges, the
- *   contentTrackingId grouping, the adjacency invariants (stream
- *   distance between marker and id rows), and the marker taxonomy
- *   (every viewTrackingSpecs shape) — regression instrumentation now
- *   (a forward-0 body is a body the join cannot link, not a missing
- *   feature);
- * - the verdict: the body's card tally (linked + dropped, the
- *   joinCards outcome counts) and the ids-only skip share.
- *
- * The cross-check suite pins this walk's tallies to the card-root
- * identity on the same bodies: every card joinCards finds must read
- * back from the census lines, and every census disposition must name
- * a card the join produced — drift fails a test instead of shipping
- * wrong evidence.
- *
- * Shape: the probe-linkedin idiom (design D2) — exported runReplay +
- * ReplayDeps (gate failures THROW, the caller owns the exit), one
- * tagged local gate (zero argv), entry-guarded main whose wrapper
- * prints the usage line bare and wraps every other failure as
- * `replay: FAILED — <message>` + exit 1.
- *
- * Usage: npx tsx scripts/replay-linkedin.ts <capture.json> [more.json ...]
- *   (captures roll off after ~20 sessions — about 9-11 hours at the 24/7
- *   loop cadence; copy captures/ out first — CAPTURE_KEEP_SESSIONS,
- *   src/linkedin-capture.ts)
- */
-import { readFile } from "node:fs/promises";
 import { pathToFileURL } from "node:url";
 import { CAPTURE_SCHEMA_VERSION, type CaptureRecord } from "../src/linkedin-capture.js";
 import {
@@ -68,6 +11,12 @@ import {
 } from "../src/linkedin-parser.js";
 import { defaultLogger, type Logger } from "../src/logger.js";
 import { printBodyAnalysis } from "./replay-report.js";
+import {
+  isReplayNoInput,
+  makeReplayNoInput,
+  type ReplayNoInput,
+  runReplaySkeleton,
+} from "./replay-skeleton.js";
 
 /**
  * The usage line — the zero-argv gate's message, printed bare by the CLI
@@ -81,29 +30,16 @@ const USAGE =
   "replay: usage — npx tsx scripts/replay-linkedin.ts <capture.json> [more.json ...]" +
   " — captures roll off after ~20 sessions (about 9-11 hours); copy captures/ out first";
 
-// --- the tagged zero-argv gate (the probeFloor idiom: name constant +
-//     factory + guard), local to this file because only the replay
-//     defines this failure mode ---
+// --- the tagged zero-argv gate (name constant + factory + guard),
+//     shared via scripts/replay-skeleton.ts (F016); local to this file
+//     only in its usage line, because the gate message carries the
+//     retention window this replay's evidence rolls off under ---
 
-export const REPLAY_NO_INPUT = "ReplayNoInputError";
+export { isReplayNoInput, REPLAY_NO_INPUT, type ReplayNoInput } from "./replay-skeleton.js";
 
 /** Thrown when runReplay receives no capture path. */
-export interface ReplayNoInput extends Error {
-  name: string;
-}
-
 export function replayNoInput(): ReplayNoInput {
-  const error = new Error(USAGE) as ReplayNoInput;
-  error.name = REPLAY_NO_INPUT;
-  return error;
-}
-
-export function isReplayNoInput(error: unknown): error is ReplayNoInput {
-  return (
-    typeof error === "object" &&
-    error !== null &&
-    (error as { name?: unknown }).name === REPLAY_NO_INPUT
-  );
+  return makeReplayNoInput(USAGE);
 }
 
 /**
@@ -536,18 +472,16 @@ export interface ReplayResult {
  */
 export async function runReplay(deps: ReplayDeps = {}): Promise<ReplayResult> {
   const logger = deps.logger ?? defaultLogger;
-  const argv = deps.argv ?? process.argv.slice(2);
-  if (argv.length === 0) throw replayNoInput();
-  const readText = deps.readText ?? (async (path: string) => readFile(path, "utf8"));
-  const reports: BodyAnalysis[] = [];
-  for (const path of argv) {
-    const analysis = analyzeBody(await readCapture(path, readText));
-    printBodyAnalysis(analysis, logger);
-    reports.push(analysis);
-  }
-  return { reports };
+  return runReplaySkeleton(USAGE, deps, async (argv, readText) => {
+    const reports: BodyAnalysis[] = [];
+    for (const path of argv) {
+      const analysis = analyzeBody(await readCapture(path, readText));
+      printBodyAnalysis(analysis, logger);
+      reports.push(analysis);
+    }
+    return reports;
+  });
 }
-
 if (process.argv[1] !== undefined && import.meta.url === pathToFileURL(process.argv[1]).href) {
   // The CLI contract: the usage line bare on zero argv, every other
   // failure wrapped as `replay: FAILED — <message>`, exit 1 either way.

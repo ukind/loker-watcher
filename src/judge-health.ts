@@ -31,6 +31,7 @@
 import { readFile } from "node:fs/promises";
 import { JUDGE_HEALTH_PATH } from "./config.js";
 import type { LlmAccount } from "./judge-account.js";
+import { HARD_FAIL_TICKS_TO_CAP } from "./judge-cap.js";
 import { writeAtomicText } from "./state.js";
 import type { AccountFailure } from "./types.js";
 
@@ -43,7 +44,7 @@ const HEALTH_VERSION = 1;
  * paired local constant for its inlined pick predicate (no import exists
  * by design); the two MUST stay equal.
  */
-export const HARD_FAIL_TICKS_TO_CAP = 2;
+export { HARD_FAIL_TICKS_TO_CAP };
 
 /**
  * The committed file shape: byte-stable (no timestamps), self-healing

@@ -33,7 +33,6 @@ import type { CaptureSink } from "./linkedin-capture.js";
 import {
   allSurfacesFaulted,
   halt,
-  isAllSurfacesFaulted,
   isHalt,
   isLegDead,
   type LinkedInContextFactory,

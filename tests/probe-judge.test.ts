@@ -26,7 +26,7 @@ const CONFIG: WatcherConfig = {
   candidateTerms: [],
   negativeKeywords: [],
   surfaces: [],
-  platforms: { linkedin: false, threads: true },
+  platforms: { linkedin: false, threads: true, glints: false },
   recencyHours: 48,
   reasoningEffort: "low",
   scrollRounds: 5,

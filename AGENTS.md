@@ -4,196 +4,32 @@ Guidance for AI coding agents working in this repository.
 
 ## What this project is
 
-loker-watcher watches Indonesian job-hunting surfaces on Threads and
-LinkedIn. A scheduled
-GitHub Actions workflow loads the surfaces listed in `watcher.config.json`,
-asks an OpenAI-compatible LLM judge to keep posts matching the configured
-keywords, and emails new matches as a plain-text digest.
-LinkedIn posts come from an always-on loop on the developer's PC (`npm run
-watch-linkedin`), which walks the LinkedIn content-search page in a real
-browser and pushes `state/linkedin-posts.json`; the hosted run reads that
-payload.
-Committed state is three files, one writer each: `state/seen-posts.json`
-(committed back by the workflow after match runs),
-`state/judge-ceilings.json` (probe-measured judge ceilings, committed by
-the probe job), and `state/judge-health.json` (per-account provider
-health, written by the watch run's flush — success path and the
-best-effort exhaustion catch — and committed back by the watch job: the
-Commit state step on the success path, the Commit health step on the
-failure path).
-
+loker-watcher watches Indonesian job-hunting surfaces on Threads, LinkedIn,
+and Glints. Project overview, pipeline stages, state files and writers, and
+the canonical command reference live in
+[`.rpiv/guidance/architecture.md`](./.rpiv/guidance/architecture.md); the
+module map lives in
+[`.rpiv/guidance/src/architecture.md`](./.rpiv/guidance/src/architecture.md).
+This file keeps only agent conventions that guidance does not carry.
 ## Commands
 
-- `npm test` - unit tests (node:test runner via tsx, offline and deterministic)
-- `npm run typecheck` - `tsc --noEmit` over `src/`, `tests/`, and `scripts/`
-- `npx tsx scripts/probe-judge.ts` - measure how long the LLM endpoint takes to answer, ramp concurrent calls to find each account's ceiling, and write `state/judge-ceilings.json` (the probe job commits it; needs `LLM_*` env vars)
-- `npm run lint` - Biome check over `src/`, `tests/`, and `scripts/`
-- `npm run format` - Biome format in place
-- `npm start` - run the watcher locally (needs LLM_* and GMAIL_* env vars;
-  an absent or stale `state/linkedin-posts.json` degrades to a
-  threads-only run with one log line)
-- `npm run probe-linkedin` - gate the LinkedIn browser walk: a read-only
-  walk-each-until-floor over the configured linkedin keywords in config order; exit 1 on a checkpoint wall
-  (`probe: HALT`), a dead session (`probe: LEG DEAD`), a faulted walk
-  (`probe: FAILED`), or fewer than 10 posts; run twice >=6h apart with
-  stored cookies before trusting the loop (needs `LINKEDIN_COOKIES_FILE`)
-- `npm run fetch-linkedin` - one LinkedIn fetch tick from a dedicated clone
-  of main: exits 1 BEFORE any fetch on a mis-homed checkout (branch ≠ main
-  or dirty tree), then fetch, write the payload, push that single path
-  (leg-dead exits 1 after the episode alarm)
-- `npm run watch-linkedin` - the always-on PC loop: one tick, then a
-  sleep from the configurable wake band (60 minutes flat by default),
-  forever; leg-dead sends ONE alarm per episode and the loop keeps running
-- `npm run login-linkedin` - headed LinkedIn login helper: the operator
-  logs in by hand in the opened window (2FA included); the helper writes
-  the cookie file and the `LINKEDIN_COOKIES_FILE` line in `.env` (exit 1
-  on timeout/no session; re-run on a still-signed-in profile harvests
-  without a new login). Afterward the browser STAYS OPEN — press Enter in
-  the terminal to close it, or pass `--auto-close` for fire-and-close
-  (the feed-first rest keeps the session alive)
-- `npm run reset-linkedin` - the operator reset: deletes the cookie file,
-  the browser profile, and the halt latch, in that order
-- `npm run linkedin-chain` - the one-command operator chain from a
-  dedicated clone of main: login hold -> probe gate -> exactly one fetch
-  tick, in that order; the login's harvested cookie file carries the
-  later stages when `.env` has no cookie line yet; a quiet-zero tick
-  (halt latch, halt trip, all-faulted walk, zero surfaces) is a reported
-  no-op with exit 0; any stage failure exits 1
-  naming the gate (needs a real TTY for the login hold)
-- `npx playwright install chromium` - one-time browser install for local runs
-
+Canonical command reference (meaning, env needs, exit contracts):
+[`.rpiv/guidance/architecture.md`](./.rpiv/guidance/architecture.md).
+Operator run order for the PC and Glints legs: [`README.md`](./README.md)
+(Local run). The completion gates below are the commands to run before
+calling work done.
 ## Architecture
 
-Pipeline entry point is `src/index.ts`:
-fetch surfaces, dedupe posts, drop stale posts, drop posts with no pending
-keyword pair, LLM judge per effective surface pair, email digest, commit state.
-
-- `src/fetch-threads.ts`, `src/threads-session.ts` - Playwright loading of tag,
-  profile, and search surfaces; signed-in via `THREADS_SESSION_STATE` with a
-  logged-out fallback
-- `src/linkedin-parser.ts` - pure Flight parser core: the response-URL
-  filter, the row splitter, the $-ref commentary-text walker, the
-  canonical content-search-URL builder, and the guarded `mintPost`
-  (drop+count, never throws); timestamp derives from `BigInt(id) >> 22n`,
-  and the card join pairs each commentary marker row with its outermost
-  card ancestor: the card's text is the longest commentary in the marker
-  closure, its single forward-collected urn is Post.id, and a card with
-  zero/multiple/rejected urns or empty text drops with a count (a
-  linked+dropped line per body)
-- `src/linkedin-session.ts` - the `LINKEDIN_COOKIES_FILE` resolver
-  (fail-visible; the cookie file lives OUTSIDE the repo), the Cookie
-  header (JSESSIONID quoted, last), and the csrf token; the walk's
-  session rides the persistent profile — the cookie pair gates the run,
-  it never synthesizes a browser document anymore
-- `src/linkedin-fetch.ts` - the LinkedIn walk's orchestration: the FR-5
-  shuffle, the runPool surface walk, the shared 5-15s pacing gate, the drain
-  arms, the join priority halt > leg-dead > all-faulted, and
-  stamp-at-slot-write; the factory and the walk live in the two modules below
-- `src/linkedin-context.ts` - the LinkedIn browser-context factory (headed
-  Chromium on the persistent profile via `launchPersistentContext` — msedge
-  channel, viewport null — from its own dynamic-import quarantine) and the
-  three tagged-error families (leg-dead, all-faulted, halt); a
-  checkpoint/login-wall URL throws the tagged halt (`HALT_CHECKPOINT_REASON`,
-  the operator-cleared latch), and no first response inside the liveness
-  window throws the tagged `LegDeadError`
-- `src/linkedin-walk.ts` - the LinkedIn surface walk: one paced navigation
-  plus up to `scrollRounds` "Load more" clicks, the response join, the
-  stream-order seen-stop fold, and the 150-post cap; the tuning constants,
-  JS snippets, and page regexes live in `linkedin-walk-static.ts` (N060)
-- `src/linkedin-walk-static.ts` - the walk's statics moved verbatim out of
-  the walk: the 11 tuning constants, `DOM_PROBE_JS` + `SCROLL_JS` (the
-  pinned content test reads them through `linkedin-fetch`), and the
-  checkpoint/Activity regexes plus the page-close vocabulary
-- `src/linkedin-behavior.ts` - the PC leg's pure policy machines: the
-  wake-band resolver and sampler (band from `watcher.config.json`) and
-  the halt-latch reason vocabulary
-- `src/linkedin-capture.ts` - the raw-body capture sink: one atomic JSON
-  file per intercepted body under `captures/<UTC session stamp>/`, an 8 MB
-  per-body bound, 20-session retention, and the warn-once failure policy
-- `src/browser-constants.ts` - the user-agent string and the webdriver patch
-  both context factories share
-- `src/linkedin-payload.ts` - the atomic payload envelope writer/reader;
-  reading never throws: absent -> quiet log, stale -> age log, malformed
-  -> warn, bad rows -> drop+count
-- `src/env-file.ts` - `.env` auto-load for the PC scripts: fills only
-  unset keys, the real environment wins, a missing `.env` is a quiet no-op
-- `scripts/fetch-linkedin.ts` - one tick: fetch -> payload -> add ONLY
-  `state/linkedin-posts.json` -> commit -> pull --rebase -> push with one
-  retry (mirrors `scripts/commit-state-rebase.sh`; leg-dead = ONE alarm per
-  episode via a repo-local marker, then exit 1)
-- `scripts/watch-linkedin.ts` - the always-on PC loop (tick + a configurable wake band)
-- `scripts/probe-linkedin.ts` - the browser-walk gate probe (exit
-  contracts: tick = leg-dead exits 1; loop = never exits on leg-dead;
-  probe = a read-only walk over the configured linkedin keywords in config order until one clears the floor, gate exit 1)
-- `scripts/login-linkedin.ts` - headed cookie harvest: the operator logs
-  in by hand; the script polls the jar, writes the cookie file atomically,
-  and upserts the `.env` line (exit 1 on timeout/no session; entry-guarded,
-  importing stays side-effect free)
-- `scripts/linkedin-chain.ts` - the one-command operator chain:
-  `runLinkedInChain(deps)` sequences login hold -> probe -> exactly one
-  tick; the merged env resolves once and threads to all three legs, and
-  the login's harvested cookie path joins it for stages 2-3 when the env
-  lacks `LINKEDIN_COOKIES_FILE`; quiet-zero ticks are reported no-ops
-  (exit 0); entry-guarded, importing stays side-effect free
-- `scripts/replay-linkedin.ts` - offline replay of a capture session: reads
-  `captures/<stamp>/` and re-runs the parser over every recorded body
-- `scripts/reset-linkedin.ts` - the operator reset: deletes the cookie file,
-  the browser profile, and the halt latch, in that order
-- `src/extract.ts` - parses posts from graphql XHR responses or `data-sjs` blobs
-- `src/recency.ts` - drops posts outside the `recencyHours` window
-- `src/state.ts` - seen-post state (schema v3: `seenPostIds` plus per-post `judgedPairs` for partially judged posts); writes are atomic (temp file + rename)
-- `src/judge.ts` - the judge's orchestration: env parsing, the ~10-post
-  batch split (tasks group by keyword pair before slicing), the two pools,
-  and the drain-then-throw terminal; accounts come from the `LLM_ACCOUNTS`
-  pool, dispatches spread across it, and an exhausted pool throws a typed
-  error that sends one alarm email and exits 1
-- `src/judge-tasks.ts` - pure per-surface task resolver: joins post surface
-  stamps to configured surfaces, applies per-key fallback to the top-level
-  lists, emits one task per distinct effective pair (`pairKey` = exact JSON
-  of `[keywords, negativeKeywords]`), and drops already-judged pairs
-  (legacy seen posts count as done for the global pair only)
-- `src/judge-prompts.ts` - the judge's system message and the two message
-  builders (single-post and bulk), so the two prompts cannot drift
-- `src/judge-dispatch.ts` - the judge's dispatch core: the shared HTTP retry
-  loop and both wrappers (an HTTP 429 cools that account for 60s and dispatches re-scan
-  past cooling accounts; when all are cooling, calls park up to a shared
-  180s wait budget before the pool converts to exhaustion; 5xx retries the
-  same account with backoff; each dispatch starts at the next account and
-  every account is capped at its probe-measured ceiling from
-  `state/judge-ceilings.json`; bulk misses fall back to single-post calls,
-  and a batch the endpoint does not answer is deferred whole)
-- `src/judge-shared.ts` - the dispatch wire vocabulary (N060): the
-  URL/reason helpers `judge-availability` shares, the six dispatch types,
-  the availability predicate, and the exhaustion record
-- `src/judge-exhaustion.ts` - the blocked-pick policy: `resolveBlockedPick`
-  (the D4 flavor split + the D11 dead-pool guard) composed from rotation
-  primitives, so `judge-rotation.ts` keeps its zero-runtime-import identity
-- `src/sleep.ts` - the injectable wait seam (`sleep` + `SleepFn`),
-  cross-domain: `fetch-threads` and the entry point import it alongside the
-  judge group
-- `src/judge-availability.ts` - the pre-dispatch availability check: one
-  tiny parallel call per account, never throws; a refused account rides the
-  judge's blocked mask with the judge's own reason vocabulary
-- `src/judge-rotation.ts` - account-pool rotation primitives: the cooldown
-  + in-flight + ceilings state, the dispatch dial (claim/release, ceiling
-  waiters), the tagged exhaustion error, and the park helper
-- `src/judge-ceilings.ts` - the committed ceilings file reader
-  (degrade-everything: absent or malformed `state/judge-ceilings.json`
-  floors every account at ceiling 1 with one warning, never fails a run)
-  and the probe's atomic writer
-- `src/judge-health.ts` - the committed health file's reader/writer, the
-  tick-flush (success + exhaustion), and the episode helpers
-  (degrade-everything: absent or malformed `state/judge-health.json`
-  reads as everything healthy, never fails a run)
-- `src/judge-parse.ts` - verdict parsers for the judge's responses
-  (single-post and bulk)
-- `src/pool.ts` - shared bounded worker pool (`runPool`) used by the judge
-  and by the surface fetches
-- `src/email.ts` - nodemailer transport for the digest and the leg-dead/halt
-  alarms
-- `src/heartbeat.ts` - zero-match status email so quiet runs stay legible
-- `src/config.ts`, `src/config-file.ts` - `watcher.config.json` validation (negativeKeywords is the judge's veto list: absent or [] means no veto; a surface entry may carry its own keywords/negativeKeywords, absent or [] falling back to the top-level list per key)
-
+Pipeline entry point is `src/index.ts`: fetch surfaces, dedupe posts, drop
+stale posts, drop seen posts, LLM judge, email digest, commit state. The
+canonical module map and funnel-gate ordering live in
+[`.rpiv/guidance/src/architecture.md`](./.rpiv/guidance/src/architecture.md);
+script contracts live in
+[`.rpiv/guidance/scripts/architecture.md`](./.rpiv/guidance/scripts/architecture.md),
+test layout in
+[`.rpiv/guidance/tests/architecture.md`](./.rpiv/guidance/tests/architecture.md),
+and workflow wiring in
+[`.rpiv/guidance/.github/workflows/architecture.md`](./.rpiv/guidance/.github/workflows/architecture.md).
 ## Conventions and non-negotiables
 
 - Fail visible: missing or invalid config and state must exit nonzero with a
@@ -225,3 +61,6 @@ keyword pair, LLM judge per effective surface pair, email digest, commit state.
 1. Run `npm run typecheck`.
 2. Run `npm run lint`.
 3. Run `npm test`.
+4. Run `npm run knip`.
+5. Run `npm run check-circular`.
+6. Run `npm run check-deps`.

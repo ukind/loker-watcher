@@ -1,11 +1,11 @@
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Transporter } from "nodemailer";
-import { isHeartbeatEnabled, LINKEDIN_PAYLOAD_PATH, runUrlFromEnv, STATE_PATH } from "./config.js";
+import { isHeartbeatEnabled, runUrlFromEnv, STATE_PATH } from "./config.js";
 import {
+  type GlintsSurface,
   type LinkedinSurface,
   loadWatcherConfig,
-  type ResolvedSurface,
   resolveSurfaces,
   type WatcherConfig,
 } from "./config-file.js";
@@ -35,8 +35,8 @@ import {
  * What to watch and how to filter comes from watcher.config.json (Phase 10),
  * loaded once at startup. A missing or malformed file fails the run.
  */
-import { extractPosts } from "./extract.js";
-import { type ContextFactory, fetchSurfaces, fetchSurfacesAuthenticated } from "./fetch-threads.js";
+import { type FetchGlintsDeps, fetchGlintsPosts, type GlintsFetchResult } from "./fetch-glints.js";
+import type { ContextFactory } from "./fetch-threads.js";
 import { type HeartbeatStats, selectCandidates, sendHeartbeat } from "./heartbeat.js";
 import { type JudgedPost, judgePosts, resolveJudgeConfig } from "./judge.js";
 import type { LlmAccount } from "./judge-account.js";
@@ -53,14 +53,14 @@ import {
 } from "./judge-health.js";
 import { isRotationExhausted } from "./judge-rotation.js";
 import { pairKey, pendingJudgeTasks, resolveJudgeTasks } from "./judge-tasks.js";
-import { type LegLine, type PayloadRead, readPayloadPosts } from "./linkedin-payload.js";
+import { type PayloadRead, readPayloadPosts } from "./linkedin-payload.js";
 import { defaultLogger, type Logger } from "./logger.js";
 import { dedupePosts, surfaceLabel } from "./pipeline-helpers.js";
 import { filterRecent } from "./recency.js";
 import { sleep } from "./sleep.js";
 import { type AppState, loadState, saveState } from "./state.js";
-import { cleanupSessionDir, resolveSession } from "./threads-session.js";
 import type { AccountFailure, Post } from "./types.js";
+import { acquireWatcherPosts } from "./watcher-acquisition.js";
 
 /**
  * Best-effort status email for a zero-match run.
@@ -185,6 +185,16 @@ export interface WatcherDeps {
   readonly contextFactory?: ContextFactory;
   /** LinkedIn payload reader (D6 seam). Default: readPayloadPosts — the module owns its degrade contract (D13). */
   readonly linkedinFetch?: (payloadPath: string, now: () => number) => Promise<PayloadRead>;
+  /** Glints hosted walk (design Slice 9): the linkedinFetch seam shape —
+   *  the module owns the episode sequence (the blocked alarm and the
+   *  committed episode bit fire INSIDE fetchGlintsPosts before the tagged
+   *  error propagates); the acquisition arm catches the tagged vocabulary
+   *  into the leg line — a dark leg degrades the run, never fails it.
+   *  Default: fetchGlintsPosts. */
+  readonly glintsFetch?: (
+    surfaces: readonly GlintsSurface[],
+    deps: FetchGlintsDeps,
+  ) => Promise<GlintsFetchResult>;
   /** Judge ceiling resolver (D3 seam, the linkedinFetch shape). Default:
    *  loadAccountCeilings — the module owns its degrade contract (an absent
    *  or malformed ceilings file floors every account at ceiling 1 with one
@@ -254,48 +264,79 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   const judgeHealthPath = deps.judgeHealthPath ?? join(dirname(statePath), "judge-health.json");
   const startedAt = now();
   const linkedinFetch = deps.linkedinFetch ?? readPayloadPosts;
+  const glintsFetch = deps.glintsFetch ?? fetchGlintsPosts;
   logger.log(
-    `watch: platforms: linkedin=${config.platforms.linkedin ? "on" : "off"}, threads=${config.platforms.threads ? "on" : "off"}`,
+    `watch: platforms: linkedin=${config.platforms.linkedin ? "on" : "off"}, threads=${config.platforms.threads ? "on" : "off"}, glints=${config.platforms.glints ? "on" : "off"}`,
   );
   // D14: labels come from the RAW config partition, not the resolved array,
   // and they stay raw when a platform flag is off — this line mirrors
-  // watcher.config.json surfaces array, linkedin included. The platforms
-  // line above carries what this run enables. Labels: tag/<value>, url
-  // verbatim, linkedin/<value>.
+  // watcher.config.json surfaces array, linkedin and glints included. The
+  // platforms line above carries what this run enables. Labels: tag/<value>,
+  // url verbatim, linkedin/<value>, glints/<value>.
   logger.log(`watch: surfaces: ${config.surfaces.map(surfaceLabel).join(", ")}`);
   // Raw partition, gated by the platforms flags: a false flag empties its arm —
   // the fetch stage existing empty-guards then skip the platform with no new
   // skip machinery. The PC leg payload reader takes the fixed repo path (no
-  // surface arguments), the walker takes resolved threads records. Slice 3
-  // narrows ResolvedSurface.platform to "threads"; partitioning here keeps
-  // linkedin entries out of resolveSurfaces.
+  // surface arguments), the walker takes resolved threads records, and the
+  // hosted glints walk takes its raw keyword records. Slice 3 narrows
+  // ResolvedSurface.platform to "threads"; partitioning here keeps linkedin
+  // AND glints entries out of resolveSurfaces — a glints surface that slipped
+  // past the negative filter would fall into the threads bucket and
+  // mis-resolve through the url fall-through (the wiring bug the type system
+  // cannot catch; the resolveSurfaces guard is the backstop, the partition
+  // is the fix).
   const linkedinSurfaces = config.surfaces.filter(
     (surface): surface is LinkedinSurface =>
       surface.type === "linkedin" && config.platforms.linkedin,
   );
+  const glintsSurfaces = config.surfaces.filter(
+    (surface): surface is GlintsSurface => surface.type === "glints" && config.platforms.glints,
+  );
   const surfaces = resolveSurfaces(
-    config.surfaces.filter((surface) => surface.type !== "linkedin" && config.platforms.threads),
+    config.surfaces.filter(
+      (surface) =>
+        surface.type !== "linkedin" && surface.type !== "glints" && config.platforms.threads,
+    ),
   );
 
   // Acquisition stage (D4): the per-platform fetches timed as one span.
   // Extraction happens inside the walk; the dedupe count logs right after
   // the duration line. Threads keeps its Playwright walks; LinkedIn reads
   // the PC leg's pushed payload (D6/D13 — the reader is total, absent and
-  // stale degrade to a logged threads-only run).
+  // stale degrade to a logged threads-only run); the hosted Glints walk
+  // degrades the same way on its blocked/faulted arms.
+  // Slice 5 same-clock cutoff: ONE captured instant feeds both the
+  // Glints proxy cutoff (forwarded through acquisition) and the
+  // recency filter below, so the proxy boundary and the judge-input
+  // boundary are one value by construction — no second now() call
+  // can drift it (filterRecent keeps timestamp >= cutoff).
+  const recencyNowMs = now();
+  const recentCutoffMs = recencyNowMs - config.recencyHours * 3_600_000;
   const {
-    value: { collected, linkedinLeg },
+    value: {
+      collected,
+      linkedinLeg,
+      glintsLeg,
+      glintsAllAttempted,
+      glintsAllWalk,
+      glintsAllSurfaceIds,
+    },
     durationMs: fetchMs,
   } = await timeStage(() =>
-    acquirePosts(
-      env,
+    acquireWatcherPosts({
       surfaces,
       linkedinSurfaces,
-      config.scrollRounds,
-      deps.contextFactory,
-      linkedinFetch,
+      glintsSurfaces,
+      scrollRounds: config.scrollRounds,
+      recentCutoffMs,
+      env,
       now,
+      contextFactory: deps.contextFactory,
+      linkedinFetch,
+      glintsFetch,
+      transport: deps.transport,
       logger,
-    ),
+    }),
   );
   logger.log(`timing: fetch ${fetchMs}ms`);
   const posts = dedupePosts(collected);
@@ -304,7 +345,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   // D14; per-platform enabled state rides the startup platforms line)
 
   const recencyHours = config.recencyHours;
-  const recent = filterRecent(posts, recencyHours, now());
+  const recent = filterRecent(posts, recencyHours, recencyNowMs);
   logger.log(`recency: ${recent.length} post(s) within ${recencyHours}h`);
 
   // exactOptionalPropertyTypes: attach runUrl only when the ambient
@@ -331,12 +372,12 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
     logger.warn(degradedLine);
   }
 
-  // Both platforms off: the parked run. The secret resolve above already ran
+  // All three platforms off: the parked run. The secret resolve above already ran
   // (locked discover decision — a malformed LLM_ACCOUNTS still exits 1 while
   // parked, the recorded trade untouched), and nothing below this line runs:
   // no state read, no heartbeat, no state write. The Gate-1 return shape keeps
   // the parked tick indistinguishable from a no-pending-pair tick to callers.
-  if (!config.platforms.linkedin && !config.platforms.threads) {
+  if (!config.platforms.linkedin && !config.platforms.threads && !config.platforms.glints) {
     logger.log("watch: platforms off — parked");
     return { judged: 0, matches: 0, skipped: 0, saved: false };
   }
@@ -351,6 +392,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
     skipped: 0,
     ...(runUrl !== undefined ? { runUrl } : {}),
     ...(linkedinLeg !== undefined ? { linkedinLeg } : {}),
+    ...(glintsLeg !== undefined ? { glintsLeg } : {}),
     ...(degradedLine !== undefined ? { degradedAccounts: degradedLine } : {}),
   };
 
@@ -379,6 +421,46 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
     }
   }
   stats.judged = candidatePosts.length;
+
+  // Glints 'all' target evidence (Slice 5, D3/D4): actual counts DISTINCT
+  // pending-task post ids the pre-stamp 'all' sidecar carries. pendingTasks
+  // already applied recency (the 'recent' list) and seen-pair filtering,
+  // so this is the judge-input count — never the fetch-stage proxy
+  // (glintsAllWalk.recentDistinct). An authenticated attempt with no
+  // sidecar (blocked/faulted leg, or a faulted 'all' surface under a
+  // surviving keyword surface) reports unknown, never zero; the
+  // anonymous walk (no resolved session) reports nothing. The copied
+  // leg lands on stats BEFORE Gate 1/Gate 2 heartbeat and before every
+  // persist, so the heartbeat renders it verbatim.
+  if (glintsAllSurfaceIds !== undefined) {
+    const target = glintsAllWalk?.target ?? config.scrollRounds;
+    const pendingAllIds = new Set<string>();
+    for (const task of pendingTasks) {
+      if (glintsAllSurfaceIds.has(task.post.id)) pendingAllIds.add(task.post.id);
+    }
+    const actual = pendingAllIds.size;
+    const shortfall = Math.max(0, target - actual);
+    const line = `glints all: target ${target}, actual ${actual}, shortfall ${shortfall} (recent distinct, pending pairs)`;
+    if (shortfall > 0) {
+      logger.warn(line);
+    } else {
+      logger.log(line);
+    }
+    if (glintsLeg !== undefined) {
+      const evidence = `all target ${target} actual ${actual} shortfall ${shortfall}`;
+      stats.glintsLeg = {
+        status: glintsLeg.status,
+        detail:
+          glintsLeg.detail !== undefined && glintsLeg.detail !== ""
+            ? `${glintsLeg.detail} — ${evidence}`
+            : evidence,
+      };
+    }
+  } else if (glintsAllAttempted) {
+    logger.warn(
+      `glints all: target ${config.scrollRounds}, actual unknown, shortfall unknown (recent distinct, pending pairs)`,
+    );
+  }
   if (candidatePosts.length === 0) {
     // Gate 1 (no pending pair): nothing was judged, so nothing persists —
     // the state file stays byte-identical. The heartbeat still runs (timed).
@@ -541,7 +623,11 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   return await finishAfterJudge(
     async () => {
       const notifySurfaces = config.surfaces.filter((surface) =>
-        surface.type === "linkedin" ? config.platforms.linkedin : config.platforms.threads,
+        surface.type === "linkedin"
+          ? config.platforms.linkedin
+          : surface.type === "glints"
+            ? config.platforms.glints
+            : config.platforms.threads,
       );
       const { groups, orphans } = groupMatchesBySurface(relevantRecords, notifySurfaces);
       for (const orphan of orphans) {
@@ -605,95 +691,6 @@ async function persistJudged(
   const result = await saveState(state, judgedIds, filePath, nowMs, judgedPairs);
   logger.log(`state: ${result.addedCount} new seen post id(s)`);
   return result.saved;
-}
-
-/** Logged-out path: blob extraction per surface, in input order. */
-async function fetchLoggedOutPosts(
-  surfaces: readonly ResolvedSurface[],
-  contextFactory?: ContextFactory,
-  logger: Logger = defaultLogger,
-): Promise<Post[]> {
-  const fetched = await fetchSurfaces(surfaces, contextFactory, logger);
-  const posts: Post[] = [];
-  for (const page of fetched) {
-    // Stamp from the page own pair (design D2): the successes filter
-    // compacted the slot list, so the page carries the only identity left.
-    const extracted = extractPosts(page.html).map((post) => ({
-      ...post,
-      surfaces: [{ type: page.type, value: page.value }],
-    }));
-    logger.log(`extract: ${page.label}: ${extracted.length} post(s)`);
-    posts.push(...extracted);
-  }
-  return posts;
-}
-
-/**
- * The acquisition arm (F001): resolve the Threads session, run the
- * authenticated or logged-out Threads walk, read the LinkedIn payload
- * arm, and return both post lists plus the LinkedIn leg line. The body
- * is the former timeStage closure moved verbatim; the caller keeps the
- * timeStage wrap, the fetch timing line, and the dedupe/extract count
- * lines. The session directory dies in the finally on every path.
- */
-async function acquirePosts(
-  env: Record<string, string | undefined>,
-  surfaces: readonly ResolvedSurface[],
-  linkedinSurfaces: readonly LinkedinSurface[],
-  scrollRounds: number,
-  contextFactory: ContextFactory | undefined,
-  linkedinFetch: (payloadPath: string, now: () => number) => Promise<PayloadRead>,
-  now: () => number,
-  logger: Logger = defaultLogger,
-): Promise<{ collected: Post[]; linkedinLeg: LegLine | undefined }> {
-  const threadsSessionPath = await resolveSession(env);
-  let linkedinLeg: LegLine | undefined;
-  try {
-    let threadsPosts: Post[] = [];
-    // An empty threads partition never reaches the walker: its all-fail
-    // gate throws on zero surfaces (fetch-threads.ts:361-372). D13 keeps
-    // the LinkedIn arm alive regardless of the Threads partition shape.
-    if (threadsSessionPath !== null && surfaces.length > 0) {
-      threadsPosts = await fetchSurfacesAuthenticated(
-        surfaces,
-        threadsSessionPath,
-        contextFactory,
-        {
-          scrollRounds,
-          logger,
-        },
-      );
-    } else if (threadsSessionPath === null && surfaces.length > 0) {
-      threadsPosts = await fetchLoggedOutPosts(surfaces, contextFactory, logger);
-    }
-    let linkedinPosts: Post[] = [];
-    if (linkedinSurfaces.length > 0) {
-      // D6/D13: the arm reads the PC leg's pushed payload. The reader is
-      // total — absent/stale/malformed all degrade to a logged
-      // threads-only run, never a nonzero exit — so this belt catches
-      // only unanticipated faults and throwing injected stubs (D12).
-      try {
-        const read = await linkedinFetch(LINKEDIN_PAYLOAD_PATH, now);
-        linkedinPosts = read.posts;
-        linkedinLeg =
-          read.detail !== undefined
-            ? { status: read.leg, detail: read.detail }
-            : { status: read.leg };
-      } catch (error) {
-        const message = error instanceof Error ? error.message : String(error);
-        logger.warn(`fetch: linkedin payload FAILED — ${message}`);
-        linkedinLeg = { status: "malformed", detail: message };
-      }
-    }
-    // D13: ONE return. The old early returns (empty-pool guard, logged-out
-    // arm) silently dropped LinkedIn posts on a linkedin-only config with
-    // a Threads secret.
-    return { collected: [...threadsPosts, ...linkedinPosts], linkedinLeg };
-  } finally {
-    // F019 pairing: the Threads session dir dies with the run. The
-    // payload reader keeps no session dir (cookies ride the PC leg).
-    if (threadsSessionPath !== null) await cleanupSessionDir(threadsSessionPath);
-  }
 }
 
 /**

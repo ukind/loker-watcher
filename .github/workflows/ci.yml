@@ -43,6 +43,12 @@ jobs:
       - name: Unused exports
         run: npm run knip
 
+      - name: Circular dependencies
+        run: npm run check-circular
+
+      - name: Unused dependencies
+        run: npm run check-deps
+
       - name: No runtime import cycles
         # F020: freezes the zero-runtime-cycle property comments alone
         # enforced. .madgerc sets detectiveOptions.ts.skipTypeImports, so
