@@ -49,20 +49,22 @@ jobs:
       - run: npm ci
       - name: Cache Playwright browser
         # Same shape as watch.yml: the lockfile pins the browser build, so
-        # the key misses only on a playwright bump. The spike drives the
-        # same anonymous headless shell the hosted walk will use.
+        # the key misses only on a playwright bump. The -full suffix
+        # invalidates shell-only entries: the authenticated walk drives
+        # the same full Chromium build the hosted walk uses.
         uses: actions/cache@v4
         with:
           path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: ms-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-full
 
       - name: Install Playwright browser
-        # The walk is headless-only; the runner image carries the chromium
-        # shared libraries, so --only-shell is enough (the watch.yml
-        # measured evidence: --with-deps costs ~2-4 minutes per run).
-        # Slice 3 proves the hardened factory's channel: "chromium"
-        # launch under this install before Slice 5 enables production.
-        run: npx playwright install --only-shell chromium
+        # The hardened factory launches with channel "chromium" and
+        # needs the full Chromium build. Run 48935006517 proved the
+        # headless shell alone cannot serve that channel. The runner
+        # image carries the chromium shared libraries, so --with-deps
+        # is still not needed (the watch.yml measured evidence:
+        # --with-deps costs ~2-4 minutes per run).
+        run: npx playwright install chromium
 
       - name: Run glints probe
         # Step-scoped secret (Slice 3): the authenticated all walk. The

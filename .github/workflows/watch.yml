@@ -170,22 +170,26 @@ jobs:
       - name: Cache Playwright browser
         # F020: the browser download repeats on every 10-minute tick. The
         # lockfile pins the browser build, so the key misses only on a
-        # playwright bump. Saves the measured 30-60s install cost per run
+        # playwright bump. The -full suffix invalidates shell-only entries:
+        # the hardened Glints factory needs the full Chromium build.
+        # Saves the measured 30-60s install cost per run
         # (2026-10-27). runner.os separates OS-specific builds. The install
         # step stays unconditional: a cache miss self-heals, a hit makes it
         # a fast no-op.
         uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.cache/ms-playwright
-          key: ms-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
+          key: ms-playwright-${{ runner.os }}-${{ hashFiles('package-lock.json') }}-full
 
       - name: Install Playwright browser
-        # The watcher is headless-only; the full browser build adds install
-        # minutes to every run for nothing the pipeline drives. The runner
-        # image carries the chromium shared libraries, so --with-deps (an
-        # apt-get pass measured at ~2-4 minutes per run on 2026-10-27 —
-        # most of the 8-minute budget) is not needed for the headless shell.
-        run: npx playwright install --only-shell chromium
+        # The Glints hardened factory launches with channel "chromium".
+        # That channel needs the full Chromium build, not the headless
+        # shell alone. Run 48935006517 failed under --only-shell with:
+        # Executable doesn't exist at .../chromium-1248/chrome-linux64/chrome
+        # The runner image carries the chromium shared libraries, so
+        # --with-deps (an apt-get pass measured at ~2-4 minutes per run
+        # on 2026-10-27 — most of the 8-minute budget) is still not needed.
+        run: npx playwright install chromium
 
       - name: Run watcher
         env:
