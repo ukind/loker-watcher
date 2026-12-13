@@ -734,6 +734,265 @@ describe("glints wiring (the third acquisition arm)", () => {
     assert.deepEqual(Object.keys(stored.seenPostIds), [id19(57)]);
   });
 });
+describe("glints relevant-only email eligibility", () => {
+  const GLINTS_ALL_ONLY: WatcherConfig = {
+    ...ALL_ONLY_CONFIG,
+    surfaces: [{ type: "glints", value: "all" }],
+  };
+
+  it("a sole Glints relevant-only post sends one digest with `[glints]` body token, matches 1, judge log still 0 relevant+located, state saved", async (t) => {
+    const logs = t.mock.method(console, "log", console.log.bind(console));
+    const statePath = await tempStatePath("glints-relevant-only.json");
+    const { transport, subjects, texts } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: GLINTS_ALL_ONLY,
+      contextFactory: async () => {
+        throw new Error("no browser walk runs in this test");
+      },
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: recordingGlintsFetch({
+        posts: [stampedAllPost(GLINTS_ALL_ID_A)],
+        leg: { status: "ok", detail: "1 surface(s) walked, 1 enriched of 1 candidates" },
+      }),
+      fetchFn: judgeFetch({ relevant: true, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.deepEqual(run, { judged: 1, matches: 1, skipped: 0, saved: true });
+    assert.deepEqual(subjects, ['1 new job post — glints: "all"']);
+    assert.ok(texts[0]?.includes("1. [glints] Glints hiring post"));
+    const lines = logs.mock.calls.map((call) => call.arguments.join(" "));
+    assert.ok(
+      lines.some(
+        (line) =>
+          line ===
+          "judge: 1 candidate(s) judged, 1 task(s), 0 relevant+located, skipped: 0 pending pair(s)",
+      ),
+    );
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(Object.keys(stored.seenPostIds), [GLINTS_ALL_ID_A]);
+  });
+
+  it("a Threads relevant-only post still takes the Gate 2 heartbeat (FR3)", async () => {
+    const statePath = await tempStatePath("threads-relevant-only.json");
+    const { transport, subjects, texts } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: CONFIG,
+      contextFactory: singlePageContextFactory(
+        graphqlBody([{ id: id19(60), text: "Hiring: react developer, remote" }]),
+      ),
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: recordingGlintsFetch({ posts: [], leg: undefined }),
+      fetchFn: judgeFetch({ relevant: true, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.deepEqual(run, { judged: 1, matches: 0, skipped: 0, saved: true });
+    assert.equal(subjects.length, 1);
+    assert.ok(subjects[0]?.startsWith("loker-watcher: 0 new matches"));
+    assert.ok(texts[0]?.includes("0 relevant + located"));
+  });
+
+  it("a LinkedIn relevant-only post still takes the Gate 2 heartbeat (FR3)", async () => {
+    const statePath = await tempStatePath("linkedin-relevant-only.json");
+    const { transport, subjects, texts } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: {
+        ...CONFIG,
+        surfaces: [{ type: "linkedin", value: "#hiring" }],
+        platforms: { linkedin: true, threads: false, glints: false },
+      },
+      contextFactory: async () => {
+        throw new Error("no browser walk runs in this test");
+      },
+      linkedinFetch: async () => payloadRead([stampedLinkedinPost(linkedinIdNow)], "ok"),
+      glintsFetch: recordingGlintsFetch({ posts: [], leg: undefined }),
+      fetchFn: judgeFetch({ relevant: true, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.deepEqual(run, { judged: 1, matches: 0, skipped: 0, saved: true });
+    assert.equal(subjects.length, 1);
+    assert.ok(subjects[0]?.startsWith("loker-watcher: 0 new matches"));
+    assert.ok(texts[0]?.includes("0 relevant + located"));
+  });
+
+  it("a Glints record with relevant=false sends no digest at either location verdict", async () => {
+    for (const locationOk of [true, false]) {
+      const statePath = await tempStatePath(`glints-irrelevant-${locationOk}.json`);
+      const { transport, subjects } = recordingTransport();
+      const run = await runWatcher({
+        env: BASE_ENV,
+        config: GLINTS_ALL_ONLY,
+        contextFactory: async () => {
+          throw new Error("no browser walk runs in this test");
+        },
+        linkedinFetch: async () => payloadRead([], "absent"),
+        glintsFetch: recordingGlintsFetch({
+          posts: [stampedAllPost(GLINTS_ALL_ID_A)],
+          leg: { status: "ok", detail: "1 surface(s) walked, 1 enriched of 1 candidates" },
+        }),
+        fetchFn: judgeFetch({ relevant: false, locationOk }),
+        judgeAvailability: availabilityPassAll,
+        transport,
+        statePath,
+        now: () => NOW,
+      });
+      assert.deepEqual(run, { judged: 1, matches: 0, skipped: 0, saved: true });
+      assert.equal(subjects.length, 1);
+      assert.ok(subjects[0]?.startsWith("loker-watcher: 0 new matches"));
+    }
+  });
+
+  it("a Glints relevant-only orphan (retired stamp) warns once, matches 1, no heartbeat, state saved", async (t) => {
+    const warns = t.mock.method(console, "warn", console.warn.bind(console));
+    const statePath = await tempStatePath("glints-relevant-only-orphan.json");
+    const { transport, subjects } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: GLINTS_ALL_ONLY,
+      contextFactory: async () => {
+        throw new Error("no browser walk runs in this test");
+      },
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: recordingGlintsFetch({
+        posts: [glintsPost(GLINTS_ALL_ID_A, [{ type: "glints", value: "retired-surface" }])],
+        leg: { status: "ok", detail: "1 surface(s) walked, 1 enriched of 1 candidates" },
+      }),
+      fetchFn: judgeFetch({ relevant: true, locationOk: false }),
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.deepEqual(run, { judged: 1, matches: 1, skipped: 0, saved: true });
+    assert.equal(subjects.length, 0);
+    const lines = warns.mock.calls.map((call) => call.arguments.join(" "));
+    assert.ok(
+      lines.some((line) =>
+        line.includes(
+          `notify: match ${GLINTS_ALL_ID_A} carries no configured surface (glints/retired-surface)`,
+        ),
+      ),
+    );
+    assert.equal(
+      lines.filter((line) =>
+        line.includes(`notify: match ${GLINTS_ALL_ID_A} carries no configured surface`),
+      ).length,
+      1,
+    );
+    const stored = JSON.parse(await readFile(statePath, "utf8")) as AppState;
+    assert.deepEqual(Object.keys(stored.seenPostIds), [GLINTS_ALL_ID_A]);
+  });
+
+  it("the same Glints post under two pairs counts once and routes only via the eligible pair record", async () => {
+    // System-keyword discrimination (the verdictByPair shape,
+    // tests/index-notify.test.ts:522-540): the design pair answers
+    // relevant+unlocated (eligible for Glints), the global pair answers
+    // irrelevant. If grouping received deduped posts, the dual-stamped
+    // Post.surfaces would wrongly place the post in BOTH digests.
+    const pairFetch = (async (_url: unknown, options?: unknown): Promise<Response> => {
+      const body = JSON.parse((options as { body: string }).body) as {
+        messages: Array<{ content: string }>;
+      };
+      const system = body.messages[0]?.content ?? "";
+      const design = system.includes("graphic designer");
+      const verdict: JudgeVerdict = design
+        ? { relevant: true, locationOk: false }
+        : { relevant: false, locationOk: false };
+      const content = body.messages[1]?.content ?? "";
+      if (content.includes("Judge each post below")) {
+        return ok(JSON.stringify({}));
+      }
+      return ok(JSON.stringify(verdict));
+    }) as unknown as typeof fetch;
+    const statePath = await tempStatePath("glints-two-pair.json");
+    const { transport, subjects, texts } = recordingTransport();
+
+    const run = await runWatcher({
+      env: BASE_ENV,
+      config: {
+        ...ALL_ONLY_CONFIG,
+        surfaces: [
+          { type: "glints", value: "all", keywords: ["graphic designer"] },
+          { type: "glints", value: "design jakarta" },
+        ],
+      },
+      contextFactory: async () => {
+        throw new Error("no browser walk runs in this test");
+      },
+      linkedinFetch: async () => payloadRead([], "absent"),
+      glintsFetch: recordingGlintsFetch({
+        posts: [
+          glintsPost(GLINTS_ALL_ID_A, [
+            { type: "glints", value: "all" },
+            { type: "glints", value: "design jakarta" },
+          ]),
+        ],
+        leg: { status: "ok", detail: "1 surface(s) walked, 1 enriched of 1 candidates" },
+      }),
+      fetchFn: pairFetch,
+      judgeAvailability: availabilityPassAll,
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.deepEqual(run, { judged: 1, matches: 1, skipped: 0, saved: true });
+    assert.deepEqual(subjects, ['1 new job post — glints: "all"']);
+    assert.ok(texts[0]?.includes("1. [glints] Glints hiring post"));
+  });
+
+  it("a failed Glints relevant-only digest rejects before persist (FR8)", async () => {
+    const statePath = await tempStatePath("glints-relevant-only-send-fails.json");
+    const transport = {
+      sendMail: async () => {
+        throw new Error("smtp died");
+      },
+    } as unknown as Transporter;
+
+    await assert.rejects(
+      () =>
+        runWatcher({
+          env: BASE_ENV,
+          config: GLINTS_ALL_ONLY,
+          contextFactory: async () => {
+            throw new Error("no browser walk runs in this test");
+          },
+          linkedinFetch: async () => payloadRead([], "absent"),
+          glintsFetch: recordingGlintsFetch({
+            posts: [stampedAllPost(GLINTS_ALL_ID_A)],
+            leg: { status: "ok", detail: "1 surface(s) walked, 1 enriched of 1 candidates" },
+          }),
+          fetchFn: judgeFetch({ relevant: true, locationOk: false }),
+          judgeAvailability: availabilityPassAll,
+          transport,
+          statePath,
+          now: () => NOW,
+        }),
+      /email: failed to send: smtp died/,
+    );
+    await assert.rejects(() => readFile(statePath, "utf8"), /ENOENT/);
+  });
+});
+
 describe("glints all target reporting (Slice 5)", () => {
   const allWalk = { target: 2, recentDistinct: 3, pages: 1, stopReason: "target" } as const;
 

@@ -236,7 +236,7 @@ export interface WatcherDeps {
 export interface WatcherRun {
   /** Distinct candidate posts sent to the judge (new posts plus seen posts carrying a pending pair). */
   judged: number;
-  /** Distinct posts with at least one relevant+located verdict. */
+  /** Distinct email-eligible posts with at least one relevant verdict (Glints posts ignore locationOk; Threads/LinkedIn require relevant+located). */
   matches: number;
   /** Pending (post, pair) tasks the judge could not evaluate; they retry next run. */
   skipped: number;
@@ -560,28 +560,47 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   // dispatched ok. Gate 1 never dispatches and never flushes (FR7).
   await flushTickHealth(judgeAccounts, health.file, judgeOutcome.outcomes, judgeHealthPath);
   const { judged, judgedPairs, pendingPairs } = judgeOutcome;
-  const relevantRecords = judged.filter((j) => j.verdict.relevant && j.verdict.locationOk);
-  // D6 count units: matches count distinct posts with a relevant+located
-  // verdict; skipped counts pending (post, pair) tasks, not posts.
-  const matches: Post[] = [];
+  const relevantLocatedRecords = judged.filter((j) => j.verdict.relevant && j.verdict.locationOk);
+  // Email eligibility (FR1/FR2): a Glints record needs only `relevant`;
+  // locationOk still gates Threads/LinkedIn records (FR3). Keyed on
+  // post.platform (minted once per platform, src/types.ts:20), never on
+  // stamps — stamps decide routing only (src/email.ts:118-123).
+  // Filtered from `judged`, not from relevantLocatedRecords: the
+  // located set is a subset of the email set.
+  const emailRecords = judged.filter(
+    (j) => j.verdict.relevant && (j.verdict.locationOk || j.post.platform === "glints"),
+  );
+  // D6 count units: relevantLocatedMatches counts distinct posts with a
+  // relevant+located verdict (stats + judge log); emailMatches counts
+  // distinct email-eligible posts (Gate 2 + WatcherRun.matches);
+  // skipped counts pending (post, pair) tasks, not posts.
+  const relevantLocatedMatches: Post[] = [];
   const matchSeen = new Set<string>();
-  for (const record of relevantRecords) {
+  for (const record of relevantLocatedRecords) {
     if (!matchSeen.has(record.post.id)) {
       matchSeen.add(record.post.id);
-      matches.push(record.post);
+      relevantLocatedMatches.push(record.post);
+    }
+  }
+  const emailMatches: Post[] = [];
+  const emailSeen = new Set<string>();
+  for (const record of emailRecords) {
+    if (!emailSeen.has(record.post.id)) {
+      emailSeen.add(record.post.id);
+      emailMatches.push(record.post);
     }
   }
   const pendingPairCount = Object.values(pendingPairs).reduce(
     (count, pairs) => count + pairs.length,
     0,
   );
-  stats.relevantLocated = matches.length;
+  stats.relevantLocated = relevantLocatedMatches.length;
   stats.skipped = pendingPairCount;
   logger.log(
-    `judge: ${candidatePosts.length} candidate(s) judged, ${pendingTasks.length} task(s), ${matches.length} relevant+located, skipped: ${pendingPairCount} pending pair(s)`,
+    `judge: ${candidatePosts.length} candidate(s) judged, ${pendingTasks.length} task(s), ${relevantLocatedMatches.length} relevant+located, skipped: ${pendingPairCount} pending pair(s)`,
   );
 
-  if (matches.length === 0) {
+  if (emailMatches.length === 0) {
     // Gate 2 (D7/D8): the run JUDGED these posts even though none matched.
     // Persist every judged id and pair — heartbeat first, then state,
     // mirroring the notification-before-persistence convention — so the
@@ -629,7 +648,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
             ? config.platforms.glints
             : config.platforms.threads,
       );
-      const { groups, orphans } = groupMatchesBySurface(relevantRecords, notifySurfaces);
+      const { groups, orphans } = groupMatchesBySurface(emailRecords, notifySurfaces);
       for (const orphan of orphans) {
         const stamps = orphan.surfaces ?? [];
         if (stamps.length === 0) {
@@ -665,7 +684,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
     judgedPairs,
     statePath,
     now,
-    { judged: candidatePosts.length, matches: matches.length, skipped: pendingPairCount },
+    { judged: candidatePosts.length, matches: emailMatches.length, skipped: pendingPairCount },
     logger,
   );
 }
