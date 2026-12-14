@@ -117,6 +117,18 @@ const MARKER_CONTROL = "commentary_text";
 const MAX_CLIMB_HOPS = 12;
 
 /**
+ * The window-fallback reach (the 2026-12 drift): after LinkedIn's RSC
+ * reshape, a seed marker and its content row ride DISJOINT $L subgraphs —
+ * the card's urn row lands a few STREAM rows below the marker (measured
+ * +2..+11 across the 42 card bodies of session 20261214T073923Z), and
+ * deep comment rows re-carry the card's own urn far below (row +80).
+ * The fallback scans forward at most this many rows and stops at the
+ * FIRST urn-bearing row — the content row — so the far comment rows
+ * never enter the verdict.
+ */
+const WINDOW_FALLBACK_ROWS = 16;
+
+/**
  * The activity-id digit floor (N055): LinkedIn ids are 19 digits, so 10 is a
  * safety floor, not a real bound. ONE definition, two readers — the payload
  * reader's row validator (src/linkedin-payload.ts) and the ACTIVITY_ID_RE
@@ -382,6 +394,82 @@ function makeSpanCounter(
 }
 
 /**
+ * Distinct urn strings carried by ONE row's payload — a flat string
+ * walk, no $-ref following (the drift layout: the content row states
+ * the urn as data, e.g. reactionState-urn:li:activity:…, unreachable
+ * through the ref graph).
+ */
+function urnsInPayload(payload: unknown, into: Set<string>): void {
+  // A fresh global clone per call: one string can carry SEVERAL urn
+  // substrings, and a shared /g regex would leak lastIndex across rows.
+  const urn = new RegExp(URN_ANYWHERE_RE.source, "g");
+  const visit = (node: unknown): void => {
+    if (typeof node === "string") {
+      for (const match of node.matchAll(urn)) into.add(match[0]);
+      return;
+    }
+    if (Array.isArray(node)) {
+      for (const child of node) visit(child);
+      return;
+    }
+    if (node !== null && typeof node === "object") {
+      for (const value of Object.values(node as Record<string, unknown>)) visit(value);
+    }
+  };
+  visit(payload);
+}
+
+/**
+ * The window anchor (the drift fallback): scan STREAM rows forward from
+ * the marker — at most WINDOW_FALLBACK_ROWS of them, never past the
+ * next marker — and take the FIRST row carrying any urn string. The
+ * exactly-one rule applies on that anchor row: one activity id links
+ * the card; zero, many, or a clock-dead id return null (the no-urn
+ * drop stands, and the outcome vocabulary stays stable).
+ */
+function windowAnchorUrn(
+  entries: readonly [string, unknown][],
+  rowOrder: ReadonlyMap<string, number>,
+  markerOrder: readonly string[],
+  markerHex: string,
+): { urns: string[]; activityId: string; linkUrn: string } | null {
+  const mi = rowOrder.get(markerHex);
+  if (mi === undefined) return null;
+  let limit = mi + WINDOW_FALLBACK_ROWS + 1;
+  for (const marker of markerOrder) {
+    const idx = rowOrder.get(marker);
+    if (idx !== undefined && idx > mi) {
+      limit = Math.min(limit, idx);
+      break;
+    }
+  }
+  const anchorUrns = new Set<string>();
+  for (let i = mi + 1; i < Math.min(limit, entries.length); i += 1) {
+    const entry = entries[i];
+    if (entry !== undefined) urnsInPayload(entry[1], anchorUrns);
+    if (anchorUrns.size > 0) break;
+  }
+  const activityIds: string[] = [];
+  let linkUrn: string | null = null;
+  for (const urn of anchorUrns) {
+    const match = URN_ANYWHERE_RE.exec(urn);
+    const kind = match?.[1];
+    const digits = match?.[2];
+    if (kind === undefined || digits === undefined) continue;
+    if (kind === "activity") activityIds.push(digits);
+    else if (linkUrn === null) linkUrn = urn;
+  }
+  if (activityIds.length !== 1) return null;
+  const activityId = activityIds[0] ?? "";
+  if (timestampFromId(activityId) === null) return null;
+  return {
+    urns: [...anchorUrns],
+    activityId,
+    linkUrn: linkUrn ?? `urn:li:activity:${activityId}`,
+  };
+}
+
+/**
  * Distinct urn strings reachable FORWARD from one row (cycle-guarded;
  * depth-first in payload key order — the refTargets/harvestTexts idiom).
  * Urns embedded inside longer strings join too (URN_ANYWHERE_RE — scan9's
@@ -480,8 +568,12 @@ export interface CardJoin {
  * from that root decide the card (FRD req 3; body 080's forward 107 /
  * reverse 0 verdict). The card's text is the longest commentary across
  * the seed's marker closure (image cards carry it in a nested marker;
- * fresh corpus 2026-11-14). A card yields exactly one
+ * A card yields exactly one
  * urn:li:activity: id (req 4) or it drops with its cause (reqs 6/7).
+ * When the climb finds no urn — the 2026-12 drift layout, marker and
+ * content row on disjoint $L subgraphs — the window fallback anchors on
+ * the first urn-bearing stream row below the marker (windowAnchorUrn)
+ * under the same exactly-one rule.
  */
 export function joinCards(body: string): CardJoin[] {
   const rows = parseFlightRows(body);
@@ -522,6 +614,8 @@ export function joinCards(body: string): CardJoin[] {
   }
   const seedRows = new Set<string>([...markerRows].filter((marker) => !nested.has(marker)));
   const spanOf = makeSpanCounter(refs, seedRows);
+  const rowOrder = new Map<string, number>(entries.map(([hex], i) => [hex, i]));
+  const markerOrder = [...markerRows];
   const cards: CardJoin[] = [];
   for (const [hex, _payload] of entries) {
     if (!markerRows.has(hex) || nested.has(hex)) continue;
@@ -575,7 +669,24 @@ export function joinCards(body: string): CardJoin[] {
       outcome,
     });
     if (activityIds.length === 0) {
-      cards.push(dropped("no-urn"));
+      // The window fallback (the 2026-12 drift): the climb's $L subgraph
+      // carries no urn. The card's content row rides the stream a few
+      // rows below the marker — anchor there under the same exactly-one
+      // rule; no anchor keeps the no-urn drop.
+      const anchored = windowAnchorUrn(entries, rowOrder, markerOrder, hex);
+      if (anchored === null) {
+        cards.push(dropped("no-urn"));
+      } else {
+        cards.push({
+          marker: hex,
+          root,
+          text,
+          urns: anchored.urns,
+          activityId: anchored.activityId,
+          linkUrn: anchored.linkUrn,
+          outcome: "linked",
+        });
+      }
       continue;
     }
     if (activityIds.length > 1) {

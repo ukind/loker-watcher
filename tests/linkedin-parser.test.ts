@@ -481,3 +481,117 @@ describe("capture fixtures (real-trimmed, session 20261114T055257Z)", () => {
     );
   });
 });
+
+describe("the window fallback (the 2026-12 drift layout)", () => {
+  it("links a card whose urn row rides disjoint from the marker subtree — no $-ref edge at all", () => {
+    const id = idAt(20);
+    const body = [
+      row("30", markerEl(["Hiring now in Jakarta"])),
+      row("31", { filler: "layout gap" }),
+      row("32", { filler: 2 }),
+      row("33", { state: `reactionState-urn:li:activity:${id}` }),
+    ].join("\n");
+    const cards = joinCards(body);
+    assert.equal(cards.length, 1);
+    const card = cards[0] as CardJoin;
+    assert.equal(card.outcome, "linked");
+    assert.equal(card.activityId, id);
+    assert.match(card.text ?? "", /Hiring now in Jakarta/);
+    assert.equal(card.linkUrn, `urn:li:activity:${id}`);
+  });
+
+  it("stops at the first urn row — far rows re-carrying urns never trip the verdict", () => {
+    const id = idAt(21);
+    const stray = idAt(99);
+    const body = [
+      row("30", markerEl(["Anchor first"])),
+      row("31", { filler: true }),
+      row("32", { state: `confirmedReactionState-urn:li:activity:${id}` }),
+      row("33", { filler: 2 }),
+      row("34", { comment: `on urn:li:activity:${stray}` }),
+    ].join("\n");
+    const cards = joinCards(body);
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0]?.outcome, "linked");
+    assert.equal(cards[0]?.activityId, id);
+  });
+
+  it("keeps the no-urn drop when the window carries no urn row", () => {
+    const body = [
+      row("30", markerEl(["No anchor anywhere"])),
+      row("31", { filler: 1 }),
+      row("32", { filler: 2 }),
+    ].join("\n");
+    const cards = joinCards(body);
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0]?.outcome, "no-urn");
+    assert.equal(cards[0]?.activityId, null);
+  });
+
+  it("keeps the no-urn drop when the anchor row carries two activity ids — the exactly-one contract", () => {
+    const body = [
+      row("30", markerEl(["Two ids on one row"])),
+      row("31", { filler: 1 }),
+      row("32", { state: `urn:li:activity:${idAt(22)} urn:li:activity:${idAt(23)}` }),
+    ].join("\n");
+    const cards = joinCards(body);
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0]?.outcome, "no-urn");
+  });
+
+  it("the ref-reachable path wins — a linked card never engages the fallback", () => {
+    const body = [
+      row("10", idRow(idAt(24))),
+      row("11", { commentary: markerEl(["Ref-reachable"], { interactionTypes: "$10" }) }),
+      row("12", { decoy: `urn:li:activity:${idAt(25)}` }),
+    ].join("\n");
+    const cards = joinCards(body);
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0]?.outcome, "linked");
+    assert.equal(cards[0]?.activityId, idAt(24));
+  });
+
+  it("the window ends at the next marker — an earlier card never steals a later card's anchor", () => {
+    const body = [
+      row("30", markerEl(["Card A anchorless"])),
+      row("31", { filler: 1 }),
+      row("32", { filler: 2 }),
+      row("33", markerEl(["Card B text"])),
+      row("34", { filler: 3 }),
+      row("35", { state: `reactionState-urn:li:activity:${idAt(26)}` }),
+    ].join("\n");
+    const cards = joinCards(body);
+    assert.equal(cards.length, 2);
+    assert.equal(cards[0]?.outcome, "no-urn");
+    assert.equal(cards[1]?.outcome, "linked");
+    assert.equal(cards[1]?.activityId, idAt(26));
+    assert.match(cards[1]?.text ?? "", /Card B/);
+  });
+
+  it("the fallback stops at the window bound — a content row beyond it keeps the drop", () => {
+    const id = idAt(27);
+    const lines = [row("30", markerEl(["Far content row"]))];
+    for (let i = 1; i <= 16; i += 1) lines.push(row((0x31 + i).toString(16), { filler: i }));
+    lines.push(row("60", { state: `urn:li:activity:${id}` }));
+    const cards = joinCards(lines.join("\n"));
+    assert.equal(cards.length, 1);
+    assert.equal(cards[0]?.outcome, "no-urn");
+  });
+
+  it("mints the drift card through collectLinkedInPosts — permalink and id clock intact", async (t) => {
+    const logs = t.mock.method(console, "log", console.log.bind(console));
+    const id = idAt(28);
+    const body = [
+      row("30", markerEl(["Minted from the window"])),
+      row("31", { filler: 1 }),
+      row("32", { state: `reactionState-urn:li:activity:${id}` }),
+    ].join("\n");
+    const posts = collectLinkedInPosts(body);
+    assert.equal(posts.length, 1);
+    assert.equal(posts[0]?.id, `urn:li:activity:${id}`);
+    assert.equal(posts[0]?.permalink, `https://www.linkedin.com/feed/update/urn:li:activity:${id}`);
+    assert.equal(posts[0]?.timestamp, new Date(Number(BigInt(id) >> 22n)).toISOString());
+    const line = String(logs.mock.calls.at(-1)?.arguments[0] ?? "");
+    assert.match(line, /^linkedin-parser: 1 card\(s\) linked, 0 dropped/);
+  });
+});
