@@ -1,14 +1,28 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-14T01:16:28.552Z",
+  "writtenAt": "2026-12-14T01:50:19.835Z",
   "posts": [
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7537709132456370176",
-      "text": "🎓 Thesis: done. ✅\nThis December, I completed my undergraduate thesis in Electronics and Instrumentation at Universitas Gadjah Mada:\n📄 \"Self-Tuning-Based Loitering Control of a Fixed-Wing Unmanned Aerial Vehicle for Path-Tracking Performance under External Disturbances\"\n\nFixed-wing drones often need to circle a point, for monitoring or relaying data. But when a disturbance knocks the plane off its orbit, a guidance controller with fixed settings reacts the same way every time.\n\nMy team built a flight controller from scratch on a Teensy 4.1 (FreeRTOS, MAVLink, GNSS, IMU, barometer and airspeed sensors), and I added a fuzzy logic tuner that adjusts the L1 guidance period in real time: more aggressive when the plane drifts far, calmer when it's on track.\n\n✈️ After a series of flight tests with injected disturbances, at a 100 m loiter radius the fuzzy-tuned controller tended to recover faster than fixed L1 with smaller peak overshoot. At a tighter 80 m radius, the aircraft hit its bank-angle limit, and there was simply no extra turn left for any tuner to use. That limitation taught me as much as the results did.\n\nHuge thanks to my supervisor Dr. Andi Dharmawan, my examiners for their sharp questions, my teammates at Elins Research Club (ERC) UGM, especially the Swarm Team, Beasiswa Indonesia Maju, and my family. 🙏\n\n#Thesis #Skripsi #UGM #UAV #FlightController #FuzzyLogic #EmbeddedSystems",
+      "id": "urn:li:activity:7538048899316563968",
+      "text": "WE'RE HIRING | Principal Architect\n\nA leading Indonesian fintech and digital payments platform is hiring a Principal Architect in Greater Jakarta to set the technical direction of its backend (Java, Spring Boot) and frontend (React, Vue, TypeScript) systems.\n\nSalary: Up to Rp.150.000.000 per month\nLocation: Greater Jakarta\n\nApply now and send your CV through our website: https://lnkd.in/gWhyHQsQ\n\n#Hiring #Jobs #Indonesia #SelectHeadhunter #SoftwareArchitecture #Java #Fintech",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537703039202271234",
-      "timestamp": "2026-12-13T02:45:01.041Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538048899316563968",
+      "timestamp": "2026-12-14T01:15:07.773Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538048899316563968",
+      "text": "WE'RE HIRING | Principal Architect\n\nA leading Indonesian fintech and digital payments platform is hiring a Principal Architect in Greater Jakarta to set the technical direction of its backend (Java, Spring Boot) and frontend (React, Vue, TypeScript) systems.\n\nSalary: Up to Rp.150.000.000 per month\nLocation: Greater Jakarta\n\nApply now and send your CV through our website: https://lnkd.in/gWhyHQsQ\n\n#Hiring #Jobs #Indonesia #SelectHeadhunter #SoftwareArchitecture #Java #Fintech",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538048899316563968",
+      "timestamp": "2026-12-14T01:15:07.773Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -18,57 +32,15 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7538034770346266624",
-      "text": "On 5 January 2015, Dicoding was founded in Bandung by Narenda Wicaksono, Kevin Kurniawan and Akbar Hidayat. Narenda had spent eight years at Nokia and Microsoft and saw that Indonesia needed a much bigger way to grow digital talent. Dicoding started as a bridge between local developers and what the market needed, then grew into a coding learning platform, with an Android class as one of its early draws.\n\nWhy it still matters to me: the road to becoming a developer in Indonesia is far more open now. By early 2022, its founder wrote, more than half a million developers had learned with them, and for those seven years the company ran bootstrapped, without investor money. Slow, but steady.\n\nThe lesson for me: talent can be built, not just hunted. For a business, investing in your own team's learning often makes more sense than endlessly chasing ready-made developers. For developers, one steady learning path beats ten random tutorials. Where did you first learn to code?\n\nSource: https://lnkd.in/gXygQmeh\nhttps://lnkd.in/gtWYQe7M\n\n#WebHistory #Dicoding #Indonesia #LearnToCode",
+      "id": "urn:li:activity:7537935137833979905",
+      "text": "THANK YOU, WFEO CECB MEMBERS, PARTNERS AND OUR SECRETARIATS!\n\n🌍 2026 — OUR BEST YEAR EVER: BUILDING ENGINEERING CAPACITY, EMPOWERING NATIONS AND TRANSFORMING OUR WORLD!\n\nAs the curtain comes down on 2026, WFEO CECB celebrates with immense pride and gratitude its greatest year yet in delivering on its mandate. Together with our Engineering Capacity Building for Africa Programme (ECBAP), we advanced engineering excellence, international cooperation and sustainable development.\n\n🏆 OUR 2026 HIGHLIGHTS\n\n🇮🇩 March | Jakarta: World Engineering Day and the second ECBAP Steering Committee meeting. Advanced plans for Zimbabwe’s Local Programme Office and a Centre of Excellence.\n\n🇺🇳 6 May | UN STI Forum: Championed engineering capacity, AI, water security and sustainable infrastructure.\n\n🇫🇷 19–21 May | UNESCO Africa Week, Paris: Advanced African engineering education, indigenous innovation and technology transfer.\n\n🇫🇷 15–17 July | UNESCO, Paris: ECBAP recognised as a spotlight case study in the International Decade of Sciences for Sustainable Development Global Report.\n\n🇨🇳 10 September | Beijing: Advanced AI, engineering innovation and North–South, South–South and triangular cooperation.\n\n🇹🇿 13–17 September | Dar es Salaam: Strengthened regional partnerships at the 12th Africa Engineering Week and 10th African Engineering Conference.\n\n🤖 ECBAP AI + Engineering Challenge: Supported emerging innovators and the selection of the Top 20 shortlisted entries.\n\n🇪🇹 23–27 November | African Union Headquarters, Addis Ababa: Co-organised and contributed trainers to the AU–ANSO–WFEO practical training on Early Warning Systems, AI, GIS, Disaster Risk Reduction and Indigenous Knowledge Systems.\n\n🇦🇪 8–10 December | UN Water Conference, Abu Dhabi: Championed engineering capacity for water security, SDG 6 and sustainable infrastructure, particularly for Africa and SIDS.\n\n🙏 OUR PROFOUND GRATITUDE\n\nThank you to our 35 CECB members; Prof. Gong Ke, Wang Guanyi and the ECBAP International Programme Office; Zimbabwe Local Programme Office; WFEO leadership and Secretariat; ECZ leadership and Secretariat; ZIE, FAEO, UNESCO, African Union Commission, ANSO, CBAS, Ambo University, the WFEO Committee on Water and its Chair, Ignacio González-Castelao, Society of Engineers – UAE and all our partners.\n\n🚀 2027 — FROM CAPACITY BUILDING TO MEASURABLE IMPACT\n\nOur priorities include the Engineering Capacity Building and AI Workshop in Rome, specialised training in China, ECBAP expansion, centres of excellence, disaster resilience pilots, research laboratories, Smart Green Mining in Africa and water security.\n\nLet us move from dialogue to delivery, from training to institutional transformation and from innovation to industrialisation.\n\n2026 WAS OUR BEST YEAR EVER. LET US MAKE 2027 EVEN GREATER!\n\nTogether, we are building engineering capacity. Together, we are building a better world.\n\nDr Eng. Martin Manuhwa\nChair, WFEO CECB\n\n#WFEO #CECB #ECBAP #EngineeringCapacityBuilding #ECZ #FAEO #UNESCO #ANSO #CBAS",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538034770346266624",
-      "timestamp": "2026-12-14T00:18:59.164Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7537935136755970048",
+      "timestamp": "2026-12-13T17:43:04.922Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538023152258482176",
-      "text": "🇵🇭 WHAT IF SOUTHEAST ASIA’S BIGGEST DATA CENTER OPPORTUNITY ISN’T JUST BUILDING DATA CENTERS?\n\nWe constantly hear about billions of dollars being invested in new data center developments across Southeast Asia.\n\nBut there’s another opportunity that deserves more attention.\n\nManufacturing the equipment that makes these facilities possible.\n\nOn 11 December, the Asian Development Bank announced a US$27 million investment in Engtek to expand the production of liquid-cooling components in the Philippines.\n\nThe development is expected to create at least 500 jobs while strengthening regional manufacturing capabilities.\n\nAnd this raises an interesting question.\n\nCould Southeast Asia become a major global supplier to the data center industry?\n\nThink about the equipment required for every new hyperscale facility:\n\n❄️ Cooling equipment and thermal management components.\n\n⚡ Electrical distribution and power systems.\n\n🔋 UPS systems and battery infrastructure.\n\n🏗️ Prefabricated mechanical and electrical modules.\n\n🔧 Precision-engineered components.\n\n📡 Network and connectivity equipment.\n\nAs AI infrastructure expands worldwide, demand for reliable, high-quality equipment will continue to evolve.\n\nSoutheast Asia already has considerable manufacturing experience, particularly in electronics, semiconductors and industrial engineering.\n\nPerhaps the opportunity isn’t simply to attract international developers.\n\nIt’s to develop the local companies, technical expertise and manufacturing capabilities that can supply data centers around the world.\n\nThat could mean more skilled jobs, stronger local supply chains and greater long-term economic benefits.\n\n💬 HERE’S THE QUESTION FOR OUR COMMUNITY:\n\nWhich Southeast Asian country do you believe has the greatest potential to become a global manufacturing hub for data center equipment?\n\n🇵🇭 Philippines\n🇲🇾 Malaysia\n🇹🇭 Thailand\n🇻🇳 Vietnam\n🇮🇩 Indonesia\n🇸🇬 Singapore\n\nAnd what matters most: manufacturing costs, technical expertise, quality standards, infrastructure or access to international markets?\n\nWe’d love to hear from manufacturers, suppliers, engineers, developers and construction professionals across the region.\n\n🌏 Join Data Center in Southeast Asia — an independent community connecting industry professionals and sharing knowledge across our region.\n\n#DataCenter #SoutheastAsia #Philippines #DataCenterManufacturing #LiquidCooling #SupplyChain #DigitalInfrastructure #Engineering #AdvancedManufacturing #Malaysia #Indonesia #Vietnam #Thailand #Singapore #AIInfrastructure",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538023152258482176",
-      "timestamp": "2026-12-13T23:32:49.196Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538037658246180864",
-      "text": "#Rishare",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538037658246180864",
-      "timestamp": "2026-12-14T00:30:27.693Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538023152258482176",
-      "text": "🇵🇭 WHAT IF SOUTHEAST ASIA’S BIGGEST DATA CENTER OPPORTUNITY ISN’T JUST BUILDING DATA CENTERS?\n\nWe constantly hear about billions of dollars being invested in new data center developments across Southeast Asia.\n\nBut there’s another opportunity that deserves more attention.\n\nManufacturing the equipment that makes these facilities possible.\n\nOn 11 December, the Asian Development Bank announced a US$27 million investment in Engtek to expand the production of liquid-cooling components in the Philippines.\n\nThe development is expected to create at least 500 jobs while strengthening regional manufacturing capabilities.\n\nAnd this raises an interesting question.\n\nCould Southeast Asia become a major global supplier to the data center industry?\n\nThink about the equipment required for every new hyperscale facility:\n\n❄️ Cooling equipment and thermal management components.\n\n⚡ Electrical distribution and power systems.\n\n🔋 UPS systems and battery infrastructure.\n\n🏗️ Prefabricated mechanical and electrical modules.\n\n🔧 Precision-engineered components.\n\n📡 Network and connectivity equipment.\n\nAs AI infrastructure expands worldwide, demand for reliable, high-quality equipment will continue to evolve.\n\nSoutheast Asia already has considerable manufacturing experience, particularly in electronics, semiconductors and industrial engineering.\n\nPerhaps the opportunity isn’t simply to attract international developers.\n\nIt’s to develop the local companies, technical expertise and manufacturing capabilities that can supply data centers around the world.\n\nThat could mean more skilled jobs, stronger local supply chains and greater long-term economic benefits.\n\n💬 HERE’S THE QUESTION FOR OUR COMMUNITY:\n\nWhich Southeast Asian country do you believe has the greatest potential to become a global manufacturing hub for data center equipment?\n\n🇵🇭 Philippines\n🇲🇾 Malaysia\n🇹🇭 Thailand\n🇻🇳 Vietnam\n🇮🇩 Indonesia\n🇸🇬 Singapore\n\nAnd what matters most: manufacturing costs, technical expertise, quality standards, infrastructure or access to international markets?\n\nWe’d love to hear from manufacturers, suppliers, engineers, developers and construction professionals across the region.\n\n🌏 Join Data Center in Southeast Asia — an independent community connecting industry professionals and sharing knowledge across our region.\n\n#DataCenter #SoutheastAsia #Philippines #DataCenterManufacturing #LiquidCooling #SupplyChain #DigitalInfrastructure #Engineering #AdvancedManufacturing #Malaysia #Indonesia #Vietnam #Thailand #Singapore #AIInfrastructure",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538023152258482176",
-      "timestamp": "2026-12-13T23:32:49.196Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "engineer jakarta"
         }
       ]
     },
@@ -88,20 +60,6 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7537880417077542912",
-      "text": "Google’s Asia-Pacific data center playbook is undergoing a structural bifurcation. Offers an insight in how #hyperscalers allocate capital across emerging digital markets.\n\nAcross the broader region, Google has shifted away from incremental cloud deployments in constrained Tier-1 hubs like#Singapore and#Tokyo. Instead, it is deploying multi-billion-dollar, #GW-scale capex into vertically integrated AI campuses—such as its US$15B (1 GW) hub in #Visakhapatnam, India and US$17B expansion across #Selangor and Negeri Sembilan,#Malaysia.\n\nIn these markets, Google is acting as a full-stack infrastructure utility: building self-owned AI training clusters, funding municipal water reservoirs, procuring utility-scale clean energy additionality, and landing proprietary #SubseaCables (America-India Connect,#TalayLink) to bypass legacy maritime chokepoints.\n\nYet when you look at #Indonesia, Google is executing a deliberately different, asset-light playbook:\n\n1. Wholesale Colocation Over Self-Build: \n\nRather than taking on direct land-assembly, permitting, and grid-interconnection risk with PT PLN (Persero), Google scales its three-zone Jakarta cloud region (asia-southeast2) by leasing wholesale capacity from established operators in #GreaterJakarta.\n\n2. Inference & Sovereign Workloads Over Training: \n\nWhile India and Malaysia are engineered for heavy AI model training, Indonesia’s footprint is optimized for low-latency AI inference and strict data residency compliance under the #PDPLaw and#OJK regulations.\n\n3. Subsea Connectivity as the Strategic Anchor: \n\nRather than owning concrete and chillers, Google is anchoring its long-term moat in fiber—investing in trans-Pacific and intra-Asia systems like#Echo and#Apricot to turn Jakarta and Batam (a critical spillover node for Singapore) into high-capacity international gateways.\n\n👉Strategic Takeaway for Infrastructure Investors & Developers:\n\n✅Hyperscalers no longer treat APAC as a monolith. Where grid scale, water security, and speed-to-power align, they deploy balance-sheet capex to own the entire stack.\n\n✅Where regulatory friction or grid readiness creates friction, they shift risk to local colocation partners—creating massive leasing opportunities for domestic developers who can solve the power, land, and REC equation first.\n\nWe seeing the permanent split of APAC into \"AI Training Hubs\" (India/Malaysia) and \"Sovereign Inference Markets\" (Indonesia/Thailand).\n\n#VaibhavSahu #Jakarta\n#DataCenter #DigitalInfrastructure #APAC #Indonesia #Hyperscale #CloudInfrastructure #SubseaCables #AIInfrastructure #EnergyTransition #PrivateEquity #Batam #bpbatam #ExecutiveLeadership #APACLeadership\n#CXO #ChiefOperatingOfficer #COO\n#REIT #RealEstateApac #RealEstate #Google #CapitalAllocation",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7537880417077542912",
-      "timestamp": "2026-12-13T14:05:38.477Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
       "id": "urn:li:activity:7537860004188647424",
       "text": "🌏 ASIA'S TOURISM ECONOMY: 24 MARKETS GENERATING BILLIONS FROM INTERNATIONAL VISITORS\n\nTourism is no longer just about attracting visitors. It is about building a powerful economic ecosystem through aviation, hospitality, travel technology, destination marketing and international connectivity.\n\nThe 2025 international tourism receipts figures presented in this infographic highlight the enormous economic contribution of tourism across Asian markets.\n\n📊 TOP 10 MARKETS BY TOURISM RECEIPTS\n\n1. 🇯🇵 Japan – $64.0 Billion\n2. 🇨🇳 China – $55.2 Billion\n3. 🇹🇭 Thailand – $44.8 Billion\n4. 🇲🇴 Macao – $34.6 Billion\n5. 🇮🇳 India – $31.8 Billion\n6. 🇸🇬 Singapore – $27.5 Billion\n7. 🇲🇾 Malaysia – $25.8 Billion\n8. 🇭🇰 Hong Kong – $24.8 Billion\n9. 🇰🇷 South Korea – $22.2 Billion\n10. 🇮🇩 Indonesia – $18.3 Billion\n\n🇮🇳 INDIA'S OPPORTUNITY\n\nIndia's reported tourism receipts of $31.8 billion demonstrate its significant position in the Asian tourism economy.\n\nHowever, the next phase of growth requires more than destination promotion.\n\nIt requires stronger infrastructure across:\n\n✈️ International and domestic airline connectivity.\n🏨 Hotel distribution and accommodation technology.\n🌐 Advanced Flight, Hotel and Bus API integrations.\n📱 Digital booking platforms and mobile-first experiences.\n🤝 Strategic partnerships between airlines, OTAs and travel agencies.\n🤖 AI-powered travel planning and personalized experiences.\n💳 Seamless international payments and booking experiences.\n\nMY INDUSTRY PERSPECTIVE\n\nThe biggest opportunity is not simply to bring more tourists into a country.\n\nIt is to build the technology and distribution infrastructure that makes every tourism transaction easier, faster and more accessible.\n\nAirlines, hotel groups, travel agencies, OTAs, fintech companies and travel technology providers must work together to unlock the next phase of tourism growth.\n\nOne important question for the industry:\n\nCan India transform its tourism potential into a much stronger global travel distribution ecosystem over the next five years?\n\nI believe technology, connectivity and strategic partnerships will play a critical role.\n\n📌 Data attribution: UN Tourism, as credited in the infographic. Figures are presented as shown in the graphic; the listed scope excludes the Middle East, Central Asia and Pacific.\n\nWhat is your perspective? Which Asian market has the greatest potential to become the next global tourism powerhouse?\n\nLet's discuss.\n\n#TourismIndustry #AsiaTourism #IndianTourism #TravelTechnology #AviationIndustry #Airlines #OTA #TravelAPIs #HospitalityIndustry #TourismEconomy #DigitalTransformation #TravelBusiness #GlobalTourism #TravelInnovation",
       "author": "linkedin-member",
@@ -111,6 +69,62 @@
         {
           "type": "linkedin",
           "value": "graphic indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538049154036535296",
+      "text": "WE'RE HIRING | Technical Director\n\nAn engineering consultancy in Greater Jakarta is hiring a Technical Director - Electrical to lead MEP design and delivery, set technical standards and develop its engineering team.\n\nSalary: Up to Rp.55.000.000 per month\nLocation: Greater Jakarta\n\nApply now and send your CV through our website: https://lnkd.in/gd5vQExh\n\n#Hiring #Jobs #Indonesia #SelectHeadhunter #TechnicalDirector #MEP #ElectricalEngineering",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538049154036535296",
+      "timestamp": "2026-12-14T01:16:08.503Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538049156108406784",
+      "text": "WE'RE HIRING | Technical Director\n\nAn engineering consultancy in Greater Jakarta is hiring a Technical Director - Electrical to lead MEP design and delivery, set technical standards and develop its engineering team.\n\nSalary: Up to Rp.55.000.000 per month\nLocation: Greater Jakarta\n\nApply now and send your CV through our website: https://lnkd.in/gM9iZAqJ\n\n#Hiring #Jobs #Indonesia #SelectHeadhunter #TechnicalDirector #MEP #ElectricalEngineering",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538049156108406784",
+      "timestamp": "2026-12-14T01:16:08.997Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538049156305809408",
+      "text": "WE'RE HIRING | Technical Director\n\nAn engineering consultancy in Greater Jakarta is hiring a Technical Director - Electrical to lead MEP design and delivery, set technical standards and develop its engineering team.\n\nSalary: Up to Rp.55.000.000 per month\nLocation: Greater Jakarta\n\nApply now and send your CV through our website: https://lnkd.in/g_u8r-Wv\n\n#Hiring #Jobs #Indonesia #SelectHeadhunter #TechnicalDirector #MEP #ElectricalEngineering",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538049156305809408",
+      "timestamp": "2026-12-14T01:16:09.044Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538049158805458944",
+      "text": "WE'RE HIRING | Technical Director\n\nAn engineering consultancy in Greater Jakarta is hiring a Technical Director - Electrical to lead MEP design and delivery, set technical standards and develop its engineering team.\n\nSalary: Up to Rp.55.000.000 per month\nLocation: Greater Jakarta\n\nApply now and send your CV through our website: https://lnkd.in/gi88SinM\n\n#Hiring #Jobs #Indonesia #SelectHeadhunter #TechnicalDirector #MEP #ElectricalEngineering",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538049158805458944",
+      "timestamp": "2026-12-14T01:16:09.640Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
         }
       ]
     }
