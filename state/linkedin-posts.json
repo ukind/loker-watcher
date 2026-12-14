@@ -1,7 +1,35 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-14T06:03:27.695Z",
+  "writtenAt": "2026-12-14T06:24:24.774Z",
   "posts": [
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538048899316563968",
+      "text": "WE'RE HIRING | Principal Architect\n\nA leading Indonesian fintech and digital payments platform is hiring a Principal Architect in Greater Jakarta to set the technical direction of its backend (Java, Spring Boot) and frontend (React, Vue, TypeScript) systems.\n\nSalary: Up to Rp.150.000.000 per month\nLocation: Greater Jakarta\n\nApply now and send your CV through our website: https://lnkd.in/gWhyHQsQ\n\n#Hiring #Jobs #Indonesia #SelectHeadhunter #SoftwareArchitecture #Java #Fintech",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538048899316563968",
+      "timestamp": "2026-12-14T01:15:07.773Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7537872624882884608",
+      "text": "Implicit @SpringBootApplication component-scanning in large monoliths often hides circular dependencies, classpath collisions, and accidental bean leaks until runtime! ⚠️🔍\nIn Phase 6 ofJob Shop, we brought 9 self-contained domain modules (21–29), 13 shared lib/ infrastructure adapters, and our Python FastAPI AI sidecar together into a single executable composition root (jobshop-app on port 8089) — and permanently retired the legacy monolith: 🏗️🚀\n1️⃣Explicit Composition Root (JobshopApplication + ServiceProxyConfig): Replaced implicit package scanning with explicit @Import* module wiring (user, catalog, company, job-seeker, post, application, matching, notification, file) and explicit local/REST proxy adapter bindings. 🧩🔌\n2️⃣Classpath & OpenAPI Contract Hardening: Caught and resolved a /v3/api-docs NoSuchMethodError split-package conflict across 78 Maven reactor modules by aligning lib/swagger onto swagger-annotations-jakarta:2.2.29. 🛠️📜\n3️⃣100% Compile-Time Hibernate Metamodel QueryBuilders: Standardized all 39+ AbstractQueryBuilderV2 implementations onto type-safe path(Entity_.FIELD) expressions and removed redundant derived findBy* / existsBy* repository methods so every query routes through a single audited path. 📐🛡️\n4️⃣Full-Stack Cross-Module E2E Verification & Legacy Retirement: Verified the complete live lifecycle inside JobshopApplicationEndToEndIntegrationTest against Liquibase (ddl-auto=validate) — from JWT signup, catalog/company setup, disk-backed CV upload (2403), and hybrid AI matching to immutable application CV snapshots (2601), ranked employer review, acceptance, and async notifications — before retiring the legacy monolith and Thymeleaf views. ✅🧪\nNext up:Phase 7 — React Frontend (/api/v1/** Redux Thunk Cutover & E2E Flows)! 💻✨\n#SystemDesign #SpringBoot #ModularMonolith #SoftwareArchitecture #Java #CleanArchitecture #Microservices",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7537872624882884608",
+      "timestamp": "2026-12-13T13:34:40.673Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react jakarta"
+        }
+      ]
+    },
     {
       "platform": "linkedin",
       "id": "urn:li:activity:7538048899316563968",
@@ -69,6 +97,20 @@
         {
           "type": "linkedin",
           "value": "graphic indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538109414214414336",
+      "text": "Judging at APICTA 2026 - Jakarta, Indonesia\n\nBack from Jakarta after another rewarding week at the Asia Pacific ICT Alliance (APICTA) 2026, often called the \"Oscars of the ICT industry\" in Asia Pacific. This year's edition drew over 300 applications across 25 categories, a powerful snapshot of the innovation happening across our region.\n\nI have been part of the APICTA judging community since 2019, and every year it remains one of the most energising things I do. This year I had the privilege of serving as Head Judge for the Research & Development category, my second time leading a panel at APICTA, and as a judge for AI Applied Technologies.\n\nTwo reflections stayed with me:\n\n🔹 In ICT-related R&D, Sri Lanka still has some way to go compared with the region. We have talented researchers and students, but the strongest entries from across Asia Pacific showed a clear path from lab to market: validated use cases, IP strategy, industry partners and a viable business model. Closing that gap means building stronger links between our universities, industry and investors, and treating commercialisation as part of the research journey rather than an afterthought.\n\n🔹 AI Applications across the region are now highly competitive. The bar has risen sharply. Strong technology alone no longer stands out. What separated the best entries was real-world impact, responsible and explainable design, and evidence that the solution works at scale.\n\nJudging alongside colleagues from across Asia Pacific is a masterclass in itself. We debate, we disagree, and we learn from each other's perspectives. My thanks to my fellow judges:\n\nR&D Project – Innovative Solutions\n• Prof. Xinying Qiu, Guangdong University of Foreign Studies (China)\n•Josephine Khin Aye Wyn, Secretary General, Myanmar Computer Federation (Myanmar)\n• Paul Wan Hong Kong Computer Society; former MD, Standard Chartered Bank (Hong Kong)\n• Syed Ahsan Habib, Chairman, iPeople Limited (Bangladesh)\n\nAI Applied Technologies\n• Prof.Jung-Hsien Chiang, Head Judge, National Cheng Kung University (Chinese Taipei)\n• Johnson Cheng, Hong Kong Computer Society (Hong Kong)\n• Rushi Vyas GRI AFHEA, UNSW Sydney; Founder and CEO, What's On! (Australia)\n• Syed Ahsan Habib, Chairman, iPeople Limited (Bangladesh)\n\n#APICTA2026 #APICTA #Judging #ArtificialIntelligence #NICTAT #SriLanka",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538109412360634368",
+      "timestamp": "2026-12-14T05:15:35.649Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
         }
       ]
     },
