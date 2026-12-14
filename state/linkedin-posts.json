@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-14T04:33:30.143Z",
+  "writtenAt": "2026-12-14T04:52:38.645Z",
   "posts": [
     {
       "platform": "linkedin",
@@ -9,6 +9,20 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538048899316563968",
       "timestamp": "2026-12-14T01:15:07.773Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7537872624882884608",
+      "text": "Implicit @SpringBootApplication component-scanning in large monoliths often hides circular dependencies, classpath collisions, and accidental bean leaks until runtime! ⚠️🔍\nIn Phase 6 ofJob Shop, we brought 9 self-contained domain modules (21–29), 13 shared lib/ infrastructure adapters, and our Python FastAPI AI sidecar together into a single executable composition root (jobshop-app on port 8089) — and permanently retired the legacy monolith: 🏗️🚀\n1️⃣Explicit Composition Root (JobshopApplication + ServiceProxyConfig): Replaced implicit package scanning with explicit @Import* module wiring (user, catalog, company, job-seeker, post, application, matching, notification, file) and explicit local/REST proxy adapter bindings. 🧩🔌\n2️⃣Classpath & OpenAPI Contract Hardening: Caught and resolved a /v3/api-docs NoSuchMethodError split-package conflict across 78 Maven reactor modules by aligning lib/swagger onto swagger-annotations-jakarta:2.2.29. 🛠️📜\n3️⃣100% Compile-Time Hibernate Metamodel QueryBuilders: Standardized all 39+ AbstractQueryBuilderV2 implementations onto type-safe path(Entity_.FIELD) expressions and removed redundant derived findBy* / existsBy* repository methods so every query routes through a single audited path. 📐🛡️\n4️⃣Full-Stack Cross-Module E2E Verification & Legacy Retirement: Verified the complete live lifecycle inside JobshopApplicationEndToEndIntegrationTest against Liquibase (ddl-auto=validate) — from JWT signup, catalog/company setup, disk-backed CV upload (2403), and hybrid AI matching to immutable application CV snapshots (2601), ranked employer review, acceptance, and async notifications — before retiring the legacy monolith and Thymeleaf views. ✅🧪\nNext up:Phase 7 — React Frontend (/api/v1/** Redux Thunk Cutover & E2E Flows)! 💻✨\n#SystemDesign #SpringBoot #ModularMonolith #SoftwareArchitecture #Java #CleanArchitecture #Microservices",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7537872624882884608",
+      "timestamp": "2026-12-13T13:34:40.673Z",
       "surfaces": [
         {
           "type": "linkedin",
