@@ -200,7 +200,7 @@
    "platforms":{
       "linkedin":true,
       "threads":true,
-      "glints":true
+      "glints":false
    },
    "reasoningEffort":"high",
    "recencyHours":72
