@@ -1,35 +1,7 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-14T04:52:38.645Z",
+  "writtenAt": "2026-12-14T06:03:27.695Z",
   "posts": [
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538048899316563968",
-      "text": "WE'RE HIRING | Principal Architect\n\nA leading Indonesian fintech and digital payments platform is hiring a Principal Architect in Greater Jakarta to set the technical direction of its backend (Java, Spring Boot) and frontend (React, Vue, TypeScript) systems.\n\nSalary: Up to Rp.150.000.000 per month\nLocation: Greater Jakarta\n\nApply now and send your CV through our website: https://lnkd.in/gWhyHQsQ\n\n#Hiring #Jobs #Indonesia #SelectHeadhunter #SoftwareArchitecture #Java #Fintech",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538048899316563968",
-      "timestamp": "2026-12-14T01:15:07.773Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "react jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7537872624882884608",
-      "text": "Implicit @SpringBootApplication component-scanning in large monoliths often hides circular dependencies, classpath collisions, and accidental bean leaks until runtime! ⚠️🔍\nIn Phase 6 ofJob Shop, we brought 9 self-contained domain modules (21–29), 13 shared lib/ infrastructure adapters, and our Python FastAPI AI sidecar together into a single executable composition root (jobshop-app on port 8089) — and permanently retired the legacy monolith: 🏗️🚀\n1️⃣Explicit Composition Root (JobshopApplication + ServiceProxyConfig): Replaced implicit package scanning with explicit @Import* module wiring (user, catalog, company, job-seeker, post, application, matching, notification, file) and explicit local/REST proxy adapter bindings. 🧩🔌\n2️⃣Classpath & OpenAPI Contract Hardening: Caught and resolved a /v3/api-docs NoSuchMethodError split-package conflict across 78 Maven reactor modules by aligning lib/swagger onto swagger-annotations-jakarta:2.2.29. 🛠️📜\n3️⃣100% Compile-Time Hibernate Metamodel QueryBuilders: Standardized all 39+ AbstractQueryBuilderV2 implementations onto type-safe path(Entity_.FIELD) expressions and removed redundant derived findBy* / existsBy* repository methods so every query routes through a single audited path. 📐🛡️\n4️⃣Full-Stack Cross-Module E2E Verification & Legacy Retirement: Verified the complete live lifecycle inside JobshopApplicationEndToEndIntegrationTest against Liquibase (ddl-auto=validate) — from JWT signup, catalog/company setup, disk-backed CV upload (2403), and hybrid AI matching to immutable application CV snapshots (2601), ranked employer review, acceptance, and async notifications — before retiring the legacy monolith and Thymeleaf views. ✅🧪\nNext up:Phase 7 — React Frontend (/api/v1/** Redux Thunk Cutover & E2E Flows)! 💻✨\n#SystemDesign #SpringBoot #ModularMonolith #SoftwareArchitecture #Java #CleanArchitecture #Microservices",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7537872624882884608",
-      "timestamp": "2026-12-13T13:34:40.673Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "react jakarta"
-        }
-      ]
-    },
     {
       "platform": "linkedin",
       "id": "urn:li:activity:7538048899316563968",
@@ -46,11 +18,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7538090395679932416",
-      "text": "https://lnkd.in/erTeJW-m",
+      "id": "urn:li:activity:7538117388685320192",
+      "text": "A custom silicone adapter for a medical device.\n\nWith the Lynxter SAS S300X – LIQ21 | LIQ11, a medical equipment compatibility issue was addressed through a custom 3D printed silicone adapter.\n\nFollowing an equipment upgrade at the Groupement des Hôpitaux de l’Institut Catholique de Lille, existing activated carbon filter cartridges were no longer compatible with the new anaesthesia equipment, affecting the proper capture of waste anaesthetic gases.\n\nRather than replacing perfectly functional cartridges, Lynxter collaborated with biomedical engineer Cléa Vanlerberghe to develop a custom silicone adapter using SIL-002 70 shA.\n\nThis application demonstrates how silicone 3D printing can support:\n✅ Customised Solutions — Addressing specific equipment compatibility challenges.\n✅ Cost Efficiency — Avoiding unnecessary replacement of functional components.\n✅ Extended Equipment Lifespan — Enabling the continued use of existing equipment.\n✅ Waste Reduction — Reducing unnecessary disposal of functional components.\n\nSwipe through to discover the process in five steps — from design to installation.\n\nEye2Eye Communications is an authorised distributor of Lynxter in Singapore, Malaysia, and Indonesia.\n\nLooking to develop custom silicone components? Contact our team to explore Lynxter’s silicone 3D printing solutionshttps://lnkd.in/gGAA8yW2\n\n#Lynxter #S300X #Silicone3DPrinting #AdditiveManufacturing #MedicalDevice #MedicalInnovation #HealthcareTechnology",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538090395679932416",
-      "timestamp": "2026-12-14T04:00:01.277Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538117385451474944",
+      "timestamp": "2026-12-14T05:47:16.911Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -107,20 +79,6 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538090921545027584",
       "timestamp": "2026-12-14T04:02:07.425Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538080146361053184",
-      "text": "Excited to share my second project from my UI/UX Design Internship at @Auspify Technologies! 🚀\nFor Task 2: Responsive Landing Page UI Design, I designed a clean, high-converting SaaS landing page for Auspify (\"Manage Projects Without the Chaos\") in Figma, built with full responsiveness across both Desktop (1440×2400) and Mobile (393×1646) viewports.  \n🎯 Key Layout & UX Highlights\n1️⃣ Hero Section & Product Preview: Clear value proposition (\"Manage Projects Without the Chaos\"), dual conversion CTAs (Start Free Trial & Watch Demo), paired with an interactive SaaS Dashboard Overview showcasing KPIs (148 Total Projects, 1,240 Active Tasks, 384h 15m Time Tracked), project analytics bar charts, and task status tables.\n2️⃣ Feature Showcase Grid: Three-column card layout on Desktop that smoothly stacks into a single-column vertical layout on Mobile, highlighting Real-Time Sync, Smart Analytics, and Automated Tasks with custom icon badges.\n3️⃣ High-Contrast Conversion Footer: Bold dark-mode bottom banner (\"Ready to streamline your workflow?\") anchored by a prominent primary CTA to maximize user sign-ups.\n4️⃣ Adaptive Navigation: Full horizontal navigation bar (Features, Solutions, Pricing, About + Get Started) on Desktop, streamlined into a clean hamburger menu on Mobile.  \n🎨 Figma Design System & Visual Specs\n• Color Palette:\n#3B66F5 (Royal Electric Blue) — Primary CTAs, icon containers & active chart accents\n#EEF4FF (Soft Ice Blue) — Hero section subtle gradient backdrop\n#FFFFFF (Pure White) — Feature section background & UI cards\n#08090D (Deep Obsidian Black) — High-contrast bottom conversion banner\n#111827 (Charcoal Ink) — Primary headings & high-legibility typography\n#64748B (Cool Slate Gray) — Supporting body copy & secondary UI labels\n#E2E8F0 (Light Mist Border) — Subtle card outlines & structural dividers\n• Typography: Clean geometric sans-serif hierarchy (Inter / Plus Jakarta Sans style) balancing bold, high-impact display headlines with scannable body copy.\n• Design Methods: Responsive Grid Systems, Auto Layout, SaaS Dashboard UI, Visual Hierarchy, and Cross-Device Adaptation.  \nGrateful to Auspify Technologies for the continuous learning and hands-on design challenges. Would love to hear your thoughts on the layout and responsiveness! 💬👇\n#UIUXDesign #LandingPageDesign #ResponsiveDesign #WebDesign #Figma #SaaSDesign #UIDesign #ProductDesign #DesktopAndMobile #DesignSystem #FigmaCommunity #InternshipJourney #AuspifyTechnologies #SamDesigns\n#SaaSUI #WebDesigner #ResponsiveWebDesign #DesktopUI #MobileUI #DashboardDesign #ConversionDesign #AutoLayout #MadeWithFigma #CleanUI #ModernWebDesign #DigitalProductDesign #UIUXIntern #DesignPortfolio #BuildInPublic #Auspify #SamDesigns",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538080146361053184",
-      "timestamp": "2026-12-14T03:19:17.649Z",
       "surfaces": [
         {
           "type": "linkedin",
