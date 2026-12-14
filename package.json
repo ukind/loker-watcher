@@ -21,6 +21,7 @@
     "watch-linkedin": "tsx scripts/watch-linkedin.ts",
     "probe-linkedin": "tsx scripts/probe-linkedin.ts",
     "probe-glints": "tsx scripts/probe-glints.ts",
+    "refresh-glints-session": "tsx scripts/refresh-glints-session.ts",
     "login-linkedin": "tsx scripts/login-linkedin.ts",
     "reset-linkedin": "tsx scripts/reset-linkedin.ts",
     "linkedin-chain": "tsx scripts/linkedin-chain.ts",
