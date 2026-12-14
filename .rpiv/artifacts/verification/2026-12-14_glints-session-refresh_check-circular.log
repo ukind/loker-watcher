@@ -1,0 +1,9 @@
+
+> loker-watcher@0.1.0 check-circular
+> madge --circular --extensions ts src
+
+- Finding files
+Processed 48 files (879ms) 
+
+✔ No circular dependency found!
+
