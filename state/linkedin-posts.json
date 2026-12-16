@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-16T06:38:59.193Z",
+  "writtenAt": "2026-12-16T07:03:54.839Z",
   "posts": [
     {
       "platform": "linkedin",
@@ -23,20 +23,6 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538552277998092289",
       "timestamp": "2026-12-15T10:35:22.743Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "react jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538483025832026112",
-      "text": "My portfolio got a rebuild 🚀\nI spend most of my time on the parts of a system nobody sees: locks, queues, transactions. So for once I built something you can actually look at.\nThe new site is React + Framer Motion, and the hero shows what I care about: a live network graph of services passing packets, next to a streaming log of bookings, advisory locks and Kafka events.\nInside:\n→ Clinic Appointment API: advisory locks, transactional outbox, 44 Testcontainers integration tests\n→ StagePass: event ticketing with PayHere and Kafka-driven ticket emails\n→ ZeroHunger: Spring Boot + Android, AI-verified donation pickups\n→ GlobalTrade SCM: multi-module Jakarta EE on GlassFish\nIt deploys automatically through GitHub Actions to GitHub Pages, and you can download my CV straight from it.\n🔗 https://lnkd.in/g2P-B-i4\nI'm a final-year Software Engineering undergraduate looking for a Software Engineer internship. If your team works on Java backends, I'd love to connect.\n#Java #SpringBoot #BackendDevelopment #React #Portfolio #SoftwareEngineering",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538116382933229568",
-      "timestamp": "2026-12-15T06:00:11.600Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -116,11 +102,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7538839772308598785",
-      "text": "I’m happy to share that I’m starting a new position as Software Developer at Central Bank of Indonesia!",
+      "id": "urn:li:activity:7538853936875716620",
+      "text": "Hi Connections!\nWe are #hiring: DevOps Engineer\n(Open for Indonesian only)\n\n📍 Location: South Jakarta, Indonesia (WFO Arrangement)\n🏢Industry: IT Solution Company\n📄 Employment Type: Independent Contractor (IC)\n⏳ Contract Duration: 6 Months\n\nKey Responsibilities:\n- Build, maintain, and optimize end-to-end DevOps/DevSecOps pipelines, including routine health checks.\n- Manage application hosting, deployment, monitoring, and troubleshooting in cloud environments.\n- Monitor and maintain cloud infrastructure across GCP and AWS.\n- Configure and manage application infrastructure and network components.\n- Operate and maintain supporting infrastructure components, including IAM, WAF, Reverse Proxy, Anti-DDoS, Load Balancers, Docker, Kubernetes, Istio, and API Gateway.\n- Develop and maintain technical documentation and operational procedures.\n- Continuously improve pipeline performance, infrastructure reliability, and operational efficiency.\n\nRequirements:\n- Min. 2 years of experience as a DevOps or DevSecOps Engineer.\n- Hands-on experience managing DevOps/DevSecOps processes for at least 3 live systems or applications.\n- Strong understanding of:\n1. Source Code Repository and CI/CD Pipeline Tools.\n2. Docker, Containerization, and Kubernetes.\n3. Identity & Access Management (IAM).\n4. API Gateway, WAF, Reverse Proxy, and Anti-DDoS.\n5. Load Balancer and Istio / Service Mesh.\n6. Enterprise Service Bus (ESB), Databases, and Application Performance Management.\n- Experience with GCP and AWS cloud environments.\n- Strong analytical, problem-solving, and communication skills.\n- Proficient in both Bahasa Indonesia and English.\n\nAdditional Advantage:\nExperience as a Database Administrator (DBA), Software Developer, Infrastructure Engineer, or QA/QC Engineer is a plus.\n\nInterested in this opportunity or know someone who might be fit for this opportunity? Send your CV to my DM or send it via email torafishiddique@businessedge.asia with subject [DevOps] - [Your Name] | (ex. DevOps - Aghniya)\n\nIf you have hands-on experience in DevOps/DevSecOps, cloud infrastructure, and application deployment, we'd love to hear more from you!\n\n#Hiring #DevOpsEngineer #DevOps #DevSecOps #CloudEngineer #Kubernetes #AWS #GCP #ITJobs #JakartaJobs #LokerJakarta",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538839771637448704",
-      "timestamp": "2026-12-16T05:37:46.588Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538853934040465408",
+      "timestamp": "2026-12-16T06:34:03.684Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -130,11 +116,39 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7538837859693309953",
-      "text": "We are delighted to announce Mr. Matt Holmes, Vice President of Development South East Asia & Pacific Rim at Wyndham Hotels & Resorts, Asia Pacific, as one of the distinguished speakers joining the 10th Hospitality Indonesia Conference #HIC2027!\n\nMatt will be speaking at the Hotel Investment Summit, bringing his experience and perspective to the conversations shaping the future of Indonesia’s hospitality industry.\n\nMatt Holmes is the Vice President of Development for South East Asia & Pacific Rim (SEAPR). \nBased in Gold Coast, Australia, Matt leads a team of developers to drive the development strategy for Wyndham Hotels & Resorts through the expansion of its managed and franchised hotels portfolio across the SEAPR sub-region.\n\nHis insights will be part of an exciting programme bringing together leading hotel owners, investors, developers, operators, and hospitality professionals from across Indonesia and beyond.\n\nSave the date!\n📅 27–28 January 2027\n 📍 Le Méridien Jakarta\n\n🎟️ Ready to join us?\n Register your delegate pass and be part of the conversation at #HIC2027.\n👉 Register here: https://bit.ly/HIC2027Reg\n🌐 Learn more about the event: https://bit.ly/HIC2027\n\n🤝 Interested in sponsorship or partnership opportunities?\n 📩 Contact Gloria Wong, Managing Director\ngloria@hospitality-asia.com\n\n🎟️ For delegate registration enquiries:\n 📩 Contact Jewel Solano, Head of Administration\njewel@hospitality-asia.com\n\nWe look forward to welcoming you to #HIC2027 and introducing more of our industry-leading speakers in the weeks ahead.\n\n#HIC #HospitalityAsia #HISA #HDSA #HRSA #TBSA #HospitalityIndonesia #Conference #HospitalityAsiaEventSeries2027",
+      "id": "urn:li:activity:7538849161513779200",
+      "text": "Real estate in Indonesia is not limited to Bali.\n\nAs tourism continues to expand across the country, more destinations are starting to attract attention from travellers, developers, and investors. But investing outside Bali requires a different way of looking at the market.\n\nSome destinations are already building stronger tourism infrastructure and international recognition. Others are still at an earlier stage, where hospitality supply is more limited and the market is only beginning to develop.\nThat can create opportunity, but location alone is never enough.\n\nWhen looking at property beyond Bali, it is important to consider what already exists around the investment. How easy is the destination to reach? What attracts people there? Is tourism demand growing? Are there activities, infrastructure, and reasons for guests to stay longer?\n\nThe property itself also matters.\nOwnership structure, management, operations, maintenance, and how the asset is intended to generate value should all be part of the evaluation.\n\nThis is why markets such as Lombok, Sumba, and Sumbawa can be interesting in different ways. Each island sits at a different stage of tourism development, with its own demand profile, entry point, and long-term potential.\n\nInvesting outside Bali is not simply about finding a cheaper alternative.\nIt is about understanding which destination is developing, what is driving that growth, and whether the property is positioned to become part of it.\n\nSometimes the next opportunity is not in the market everyone already knows.\nIt is in the one more people are only beginning to notice.\n\n#ARYAProperties #Propertydeveloper #Propertyinvestment #Potentialinvestment #Indonesiainvestment #Propertyinvestor",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538800305363169282",
-      "timestamp": "2026-12-16T05:30:10.585Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7534133944980742144",
+      "timestamp": "2026-12-16T06:15:05.149Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538846208857980928",
+      "text": "𝐈𝐧𝐝𝐨𝐧𝐞𝐬𝐢𝐚 𝐃𝐮𝐭𝐲-𝐅𝐫𝐞𝐞 𝐚𝐧𝐝 𝐓𝐫𝐚𝐯𝐞𝐥 𝐑𝐞𝐭𝐚𝐢𝐥 𝐌𝐚𝐫𝐤𝐞𝐭 𝐒𝐢𝐳𝐞, 𝐒𝐡𝐚𝐫𝐞, 𝐚𝐧𝐝 𝐆𝐫𝐨𝐰𝐭𝐡 𝐀𝐧𝐚𝐥𝐲𝐬𝐢𝐬 𝟐𝟎𝟐𝟔-𝟐𝟎𝟑𝟒\n\nThe Indonesia Duty-Free and Travel Retail Market is evolving with rising international tourism, increasing passenger traffic, and growing consumer demand for premium products. Expanding airport infrastructure, changing shopping preferences, and enhanced retail experiences are creating new growth opportunities across the country.\n\n#IndonesiaDutyFreeMarket #TravelRetail #DutyFreeShopping #IndonesiaMarket #TravelIndustry #AirportRetail #LuxuryShopping #TourismGrowth #RetailIndustry #MarketResearch",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538846208467816448",
+      "timestamp": "2026-12-16T06:03:21.181Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538839772308598785",
+      "text": "I’m happy to share that I’m starting a new position as Software Developer at Central Bank of Indonesia!",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538839771637448704",
+      "timestamp": "2026-12-16T05:37:46.588Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -172,127 +186,15 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7538844885383237632",
-      "text": "𝐈𝐧𝐝𝐨𝐧𝐞𝐬𝐢𝐚 𝐂𝐞𝐫𝐚𝐦𝐢𝐜 𝐓𝐢𝐥𝐞𝐬 𝐌𝐚𝐫𝐤𝐞𝐭 𝐒𝐢𝐳𝐞, 𝐓𝐫𝐞𝐧𝐝𝐬, 𝐚𝐧𝐝 𝐆𝐫𝐨𝐰𝐭𝐡 𝐅𝐨𝐫𝐞𝐜𝐚𝐬𝐭 𝟐𝟎𝟐𝟔-𝟐𝟎𝟑𝟒\n\nThe Indonesia Ceramic Tiles Market is growing steadily, driven by rising construction activities, urbanization, and increasing demand for modern residential and commercial spaces. Infrastructure development, home renovation trends, and evolving interior design preferences are further supporting market expansion.\n\n#IndonesiaCeramicTilesMarket #CeramicTiles #IndonesiaMarket #ConstructionIndustry #BuildingMaterials #FlooringSolutions #WallTiles #InteriorDesign #RealEstateDevelopment #MarketResearch",
+      "id": "urn:li:activity:7538853734525624320",
+      "text": "Hi, we're looking for an engineer who knows their way around Odoo (v17–v20) to join our team in BSD City, South Tangerang, Banten, Indonesia. Work arrangement: On-site (WFO)📍\n\nWhat we'd love to see:\n• Hands-on experience building custom Odoo modules (Python, XML, PostgreSQL)\n• Deep knowledge of Odoo accounting, inventory (incl. landed cost), or reporting workflows\n• Able to turn business requirements into clean, maintainable code\n\nNice to have:\n• Odoo Enterprise experience\n• Experience with Odoo implementations or version upgrades/migrations\n• Odoo certification\n\nInterested or know someone who'd be a great fit? 📩 PM me for details!\n\n#odoo #python #ERP #lowongankerja #bsd",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538844884984586240",
-      "timestamp": "2026-12-16T05:58:05.640Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538853734030753793",
+      "timestamp": "2026-12-16T06:33:15.440Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538833883513995264",
-      "text": "cs@synctax.pro",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538833882578759680",
-      "timestamp": "2026-12-16T05:14:22.590Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538830189384974336",
-      "text": "Structural issues, foundation settlement, or complex build challenges on site often come down to early diagnosis—looking at soil conditions, drainage/water flow, and structural detailing before small problems turn into major rework.\n​Working alongside an Australian Licensed Builder with a background in Hydraulic Engineering and 10+ years of experience leading construction delivery and technical problem-solving, we’re open to collaboration opportunities across Indonesia—whether as a Construction Project Manager on residential, villa, or development builds, or as a technical/structural consultant offering independent assessments and remediation guidance.\n​If you’re a developer, contractor, or property owner looking for hands-on project leadership or a second technical perspective on a project, feel free to connect or reach out via message. Portfolio: https://lnkd.in/g6hWyevs",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538830188630081536",
-      "timestamp": "2026-12-16T04:59:41.841Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538829386192564225",
-      "text": "Hi LinkedIn connections, \nTake a look at our latest vacancies. Your next opportunity might be closer than you think.\n\n[Indonesia Citizenship only] \n\n1. IT Business Partner (Mining, 4 months) \n- Bachelor's degree in any discipline, preferably Business Management, Technology, or a combination of both.\n- 8–10 years of professional experience in Sales, Presales, Business Development, SaaS or related roles.\n- Good understanding of IT solutions, digital transformation and project management fundamentals.\n- Familiarity with AI-powered productivity tools and their practical application in daily work.\n\n2. iOS Developer (Banking, 12 months) \n- Bachelor's Degree (S1) in Information Technology, Information Systems, Computer Science, or a related field.\n- Minimum 3 years of experience in iOS development using Swift.\n- Strong proficiency in Xcode, Interface Builder, and Xcode debugging tools (Instruments).\n- Hands-on experience with UIKit and RESTful APIs.\n- Proven experience with architectural patterns such as MVC, MVVM, and VIPER, as well as Core Data and managing API interactions (JSON/REST).\n- Experience in building and packaging applications into IPA (iOS App Store Package) files.\n- Willing to WFO in West Jakarta. \n\n3. Penetration Tester (Banking, 6month) \n- Min. Bachelor's degree in information system, computer science, informatics.\n- Minimum 3–5 years of experience in Penetration Testing, Vulnerability Assessment, and Application Security in Banking industry.\n- Proven experience conducting penetration testing across various platforms, including Mobile Applications (iOS and Android), APIs, and Network Infrastructure.\n\nNotes: \n- All position is working from office.\n📩 Interested or know someone who might be a great fit? Send your CV to aulia.annastasia@accordinnovations.com or reach me via WhatsApp at +62856-5083-5178 (WhatsApp only)",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538829385383178241",
-      "timestamp": "2026-12-16T04:56:30.345Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538825038033006592",
-      "text": "Hi, IT Peeps! 👋🏻\n\n⚠️ APPLY NOW OR CRY LATER! ⚠️\n\nAccord Innovations is#HIRING for several positions for one of our clients in the Islamic/Sharia Banking industry! 💻\n\n⚠️ All opportunities are for Indonesian candidates only and require onsite work. ⚠️\n📄 Employment: PKWT 12 Months\n📍 Location: West Jakarta | Onsite\n\n📎 IT PMO – Project Monitoring & Control\n> Minimum 2 years of experience as a PMO or in a relevant role.\n> Previous experience in the banking industry is required.\n> Ability to understand and monitor project timelines, milestones, dependencies, issues, risks, and blockers.\n\n📎 Product Manager\n> Minimum 3 years of experience as a Product Manager or in a related role.\n> Previous experience in the banking industry is required.\n> Understanding of Indonesian banking regulations, including guidelines issued by Bank Indonesia (BI) and the Financial Services Authority (OJK).\n\n📎 Fullstack Engineer\n> Minimum 2 years of experience as a Fullstack Developer.\n> Strong hands-on experience with Go (Golang) and JavaScript.\n\n📎 QA Engineer\n> Minimum 2 years of experience in Quality Assurance or Software Testing.\n> Proficient in Functional, Integration, Regression, Smoke, Sanity, API testing and End-to-End Testing.\n> Able to perform requirement analysis and prepare Test Scenarios, Test Cases, Test Data, and Test Scripts.\n\nInterested? Please submit your updated CV through one of our application platforms below:\n📩 Email:Salsabila@accordinnovations.com (Email subject: Job Application - Name - Position)\n📱 WhatsApp:wa.me/6281284574499\n🔗 Google Form: https://lnkd.in/gQdt8uMK\n\nGood luck, peeps! 🪄🫧⭐\n\nP.S. Feel free to reshare this post with your network! 🫱🏿‍🫲🏻",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538825037236092928",
-      "timestamp": "2026-12-16T04:39:13.663Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538843428181147648",
-      "text": "𝐈𝐧𝐝𝐨𝐧𝐞𝐬𝐢𝐚 𝐀𝐓𝐌 𝐌𝐚𝐫𝐤𝐞𝐭 𝟐𝟎𝟐𝟔 | 𝐆𝐫𝐨𝐰𝐭𝐡, 𝐓𝐫𝐞𝐧𝐝𝐬, 𝐚𝐧𝐝 𝐅𝐨𝐫𝐞𝐜𝐚𝐬𝐭 𝐛𝐲 𝟐𝟎𝟑𝟒\n\nThe Indonesia ATM Market is evolving with the growing adoption of digital banking, increasing demand for convenient cash access, and expansion of banking infrastructure. Technological advancements in ATM security, cash management, and self-service banking solutions are creating new growth opportunities across the country.\n\n#IndonesiaATMMarket #ATMIndustry #DigitalBanking #BankingTechnology #FinancialServices #CashManagement #SelfServiceBanking #FintechIndonesia #BankingInfrastructure #MarketResearch",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538843427682074625",
-      "timestamp": "2026-12-16T05:52:18.216Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538822468271210496",
-      "text": "WE'RE HIRING!\nApple Developer Academy @ Infinite Learning\nOperations Coordinator\n\nAbout the Role\nThe Operations Coordinator is the operational lead of the Apple Developer Academy, working closely with the Head of Academy to ensure the smooth and effective running of the institution. You will oversee the Academy's administrative and operational functions, including finance, procurement, facilities, IT coordination, marketing support, and student affairs. You will also work with internal teams, external partners, and stakeholders to build efficient processes that support the Academy's mission and activities.\n\nWhat You'll Do\n- Lead and coordinate the Academy's day-to-day operations and administrative team.\n- Oversee budgets, procurement, vendor management, and operational resources.\n- Ensure the smooth administration of admissions, student contracts, facilities, and device delivery.\n- Develop and improve operational processes in line with the policies of our partner institution, Apple, and the government.\n- Build and maintain relationships with internal teams, external partners, and stakeholders.\n\nWhat We're Looking For\n- Proven experience in operational or project management, preferably in an educational or corporate environment.\n- Strong leadership and people management skills.\n- Excellent organizational, planning, and problem-solving abilities.\n- Experience managing budgets, vendors, and multiple stakeholders.\n- Strong communication and collaboration skills.\n- Proactive, adaptable, and passionate about learning.\n- At least 5 years of relevant experience is preferred.\n- Proficiency in Bahasa Indonesia and English, both written and spoken.\n- Indonesian citi\n\nInterested? Send your CV to zinnia.nizar@infinitelearning.id.\nApplication deadline: December 23, 2026\nEligibility: Applicants must be Indonesian citizens.",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538822466773790720",
-      "timestamp": "2026-12-16T04:29:00.984Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538821712776220675",
-      "text": "Construction material prices in Indonesia are up nearly 10%. Who pays for the difference?\n\nAccording to Statistics Indonesia (BPS), wholesale construction material prices increased by 9.63% year-on-year in September 2026. In October, annual growth stood at 9.59%.\n\nFor developers selling off-plan properties, this raises an important question.\n\nA buyer's purchase price can be fixed two years before completion. The cost of materials, equipment and contractors can change considerably during that period.\n\nConsider a project with a $10 million construction budget. If materials account for 40% of that budget, a 10% increase in material prices means an additional $400,000 in construction costs.\n\nThat excludes potential increases in labour and logistics costs.\n\nA developer has several options: increase prices on remaining units, absorb the additional costs through lower margins, or reduce construction expenditure.\n\nThe last option deserves particular attention.\n\nCutting costs on engineering systems, waterproofing and materials may improve a developer's financial results today while increasing the owner's maintenance expenses for years to come.\n\nIn my view, a company's ability to maintain construction quality when market conditions change is one of the most overlooked criteria when evaluating a developer.\n\nFor my colleagues in construction and development: how are you protecting your projects against rising construction costs?\n\n#Construction #PropertyDevelopment #IndonesiaEconomy #RiskManagement",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538821711631335424",
-      "timestamp": "2026-12-16T04:26:00.860Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538818526879444993",
-      "text": "𝑶𝒑𝒑𝒐𝒓𝒕𝒖𝒏𝒊𝒕𝒚 𝑲𝒏𝒐𝒄𝒌𝒔 𝒊𝒏 𝑱𝒂𝒌𝒂𝒓𝒕𝒂!\n\nLooking for your next career opportunity? ATS (Asian Technology Solutions, Indonesia) is seeking talented professionals to join exciting projects with our clients.\n\n🌟 Current Openings:\n🔹Project Manager\n🔹Full Stack Developer\n🔹Product Owner\n\n📍 Location: Jakarta, Indonesia (Local Indonesians Only)\n⏳ Employment type: Contract \n🏢 Work Mode: WFO\n\n📩 Interested? Apply today!\n📧 Email your updated CV\n\n💡 Know someone who could be a great fit? Tag them in the comments or share this opportunity with your network. Great opportunities are even better when shared!\n\nWe look forward to connecting with talented professionals across Indonesia.\n\n#ProjectManager#ProductOwner#FullStackDeveloper#JakartaJobs #IndonesiaHiring #IndonesiaJobs #JakartaHiring #HiringNow #ContractJobs #TechCareers #ITJobs #CareerOpportunities #IndonesiaCareers #OpenToWork\n\nManohar k Ravi Gone Sai charan B Shashank Verma Rajashekar Bommena Reshma Shaik Rakesh M Sree. Aruna Kumara Swamy Bh Priya M",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538818525818322944",
-      "timestamp": "2026-12-16T04:13:21.283Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer indonesia"
+          "value": "engineer indonesia"
         }
       ]
     },
@@ -368,99 +270,15 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7538827340005552128",
-      "text": "PT Volex Indonesia is Hiring: Electronics Engineer\n\nWe are looking for an experienced Electronics Engineer with a strong background insoftware development, embedded systems, and electronic product testing to support product development, troubleshooting, and continuous improvement in our manufacturing operations.\n\nIn this role, you will:\n✅ Develop, maintain, and troubleshoot software applications for electronic products, testing systems, and manufacturing processes.\n✅ Design and implement embedded software and firmware for electronic devices and control systems.\n✅ Develop and optimize automated testing solutions using programming languages such as Python, C, and C++.\n✅ Perform software debugging, validation, and troubleshooting to ensure product functionality and reliability.\n✅ Support New Product Introduction (NPI), including software integration, testing, and validation.\n✅ Collaborate with cross-functional teams to resolve software and hardware integration issues.\n\n📍 Location: Batam, Kepulauan Riau\n\n📩 Ready to take the next step in your career? Join our team at Volex and grow with us!\n\n#Hiring #ElectronicsEngineer #SoftwareEngineering #EmbeddedSystems #FirmwareDevelopment #Python #CProgramming #SoftwareDevelopment #TestAutomation #ElectronicsManufacturing #NPI #ManufacturingEngineering #EngineeringJobs #BatamJobs #CareerOpportunity #NowHiring #VolexIndonesia",
+      "id": "urn:li:activity:7538848417419231232",
+      "text": "💻 Are you a hands-on engineer who enjoys leading people as much as solving technical challenges?\nWe might have the right opportunity for you!\nI'm currently looking for a Technical Lead to join a technology team inSouth Jakarta.\nThis role is for someone who can balance technical ownership with people leadership — someone who can make architectural decisions, review code, tackle complex engineering challenges, and help a team deliver high-quality software.\n\nA few things you'll be responsible for:\n✨Leading and mentoring software engineers.\n✨Owning technical architecture and engineering standards.\n✨Driving end-to-end product development and deployment.\n✨Maintaining system security, performance, and reliability.\n✨Working closely with cross-functional stakeholders.\n\nThe ideal candidate should have:\n✅7+ years of software engineering experience.\n✅2+ years in a technical leadership position.\n✅Strong hands-on Go (Golang) development skills.\n✅Experience reviewing React/TypeScript and Flutter code.\n✅Knowledge of API design, Kubernetes, containers, and CI/CD.\n✅Experience with security-critical applications, cryptography, and PKI.\n✅Familiarity with ISO 27001 or similar security frameworks.\n✅Good communication skills in Bahasa Indonesia and English.\n✅Experience in digital identity, authentication, biometrics, HSM, or digital signatures would be a plus.\n\n📍 South Jakarta\n📩 Interested? Let's connect!\nPlease send your CV to sarah@potentiahr.com.\nKnow someone suitable? Tag them or share this post!\n#Hiring #TechnicalLead #TechLeadership #Golang #SoftwareDeveloper #SoftwareEngineering #JakartaHiring #TechJobs",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538827337212047360",
-      "timestamp": "2026-12-16T04:48:22.496Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538848416806621184",
+      "timestamp": "2026-12-16T06:12:07.743Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538825653811388416",
-      "text": "JD.ID",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538825652603531264",
-      "timestamp": "2026-12-16T04:41:40.476Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538825038033006592",
-      "text": "Hi, IT Peeps! 👋🏻\n\n⚠️ APPLY NOW OR CRY LATER! ⚠️\n\nAccord Innovations is#HIRING for several positions for one of our clients in the Islamic/Sharia Banking industry! 💻\n\n⚠️ All opportunities are for Indonesian candidates only and require onsite work. ⚠️\n📄 Employment: PKWT 12 Months\n📍 Location: West Jakarta | Onsite\n\n📎 IT PMO – Project Monitoring & Control\n> Minimum 2 years of experience as a PMO or in a relevant role.\n> Previous experience in the banking industry is required.\n> Ability to understand and monitor project timelines, milestones, dependencies, issues, risks, and blockers.\n\n📎 Product Manager\n> Minimum 3 years of experience as a Product Manager or in a related role.\n> Previous experience in the banking industry is required.\n> Understanding of Indonesian banking regulations, including guidelines issued by Bank Indonesia (BI) and the Financial Services Authority (OJK).\n\n📎 Fullstack Engineer\n> Minimum 2 years of experience as a Fullstack Developer.\n> Strong hands-on experience with Go (Golang) and JavaScript.\n\n📎 QA Engineer\n> Minimum 2 years of experience in Quality Assurance or Software Testing.\n> Proficient in Functional, Integration, Regression, Smoke, Sanity, API testing and End-to-End Testing.\n> Able to perform requirement analysis and prepare Test Scenarios, Test Cases, Test Data, and Test Scripts.\n\nInterested? Please submit your updated CV through one of our application platforms below:\n📩 Email:Salsabila@accordinnovations.com (Email subject: Job Application - Name - Position)\n📱 WhatsApp:wa.me/6281284574499\n🔗 Google Form: https://lnkd.in/gQdt8uMK\n\nGood luck, peeps! 🪄🫧⭐\n\nP.S. Feel free to reshare this post with your network! 🫱🏿‍🫲🏻",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538825037236092928",
-      "timestamp": "2026-12-16T04:39:13.663Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538823805838995456",
-      "text": "🚀 𝗪𝗘'𝗥𝗘 𝗛𝗜𝗥𝗜𝗡𝗚: 𝗦𝗘𝗡𝗜𝗢𝗥 𝗕𝗔𝗖𝗞𝗘𝗡𝗗 𝗘𝗡𝗚𝗜𝗡𝗘𝗘𝗥 (𝗚𝗢𝗟𝗔𝗡𝗚)\n\n📍 𝗟𝗼𝗰𝗮𝘁𝗶𝗼𝗻: Jakarta, Indonesia\n🏢 𝗖𝗼𝗺𝗽𝗮𝗻𝘆: Leading Technology Platform\n\nWe are looking for an experienced Senior Backend Engineer (Golang) to design, develop, and optimize scalable, high-performance backend systems supporting millions of users across Southeast Asia.\n\n𝗞𝗲𝘆 𝗥𝗲𝘀𝗽𝗼𝗻𝘀𝗶𝗯𝗶𝗹𝗶𝘁𝗶𝗲𝘀\n• Design, develop, and maintain scalable backend services using Golang.\n• Improve system performance, reliability, availability, and scalability.\n• Collaborate with engineering, product, and infrastructure teams on system architecture and technical solutions.\n• Conduct code reviews, troubleshoot production issues, and perform root cause analysis.\n• Contribute to capacity planning, performance optimization, and system improvements.\n• Mentor junior engineers and maintain high engineering standards.\n\n𝗥𝗲𝗾𝘂𝗶𝗿𝗲𝗺𝗲𝗻𝘁𝘀\n• Bachelor's degree in Computer Science, Software Engineering, IT, or a related field.\n• Minimum 5 years of experience in software engineering, particularly distributed systems.\n• Strong proficiency in Golang, including concurrency and application optimization.\n• Solid understanding of algorithms, data structures, databases, and system architecture.\n• Experience building large-scale, high-throughput backend systems.\n• Familiarity with streaming systems, message queues, and cloud infrastructure.\n• Strong analytical, problem-solving, and communication skills.\n\n𝗧𝗲𝗰𝗵𝗻𝗶𝗰𝗮𝗹 𝗦𝘁𝗮𝗰𝗸\nGolang, Redis, MySQL, DynamoDB, Kafka, Elasticsearch, Kubernetes, AWS, GitLab CI/CD.\n\n📩 𝗜𝗻𝘁𝗲𝗿𝗲𝘀𝘁𝗲𝗱 𝗶𝗻 𝗲𝘅𝗽𝗹𝗼𝗿𝗶𝗻𝗴 𝘁𝗵𝗶𝘀 𝗼𝗽𝗽𝗼𝗿𝘁𝘂𝗻𝗶𝘁𝘆?\nSend your updated CV to nasya.prilita@elitez.asia with the subject:\n𝗦𝗲𝗻𝗶𝗼𝗿 𝗕𝗮𝗰𝗸𝗲𝗻𝗱 𝗘𝗻𝗴𝗶𝗻𝗲𝗲𝗿 – [Your Name]\n\n#Hiring #SeniorBackendEngineer #Golang #GoDeveloper #BackendEngineering #SoftwareEngineer #TechJobs #IndonesiaJobs #LokerJakarta #LokerIT #ElitezRecruitment",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538823804903514112",
-      "timestamp": "2026-12-16T04:34:19.885Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538821645692456960",
-      "text": "Hiring CSE (Verifier Engineer) Docker And Linux \nLocation: Sri Lanka, Turkey, Brazil, Egypt, Ghana, India, Argentina, Indonesia, Nigeria, Bangladesh\nRequirements: Minimum 2 years of professional experience.\nStrong Python: production quality and tested.\nExperience developing verifiers or graders, including spotting how a model could game a check.\nFamiliarity with the Harbor / Terminal-Bench task format and runs.\nExperience benchmarking models: running Claude Code and Codex, reading their trajectories, and telling a grader bug from a real failure.\nDocker and Linux.\nEngineering background in mechanical, electrical or aerospace (optional, but valued).\n\nView Details : https://lnkd.in/gwYaPp8N\n\nConnect/follow for more Jobs :\n100+ Active Job Posts https://lnkd.in/g5s4Hp75\n\n#CSE #verifierengineer #Dockers #linux #python",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7538821645692456960",
-      "timestamp": "2026-12-16T04:25:44.866Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538820900175925248",
-      "text": "The projects we support continue to grow in Asia and we're #hiring for technicians in China and for project/business support and management roles across Singapore and Indonesia.\n\nIf you're looking to end 2026 and start 2027 with a career step-up, check the vacancies below:\n\n📍 CHINA\n\n电气技术员 (Electrical Technician)\nhttps://lnkd.in/e6zMe3AF\n\n高级仪表与控制技术员 (Senior Instrumentation & Control Technician)\nhttps://lnkd.in/eQMNeD_3\n\n机械技术员 (Mechanical Technician)\nhttps://lnkd.in/eT5PYjV9\n\n高级机械技术员 (Senior Mechanical Technician)\nhttps://lnkd.in/e53cqpHR\n\n📍 SINGAPORE\n\nContracts Advisor\nhttps://lnkd.in/eDqcgZRV\n\nProcurement Executive\nhttps://lnkd.in/eAmBzJN9\n\nDocument Controller\nhttps://lnkd.in/ekww2_QN\n\nOperations Manager\nhttps://lnkd.in/eiQNS96N\n\n📍 INDONESIA\n\nCost Control Analyst\nhttps://lnkd.in/eWgGjaNx\n\nProject Engineer\nhttps://lnkd.in/e9h7P4Sj\n\nContract Lead\nhttps://lnkd.in/eAi6mRJx\n\nProject Controls Manager\nhttps://lnkd.in/etFcXi8s\n\nClick the links above to view the full job descriptions and requirements. Send your CV if you're qualified or repost this on your page to spread the word. You can also tag people you know who are actively job-hunting in the comments section below.\n\n#Brunel #BrunelJobs #AsiaJobs #TechnicianJobs #ChinaJobs #SingaporeJobs #IndonesiaJobs",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538820898749906944",
-      "timestamp": "2026-12-16T04:22:47.121Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538819145405018112",
-      "text": "Dikshatek Indonesia HIRING: NETWORK ENGINEER\n\nJob Details:\n💼 Industry: IT Services\n📍 Location: South Jakarta\n🏢 Work Arrangement: Full WFO\n📄 Employment Type: Permanent\n\nRequirements:\n- Bachelor's Degree in Information Technology or a related field.\n- Minimum 2 years of experience as a Network Engineer.\n- Experience in Cisco Data Center / AC projects.\n- Must have CCNP certification.\n\nHave the networking experience and CCNP certification we're looking for? Let's connect!\nApply here:https://lnkd.in/gdJ8pk7z\n\n#Hiring #NetworkEngineer #Cisco #DataCenter #CCNP #ITServices #JakartaJobs",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538819144532512768",
-      "timestamp": "2026-12-16T04:15:48.751Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "engineer jakarta"
         }
       ]
     },
@@ -522,15 +340,43 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7538819145405018112",
-      "text": "Dikshatek Indonesia HIRING: NETWORK ENGINEER\n\nJob Details:\n💼 Industry: IT Services\n📍 Location: South Jakarta\n🏢 Work Arrangement: Full WFO\n📄 Employment Type: Permanent\n\nRequirements:\n- Bachelor's Degree in Information Technology or a related field.\n- Minimum 2 years of experience as a Network Engineer.\n- Experience in Cisco Data Center / AC projects.\n- Must have CCNP certification.\n\nHave the networking experience and CCNP certification we're looking for? Let's connect!\nApply here:https://lnkd.in/gdJ8pk7z\n\n#Hiring #NetworkEngineer #Cisco #DataCenter #CCNP #ITServices #JakartaJobs",
+      "id": "urn:li:activity:7538853936875716620",
+      "text": "Hi Connections!\nWe are #hiring: DevOps Engineer\n(Open for Indonesian only)\n\n📍 Location: South Jakarta, Indonesia (WFO Arrangement)\n🏢Industry: IT Solution Company\n📄 Employment Type: Independent Contractor (IC)\n⏳ Contract Duration: 6 Months\n\nKey Responsibilities:\n- Build, maintain, and optimize end-to-end DevOps/DevSecOps pipelines, including routine health checks.\n- Manage application hosting, deployment, monitoring, and troubleshooting in cloud environments.\n- Monitor and maintain cloud infrastructure across GCP and AWS.\n- Configure and manage application infrastructure and network components.\n- Operate and maintain supporting infrastructure components, including IAM, WAF, Reverse Proxy, Anti-DDoS, Load Balancers, Docker, Kubernetes, Istio, and API Gateway.\n- Develop and maintain technical documentation and operational procedures.\n- Continuously improve pipeline performance, infrastructure reliability, and operational efficiency.\n\nRequirements:\n- Min. 2 years of experience as a DevOps or DevSecOps Engineer.\n- Hands-on experience managing DevOps/DevSecOps processes for at least 3 live systems or applications.\n- Strong understanding of:\n1. Source Code Repository and CI/CD Pipeline Tools.\n2. Docker, Containerization, and Kubernetes.\n3. Identity & Access Management (IAM).\n4. API Gateway, WAF, Reverse Proxy, and Anti-DDoS.\n5. Load Balancer and Istio / Service Mesh.\n6. Enterprise Service Bus (ESB), Databases, and Application Performance Management.\n- Experience with GCP and AWS cloud environments.\n- Strong analytical, problem-solving, and communication skills.\n- Proficient in both Bahasa Indonesia and English.\n\nAdditional Advantage:\nExperience as a Database Administrator (DBA), Software Developer, Infrastructure Engineer, or QA/QC Engineer is a plus.\n\nInterested in this opportunity or know someone who might be fit for this opportunity? Send your CV to my DM or send it via email torafishiddique@businessedge.asia with subject [DevOps] - [Your Name] | (ex. DevOps - Aghniya)\n\nIf you have hands-on experience in DevOps/DevSecOps, cloud infrastructure, and application deployment, we'd love to hear more from you!\n\n#Hiring #DevOpsEngineer #DevOps #DevSecOps #CloudEngineer #Kubernetes #AWS #GCP #ITJobs #JakartaJobs #LokerJakarta",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538819144532512768",
-      "timestamp": "2026-12-16T04:15:48.751Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538853934040465408",
+      "timestamp": "2026-12-16T06:34:03.684Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer jakarta"
+          "value": "developer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538846694688428032",
+      "text": "🚀 We’re Hiring: Junior IT Developer\n\nHi LinkedIn! 👋\n\nWe’re looking for a IT Developer (Java Springboot) with at least 1 year of experience (full-time / contract). \n\n📍 Location: Jakarta Barat (Full WFO)\n📄Contract: 12 Months (extendable) \n\n✨ Great opportunity to grow your career and be part of a dynamic team!\n\n📩 Send your updated CV to:ashila.khalda@amartek.id\n\n💡 Know someone who’s a great fit? Feel free to share or tag them below!\n\nThank you!!!",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538846694180933632",
+      "timestamp": "2026-12-16T06:05:17.012Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538846707376168960",
+      "text": "📢 WE ARE HIRING – ANDROID DEVELOPER\n\nHi everyone! 👋\nWe are currently looking for an experienced Android Developer to join our team for a Banking Industry project.\n\n📌 Job Details:\nIndustry: Banking\nEmployment Type: Contract (6–12 Months)\nWork Arrangement: Full WFO\nLocation: Jakarta\n\nRequirements:\n- Bachelor's Degree (S1) in IT, Computer Science, Information Systems, or related fields.\n- Minimum 3 years of experience in Android Development.\n- Hands-on experience with Android Jetpack, Retrofit, Kotlin Flow, Coroutines, and Dagger Hilt.\n- Strong understanding of OOP, MVVM, Single Activity Architecture, Reactive Programming, Clean Architecture, and SOLID principles.\n- Experienced in Custom Views, View Binding, and Multi-Module Architecture.\n- Familiar with CI/CD, DevOps, Docker, Jira, Confluence, Figma, and Git Flow.\n- Experience with Google Play Store deployment and Firebase SDK integration.\n- Knowledge of Android XML layouts and code obfuscation using R8 or ProGuard.\n\n📩 Interested?\nSend your updated CV via DM or email to Sheila.Widjaya@accordinnovations.com with the subject: Name – Roles\nOR Apply through the link below:\n🔗https://lnkd.in/gu9Qk6Pt\n\nFeel free to share this opportunity with your network!\n\n#android #kotlin #mobile #developer",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538846706503954433",
+      "timestamp": "2026-12-16T06:05:20.037Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer jakarta"
         }
       ]
     },
@@ -606,34 +452,6 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7538824467058171904",
-      "text": "🚀 Excited to share my latest Full Stack Java Project — FoodHub!\n\n🍔 FoodHub – Multi-Restaurant Food Ordering System\nI successfully developed a full-stack web application that allows customers to explore restaurants, browse menus, manage shopping carts, place orders, track order status, and submit ratings and reviews.\nThe application also includes a dedicated Super Admin portal for managing the platform.\n\n👤 Customer Module:\nUser registration and authentication\nRestaurant browsing and menu filtering\nMulti-restaurant shopping cart\nCheckout and order placement\nOrder tracking and cancellation\nRatings, reviews and reorder functionality\nProfile and password management\n\n🛡️ Super Admin Module:\nDynamic dashboard and order statistics\nRestaurant management\nCustomer management\nOrder management and status updates\nAdmin profile and account settings\n💻 Technology Stack:\n\nBackend: Core Java, JDBC, Jakarta Servlets, JSP\nFrontend: HTML5, CSS3, JavaScript\nDatabase: MySQL\nServer: Apache Tomcat 10.1\nVersion Control: Git & GitHub\n🔐 Technical Concepts Implemented:\n\nDAO Design Pattern\nLayered Architecture\nRole-Based Access Control\nBCrypt Password Hashing\nSession Management\nCSRF Protection for selected operations\nJDBC Transaction Management\n\n📊 Project Highlights:\n2 application modules\n8 relational database tables\n10 sample restaurants\n100 sample food items\nResponsive user interface\n\nBuilding this project helped me strengthen my understanding of Java full-stack development, database integration, authentication, application architecture and real-world business workflows.\nI'm currently open to Java Developer and Java Full Stack Developer opportunities as a fresher.\n\n🔗 GitHub Repository: https://lnkd.in/eDez7gPH\n\nI would love to hear your feedback and suggestions!\n\n#Java #JavaDeveloper #JavaFullStackDeveloper #JDBC #Servlets #JSP #MySQL #FullStackDevelopment #WebDevelopment #OpenToWork #Freshers #SoftwareDeveloper",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538823585940025344",
-      "timestamp": "2026-12-16T04:36:57.532Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538820580305944576",
-      "text": "🚨 URGENT HIRING!\nORACLE PL/SQL & BI PUBLISHER DEVELOPER\n\n📍 Placement: Jakarta\n💼Employment Type: Project-Based\n\nRequirements:\n- Minimum Bachelor's Degree (S1) in Information Technology, Engineering, or related fields.\n- Minimum 3 years of experience in reporting development, particularly using Oracle BI Publisher or Crystal Reports.\n- Experience working with Oracle ERP-related systems is preferred.\n- Strong knowledge of Oracle SQL, including Inner Join, Left Join, Right Join, Outer Join, and Subqueries.\n- Proficient in Oracle PL/SQL, including Packages, Functions, Procedures, and Triggers.\n- Experienced in performing DML and DDL operations in Oracle Database.\n- Familiar with report development, template design, data processing, and report deployment.\n- Good analytical, problem-solving, and communication skills.\n\nJob Description:\n- Analyze technical requirements for reporting development.\n- Process and manage data using Oracle SQL, including functions, joins, aggregate functions, collections, and DML operations.\n- Develop PL/SQL Functions, Procedures, and Packages to support reporting requirements.\n- Design and develop report templates, layouts, and data fields using Oracle BI Publisher or Crystal Reports.\n- Deploy reports to the server environment.\n- Prepare and maintain technical documentation for reporting development.\n- Create test scenarios and perform unit testing and integration testing in collaboration with IT teams and end users.\n\n📩 Interested? Send your updated CV to:\nrecruitment@prosigmaka.com\nSubject: Oracle PL/SQL & BI Publisher - Name\n\nThank you!\n#UrgentHiring #HiringNow #WeAreHiring #OraclePLSQL #OracleDeveloper #PLSQLDeveloper #OracleBIPublisher #CrystalReports #CrystalReportsDeveloper #OracleERP #SQLDeveloper #ITJobs #TechJobs #JakartaJobs #LowonganKerja #LowonganIT #LokerIT #ProSigmakaMandiri #DigitalTalentInAsia",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538820579735486465",
-      "timestamp": "2026-12-16T04:21:30.858Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
       "id": "urn:li:activity:7538774024902955008",
       "text": "𝗪𝗵𝗮𝘁 𝗱𝗼𝗲𝘀 𝗮 𝘀𝗰𝗶𝗲𝗻𝗰𝗲 𝗰𝗮𝗿𝗲𝗲𝗿 𝗹𝗼𝗼𝗸 𝗹𝗶𝗸𝗲 𝗯𝗲𝘆𝗼𝗻𝗱 𝘁𝗵𝗲 𝗹𝗮𝗯?\n\nOne thing I want my students to take away from my Science Communication class is an appreciation of the many ways they can put their scientific knowledge to use. This semester, I had the pleasure of inviting two science communication practitioners to share their experiences with my students.\n\nSiska Widyawati, National Information Officer and Deputy Director of the United Nations Information Office in Indonesia, shared how science communication can make a difference in people’s lives. She drew on her experiences communicating climate change mitigation and poultry disease monitoring to illustrate 𝘁𝗵𝗲 𝗿𝗼𝗹𝗲 𝗼𝗳 𝘀𝗰𝗶𝗲𝗻𝗰𝗲 𝗰𝗼𝗺𝗺𝘂𝗻𝗶𝗰𝗮𝘁𝗶𝗼𝗻 𝗶𝗻 𝗮𝗱𝗱𝗿𝗲𝘀𝘀𝗶𝗻𝗴 𝘀𝗼𝗰𝗶𝗲𝘁𝗮𝗹 𝗰𝗵𝗮𝗹𝗹𝗲𝗻𝗴𝗲𝘀.\n\nCorrado Nai, Ph.D., a science writer, took us through his journey of developing 𝘈𝘨𝘢𝘳: 𝘛𝘩𝘦 𝘋𝘦𝘴𝘴𝘦𝘳𝘵 𝘵𝘩𝘢𝘵 𝘊𝘩𝘢𝘯𝘨𝘦𝘥 𝘵𝘩𝘦 𝘞𝘰𝘳𝘭𝘥, a graphic novel that shares the story of 𝗙𝗮𝗻𝗻𝘆 𝗛𝗲𝘀𝘀𝗲, whose suggestion to use agar for culturing microorganisms changed the way we do microbiology. He also shared his experiences with 𝗰𝗿𝗼𝘄𝗱𝗳𝘂𝗻𝗱𝗶𝗻𝗴 and getting people excited about the 𝗹𝗲𝘀𝘀𝗲𝗿-𝗸𝗻𝗼𝘄𝗻 𝘀𝘁𝗼𝗿𝗶𝗲𝘀 𝗼𝗳 𝗽𝗲𝗼𝗽𝗹𝗲 𝗯𝗲𝗵𝗶𝗻𝗱 𝘀𝗰𝗶𝗲𝗻𝘁𝗶𝗳𝗶𝗰 𝗱𝗶𝘀𝗰𝗼𝘃𝗲𝗿𝗶𝗲𝘀.\n\nThank you, Siska and Corrado, for sharing not only what you do but also the experiences that have shaped your careers.\n\nI would love for more science students to see the possibilities of pursuing a career in science communication. If you are a science communication practitioner, consider sharing your experiences with students. Hearing about your work might help them discover a career they hadn’t previously considered.\n\n#ScienceCommunication #ScienceEducation #STEMCareers",
       "author": "linkedin-member",
@@ -671,6 +489,62 @@
         {
           "type": "linkedin",
           "value": "graphic indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538855328365387776",
+      "text": "Indonesia's data center infrastructure continues to expand as Digital Realty Bersama begins construction of Phase 2 of its CGK11 facility in East Jakarta. The expansion will add 27 MW of IT capacity, increasing the facility's total capacity from 5 MW to 32 MW, with completion targeted for 2028.\n\nDesigned to accommodate AI workloads and high-performance computing, CGK11 Phase 2 will feature adaptive infrastructure, carrier-neutral connectivity, and sustainable design standards. This development highlights the growing importance of scalable, secure, and energy-efficient data center infrastructure in supporting Indonesia's digital transformation.\n#INTIMEDIA #DataCenter #ArtificialIntelligence #DigitalInfrastructure",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538855327862251520",
+      "timestamp": "2026-12-16T06:39:35.441Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538854872700579840",
+      "text": "WE ARE HIRING – SAP FI CONSULTANT (Hybrid)\n\nADI Consulting Indonesia is looking for an experiencedSAP FI Consultant to join our client's project in the financial domain.\n\nPosition: SAP FI Consultant\nDuration: January 2027 – August 2027\nWork Arrangement: Hybrid\nWFH: Monday & Friday\nWFO: Tuesday – Thursday\nLocation: Gatot Subroto, Jakarta\n\nKey Responsibilities:\nAnalyze and document business requirements related to SAP Fixed Assets (FI-AA) and Accounts Payable (FI-AP).\nPrepare functional designs and validate solution requirements with stakeholders.\nSupport SAP FICO configuration and ensure alignment with business processes.\nPrepare and execute test scenarios and scripts, including SIT and UAT.\nPerform defect analysis, issue resolution, and post-deployment validation.\nProvide functional recommendations to improve financial processes and system performance.\n\nRequirements:\nIntermediate proficiency in SAP FICO.\nStrong functional knowledge of FI-AA (Fixed Assets) and FI-AP (Accounts Payable).\nExperience in business requirement analysis and functional design.\nHands-on experience in SIT, UAT, test script preparation, and defect management.\nGood communication and stakeholder management skills.\n\nInterested candidates?\nPlease send your updated CV to src21@adiconsulting.co or feel free to reach out via LinkedIn DM.\n\nFeel free to share or refer someone who might be a good fit!",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538854871983239168",
+      "timestamp": "2026-12-16T06:37:46.802Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538852472883363840",
+      "text": "We’re Hiring! | Paralegal (Contract based)\nPERSOL Indonesia is currently assisting our client, a FMCG company to join their team in Jakarta. \n\nRequirement: \n- Bachelor of Law \n- Fresh Graduates with minimum 0-1 years of working experience in similar position \n- Good communication and writing skill, detail oriented and well-organized\n- English proficiency is a must (speaking & writing)\n- Good at Ms. Office (Excel, Word, Ppt). \n- Has ability to use CANVA or other design software. \n- Interest in Corporate Law or Commercial Law.\n\nJob Description: \n- Conduct legal research\n- Handle administrative works and manage Company’s legal documents and archive (i.e. agreement and letters, notarial deed, other documents).\n- Assist Legal Counsels on submission of mandatory report to government.\n- Support and assist Legal Counsels and Ethics & Compliance team for projects and day-to-day legal operations.\n- Create compliance communication materials to increase internal stakeholder’s awareness on legal issues (i.e. legal bulletin)\n\nInterested candidates, please send your updated CV to: retno.utami@persolapac.com\nSubject line: Paralegal_[Your Name] \n\n*Indonesian talent only\n\n#paralegal\n#FMCG\n#freshgraduate",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538852471432003584",
+      "timestamp": "2026-12-16T06:28:14.641Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538850781395988480",
+      "text": "𝗪𝗪𝗠 𝘅 𝗖𝗩𝗨 𝗝𝗮𝗸𝗮𝗿𝘁𝗮\nWhat a city! You can feel the energy of every single one of its 42 million residents!\n\n▪ New perspectives, young talent and plenty of Design Thinking.\n▪ WWM Founding Sponsor of the CVU RISE Scholarship: 35 students, 3 universities, 𝟭 𝗱𝗿𝗲𝗮𝗺. Truly the next generation of designers.\n▪ Sharing perspectives on Design Integration with Wong Mun Summ,Prof. Dennis Ho FRIBA, Claudia Melniciuc, AIA andPeng Du\n▪ Exploring Next World Cities with Aishwarya Saboo andShonn Mills\n▪ CVU (Council on Vertical Urbanism) | Indonesia Chapter truly incredible hosts!\n\n𝗧𝗲𝗿𝗶𝗺𝗮 𝗸𝗮𝘀𝗶𝗵!\nUniversity of Indonesia Institut Teknologi Bandung andUniversitas Tarumanagara.\nAlvar Mensana, Timothy Soebroto, Erlangga Baskara, Doti Windajani andPrasetyo Adi, thank you for the wonderful Indonesian hospitality!\n\n#WWM #DesignDifferent #CVU #RISE #DesignIntegration #NextGeneration #Jakarta #UI #UNTAR #ITB Angelo Perini Jinghan (Joyce) Zhang",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538850780288536577",
+      "timestamp": "2026-12-16T06:21:31.359Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
         }
       ]
     },
@@ -723,104 +597,6 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538842537906618368",
       "timestamp": "2026-12-16T05:51:39.313Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538842001287397376",
-      "text": "INFORMALITY HAS A GROWTH CEILING\nThe personal trust and verbal agreements that build an early company cannot govern a complex enterprise.\n\nIn the early stages of a business, a conversation can settle a decision. A founder can clarify priorities in the hallway, two managers can agree on a handover, and everyone knows who to approach when something goes wrong.\n\nPersonal trust fills the gaps, allowing a small team to move quickly without extensive corporate governance.\n\nAs businesses in Indonesia and across Southeast Asia expand across teams, locations, and layers of management, those same informal arrangements become harder to sustain.\n\nThe problem is not that people have stopped trusting one another. It is that the organization has grown beyond the assumptions that once held it together.\n\nWhen approval boundaries are unclear, managers hesitate or make decisions based on different understandings. New senior hires struggle to navigate relationships and expectations that were never formally established.\n\nRoutine disagreements return to the founder because nobody is certain who has the authority to resolve them.\n\nInformal trust accelerates a small team. Unspoken rules create friction as the organization grows.\n\nThis is more than an internal coordination issue. Unclear responsibilities, inconsistent approvals, and undocumented operating policies can raise difficult questions during institutional due diligence.\n\nInvestors and lenders need to understand how decisions are made, where accountability sits, and whether the business can operate consistently beyond the founder's direct involvement.\n\nReal business transformation does not mean burying agility under layers of corporate bureaucracy. It means making the essential rules of the business clear enough to work without constant personal intervention.\n\nAt Anom Catalyst, our Jakarta-based advisory team works with founders and leadership teams in growing, founder-led and mid-market businesses across Indonesia, Southeast Asia, and global markets.\n\nThrough our Structural Diagnosis, we examine where informal coordination has outgrown organizational design and help formalize role charters, Decision Rights, approval thresholds, and core operating policies. The objective is not more bureaucracy, but clear authority and consistent execution as the business grows.\n\nThe trust that helps a business grow must eventually be supported by an organization that does not depend on personal relationships to function.\n\n---\nGrowth is only worth it if it creates a business that outlasts the hustle.\n\nDM Anom Catalyst to trigger a Structural Diagnosis and institutionalize your scale. For deeper strategic insights on navigating high-growth friction and building institutional durability, follow our Founder and Principal Advisor,Bondan Sugardo.\n\n#CorporateGovernance #FounderLed #BusinessTransformation #AnomCatalyst #OrganizationalArchitecture #SEABusiness",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538841998288470017",
-      "timestamp": "2026-12-16T05:46:38.018Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538841330056298496",
-      "text": "We are currently assisting one of our clients in looking for a creative Video Graphic Designer (Full-Time / Contract Based, based in Central Jakarta).\n\nIf you enjoy turning ideas into engaging visual content and motion graphics that strengthen brand communication, this could be a great next step for your career.\n\nWhat we’re looking for:\n• 1–5 years of experience as a Video Editor / Graphic Designer\n• Proficient in Adobe Premiere Pro, After Effects, Illustrator, and Photoshop\n• A strong portfolio showcasing video editing and graphic design projects\n• Detail-oriented, creative, and comfortable working under tight deadlines\n\nIf this sounds like you—or someone in your network—please send your updated CV and portfolio to irmadefita@astyantarahr.id with the subject line: Video Graphic Designer - [Your Name].\n\nFeel free to share this post to help reach the right talent.\n\n#Hiring #JakartaJobs #VideoEditor #GraphicDesigner #MotionGraphics #CreativeCareers #Recruitment #AstyantaraHR",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538841329330565120",
-      "timestamp": "2026-12-16T05:43:57.984Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538828927985688576",
-      "text": "How does a host nation build a U16 girls' team a year before its home Asia Cup?\n\nIndonesia hosts the FIBA U16 Women's Asia Cup in 2027. As host it qualifies automatically, so the work now is about being competitive at home with a group that is still being selected. This week shows one way PERBASI, the federation, is doing it.\n\nThe build-up, as reported:\n• Jul 2025: FIBA Asia named Indonesia host of the 2027 event, describing it as a prelude to the FIBA U17 Women's World Cup 2028.\n• Dec 4, 2026: at Indonesia Day 2026, a domestic junior girls' event in Jakarta, the national U15 girls beat Thailand 60–45 in an exhibition.\n• Selection: 12 players. Nine played at Indonesia Day; three new players were identified through scouting there (from Bali, North Sumatra and Jakarta).\n• Dec 9–15: training camp at GBK Arena, Jakarta, under head coach Andrie Ekayana.\n\nThe tournament (organiser and PERBASI):\n• Pattaya Winter Cup 2026, a U16 girls' international event hosted by Wisdom Sports Academy at Rugby School Thailand, Dec 16–20.\n• Four teams: Indonesia Patriots, EPIC Basketball Club (Japan), Wisdom Owls (Thailand) and Swisherr Hoops Academy (Australia).\n• Five consecutive game days, FIBA rules, full game length. Round robin, then 1v4 and 2v3 semi-finals, a final and a third-place game.\n• All teams are required to live together in the school's boarding house.\n\nStated aims (team manager Ahmad Nuradin to PERBASI, paraphrased): results matter but are not the main purpose. The trip is about competitive mentality and international game hours, and performances will be reviewed as part of a long-term programme for 2027.\n\nOur opinion: five straight game days under full FIBA rules is close to the load of an official youth event. That makes this a useful test of rotations, recovery and scouting routines, not only of talent.\n\nLimits:\n• The three opponents are club and academy teams, so results are not a national-team benchmark for Japan, Thailand or Australia.\n• It is a four-team field, and every team reaches the semi-finals.\n• The 60–45 win over Thailand was one exhibition game.\n• The tournament starts today, Dec 16. This post is about design, not outcomes.\n\nOur question: when a national youth team plays club or academy opposition abroad, what would you measure besides the score?\n\nSources:\nPERBASI (Dec 14, 2026): https://lnkd.in/gzNF6aBn\nWisdom Sports Academy, tournament host: https://lnkd.in/g3pbt8T7\nFIBA, 2026–28 FIBA Asia hosts (Jul 20, 2025): https://lnkd.in/guZZeU73\nANTARA (Dec 5, 2026): https://lnkd.in/gXtAkySG\n\nSPARTANS Taipei Sports Academy\n\n#YouthBasketball #PlayerDevelopment #SPARTANS",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538828925741776896",
-      "timestamp": "2026-12-16T04:54:41.100Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538827969985683456",
-      "text": "#Hiring\nJunior Brand Shop Designer at Transsion Indonesia\nPlacement : On Site, West Jakarta\n\nWe are looking for a creative and detail-oriented Junior Brand Shop Designer to support retail space design, brand shop development, and brand activation projects.\n\nJob Responsibilities\n- Design and develop brand shops, retail displays, store layouts, booths, and promotional spaces.\n- Create 2D layouts, 3D visualizations, and design presentations.\n- Ensure consistent implementation of brand identity and visual guidelines.\n- Support material selection, site visits, measurements, and on-site installations.\n- Assist in designing spaces for product launches, exhibitions, roadshows, and promotional events.\n- Coordinate with vendors, contractors, and internal teams to ensure smooth project execution.\n- Support project documentation, budget estimation, and timeline monitoring.\n\nJob Requirements\n- Diploma (D3) or Bachelor's degree (S1) in Architecture, Interior Design, or related fields.\n- Fresh graduates are welcome to apply.\n- Fluent in English.\n- Proficient in AutoCAD and SketchUp; basic knowledge of Adobe Creative Suite.\n- Knowledge of 3D rendering software is an advantage.\n- Creative, detail-oriented, proactive, and willing to learn.\n- Good communication and teamwork skills.\n- Willing to conduct site visits and support on-site project implementation.\n\n📩 Send your CV to hanifah.putri@transsion.com with subject : [Name - Junior Brand Shop Designer]\n\n#JuniorDesigner #BrandShopDesigner #InteriorDesign #ArchitectureJobs #RetailDesign #BrandActivation #VisualMerchandising #3DDesign #AutoCAD #SketchUp #FreshGraduate #IndonesiaJobs #CareerOpportunity",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538827968165335040",
-      "timestamp": "2026-12-16T04:50:52.695Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538824467058171904",
-      "text": "🚀 Excited to share my latest Full Stack Java Project — FoodHub!\n\n🍔 FoodHub – Multi-Restaurant Food Ordering System\nI successfully developed a full-stack web application that allows customers to explore restaurants, browse menus, manage shopping carts, place orders, track order status, and submit ratings and reviews.\nThe application also includes a dedicated Super Admin portal for managing the platform.\n\n👤 Customer Module:\nUser registration and authentication\nRestaurant browsing and menu filtering\nMulti-restaurant shopping cart\nCheckout and order placement\nOrder tracking and cancellation\nRatings, reviews and reorder functionality\nProfile and password management\n\n🛡️ Super Admin Module:\nDynamic dashboard and order statistics\nRestaurant management\nCustomer management\nOrder management and status updates\nAdmin profile and account settings\n💻 Technology Stack:\n\nBackend: Core Java, JDBC, Jakarta Servlets, JSP\nFrontend: HTML5, CSS3, JavaScript\nDatabase: MySQL\nServer: Apache Tomcat 10.1\nVersion Control: Git & GitHub\n🔐 Technical Concepts Implemented:\n\nDAO Design Pattern\nLayered Architecture\nRole-Based Access Control\nBCrypt Password Hashing\nSession Management\nCSRF Protection for selected operations\nJDBC Transaction Management\n\n📊 Project Highlights:\n2 application modules\n8 relational database tables\n10 sample restaurants\n100 sample food items\nResponsive user interface\n\nBuilding this project helped me strengthen my understanding of Java full-stack development, database integration, authentication, application architecture and real-world business workflows.\nI'm currently open to Java Developer and Java Full Stack Developer opportunities as a fresher.\n\n🔗 GitHub Repository: https://lnkd.in/eDez7gPH\n\nI would love to hear your feedback and suggestions!\n\n#Java #JavaDeveloper #JavaFullStackDeveloper #JDBC #Servlets #JSP #MySQL #FullStackDevelopment #WebDevelopment #OpenToWork #Freshers #SoftwareDeveloper",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538823585940025344",
-      "timestamp": "2026-12-16T04:36:57.532Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538823805838995456",
-      "text": "🚀 𝗪𝗘'𝗥𝗘 𝗛𝗜𝗥𝗜𝗡𝗚: 𝗦𝗘𝗡𝗜𝗢𝗥 𝗕𝗔𝗖𝗞𝗘𝗡𝗗 𝗘𝗡𝗚𝗜𝗡𝗘𝗘𝗥 (𝗚𝗢𝗟𝗔𝗡𝗚)\n\n📍 𝗟𝗼𝗰𝗮𝘁𝗶𝗼𝗻: Jakarta, Indonesia\n🏢 𝗖𝗼𝗺𝗽𝗮𝗻𝘆: Leading Technology Platform\n\nWe are looking for an experienced Senior Backend Engineer (Golang) to design, develop, and optimize scalable, high-performance backend systems supporting millions of users across Southeast Asia.\n\n𝗞𝗲𝘆 𝗥𝗲𝘀𝗽𝗼𝗻𝘀𝗶𝗯𝗶𝗹𝗶𝘁𝗶𝗲𝘀\n• Design, develop, and maintain scalable backend services using Golang.\n• Improve system performance, reliability, availability, and scalability.\n• Collaborate with engineering, product, and infrastructure teams on system architecture and technical solutions.\n• Conduct code reviews, troubleshoot production issues, and perform root cause analysis.\n• Contribute to capacity planning, performance optimization, and system improvements.\n• Mentor junior engineers and maintain high engineering standards.\n\n𝗥𝗲𝗾𝘂𝗶𝗿𝗲𝗺𝗲𝗻𝘁𝘀\n• Bachelor's degree in Computer Science, Software Engineering, IT, or a related field.\n• Minimum 5 years of experience in software engineering, particularly distributed systems.\n• Strong proficiency in Golang, including concurrency and application optimization.\n• Solid understanding of algorithms, data structures, databases, and system architecture.\n• Experience building large-scale, high-throughput backend systems.\n• Familiarity with streaming systems, message queues, and cloud infrastructure.\n• Strong analytical, problem-solving, and communication skills.\n\n𝗧𝗲𝗰𝗵𝗻𝗶𝗰𝗮𝗹 𝗦𝘁𝗮𝗰𝗸\nGolang, Redis, MySQL, DynamoDB, Kafka, Elasticsearch, Kubernetes, AWS, GitLab CI/CD.\n\n📩 𝗜𝗻𝘁𝗲𝗿𝗲𝘀𝘁𝗲𝗱 𝗶𝗻 𝗲𝘅𝗽𝗹𝗼𝗿𝗶𝗻𝗴 𝘁𝗵𝗶𝘀 𝗼𝗽𝗽𝗼𝗿𝘁𝘂𝗻𝗶𝘁𝘆?\nSend your updated CV to nasya.prilita@elitez.asia with the subject:\n𝗦𝗲𝗻𝗶𝗼𝗿 𝗕𝗮𝗰𝗸𝗲𝗻𝗱 𝗘𝗻𝗴𝗶𝗻𝗲𝗲𝗿 – [Your Name]\n\n#Hiring #SeniorBackendEngineer #Golang #GoDeveloper #BackendEngineering #SoftwareEngineer #TechJobs #IndonesiaJobs #LokerJakarta #LokerIT #ElitezRecruitment",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538823804903514112",
-      "timestamp": "2026-12-16T04:34:19.885Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538820580305944576",
-      "text": "🚨 URGENT HIRING!\nORACLE PL/SQL & BI PUBLISHER DEVELOPER\n\n📍 Placement: Jakarta\n💼Employment Type: Project-Based\n\nRequirements:\n- Minimum Bachelor's Degree (S1) in Information Technology, Engineering, or related fields.\n- Minimum 3 years of experience in reporting development, particularly using Oracle BI Publisher or Crystal Reports.\n- Experience working with Oracle ERP-related systems is preferred.\n- Strong knowledge of Oracle SQL, including Inner Join, Left Join, Right Join, Outer Join, and Subqueries.\n- Proficient in Oracle PL/SQL, including Packages, Functions, Procedures, and Triggers.\n- Experienced in performing DML and DDL operations in Oracle Database.\n- Familiar with report development, template design, data processing, and report deployment.\n- Good analytical, problem-solving, and communication skills.\n\nJob Description:\n- Analyze technical requirements for reporting development.\n- Process and manage data using Oracle SQL, including functions, joins, aggregate functions, collections, and DML operations.\n- Develop PL/SQL Functions, Procedures, and Packages to support reporting requirements.\n- Design and develop report templates, layouts, and data fields using Oracle BI Publisher or Crystal Reports.\n- Deploy reports to the server environment.\n- Prepare and maintain technical documentation for reporting development.\n- Create test scenarios and perform unit testing and integration testing in collaboration with IT teams and end users.\n\n📩 Interested? Send your updated CV to:\nrecruitment@prosigmaka.com\nSubject: Oracle PL/SQL & BI Publisher - Name\n\nThank you!\n#UrgentHiring #HiringNow #WeAreHiring #OraclePLSQL #OracleDeveloper #PLSQLDeveloper #OracleBIPublisher #CrystalReports #CrystalReportsDeveloper #OracleERP #SQLDeveloper #ITJobs #TechJobs #JakartaJobs #LowonganKerja #LowonganIT #LokerIT #ProSigmakaMandiri #DigitalTalentInAsia",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538820579735486465",
-      "timestamp": "2026-12-16T04:21:30.858Z",
       "surfaces": [
         {
           "type": "linkedin",
