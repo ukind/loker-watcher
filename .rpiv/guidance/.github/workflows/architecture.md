@@ -7,7 +7,7 @@ Three workflows: `ci.yml` verifies changes (typecheck, lint, test — read-only,
 - Step `env:` keys ↔ `ENV_NAMES` in `src/config.ts` — watch.yml maps 5 of the 7 ENV_NAMES (`HEARTBEAT_ENABLED` via `vars.` — the one non-secret knob); the LinkedIn names (`LINKEDIN_COOKIES_FILE`, `LINKEDIN_PROFILE_DIR`) are deliberately NOT mapped — PC-only, never enter Actions; unset means enabled
 - `jq '.seenPostIds | length'` ↔ `AppState.seenPostIds` in `src/state.ts` — renaming the field would silently read as "0 new"; jq `length` counts KEYS, so it is shape-agnostic across the v2 map (and v1 arrays)
 - `node-version: 22` ↔ `engines.node` in package.json
-- `state/judge-ceilings.json` keys ↔ the pool's trimmed `baseUrl`s (`resolveCeilings` trims both sides; twin accounts sharing one baseUrl share one reading)
+- `state/judge-ceilings.json` keys ↔ the pool's account `id`s (`parseLlmAccounts` trims and de-duplicates ids; `resolveCeilings` trims both sides; twins on one baseUrl no longer share a reading)
 - `state/judge-ceilings.json`'s `probedAt` ↔ BOTH its writer and its reader-gate: scripts/probe-judge.ts stamps it on every successful probe, the Freshness gate reads `jq -r '.probedAt // 0'`, and `src/judge-ceilings.ts` skips the key when resolving — renaming either side silently kills the clock
 - `inputs.force` ↔ the typed `workflow_dispatch` input name — the gate reads the literal string
 - `fetch-depth: 0` sits in BOTH commit-back jobs (Commit state, Commit ceilings) — a shallow clone cannot find the merge base and add/add-conflicts the whole tree

@@ -95,8 +95,8 @@ const state: RotationState = { accounts, cooldownUntil: new Map(), ceilings, inF
 // pinnedStart seat (the backoff sleep runs with the slot released); transport error → batch deferred whole.
 // Pool width = Σ per-account ceilings (a health-capped account counts 1 until its probe rejoins it). The
 // ceilings come from state/judge-ceilings.json — the committed, degrade-everything reader (src/judge-ceilings.ts
-// loadAccountCeilings: absent/malformed floors every account at ceiling 1 with one warning naming the baseUrl;
-// it never fails a run, and it skips the probedAt freshness key).
+// loadAccountCeilings: absent/malformed floors every account at ceiling 1 with one warning naming the account
+// id, its 1-based index, baseUrl, and model; it never fails a run, and it skips the probedAt freshness key).
 // Terminal RETURNED, never thrown in the core; judgePosts drains, then throws AFTER Promise.all: ONE alarm email, exit(1).
 
 Health circuit (the provider-health boundary): RotationState carries healthMarks / probedThisTick /
@@ -284,8 +284,8 @@ function stateTempPath(dir: string, nowMs = Date.now()): string {
 
 <important if="you are adding an LLM account to the judge pool">
 ## Adding an LLM Account
-1. Edit the `LLM_ACCOUNTS` GitHub secret: JSON array of `{baseUrl, apiKey, model}` — the dispatch dial starts each call at the next account, so pool order is a starting seat, not a trial order
-2. No code change: `parseLlmAccounts` validates shape fail-visibly (`LLM_ACCOUNTS[i].<field>` in the error); rotation picks the pool up automatically; a new account without a committed reading is capped at ceiling 1 until the next probe
+1. Edit the `LLM_ACCOUNTS` GitHub secret: JSON array of `{id, baseUrl, apiKey, model}` — `id` is the account's stable label and the committed ceilings-file key (non-empty, unique after trimming, never the reserved literal `probedAt`); the dispatch dial starts each call at the next account, so pool order is a starting seat, not a trial order
+2. No code change: `parseLlmAccounts` validates shape fail-visibly (`LLM_ACCOUNTS[i].<field>` in the error, including the id rules); rotation picks the pool up automatically; a new account without a committed reading is capped at ceiling 1 until the next probe
 3. Optionally re-measure: dispatch the probe — it writes `state/judge-ceilings.json` and the probe job commits it (see `.rpiv/guidance/scripts/architecture.md`, "Running the Judge Probe and Applying the Reading")
 4. Failure signature: the exhaustion alarm lists a dead account as `account N (<baseUrl>)` (1-based position)
 </important if>

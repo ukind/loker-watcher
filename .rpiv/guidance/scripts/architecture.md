@@ -91,14 +91,18 @@ type ProbeOutcome = { kind: "ok" } | { kind: "refused"; status: number } | { kin
 const settled = await Promise.allSettled(accounts.map((a, i) => probeAccount(i, a)));  // pool-order collector:
 for (const [i, account] of accounts.entries()) {                                       //   settled[index] matches
   /* per account: a `probe: === ${label} ===` header, the ramp lines `${label} ramp L${level}`, then
-     probe: account N (<baseUrl>) — minimal=ok bulk=ok bulkAgain=ok ceiling=8     (probe-judge.ts:166) */
+     probe: account N [id] (<baseUrl>, model <model>) — minimal=ok bulk=ok bulkAgain=ok ceiling=8     (probe-judge.ts) */
   /* rampLevel: `level` parallel bulk calls — the exact production prompt (buildBulkMessages), REAL captured captions */
   if (result.failed > 0) return 0;            // broken endpoint → ceiling 0 → probe exits 1
   if (result.ok < level) return level / 2;    // ceiling = last fully-clean level — no floor, no Math.max
 }
 return RAMP_MAX;                             // only a fully clean 2→32 ramp reads 32
-// per account, after the ramp: the file key is the trimmed baseUrl (resolveCeilings trims both sides)
-ceilings[account.baseUrl.trim()] = ceiling;
+// per account, INSIDE the settled-results loop above: collect one pair per seat —
+//   ceilingPairs.push([account.id, ceiling]);
+// after the loop, BEFORE the freshness stamp: build the whole record —
+//   const ceilings: Record<string, number> = Object.fromEntries(ceilingPairs);
+// the file key is the account id (the parser trims + de-duplicates ids; resolveCeilings trims both sides);
+// an exotic id like "__proto__" still lands as a real own key (a plain-object assignment would drop it)
 // Freshness clock: bytes change even when ceilings are identical, so the Commit ceilings no-op guard
 // cannot strand the gate on a stale window. The COMMIT only lands on a green gate (the step is skipped
 // on failure), so a red probe never starts a window.
@@ -169,11 +173,11 @@ const result = spawnSync(process.execPath, [biomeJsBin, "format", "--write", fil
 
 <important if="you are running the judge probe or changing judge ceilings">
 ## Running the Judge Probe and Applying the Reading
-1. Env: `LLM_ACCOUNTS` = JSON array of `{baseUrl, apiKey, model}` (every account is walked; each must pass)
+1. Env: `LLM_ACCOUNTS` = JSON array of `{id, baseUrl, apiKey, model}` (every account is walked; each must pass)
 2. Run: Actions → watch → Run workflow (dispatch runs the probe job; check `force` to re-probe inside the 8-hour window), or locally `npx tsx scripts/probe-judge.ts` from the repo root (it loads `watcher.config.json` at startup)
 3. It measures per account: a minimal call, a 10-post bulk call twice (variance; production `buildBulkMessages` + real keywords + reasoningEffort), then the doubling ramp 2→32 (~6–62 calls, stopping at the first refused level) — all accounts are probed concurrently, so wall time is the slowest account, and every ramp line carries the account label
-4. Read each account's output: a `probe: === account N (<baseUrl>) ===` header, the ramp lines, then the summary `probe: account N (<baseUrl>) — minimal=ok bulk=ok bulkAgain=ok ceiling=N` — no floor; a failed, auth-dead (401/403), or broken-ramp (ceiling 0) account exits 1 under `probe: DEAD account(s) — failing the gating probe:`; 429-refused legs are busy, not dead; exit 0 ends with `probe: all accounts verified — gating probe passed`
-5. Apply: nothing to paste — the probe writes `state/judge-ceilings.json` (whole file + `probedAt`, before the gate; it logs `probe: committed N ceiling(s) + probedAt to …`) and the Commit ceilings step pushes it; a missing entry floors that account at ceiling 1 with one warning
+4. Read each account's output: a `probe: === account N [id] (<baseUrl>, model <model>) ===` header, the ramp lines, then the summary `probe: account N [id] (<baseUrl>, model <model>) — minimal=ok bulk=ok bulkAgain=ok ceiling=N` — no floor; a failed, auth-dead (401/403), or broken-ramp (ceiling 0) account exits 1 under `probe: DEAD account(s) — failing the gating probe:`; 429-refused legs are busy, not dead; exit 0 ends with `probe: all accounts verified — gating probe passed`
+5. Apply: nothing to paste — the probe writes `state/judge-ceilings.json` (whole file + `probedAt`, before the gate; it logs `probe: committed N ceiling(s) + probedAt to …`) and the Commit ceilings step pushes it; a missing entry floors that account at ceiling 1 with one warning naming its id, 1-based index, baseUrl, and model
 6. Semantics downstream: `resolveCeilings` trims both sides when matching keys; a red-gate probe skips the commit, so the file keeps the last green reading; the file never fails a run
 </important if>
 
