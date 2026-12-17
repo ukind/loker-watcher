@@ -1,7 +1,21 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-17T02:19:59.668Z",
+  "writtenAt": "2026-12-17T02:36:05.182Z",
   "posts": [
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539136059352432640",
+      "text": "WE'RE HIRING | Principal Architect\n\nA leading Indonesian fintech and digital payments platform is hiring a Principal Architect in Greater Jakarta to set the technical direction of its backend (Java, Spring Boot) and frontend (React, Vue, TypeScript) systems.\n\nSalary: Up to Rp.150.000.000 per month\nLocation: Greater Jakarta\n\nApply now and send your CV through our website: https://lnkd.in/gF96jyKg\n\n#Hiring #Jobs #Indonesia #SelectHeadhunter #SoftwareArchitecture #Java #Fintech",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539136058433896448",
+      "timestamp": "2026-12-17T01:15:06.924Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react jakarta"
+        }
+      ]
+    },
     {
       "platform": "linkedin",
       "id": "urn:li:activity:7538900413685825536",
@@ -46,15 +60,15 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7538795304612179969",
-      "text": "Hi everyone!\nWe are currently looking for a Fullstack Engineer to join our team for a project in the Islamic Banking Industry.\n\nJob Details:\nIndustry: Islamic Banking\nEmployment Type: Contract 12 Months\nWorking Arrangement: Full Work From Office (WFO) at DKI Jakarta\n\nRequirements:\n- Minimum Bachelor's Degree (S1) in Computer Science, Information Technology, Information Systems, or a related field.\n- 2–3 years of professional experience as a Fullstack Engineer.\n- Strong proficiency in Golang for backend development.\n- Proficient in JavaScript, TypeScript, React, and React Native for frontend development.\n- Experience building and integrating RESTful APIs and Microservices.\n- Familiarity with Docker/Kubernetes, Git, and SQL/Database.\n- Good understanding of SDLC, Agile/Scrum, and software development practices.\n- Experience in banking, fintech, or digital payment industries\n\n📩 Interested?\nSend your updated CV via DM or email to Sheila.Widjaya@accordinnovations.com with the subject: Name – Roles\nOR Apply through the link below:\n🔗https://lnkd.in/gu9Qk6Pt\n\n#fullstack #golang #javascript #typescript #reactjs #reactnative #indonesia #lokerit",
+      "id": "urn:li:activity:7539010091614621697",
+      "text": "🔗 Introducing Sambung Suku Kata – Real-Time Multiplayer Word Game\n\nAnother side project that I'm excited to share!\n\nSaya mengembangkan Sambung Suku Kata, sebuah web-based multiplayer party game berbahasa Indonesia yang menguji kecepatan berpikir, kosakata, dan kekompakan pemain.\n\nCara bermainnya sederhana: setiap pemain harus menyambungkan kata berdasarkan suku kata terakhir dari kata sebelumnya. Salah menjawab atau kehabisan waktu akan mengurangi nyawa. Pemain terakhir yang bertahan menjadi pemenang!\n\n🎮 Key Features:\n\n- Multiplayer gameplay untuk 2–16 pemain.\n- Free For All & Team Mode.\n- Real-time synchronization antar pemain.\n- Create & Join Room melalui kode, link, atau QR Code.\n- Public Lobby untuk mencari room aktif.\n- Voice Chat menggunakan Agora RTC.\n- Timer dan life management.\n- Indonesian word dictionary with server-side validation.\n- Leaderboard, scoring system, dan emoji store.\n- Mobile-first responsive design.\n\n🛠️ Technology Stack:\n\n- TypeScript – Main programming language.\n- Next.js 14 (App Router) – Web application framework.\n- React 18 – Component-based UI development.\n- Tailwind CSS 3 – Responsive UI styling.\n- Supabase (PostgreSQL) – Database and backend services.\n- Supabase Realtime – Real-time multiplayer synchronization.\n- PostgreSQL RPC & RLS – Server-side game logic and database security.\n- Agora RTC SDK – Real-time voice chat integration.\n- HTML5 QR Code – QR code scanning.\n- HTML-to-Image – Generating shareable game result images.\n- Web Audio API – Sound effects and audio interaction.\n- Vercel – Application hosting and deployment.\n\nGame ini dikembangkan tanpa dedicated game engine seperti Unity atau Unreal Engine, menggunakan modern web technologies dengan custom game architecture.\n\n💡 What I Learned:\n\nBuilding this project gave me an opportunity to explore real-time application architecture, multiplayer synchronization, database-driven game mechanics, server-side validation, and third-party API integration.\n\n🚀 Try the Game:\nhttps://lnkd.in/gY6brJR8\n\n💻 Source Code (GitHub):\nhttps://lnkd.in/gJUa77pt\n\nFeedback and suggestions are always welcome!\n\n#WebDevelopment #GameDevelopment #NextJS #TypeScript #ReactJS #Supabase #PostgreSQL #RealtimeApplication #SideProject #BuildInPublic",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538795303278374912",
-      "timestamp": "2026-12-16T02:41:04.663Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539010090607988736",
+      "timestamp": "2026-12-16T16:54:33.875Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "react jakarta"
+          "value": "react indonesia"
         }
       ]
     },
@@ -130,15 +144,15 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7538884846627004416",
-      "text": "🔥 Copernicus: lowest global fire emissions in 2026, despite significant El Niño-related activity\n\nDespite particularly intense wildfires across parts of Europe, North America and Asia, global carbon emissions from fires in 2026 were the lowest recorded in the past 24 years, according to data from the Copernicus Atmosphere Monitoring Service (CAMS).\n\n🌍 By 12 December, global fire emissions had reached approximately 1,320 megatonnes of carbon (Mt C).\n\nHowever, the overall decline in emissions does not mean that significant fire events were absent:\n\n🔹 Indonesia: The El Niño phenomenon intensified drought conditions and wildfire activity. Cumulative emissions reached 125 Mt C by September,recording the third-highest value in the CAMS dataset.\n\n🔹 Southern Europe: Successive heatwaves created favourable conditions for intense wildfires. In Spain, annual total fire emissions reached 3.5 Mt C, while France recorded its third-highest emissions in the reference period.\n\n🔹 North America: Widespread wildfires in Canada generated substantial smoke emissions, affecting air quality even in remote areas.\n\n🌫️ Cross-border smoke transport was also a particularly important feature of the 2026 fire season. Smoke plumes from Siberian wildfires reached the Arctic Ocean, while fires in Indonesia deteriorated air quality across Southeast Asia.\n\n📊 To monitor fire emissions and forecast smoke transport, CAMS provides the Fire Emissions Watch application, which offers near-real-time estimates and allows users to compare emissions with historical data dating back to 2003. These data are an important tool for supporting authorities in assessing potential risks to air quality and public health.\n\n🔗 Explore the Fire Emissions Watch application: https://lnkd.in/dnW4_nNc\n\n🔗 Read the full article (in Greek): https://lnkd.in/dRSEs5zt\n\n#AtmoHub #CAMS #Copernicus #ECMWF #CAMSNCP\n\nNational Observatory of Athens |NOA - ReACT |Copernicus ECMWF |Hellenic Space Center |Hellenic Ministry of Digital Governance |Hellenic Ministry of  Environment and Energy |ΑΠΕ-ΜΠΕ / Athens Macedonian News Agency",
+      "id": "urn:li:activity:7539147406311968768",
+      "text": "It was an honor to be a speaker at #DevFestSurabaya2026, hosted by GDG Surabaya.\n\nIt was a great opportunity to share insights about MongoDB with the developer community in Surabaya.\n\nThank you toVeronica Cooley-Perry, PMP, CSM ,Sil C., Edidiong Asikpo, Andi Baso Annas, Benjamin C., Elin Tay andFachri Hawari for your support.\n\nSpecial thanks toMas Joan Santoso and the organizing team for the opportunity and hospitality.\n\nAlso, thank you toSaad Hamid for the insightful discussion about developer communities in Indonesia and Southeast Asia.\n\n#DevFestSurabaya #DevFest2026 #MongoDB #DeveloperCommunity",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538884845587017729",
-      "timestamp": "2026-12-16T08:36:53.143Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539136853417996289",
+      "timestamp": "2026-12-17T02:00:12.250Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "react indonesia"
+          "value": "developer indonesia"
         }
       ]
     },
@@ -177,6 +191,20 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539133009447464960",
       "timestamp": "2026-12-17T01:02:59.898Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539132327512223744",
+      "text": "Andi Satriawan Lubis",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539087990678020096",
+      "timestamp": "2026-12-17T01:00:17.184Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -228,15 +256,85 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539120943227629568",
-      "text": "Your Project Has a Deadline. Your Talent Acquisition Shouldn’t Be the Bottleneck.\n\nEvery project has a timeline.\n\nThere are milestones to achieve, deliverables to complete, and expectations to meet.\n\nBut what happens when you don’t have enough skilled professionals to execute the project?\n\nA shortage of manpower can put pressure on existing teams and potentially delay project delivery.\n\nThis is particularly challenging for IT and technology projects that require specialized expertise.\n\nCompanies may need:\n\n* Java, .NET, and Backend Developers.\n* Network and Infrastructure Engineers.\n* System Administrators.\n* Cybersecurity Specialists.\n* IT Support and Service Desk Professionals.\n* Technical Leads and IT Project Managers.\n\nFinding the right professionals within a limited timeframe requires an effective sourcing and recruitment strategy.\n\nThe right talent, available at the right time, can make a significant difference to project execution.\n\nAt Lancesoft Indonesia, we support businesses with IT recruitment, outsourcing, and contract staffing solutions.\n\nHave an upcoming IT project or additional manpower requirements?\n\nLet’s discuss your talent needs.\n\nWilly\nBusiness Development | Lancesoft Indonesia\n\n📩 willy@lancesoft.com\n🌐 https://www.lancesoft.com/\n\nYour project needs the right people. Let’s find them.\n\n#LancesoftIndonesia #ITStaffing #ITRecruitment #ProjectStaffing #ContractStaffing #TechnologyTalent #WorkforceSolutions",
+      "id": "urn:li:activity:7539154156562046976",
+      "text": "🚀 WE ARE HIRING – APPLICATION SUPPORT L2 / DEVOPS (L2 APPLICATION MAINTENANCE)\n📍 Location: Jakarta\n🏢Industry: Banking / Financial Services\n💼Experience: 3–5+ Years\n\nOur client in theBanking / Financial Services industry is looking for an experiencedApplication Support L2 / DevOps Engineer to join their IT operations team. The ideal candidate will have strong application troubleshooting skills, hands-on experience with AWS and CI/CD tools, and a background in supporting high-volume transaction systems.\n\nKey Responsibilities:\n- Handle escalated L2 incidents, perform Root Cause Analysis (RCA), and troubleshoot Java/Spring Boot applications, system logs, transaction issues, and AWS environments.\n- Manage application deployment, patches, hotfixes, and releases across testing, staging, and production environments using Git, Jenkins, and ArgoCD.\n- Monitor application performance, optimize system resources, perform JVM tuning, and maintain AWS infrastructure.\n- Coordinate technical escalations, bug fixes, and regression testing with the L3 development team in China.\n- Support Disaster Recovery (DR) drills, application security remediation, and internal/external audit requirements.\n- Maintain troubleshooting documentation, SOPs, deployment checklists, and rollback procedures.\n\nRequirements:\n- Bachelor's degree in Computer Science, Information Technology, Software Engineering, or a related field.\n- Minimum 3–5 years of experience in Application Support L2, DevOps, or Systems Engineering, preferably in banking, fintech, or financial services.\n- Experience supporting high-volume transaction systems or core banking modules (CIF, loan management, payment gateways).\n- Strong knowledge of Java and Spring Boot application troubleshooting.\n- Hands-on experience with Git, Jenkins, and ArgoCD.\n- Practical experience with AWS services (EC2, VPC, CloudWatch, IAM, S3, EKS/ECS).\n- Familiarity with Docker, Kubernetes, Linux, and Shell/Bash scripting.\n- Knowledge of Python or other scripting languages for automation and system maintenance.\n- Fluent in Bahasa Indonesia and English (written and spoken).\n- Basic to intermediate Mandarin is required to communicate with the offshore development team in China.\n\n📩 Interested candidates are welcome to apply!\nPlease submit your updated CV through the application form below:\n🔗 https://lnkd.in/gc2Gjiqk\n\nOr send your CV to:\nEmail: wibi@eshaparama.com\n\nFeel free to share this opportunity with your network!\n#Hiring #ApplicationSupport #L2Support #DevOps #ApplicationMaintenance #Java #SpringBoot #AWS #Jenkins #ArgoCD #BankingJobs #ITJobs #JakartaJobs",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7528004073783152640",
-      "timestamp": "2026-12-17T00:15:02.959Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539154153692999680",
+      "timestamp": "2026-12-17T02:27:01.635Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "developer indonesia"
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539154296118927360",
+      "text": "In 2025, Indian manufacturers seeking to import rare earth permanent magnets from China were required to provide assurances that these magnets would neither be used in defence applications nor re-exported to the United States. On 14 December 2026, India inaugurated its first commercial scale sintered rare earth permanent magnet manufacturing facility near Hyderabad.\n\nThe strategic significance of this development cannot be understated.\n\nAccording to the International Energy Agency (IEA), China accounted for 60% of global magnet rare earth mining, 91% of refining and 94% of sintered permanent magnet manufacturing in 2024. Such extraordinary industrial concentration allowed Beijing's export restrictions to disrupt global supply chains, exposing vulnerabilities across India's automobile, electric vehicle, electronics and advanced manufacturing sectors.\n\nIndia's response has been industrial, technological and strategic.\n\nMidwest Advanced Materials has established a manufacturing facility with an initial investment of ₹250 crore and an installed annual capacity of 500 tonnes. The company plans to invest approximately ₹2,500 crore to scale capacity to 5,000 tonnes by 2029. With domestic raw material supplies secured through Indian Rare Earth Limited and diversified sourcing from Indonesia and Sri Lanka, the company is building an alternative to Chinese supply chains.\n\nEqually significant is the contribution of India's Non Ferrous Materials Technology Development Centre, enabling an integrated manufacturing process from rare earth oxides to finished magnets.\n\nTheNarendra Modi government deserves considerable appreciation for its strategic foresight and policy intervention. The ₹7,280 crore incentive scheme for rare earth permanent magnet manufacturing, targeting a national annual capacity of 6,000 tonnes, demonstrates a clear understanding of the relationship between industrial capability, economic sovereignty and national security.\n\nAs a technology founder, I understand the complexities of building indigenous capabilities in sectors characterised by technological barriers, capital intensity, concentrated supply chains and decades of accumulated foreign expertise. These capabilities cannot be acquired overnight. They require sustained research, patient capital, entrepreneurial conviction and consistent government support.\n\nIndia still has considerable ground to cover in achieving cost competitiveness, manufacturing scale and upstream material security. However, the direction is encouraging, and the progress is measurable.\n\nFor decades, India has been a significant consumer of critical technologies manufactured elsewhere. The transition towards becoming a producer and eventually a globally competitive supplier of these technologies will fundamentally strengthen our economic and geopolitical position.\n\nStrategic autonomy is best secured through indigenous intellectual property, scientific expertise, manufacturing capacity and ownership of critical supply chains.\n\nAs an Indian and a founder committed to building indigenous technology, I take immense pride in what our country is accomplishing. My compliments to the Government of India, our scientists, engineers and entrepreneurs who are making this transition possible.\n\n#AtmanirbharBharat #MakeInIndia #StrategicAutonomy #RareEarthMagnets #India",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539154292729933825",
+      "timestamp": "2026-12-17T02:27:34.908Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539152374590881792",
+      "text": "Good morning, everyone!\n\nI'm hiring two Engineers based in Jakarta, Indonesia.\n\nWhat we're looking for:\n• Hands-on experience in the satellite telecommunications industry (Starlink, VSAT, OneWeb, etc.)\n• A solid background in general IT support and related tasks\n\nIf this sounds like you, or someone in your network, please send me a direct message to learn more.\n\n#Hiring #SatelliteCommunications #Starlink #VSAT #OneWeb #JakartaJobs #Indonesia #Engineering",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539152374033162243",
+      "timestamp": "2026-12-17T02:19:56.780Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539151146016260096",
+      "text": "https://lnkd.in/dTyTWEUg",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538805626697662464",
+      "timestamp": "2026-12-17T02:15:03.865Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539149454524964883",
+      "text": "PT BREXA Raya Indonesia -WE ARE HIRING!\nJAPAN CAREER PREPARATION PROGRAM - \"CONSTRUCTION PROJECT MANAGEMENT POSITION\"\n\n📍 Location: Yamaguchi, Japan\n\nAre you a fresh graduate looking to build your career in Japan? Join our Japan Career Preparation Program and start your professional journey in the construction industry!\n\nJob Responsibilities:\nDevelop and prepare construction and renovation plans.\nManage construction processes to ensure projects meet quality standards, safety requirements, schedules, and budgets.\nMonitor construction progress, quality, safety, and project costs.\nPrepare project reports and documentation.\nCommunicate and coordinate with relevant parties involved in construction projects.\n\nRequirements:\n- Fresh graduates with a Bachelor's Degree (S1) in Civil Engineering, Construction, Business Administration, Management, Economics, or other relevant majors are welcome to apply.\n- Minimum Japanese language proficiency of JLPT N3.\n- Candidates who cannot speak Japanese are also welcome to apply and must be willing to participate in Japanese language training at BREXA Academy.\n- Willing to work in Japan under the Engineer/Specialist in Humanities/International Services (Gijinkoku) visa.\n- Highly motivated to develop a career and work in Japan.\n\nJapan Career Preparation Program:\nCandidates without Japanese language proficiency will have the opportunity to participate in Japanese language education at BREXA Academy as preparation for working in Japan.\n\n📩 How to Apply:\nPlease send your updated CV to:\nEmail: lintang.cahya@brexa.com\nWhatsApp: 085743235030\nEmail Subject: Construction Project Management Position – Japan\n\nStart your career journey in Japan with us!\n\nThank you!\n\n#JapanCareer #JapanJobs #Engineer #Japan #WorkinJapan #JapaneseSpeaker #CivilEngineer #JLPTN3 #JLPTN2 #JLPTN1",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539149451274387457",
+      "timestamp": "2026-12-17T02:08:20.582Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539148635679268864",
+      "text": "Unilever Oleochemical Indonesia is#hiring acrossEngineering, Finance, Legal, and Technical Project Management!\n\nWe're looking for passionate and talented professionals to grow with us.\nExplore our current openings:\n\n🔧 ICAE Skilled Technician | Electrical, Instrumentation, Automation | PLC/DCS | Maintenance & Troubleshooting\n⚙️Instrument Specialist | Field Instrumentation | Calibration | Control Systems | Instrument Reliability\n🛠️Maintenance Planner | Technical Maintenance | Maintenance Scheduling | SAP/CMMS | Resource Planning | Shutdown Maintenance | Fluent in English\n📊Commercial Finance Assistant Manager | FP&A | Business Partnering | Pricing & Profitability | S&OP | Fluent in English\n⚖️Legal Assistant Manager | Corporate Legal | Contract Management | Licensing | Litigation | PERADI | Fluent in English\n🏭Product Development Assistant Manager (NPI/NDP) | Technical NPI Project Execution | Stage-Gate | Scale-Up | Technology Transfer | Fluent in English \n\n📍Work Location: Sei Mangkei/Medan, North Sumatra\n🔗Scan Barcode to Apply\n💬 Drop \"Interested\" in the comments, and our recruitment team will connect with you!\n\nKnow someone who might be a great fit? Feel free to share!\n\n#WeAreHiring #CareerOpportunities #UnileverOleochemicalIndonesia #TalentAcquisition #Technican #Engineering #Engineer #Electrical #Electric #Listrik #Instrument #Instrumentation #PLC #SCADA #DCS #ICAE #Callibration #Planner #MaintenancePlanner #Legal #CommercialFinance #FP&A #FinanceBusinessPartner #NPI #NPD #TechnicalProject #ProjectExecution #Pricing",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539148634571853824",
+      "timestamp": "2026-12-17T02:05:05.354Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
         }
       ]
     },
@@ -256,11 +354,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539144665535614977",
+      "id": "urn:li:activity:7539144817856102400",
       "text": "https://lnkd.in/g8ZVft3R",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539144664692559872",
-      "timestamp": "2026-12-17T01:49:18.798Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539144773643956224",
+      "timestamp": "2026-12-17T01:49:55.114Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -298,57 +396,29 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539144817856102400",
-      "text": "https://lnkd.in/g8ZVft3R",
+      "id": "urn:li:activity:7539152167543418883",
+      "text": "WE ARE HIRING System Administrator\n📍 Placement: Jakarta\n\nAchiera is looking for an experiencedSystem Administrator to manage, maintain, and ensure the reliability, availability, and performance of enterprise IT infrastructure.\n\nRequirements\n- Minimum Bachelor's Degree (S1) in Information Technology, Computer Science, Information Systems, or related fields.\n- Minimum 3–5 years of experience as a System Administrator or IT Infrastructure Engineer in an enterprise environment.\n- Strong knowledge of Windows Server and Linux Server Administration, including installation, configuration, patching, troubleshooting, and performance tuning.\n- Hands-on experience with virtualization technologies such as VMware vSphere/ESXi or Microsoft Hyper-V.\n- Good understanding of server and storage management, including HPE/Dell servers, SAN, NAS, RAID, and LUN provisioning.\n- Knowledge of backup and disaster recovery solutions such as Veeam, Veritas, or Commvault, including backup, restore, and replication processes.\n- Familiarity with infrastructure monitoring tools such as Grafana, Zabbix, Observium, or ManageEngine.\n- Understanding of ITIL processes, incident management, problem management, change management, and infrastructure security.\n- Strong analytical thinking, troubleshooting, problem-solving, and communication skills.\n\n Responsibilities\n- Perform installation, configuration, maintenance, and troubleshooting of enterprise servers and storage infrastructure.\n- Manage Windows Server and Linux operating systems, including monitoring, patching, and performance optimization.\n- Monitor server, storage, and infrastructure performance to ensure availability and reliability.\n- Manage virtualization environments using VMware vSphere/ESXi or Microsoft Hyper-V.\n- Handle incident management, problem management, and change management related to IT infrastructure.\n- Perform backup, recovery, and disaster recovery activities to ensure data availability.\n- Coordinate with Network, Application, Database, Security teams, and third-party vendors to support infrastructure operations.\n- Maintain technical documentation, operational procedures, and infrastructure reports.\n\n📩Interested candidates, please send your updated CV to:\nsyahnia@achiera.id\nSubject: System Administrator – [Your Name]",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539144773643956224",
-      "timestamp": "2026-12-17T01:49:55.114Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539152166847102976",
+      "timestamp": "2026-12-17T02:19:07.416Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "engineer jakarta"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539142571969880064",
-      "text": "🚀 WE ARE HIRING: SALES ENGINEER 🚀\n📍 Location: Batakan, Balikpapan – East Kalimantan\n\nPT Tradecorp Indonesia is a company engaged in containers (sales, rental & modification), modular / prefabricated buildings, LGS and portacamps. We are looking for a Sales Engineer who is ready to grow our business in East Kalimantan.\n\nResponsibilities:\n- Identify and develop new clients, particularly in the mining, oil & gas, construction, EPC and industrial sectors.\n- Achieve monthly, quarterly and annual sales targets.\n- Deliver product presentations and technical consultations to clients.\n- Translate client requirements into technical and commercial solutions (container modification, modular building, LGS or portacamp).\n- Coordinate with the design, engineering and production teams on technical specifications.\n- Conduct site surveys when needed, and monitor projects through to handover.\n- Follow up on payments, and report sales activities and the pipeline regularly.\n\nQualifications:\n- Diploma or Bachelor's degree, preferably in Civil, Mechanical or Industrial Engineering, or a related field.\n- 3–5 years of experience in B2B sales, preferably in the container, modular building, logistics or construction industry.\n- Strong communication, presentation and negotiation skills, with a target-driven mindset.\n- Good command of English, both spoken and written.\n- An existing client network in the mining, oil & gas, construction or industrial sectors in Kalimantan is an advantage.\n- Willing to conduct field visits and travel to project sites.\n- Has a valid driving license (SIM A/C). Having a personal vehicle is an advantage.\n- Willing to be based in Batakan, Balikpapan.\n\nIf you are interested in this opportunity, please submit your updated CV via the following link: https://lnkd.in/ggRPWWNu\n\nThank you.\n\nSource: Fatwa Muhammad Taufan",
+      "id": "urn:li:activity:7539142557772103680",
+      "text": "Laboratorijski analitik v mikrobiološkem laboratoriju (m/ž/d) @Novartis @Ljubljana – Apply: https://lnkd.in/e88ePCbW\n\nRadiation Safety Officer @Novartis @Cambridge (USA) – Apply: https://lnkd.in/eYEztE7s\n\nAssociate Director, Business Planning & Analysis @Novartis @Durham – Apply: https://lnkd.in/ef95TXYH\n\nService Engineer - UHT & Dairy Processing Systems @GEA @Jakarta – Apply: https://lnkd.in/eQSnaDYB\n\nFacilities Electrical Engineering Manager @Samsung @12100 Samsung Blvd, Austin, TX, USA – Apply: https://lnkd.in/eW5Ax-5V\n\nMachine Operator II @GEA @Galesville – Apply: https://lnkd.in/eG8rHErU\n\nSenior Business Associate @Porter @Pune, Maharashtra, India – Apply: https://lnkd.in/eX2vgCkA\n\nSAP Data Migration Lead @Capgemini @Aix-en-Provence, Issy-les-Moulineaux, Lyon, Schiltigheim, Toulouse – Apply: https://lnkd.in/ebghWXui\n\nField Service Engineer Environment (m/w/d) @GEA @Oelde – Apply: https://lnkd.in/eppyKcjY\n\nMaterials Management Supervisor @Samsung @284 Mawsons Way Newberry, SC, USA – Apply: https://lnkd.in/e_fgKVdA\n\nSurface Atom Probe Tomography (APT) Engineer @Samsung @1530 FM 973 Taylor, TX, USA – Apply: https://lnkd.in/ecDDtMGA\n\nCST - Associate - Bill Payments CST @PayTM @Noida, Uttar Pradesh – Apply: https://lnkd.in/e6E-prn3\n\nDirector, Senior Security Architect @Coindesk @London – Apply: https://lnkd.in/egKNcSMA\n\nProcess Manager @eClerx @Pune, Maharashtra, India – Apply: https://lnkd.in/e_UrgA6S\n\nEquipment Operator @Novartis @Kundl – Apply: https://lnkd.in/eQ-k9M7q\n\nEnd of Line Tester 2nd Shift-1 @Trane Technologies @Pueblo, Colorado, United States of America – Apply: https://lnkd.in/e_iMEkYj\n\nGovernment Solutions Senior Manager @VISA @US - New York, NY – Apply: https://lnkd.in/eMR2reVM\n\nCDD - CONSEILLER CLT ESSENTIEL @SocieteGenerale @Luneray, Normandie, France – Apply: https://lnkd.in/errwQdru\n\nAccounting Analyst @SocieteGenerale @Bucuresti, Bucuresti, Romania – Apply: https://lnkd.in/eWXXZgQH\n\nGCS Response Team Technician @Samsung @1530 FM 973 Taylor, TX, USA – Apply: https://lnkd.in/e_6QMBri\n\nTécnico Químico @GEA @JAGUARIÚNA – Apply: https://lnkd.in/efWkBwDX\n\n#NowHiring #Hiring #Jobs #JobAlert #TechJobs #Careerya\n\n91876 Job Posts Successfully Shared!\n\n🌏 Explore more job opportunities on Careerya: https://lnkd.in/degWp46R",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539142570451382272",
-      "timestamp": "2026-12-17T01:40:59.653Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539142555850936320",
+      "timestamp": "2026-12-17T01:40:56.268Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539139815494148096",
-      "text": "🏦 Kredivo Group, Krom, Akulaku Group andPT Bank Neo Commerce Tbk.\nKrom tripled its disclosed financing cooperation limit to IDR 15 trillion in 2025.\nBut how many independent earnings engines does vertical integration actually create?\n\n📱 Same customer.\n💳 Same purchase.\n🏦 Another institution earning from it.\n\nA group can capture more value from each customer without diversifying its exposure.\n\nIf that customer stops spending, how many businesses feel it?\n\n📑 INDONESIA’S BNPL INDUSTRIES: FOUR MODELS, FOUR EXPOSURES | PART II OF IV\n\n🔗 https://lnkd.in/eaeRZHzD\n\n#BNPL #Indonesia #DigitalBanking #Fintech #AtticusAdvisory",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538658348477386752",
-      "timestamp": "2026-12-17T01:30:02.458Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539137985963864064",
-      "text": "🏆 FROM AN IDEA TO A NATIONAL DIGITAL INFRASTRUCTURE INNOVATION.\n\nSome innovations begin with a simple question: What if we could do things differently, smarter, and better?\n\nToday, that question has become a remarkable milestone.\n\nI am incredibly proud and honored to receive 1st Winner – Public Sector & Government Category at DeveloperDay.id 2026, together with GRID Team, for developing Geo Route for Infrastructure Deployment (GRID) Engine.\n\nGRID is more than just a routing application. It is an independently developed geospatial intelligence engine designed to simulate optimal fiber-optic routing and support the strategic planning of Indonesia's Fixed Broadband (FBB) infrastructure deployment.\n\nThe vision behind GRID is straightforward but ambitious: transform geospatial data into actionable intelligence, turn infrastructure complexity into measurable insights, and help accelerate Indonesia's digital connectivity.\n\nWhat makes this achievement truly meaningful is not simply the recognition itself, but the journey behind it — the countless iterations, technical challenges, problem-solving, and determination to build something that creates real value.\n\nI believe that public-sector innovation should go beyond administrative processes. We must dare to engineer solutions, develop our own capabilities, and leverage technology to solve real national challenges.\n\nThis award reinforces one important belief:\n\nInnovation is not defined by how sophisticated a technology looks, but by how meaningful an impact it can create.\n\nMy deepest appreciation to ASPILUKI, FTII, and the entireDeveloperDay.id 2026 organizing team for recognizing and celebrating Indonesia's digital innovation ecosystem.\n\nAnd to everyone who has supported this journey: thank you for believing that great things can emerge from the public sector.\n\nThis is not the finish line. It is another starting point.\n\nBuilding technology. Empowering infrastructure. Connecting Indonesia. 🇮🇩\n\n#GRID #GeoRoute #DigitalInfrastructure #FixedBroadband #GeospatialIntelligence #PublicSectorInnovation #DeveloperDay2026 #DigitalTransformation #MadeInIndonesia #Innovation",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539137983321612288",
-      "timestamp": "2026-12-17T01:22:46.264Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "engineer jakarta"
         }
       ]
     },
@@ -362,189 +432,7 @@
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539137538264039425",
-      "text": "AI literacy for teams: an AI engineer in Singapore turns a rough model into a working tool that a whole company can use.\nIn a bright tech office in Singapore, she tests it again, so the team can trust it with CONFIDENCE.\n\n**Artificial Intelligence (AI) / Machine Learning (ML) Engineer** — Infocomm Technology\n\nShe **builds scalable, optimised AI and ML models for production**.\nSo she **builds the data pipelines** that extract, transform and load large volumes of real time, unstructured data.\nBut models break in the real world.\nShe **runs experiments to test deployed models and fixes the bugs**.\nShe **deploys theoretical data science models as working AI solutions**.\n\nSave this checklist for your next team meeting.\nSend this to a manager who leads a tech or data team in Singapore.\n\nSingapore has listed this role as a shortage occupation.\nThe skill is needed, and there are not enough specialists locally.\n\nJob role extracted from the MOM SOL Guidebook — COMPASS Shortage Occupation List, released November 2026, applicable from 1 January 2027.\n\nIntelligent Teaching is a corporate training provider in Singapore and Indonesia. Leadership, customer service, sales, AI literacy and mental health at work. https://lnkd.in/gT_i4_a\n\n#Innovation #Technology #Careers #Future #Management #MOMSingapore #COMPASS #ShortageOccupationList #EmploymentPass #SingaporeJobs #Singapore #Indonesia #ArtificialIntelligence #HRDirector\n\nThis video is AI-generated.",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539137439349583873",
-      "timestamp": "2026-12-17T01:20:59.524Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539137888786030592",
-      "text": "Open Positions – PT Titian Servis Indonesia TITIAN\nURGENTLY NEEDED! \n\nWe are seeking experienced professionals to join our team. The available position:\n\n1. CIVIL ENGINEER\n*Possession of Strong Experience on Scaffolding-Painting-Insulation-Civil Works including earthwork, concrete works and other associated civil maintenance activities \n*Good working knowledge of applicable civil and structural codes and standards, including SNI, PBI, ACI, AISC, and ASTM, as applicable.\n*Proficient in civil engineering materials, construction methods, work execution, inspection requirements, method statements, and Inspection & Test Plans (ITP).\n*Capable of reviewing engineering drawings, specifications, material requirements, quantity take-offs, and technical documentation.\n*Experienced in planning, coordination, and execution of civil maintenance/project works, including field supervision and quality control.\n*Experienced in Turnaround planning and execution, including site execution supervision and coordination with multidisciplinary teams.\n*Familiar with HSE requirements, Permit to Work (PTW), risk assessment/JSA, and quality requirements applicable to civil construction and maintenance activities.\n*Fluent in English, both oral and written.\n*Computer literate, including proficiency in Microsoft Office and commonly used engineering/documentation applications.\n\nRequirements:\n*Bachelor’s degree in Civil Engineering\n*Minimum 3-4 years as Civil Engineer experience in the Oil & Gas industry.\n\n📩 How to Apply:\nSend your updated CV (PDF format) to: recruitment@titianservices.com\nEmail subject: CIVIL ENGINEER – LINKEDIN\n\n*Please be aware of fraudulent recruitment activities. Our recruitment process is entirely free of charge!",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539137887913566208",
-      "timestamp": "2026-12-17T01:22:23.095Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539136054809956352",
-      "text": "On 10 December, the CVU 2026 Asia Conference wrapped up by going out and seeing firsthand some of Jakarta’s most remarkable buildings and spaces.\n\nDelegates got behind-the-scenes tours guided by the developers, architects, engineers and project team members for Autograph Tower, Menara Astra, Two Sudirman, MRT Jakarta Monas Station, and walking tours of Kota Tua, PIK 2 and the Indonesia Design District. \n\nA big thank you to our generous tour hosts: PT Putragaya Wahana, Astra Property, Facade Access Solutions (part of Alimak Group), Two Sudirman, PT. MRT Jakarta, Arup, Agung Sedayu Group, and TOWNLAND.\n\nAnd to the presenters for sharing their time, expertise, buildings, and spaces with us. This was a memorable day!\n\n#cvuAsia2026 #verticalurbanism",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539116968927354880",
-      "timestamp": "2026-12-17T01:15:05.841Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539135809573109760",
-      "text": "I’m happy to share that i’m starting a new position as electrical engineer substation project at CCEPC INDONESIA",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539135808868548608",
-      "timestamp": "2026-12-17T01:14:07.372Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539140034394947584",
-      "text": "hr-recruitment@raintbk.com",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539140033044361216",
-      "timestamp": "2026-12-17T01:30:54.648Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539134936621137920",
-      "text": "WE ARE HIRING!\nAsian Technology Solutions is looking for talented professionals to join our team for the following positions:\n\n1. Cyber Security Engineer\n- Around 5 years of experience in Cybersecurity, Security Engineering, or IT Infrastructure.\n- Bachelor's degree in IT, Computer Science, or related fields.\n- Hands-on experience with cybersecurity tools and security platforms.\n- Familiar with Palo Alto Networks products (Cortex XDR, XSIAM, XSOAR, NGFW, and Prisma Access).\n- Knowledge of AWS, Azure, or Google Cloud is a plus.\n- Good understanding of networking, Windows/Linux, and security fundamentals.\n\n2. Angular Developer\n- Minimum 3 years of experience in Frontend Development.\n- Bachelor's degree in IT, Computer Science, or related fields.\n- Proficient in HTML, JavaScript, CSS, and Bootstrap.\n- Strong knowledge of Angular (Angular 2+).\n- Understanding of OOP, MVC/MVVM, and Modular Architecture.\n- Familiar with Agile methodology, Git, Jira, and SonarQube.\n\n3. Android Developer\n- 3–5 years of experience in Software Development.\n- Strong proficiency in Kotlin and Android Development.\n- Experienced in REST API integration.\n- Familiar with Android Jetpack, Room/SQLite, Retrofit2, Coroutines, and Dependency Injection.\n- Understanding of MVVM, OOP, SOLID Principles, and Modular Architecture.\n- Familiar with Git, CI/CD, and Agile methodology.\n- Banking industry experience is a plus.\n\nInterested in these opportunities?\nApply through LinkedIn or send your updated CV via WhatsApp.\n📩 LinkedIn: https://lnkd.in/gKyh-x8D\n📱 WhatsApp: +62 877-9408-5846\n\nTri Novi Talitha Syahla Zidan Maulana Atsal Nurprayoga Nor Akhila Bernadetta Putri Aprilia Wijaya Asiatek Solusi Indonesia\n\n#WeAreHiring #CyberSecurity #AngularDeveloper #AndroidDeveloper #ITJobs #JobOpportunity #Recruitment",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539134935622877184",
-      "timestamp": "2026-12-17T01:10:39.244Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539133380899209216",
-      "text": "AI literacy for teams: an AI engineer in Singapore turns a rough model into a working tool that a whole company can use.\nIn a bright tech office in Singapore, she tests it again, so the team can trust it with CONFIDENCE.\nArtificial Intelligence (AI) / Machine Learning (ML) Engineer — Infocomm Technology\nShebuilds scalable, optimised AI and ML models for production.\nSo she builds the data pipelines that extract, transform and load large volumes of real time, unstructured data.\nBut models break in the real world.\nSheruns experiments to test deployed models and fixes the bugs.\nShe deploys theoretical data science models as working AI solutions.\nSave this checklist for your next team meeting.\nSend this to a manager who leads a tech or data team in Singapore.\nSingapore has listed this role as a shortage occupation.\nThe skill is needed, and there are not enough specialists locally.\nJob role extracted from the MOM SOL Guidebook — COMPASS Shortage Occupation List, released November 2026, applicable from 1 January 2027.\nIntelligent Teaching is a corporate training provider in Singapore and Indonesia. Leadership, customer service, sales, AI literacy and mental health at work. https://lnkd.in/gFGEPag\n#Innovation #Technology #Careers #Future #Management #MOMSingapore #COMPASS #ShortageOccupationList #EmploymentPass #SingaporeJobs #Singapore #Indonesia #ArtificialIntelligence #HRDirector\nThis video is AI-generated.",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539133293909356544",
-      "timestamp": "2026-12-17T01:04:28.331Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539135897607454720",
-      "text": "miftahurahmi17@gmail.com",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539135896785395712",
-      "timestamp": "2026-12-17T01:14:28.361Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539128485034893312",
-      "text": "HubSpot pretty much invented inbound marketing. But in Japan, only 1% of its Japanese prospects were finding it through its English content.\n\nThat's Jeetu Mahtani, who took HubSpot's revenue outside the US from $3M to close to $1B ARR, on the 20VC podcast. \n\nIn Germany it went the other way: about half their German leads came through the English content before they'd localised anything. \n\nOn Japan, Harry Stebbings asked him if they were tempted to pull out.\n\nI think this is where a lot of APAC plans quietly go wrong. \n\nThe board approves a country, the first hire is a seller, and that seller lands in a market where buyers have never seen the company in their own language. \n\nIn the 2025 EF index, Japan ranks 96th of 123 for English, Indonesia 80th and Vietnam 64th. \n\nBuying groups there read and shortlist in their own language, long before any sales call. \n\nSo the rep is basically cold calling, and by month twelve it looks like a people problem. \n\nUsually it's a demand problem, and replacing the rep just restarts the clock.\n\nMahtani's fix was to hire a marketer before your first sales rep, maybe 18 to 24 months ahead, instead of having reps in \"an expensive office with no leads\".\n\nGoing into Japan, Indonesia or Vietnam as a cyber, infrastructure or ERP company, I'd:\n→ make the first hire a local-language marketer who builds your leaders' voices there, not someone translating HQ's blog\n→ give your CEO and practice heads a view on that country's real problems, where its CIOs and CISOs read\n→ in partner-led markets like Japan, make your people known to the partner's engineers, because customers often ask them first\n→ hire the first seller when there's demand to inherit, not a territory to cold call\n\nWhat I'd ask before signing off that first sales hire: how many conversations already come in from that country each month, and how many leaders at our target accounts engage with us in their language.\n--\nhow we build demand in a non-English market before the first sales hire, in the next newsletter here\nhttps://lnkd.in/eX_FJ2Mk",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539034408876568576",
-      "timestamp": "2026-12-17T00:45:01.066Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539127061932785664",
-      "text": "We are currently looking for an experienced and detail-oriented Quality Assurance (QA) Engineer to join our team at PT Timas Suplindo, based in Jakarta, Indonesia, for our offshore Oil & Gas / EPCI project operations. If you are a quality-focused professional with strong experience in quality management systems, audit governance, and offshore/fabrication compliance, we would love to hear from you.\n\nPosition: Quality Assurance (QA) Engineer \nCompany: PT Timas Suplindo \nLocation: Jakarta, Indonesia\n\nKey Responsibilities:\n-Develop, implement, and maintain project Quality Management Plans (QMP), Inspection & Test Plans (ITP), and quality procedures in line with project specifications and international standards.\n-Conduct internal and supplier/subcontractor quality audits and assessments across fabrication yards, workshops, and project activities.\n-Monitor quality documentation, vendor/subcontractor quality deliverables, and Non-Conformance Report (NCR) tracking and close-out.\n-Coordinate with project teams, clients, third-party inspectors, and certifying/classification bodies on quality compliance and reporting.\n\nKey Qualifications & Requirements:\n-Minimum Bachelor's Degree (S1) in Engineering or a relevant technical discipline.\nProven experience in Quality Assurance (QA) within the Oil & Gas, fabrication, or offshore/onshore EPCI industry.\n-Strong understanding of international codes and standards (such as ISO 9001, ASME, AWS, API, or DNV) and quality auditing practices.\n-Proficient in English (both written and spoken) with strong analytical, organizational, and stakeholder communication skills.\n-Ability to join immediately or on short notice is preferred.\n\nHow to Apply: If you meet the qualifications and are interested in this opportunity, please submit your updated CV/Resume to: recruitment.offshore@timas.com Subject Line: Quality Assurance Engineer - [Your Full Name]\n\nNote: Only shortlisted candidates will be contacted. Thank you, and we look forward to reviewing your application!",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539127059902603264",
-      "timestamp": "2026-12-17T00:39:21.772Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539126825877221376",
-      "text": "🚀 BEYOND MATHEMATICAL OPTIMIZATION - POWERED BY RUST.\n\nIntroducing FIRMA v0.3.0 – Fast Optimization in Rust for Mathematics and Algebra.\n\nWhat if mathematical optimization could be formulated as naturally as it appears in a textbook, while being compiled directly into native Rust?\n\nThat is the idea behind FIRMA.\n\nFIRMA is an open-source mathematical optimization ecosystem developed to bring together mathematical modeling, native compilation, high-performance computation, and industrial optimization applications.\n\nWHY FIRMA?\n\n⚡ 18 Optimization Solvers\n\nA unified FIRMA Open Solver Interface (FOSI), connecting native Rust solvers, open-source C-API engines, commercial DLL plugins, mathematical programming drivers, and GPU integration.\n\n⚡ Batched Automatic Differentiation\n\nBenchmark results demonstrate 4.6×–9.3× faster derivative evaluation compared with Other Softwares.\n\n⚡ 9 Optimization Classes\n\nFrom LP and QP to SOCP, SDP, NLP, MINLP, and Distributionally Robust Optimization.\n\n⚡ Native Rust Compilation\n\nDeclarative mathematical models are compiled into native execution, with no interpreter or JIT overhead.\n\n⚡ FIRMA Studio Desktop IDE\n\nAn integrated development environment featuring:\n\n- Live mathematical rendering with KaTeX.\n- CSV and Excel Data Studio.\n- Interactive Plotly visualization.\n- Solver Hub.\n- AI-assisted development with six AI providers.\n- Local AI integration through Ollama and LM Studio.\n\n⚡ Industrial Optimization Ecosystem\n\n- Closed-Loop Digital Twin Hub.\n- Exact Robust Optimization and DRO.\n- REST API and MCP Server.\n- HPC orchestration.\n- Out-of-core Big Data processing.\n\nBEYOND THE FEATURES: COMPUTATIONAL BENCHMARKS\n\nFIRMA's reproducible computational study covers:\n\n- 67 MATPOWER AC-OPF networks, up to 10,000 buses.\n- Nonconvex NLP problems with up to one million variables.\n- COPS 3.0 benchmark problems.\n- Large-scale LQCP and Facility Location problems.\n\nBuilt with Rust. Fully Offline. Zero Telemetry. MIT License.\n\nMy vision is to make mathematical optimization more accessible, flexible, and computationally efficient for researchers, educators, developers, and industrial engineers worldwide.\n\nFIRMA is developed in Indonesia, with a global ambition.\n\nI invite the international research and engineering community to explore, test, evaluate, and contribute to this open-source ecosystem.\n\n🌐 Official Website:\nhttps://lnkd.in/gV5r22Az\n\n💻 GitHub Repository:\nhttps://lnkd.in/g3knCuqB\n\n📥 Download FIRMA v0.3.0:\nhttps://lnkd.in/gV5r22Az\n\n#FIRMA #RustLang #MathematicalOptimization #OperationsResearch #ScientificComputing #HighPerformanceComputing #OpenSource #Engineering #DigitalTwin #Optimization",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539126824581341184",
-      "timestamp": "2026-12-17T00:38:25.492Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539124715299278848",
-      "text": "I sold about IDR 400M of IT hardware in 6 months.\nI'm an engineer. Sales taught me things tech work never did.\n\nAt Netmarks I was a Sales Executive. Most of my customers were Japanese manufacturing companies in Indonesia. I sold servers, UPS units, even scanners for warehouses.\n\n4 things engineers get wrong about sales (I did all of them):\n\n1. We pitch features. Customers buy less risk. A factory doesn't care about specs. It cares that the line doesn't stop.\n2. We answer the question asked. Good sales asks \"why\" one more time. The real problem is often different.\n3. We think the spec sheet closes the deal. Follow-up builds trust. So does saying \"I don't know, I'll check.\"\n4. We avoid price talk. Talking budget early saves both sides weeks.\n\nNow I'm back in infrastructure work, and this makes me better at it. I ask about the business problem first, then the tech.\n\nIf you want to move into Solutions or Pre-sales: learn to listen before you design.\n\nWhat's one sales lesson that helped your tech career?\n\n#Presales #SolutionsEngineering #ITInfrastructure #CareerGrowth",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538065373947019264",
-      "timestamp": "2026-12-17T00:30:02.291Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539123207686017024",
-      "text": "Every day, millions of people open Grab and land on the home screen. I'm looking for an Engineering Manager to own it.📍 Based in Jakarta\n\nIf you're up for the challenge, apply directly below. Great referrals from friends are always welcome!\nhttps://lnkd.in/gVj4_-AM\n\nI'm also hiring Mobile, Backend and Full-Stack engineers across India, Singapore and Indonesia. Search for \"Consumer Experience\" on Grab Careers to explore our open roles.",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539123207086391296",
-      "timestamp": "2026-12-17T00:24:02.848Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "engineer jakarta"
         }
       ]
     },
@@ -578,99 +466,29 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539135136664072192",
-      "text": "🥳WE ARE HIRING - Cybersecurity Engineer\n\n📍 Jakarta, Full on Site\n\nRequirements:\n* Approximately 5 years of experience in Cybersecurity, Security Engineering, IT Infrastructure, System Administration, or related technical roles.\n* Bachelor’s degree in IT, Computer Science, Cybersecurity, Information Systems, or a related field.\n* Hands-on experience in installing, configuring, administering, or operating cybersecurity tools/platforms.\n* Strong understanding of security fundamentals and security controls.\n* Experience with Palo Alto Networks products is highly preferred, particularly Cortex XDR, XSIAM, XSOAR, Cortex Cloud, NGFW, Panorama, and Prisma Access.\n* Exposure to AWS, Azure, or Google Cloud is preferred.\n* Knowledge of networking, Windows/Linux, scripting, troubleshooting, and basic cryptographic concepts.\n* Ability to follow technical implementation documentation and collaborate with technical teams.\n* Relevant certifications such as Security+, AWS Security, or Palo Alto Networks certifications are preferred.\n\nSend your latest CV to :\n📩 G-Form: https://bit.ly/3VG0TU4\n\n#cybersecurity #engineer #jobjakarta #cyberjob #engineerjob #IT #ITjob #jobjkt",
+      "id": "urn:li:activity:7539152024521580544",
+      "text": "🚨 WE'RE HIRING: PROJECT DIRECTOR – DATA CENTER 数据中心项目总监（业务拓展及EPC项目交付）🚨\n📍 Cikarang & Jakarta\n🗣️ English Speaker (Mandarin is an advantage)\n\nAn EPC company is looking for a leader to build its Data Center business in Indonesia, from winning projects to delivering them successfully.\n\nKey Responsibilities\n- Identify Data Center projects, developers, owners, investors, and market opportunities\n- Build relationships with owners, operators, developers, consultants, major contractors, and technology partners\n- Support market and tender strategy, proposals, client presentations, and commercial negotiations\n- Develop a sustainable project pipeline and win new EPC contracts\n- Represent the company at industry events, client meetings, technical discussions, and strategic partnerships\n- Lead projects from pre-construction and design through procurement, construction, testing, commissioning, and handover\n- Establish project strategy, execution plans, schedules, budgets, governance, and reporting\n- Coordinate design, procurement, construction, MEP, commissioning, and subcontractor teams\n- Own major decisions, escalations, recovery plans, and client communication\n- Oversee electrical systems, UPS, generators, switchgear, cooling/HVAC, BMS, fire protection, and ELV/ICT\n- Review designs, specifications, construction methodologies, and technical proposals\n- Ensure successful commissioning, Integrated Systems Testing (IST), and operational readiness\n- Oversee budgets, cost estimates, procurement, contracts, variations, claims, and commercial risks\n- Protect profitability and optimize cost and delivery strategy\n- Build and lead a dedicated Data Center project organization\n- Recruit and develop Project, Engineering, Design, Cost Estimating, Construction, Planning, QA/QC, HSE, and Commissioning talent\n- Establish project management standards, workflows, and best practices\n\nQualifications\n- 15+ years in EPC, PMC, construction, engineering, project management, or related industries\n- Proven experience as Project Director, Project Manager, Engineering Director, Program Director, or equivalent senior role\n- Strong Data Center experience highly preferred; mission-critical infrastructure is a major advantage\n- Hyperscale, colocation, or large-scale Data Center experience highly desirable\n- Strong understanding of Data Center MEP and critical power infrastructure\n- Strong network among Data Center owners, developers, consultants, EPC/MEP contractors, and industry partners in Indonesia\n- Strong commercial, contract, negotiation, and business development skills\n- Strong leadership and stakeholder management, able to build a new team from the ground up\n- Good understanding of project controls, planning, cost, procurement, risk, and quality management\n- Fluent in English (Spoken and Written); Mandarin is an advantage\n\n📩 How to apply?\nLink: https://lnkd.in/gHkPaNXt\nEmail: kevinnurdinhidayat4@gmail.com (Subject: Project Director - [Name])\n\n#Hiring #ProjectDirector #DataCenter #EPC #JobVacancy #Cikarang #Jakarta",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539135134885916674",
-      "timestamp": "2026-12-17T01:11:26.938Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539152021657071616",
+      "timestamp": "2026-12-17T02:18:33.317Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer jakarta"
+          "value": "developer jakarta"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539127061932785664",
-      "text": "We are currently looking for an experienced and detail-oriented Quality Assurance (QA) Engineer to join our team at PT Timas Suplindo, based in Jakarta, Indonesia, for our offshore Oil & Gas / EPCI project operations. If you are a quality-focused professional with strong experience in quality management systems, audit governance, and offshore/fabrication compliance, we would love to hear from you.\n\nPosition: Quality Assurance (QA) Engineer \nCompany: PT Timas Suplindo \nLocation: Jakarta, Indonesia\n\nKey Responsibilities:\n-Develop, implement, and maintain project Quality Management Plans (QMP), Inspection & Test Plans (ITP), and quality procedures in line with project specifications and international standards.\n-Conduct internal and supplier/subcontractor quality audits and assessments across fabrication yards, workshops, and project activities.\n-Monitor quality documentation, vendor/subcontractor quality deliverables, and Non-Conformance Report (NCR) tracking and close-out.\n-Coordinate with project teams, clients, third-party inspectors, and certifying/classification bodies on quality compliance and reporting.\n\nKey Qualifications & Requirements:\n-Minimum Bachelor's Degree (S1) in Engineering or a relevant technical discipline.\nProven experience in Quality Assurance (QA) within the Oil & Gas, fabrication, or offshore/onshore EPCI industry.\n-Strong understanding of international codes and standards (such as ISO 9001, ASME, AWS, API, or DNV) and quality auditing practices.\n-Proficient in English (both written and spoken) with strong analytical, organizational, and stakeholder communication skills.\n-Ability to join immediately or on short notice is preferred.\n\nHow to Apply: If you meet the qualifications and are interested in this opportunity, please submit your updated CV/Resume to: recruitment.offshore@timas.com Subject Line: Quality Assurance Engineer - [Your Full Name]\n\nNote: Only shortlisted candidates will be contacted. Thank you, and we look forward to reviewing your application!",
+      "id": "urn:li:activity:7539147423055720449",
+      "text": "💻 WE'RE HIRING: FULLSTACK DEVELOPER (JAVA / GOLANG)! 💻\n\nHalo, Connections! 👋\nAsian Technology Solutions sedang mencari Fullstack Developer berpengalaman dengan kemampuan Front-End dan Back-End yang kuat untuk penempatan di Jakarta. 💻✨\n\n📌 Position: Fullstack Developer\n📍 Location: Jakarta\n\n🔎 Requirements:\n• Minimum 3 years of experience in Fullstack development (Front-End and Back-End)\n• Strong skills in JavaScript (ES6+) and TypeScript\n• Experience with React / React Native (Hooks, state management)\n• Proficient in HTML5 and CSS3\n• Back-End experience in Golang or Java (Spring Boot), including building RESTful API microservices\n• Experience integrating REST APIs into front-end applications\n• Understanding of basic SQL\n• Understanding of SDLC and Agile/Scrum and/or Waterfall methodologies\n• Familiar with clean code / SOLID principles, basic security concepts (JWT, HTTPS), and Docker/Kubernetes\n• Proficient in Git; basic understanding of Figma\n• Plus: Next.js, TailwindCSS, Headless CMS, and native Android/iOS development\n\nHOW TO APPLY:\n📋 G-Form:https://lnkd.in/g9Q_cyCY\n📧 Email: atsal.nurprayoga@asian-technology.com\n📩 LinkedIn Direct Message (DM)\n\n🚨 Only shortlisted candidates will be contacted 🚨\n\nKenal seseorang yang cocok? Yuk, bagikan peluang ini ke jaringanmu! ✨\n\n#Hiring #FullstackDeveloper #Golang #SpringBoot #ReactJS #ReactNative #TypeScript #ITJobs #LokerIT #LokerJakarta",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539127059902603264",
-      "timestamp": "2026-12-17T00:39:21.772Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538902339160735744",
+      "timestamp": "2026-12-17T02:00:16.242Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539124712203993089",
-      "text": "I'm happy to share that I'm starting a new position as Duty Engineer at Movenpick Hotel Jakarta City Centre.",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539115731200671744",
-      "timestamp": "2026-12-17T00:30:01.553Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539123207686017024",
-      "text": "Every day, millions of people open Grab and land on the home screen. I'm looking for an Engineering Manager to own it.📍 Based in Jakarta\n\nIf you're up for the challenge, apply directly below. Great referrals from friends are always welcome!\nhttps://lnkd.in/gVj4_-AM\n\nI'm also hiring Mobile, Backend and Full-Stack engineers across India, Singapore and Indonesia. Search for \"Consumer Experience\" on Grab Careers to explore our open roles.",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539123207086391296",
-      "timestamp": "2026-12-17T00:24:02.848Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539122329222623233",
-      "text": "🏙️ 27 MW OF NEW DATA CENTER CAPACITY IN JAKARTA. BUT IS BUILDING IN THE CITY STILL THE BEST STRATEGY?\n\nIndonesia’s data center industry continues to expand.\n\nDigital Realty Bersama has announced the start of construction on Phase 2 of its CGK11 data center in East Jakarta.\n\nThe expansion will add 27 MW of IT capacity, increasing the facility’s planned total capacity from 5 MW to 32 MW.\n\nCompletion is targeted for 2028.\n\nIt’s another positive development for Indonesia’s digital infrastructure industry.\n\nBut it raises an interesting question.\n\nAs data centers become larger and more power-hungry, should we continue building them within major cities?\n\nThere are clear advantages to urban locations.\n\n🌐 Proximity to established fibre networks and connectivity hubs.\n\n🏢 Access to enterprise customers and technology ecosystems.\n\n👷 Established engineering, maintenance and operational resources.\n\n🔧 Opportunities to expand existing infrastructure.\n\nBut urban development also introduces challenges.\n\n⚡ Securing sufficient electrical capacity.\n\n🏗️ Limited land and complex construction logistics.\n\n🚛 Equipment delivery and access restrictions.\n\n🔊 Noise, heat rejection and environmental considerations.\n\n💰 Higher land and development costs.\n\nAnd when expanding an operational facility, there’s another important consideration.\n\nHow do you deliver major construction works without compromising the reliability of the existing data center?\n\nAs Southeast Asia’s digital infrastructure industry grows, perhaps we’re going to see two increasingly distinct development models.\n\n🏙️ Urban facilities focused on connectivity, enterprise services and strategic locations.\n\n🏗️ Large out-of-town campuses designed around land availability, utility infrastructure and hyperscale requirements.\n\nBoth have a place in the industry.\n\nBut which offers the best long-term opportunity?\n\n💬 LET’S HEAR FROM OUR COMMUNITY.\n\nIf you were developing a new data center in Southeast Asia, which would you choose?\n\nA. An urban location close to customers and connectivity.\n\nB. A large campus outside the city with room for expansion.\n\nC. A hybrid strategy using both.\n\nAnd for those involved in expanding operational data centers, what has been your biggest challenge?\n\nWe’d particularly welcome perspectives from engineers, contractors, developers, commissioning specialists and operators across the region.\n\n🌏 Join Data Center in Southeast Asia — an independent professional community sharing knowledge, experiences and industry developments.\n\n#DataCenter #SoutheastAsia #Indonesia #Jakarta #DataCenterConstruction #DigitalInfrastructure #Hyperscale #Colocation #DataCenterEngineering #Commissioning #CriticalInfrastructure #DataCenterDevelopment #Malaysia #Singapore #Thailand",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7539122329222623233",
-      "timestamp": "2026-12-17T00:20:33.406Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539121078338732032",
-      "text": "Buah Naga Buang Dondong,\n\nOke dooong\n\n🚀 WE ARE HIRING: HEAD OF SAP\n\nInterested or know someone who might be a great fit?\n  \nFeel free to send your updated CV to muhammad.mauludandy@persolapac.com\n\nLet's connect!\n  \n We are currently assisting a leading company in the IT Services & Technology Solutions industry in finding an experiencedHead of SAP to lead its SAP and ERP delivery operations.\n  \nThis is an exciting opportunity for an experienced SAP professional who combines strong technical understanding, solution design capabilities, project delivery leadership, and client-facing experience.\n\nKey Responsibilities:\n\nLead end-to-end SAP and ERP      implementation projects, from requirements gathering and solution design      through deployment, go-live, and hypercare.\nOversee SAP solution architecture      and delivery across SAP ECC and S/4HANA environments.\nManage project scope, timelines,      budgets, resources, risks, and overall delivery quality.\nLead client engagement, business      requirement analysis, solution presentations, and proposal development.\nOversee project financials,      including cost estimation, project margins, and revenue recognition.\nBuild strong relationships with      clients, internal stakeholders, and technology partners.\nEstablish delivery standards,      best practices, and reusable SAP implementation methodologies.\n\nRequirements:\n\nBachelor's degree in Information      Technology, Computer Science, Information Systems, or a related field.\nExtensive experience in SAP/ERP      implementation and project delivery.\nProven experience leading      end-to-end SAP implementation projects.\nStrong understanding of SAP ECC      and/or SAP S/4HANA.\nExperience in solution design,      business requirements gathering, and client-facing engagements.\nStrong leadership, stakeholder      management, and commercial acumen.\nExcellent communication and      problem-solving skills.\n  \n📍 Location: South Jakarta, Indonesia\n 🏢Working Arrangement: Work From Office (WFO)\n 📄Employment Type: 1-Year Contract\n  \n \n  \n \n  \n \n  \n \n  \n ⚡WE ARE HIRING: ELECTRICAL ENGINEER\nWe are currently looking for an experienced Electrical Engineer to join our client's team!\n Seeking candidates with a strong background in electrical maintenance, installation, and troubleshooting, preferably with experience inPLTS (Solar Power Plant) operations and maintenance.\n  📩 Please send your updated CV tohana.putri@persolapac.com\n\n📍 Bandung\n\n📌 Requirements:\n🔹 Technical Certificate or Associate’s Diploma in Electrical Maintenance or a related field.\n 🔹 3–5 years of experience in electrical maintenance, particularly in the installation, maintenance, and repair of electrical equipment and installations within a plant environment.\n 🔹 Practical knowledge of relevant plant equipment and electrical systems.\n 🔹 Good awareness of HSE (Health, Safety & Environment) and quality standards.\n 🔹 Strong teamwork, communication, and collaboration skills.\n 🔹 ISO awareness or working knowledge is preferred.\n 🔹 Experience in PLTS (Solar Power Plant) is highly preferred\n\n📜 Mandatory Certification:\nMust hold a valid SKTTK (Sertifikat Kompetensi Tenaga Teknik Ketenagalistrikan) issued by the Directorate General of Electricity (DJK). The certification must coverPLTS (Solar Power Plant) Operation & Maintenance (O&M).\n\n#Hiring #ElectricalEngineer #ElectricalMaintenance",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539121075503218688",
-      "timestamp": "2026-12-17T00:15:35.172Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539015257856557056",
-      "text": "CBRE Data Centre Solutions (DCS) is growing, and we’re expanding our team in Jakarta, Indonesia!\n\nAs our business continues to expand rapidly across the region, we’re looking for talented professionals who are ready to take the next step in their careers and grow with us.\n\nAt CBRE DCS, you’ll have the opportunity to work in an environment where teamwork matters, people support one another, knowledge is shared, and continuous learning and development are encouraged.\n\nWe’re currently looking for passionate and driven professionals to join our Jakarta team in the following positions:\n* Lead Mechanical Engineer\n* Lead Electrical Engineer\n* Shift Lead\n* BMS/NOC Technician\n\nWhether you’re looking for your next career challenge or an opportunity to develop your expertise in the data centre industry, we’d love to hear from you.\n\nExplore the opportunities and apply through https://lnkd.in/gbyS6tYd.\n\nAlternatively, feel free to reach out to Welly Fitra andTytania F. directly for further information.\n\nLet’s grow together!\n\n#CBRE #CBREDCS #JakartaJobs #DataCentres #Hiring #CareerOpportunities #EngineeringJobs #DataCentreCareers",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539010736757391360",
-      "timestamp": "2026-12-16T17:15:05.603Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer jakarta"
+          "value": "developer jakarta"
         }
       ]
     },
@@ -695,6 +513,20 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539116968927354880",
       "timestamp": "2026-12-17T01:15:05.841Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539132327512223744",
+      "text": "Andi Satriawan Lubis",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539087990678020096",
+      "timestamp": "2026-12-17T01:00:17.184Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -760,6 +592,34 @@
     },
     {
       "platform": "linkedin",
+      "id": "urn:li:activity:7539001839917215745",
+      "text": "Your nerdy cousin in tech (and your mother) will probably talk about AI at Christmas dinner 🍽️ 🎄. They might even wonder if it is taking your job.\n \nOur Cloud Trends 2027 report gives you something better to say than \"I asked ChatGPT\". Devoteam experts graded last year's trends and didn't hold back on what's coming. To help you, here are a few lines to drop between the blinis and the croquettes:\n \n1/ Fully autonomous agents doing the job while you watch?: \"Right now, that's a dream.\"\n2/ Will AI take your job? Human developers are making a comeback, because \"everything is great until something breaks.\"\n3/ Superintelligence in 2027? One expert: \"We all have seen the Terminator.\" The other is a sceptic.\n4/ \"Stop saying you do AI because you prompt a chatbot.\"\n5/ Sometimes AI is \"a bazooka on a mosquito.\"\n6/ Asking an LLM what time it is in Jakarta? \"Use your brain.\"\n \nNot much of a reader? The report looks like a 90s computer magazine: no free CD-ROM, but a free trends bingo. Tick your bets for 2027, and we'll see who was right next year. https://lnkd.in/gEhqfVje\n\nThank you, Aleksandra Juda, Kseniia Satsiuk, Rute Marques, Julien Lemarchal andAudrey Yau for making it, and to our experts for sharing their insights. ✨",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539001837539008512",
+      "timestamp": "2026-12-16T16:21:46.517Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7538971844129984512",
+      "text": "Which Bali visa fits your trip? Here is our 2027 guide on one page.\n \n𝗖𝗼𝗺𝗽𝗮𝗿𝗲 𝘁𝗵𝗲 𝘃𝗶𝘀𝗮𝘀 (government fees)\n▪ A1 visa-free: max 30 days, no extension, free\n▪ B1 visa on arrival: 30 days, extend once for 30 more, IDR 500,000\n▪ C1 tourist visa: 60 days, up to 180 in total, IDR 1,000,000\n▪ D1 multiple entry: 60 days per visit, up to 180 in total, from IDR 3,000,000\n▪ KITAS for work, retirement, or family: depends on the permit\n \n𝗪𝗵𝗮𝘁 𝘆𝗼𝘂 𝗻𝗲𝗲𝗱 𝗯𝗲𝗳𝗼𝗿𝗲 𝘆𝗼𝘂 𝗳𝗹𝘆\n✔ Passport valid 6+ months after arrival, with 2 blank pages\n✔ Return or onward ticket\n✔ Free All Indonesia arrival card, filled in within 3 days before landing\n✔ Proof of the Bali tourist tax (IDR 150,000)\n✔ C1 and D1 only: 3-month bank statement showing USD 2,000+\n \n𝟱 𝗺𝗶𝘀𝘁𝗮𝗸𝗲𝘀 𝘁𝗼 𝗮𝘃𝗼𝗶𝗱\n✘ Paying on a lookalike site (the official one ends in .go.id)\n✘ Counting days wrong (landing day is day 1)\n✘ Going visa-free for a stay over 30 days\n✘ Leaving your extension to the last week\n✘ Working on a tourist visa, even for one day\n \nOverstaying costs IDR 1,000,000 for each day.\n \nThe graphic also shows how to get your B1 visa online in 5 steps. Save it for your next trip, or share it with someone planning theirs.\n \nFees are checked on 15 December 2026. They can change, so check the official portal before you pay.\n\nFull Bali visa guide: https://lnkd.in/eZtxKtWe\nNeed help? WhatsApp us at +62 811-3979-762\n\n#BaliVisa #BaliTravel #Indonesia #KITAS #VisaOnArrival",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538971842967961600",
+      "timestamp": "2026-12-16T14:22:34.964Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "graphic indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
       "id": "urn:li:activity:7538947432626307072",
       "text": "Hi, I'm Bagus W, a freelance illustrator from Indonesia. I specialize in creating distinctive, expressive, and unconventional visuals with a strong artistic identity.\nI'm open to freelance collaborations and ready to work on a wide range of creative projects, including:\n- Brand identity and visual branding\n- Clothing and apparel graphics\n- Music artwork and album covers\n- Company and commercial illustrations\n- Merchandise and custom artwork\n- Character design and creative visuals\n\nWhether you're an independent brand, clothing label, creative agency, music project, or company, I'm always excited to turn your ideas into unique visual experiences.\n\nA journey into the wild side of sound, where vintage stoner culture meets psychedelic rock aesthetics.\nAn illustration project created for ROOSTER FANG RECORDS, bringing an eccentric rooster character to life in a raw underground record-store atmosphere. Inspired by vintage rock culture, trippy psychedelic visuals, retro vinyl aesthetics, and rebellious underground energy.\nFrom the bold character design to the intricate details, distorted atmosphere, and vibrant color palette, every element is crafted to capture the spirit of music that goes beyond the ordinary.\n\n#illustration #freelance #illustrator #psychedelic #clothing",
       "author": "linkedin-member",
@@ -802,6 +662,20 @@
     },
     {
       "platform": "linkedin",
+      "id": "urn:li:activity:7538928397587058688",
+      "text": "As 2026 comes to an end, I’m celebrating it by sharing my 2026 Portfolio. This year was a turning point for me in graphic design, illustration, and multimedia. \n\nIt includes my graphic design internship at Tempra, Canva, and Counterpain, my freelance work as an illustrator — I’m grateful to have worked with 60+ clients this year, each with their own stories and characters to bring to life, and my final thesis project — a visual novel game, which became the closing chapter of my bachelor journey in Visual Communication Design (DKV/VDC).\n\nI’m proud to share that I graduated from Universitas Pendidikan Indonesia with a GPA of 3.88. Thank you to all my colleagues at Universitas Pendidikan Indonesia, my lecturers for their guidance and patience, and of course, my family and friends who supported me through every deadline, revision, and late night.\n\nHere’s to 2027 — I hope to learn even more, grow even further, and meet many more new people. Feel free to check out my portfolio and let’s connect! ✨\n\n#Portfolio2026 #GraphicDesign #Illustration #VisualNovel #Multimedia #FreelanceIllustrator #CharacterDesign #GameDesign",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538928396396032000",
+      "timestamp": "2026-12-16T11:29:56.501Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "graphic indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
       "id": "urn:li:activity:7539146615991939073",
       "text": "Excited to be at CVU Asia 2026!\n\nTaking part in conversations about how vertical urbanism can redefine our cities with global thought leaders in Jakarta.\n\nLet’s collaborate and drive the future of urban design together!\n\n#CVUAsia2026 #VerticalUrbanism #JakartaCities",
       "author": "linkedin-member",
@@ -835,104 +709,6 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539136507291295744",
       "timestamp": "2026-12-17T01:16:54.100Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539136054809956352",
-      "text": "On 10 December, the CVU 2026 Asia Conference wrapped up by going out and seeing firsthand some of Jakarta’s most remarkable buildings and spaces.\n\nDelegates got behind-the-scenes tours guided by the developers, architects, engineers and project team members for Autograph Tower, Menara Astra, Two Sudirman, MRT Jakarta Monas Station, and walking tours of Kota Tua, PIK 2 and the Indonesia Design District. \n\nA big thank you to our generous tour hosts: PT Putragaya Wahana, Astra Property, Facade Access Solutions (part of Alimak Group), Two Sudirman, PT. MRT Jakarta, Arup, Agung Sedayu Group, and TOWNLAND.\n\nAnd to the presenters for sharing their time, expertise, buildings, and spaces with us. This was a memorable day!\n\n#cvuAsia2026 #verticalurbanism",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539116968927354880",
-      "timestamp": "2026-12-17T01:15:05.841Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539135360983801856",
-      "text": "https://lnkd.in/g8GKiJRU",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539135360082235392",
-      "timestamp": "2026-12-17T01:12:20.420Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539123784382009345",
-      "text": "hendy.fardiansyah@andalan-nusantara.id",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539123783589326848",
-      "timestamp": "2026-12-17T00:26:20.343Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539121078338732032",
-      "text": "Buah Naga Buang Dondong,\n\nOke dooong\n\n🚀 WE ARE HIRING: HEAD OF SAP\n\nInterested or know someone who might be a great fit?\n  \nFeel free to send your updated CV to muhammad.mauludandy@persolapac.com\n\nLet's connect!\n  \n We are currently assisting a leading company in the IT Services & Technology Solutions industry in finding an experiencedHead of SAP to lead its SAP and ERP delivery operations.\n  \nThis is an exciting opportunity for an experienced SAP professional who combines strong technical understanding, solution design capabilities, project delivery leadership, and client-facing experience.\n\nKey Responsibilities:\n\nLead end-to-end SAP and ERP      implementation projects, from requirements gathering and solution design      through deployment, go-live, and hypercare.\nOversee SAP solution architecture      and delivery across SAP ECC and S/4HANA environments.\nManage project scope, timelines,      budgets, resources, risks, and overall delivery quality.\nLead client engagement, business      requirement analysis, solution presentations, and proposal development.\nOversee project financials,      including cost estimation, project margins, and revenue recognition.\nBuild strong relationships with      clients, internal stakeholders, and technology partners.\nEstablish delivery standards,      best practices, and reusable SAP implementation methodologies.\n\nRequirements:\n\nBachelor's degree in Information      Technology, Computer Science, Information Systems, or a related field.\nExtensive experience in SAP/ERP      implementation and project delivery.\nProven experience leading      end-to-end SAP implementation projects.\nStrong understanding of SAP ECC      and/or SAP S/4HANA.\nExperience in solution design,      business requirements gathering, and client-facing engagements.\nStrong leadership, stakeholder      management, and commercial acumen.\nExcellent communication and      problem-solving skills.\n  \n📍 Location: South Jakarta, Indonesia\n 🏢Working Arrangement: Work From Office (WFO)\n 📄Employment Type: 1-Year Contract\n  \n \n  \n \n  \n \n  \n \n  \n ⚡WE ARE HIRING: ELECTRICAL ENGINEER\nWe are currently looking for an experienced Electrical Engineer to join our client's team!\n Seeking candidates with a strong background in electrical maintenance, installation, and troubleshooting, preferably with experience inPLTS (Solar Power Plant) operations and maintenance.\n  📩 Please send your updated CV tohana.putri@persolapac.com\n\n📍 Bandung\n\n📌 Requirements:\n🔹 Technical Certificate or Associate’s Diploma in Electrical Maintenance or a related field.\n 🔹 3–5 years of experience in electrical maintenance, particularly in the installation, maintenance, and repair of electrical equipment and installations within a plant environment.\n 🔹 Practical knowledge of relevant plant equipment and electrical systems.\n 🔹 Good awareness of HSE (Health, Safety & Environment) and quality standards.\n 🔹 Strong teamwork, communication, and collaboration skills.\n 🔹 ISO awareness or working knowledge is preferred.\n 🔹 Experience in PLTS (Solar Power Plant) is highly preferred\n\n📜 Mandatory Certification:\nMust hold a valid SKTTK (Sertifikat Kompetensi Tenaga Teknik Ketenagalistrikan) issued by the Directorate General of Electricity (DJK). The certification must coverPLTS (Solar Power Plant) Operation & Maintenance (O&M).\n\n#Hiring #ElectricalEngineer #ElectricalMaintenance",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539121075503218688",
-      "timestamp": "2026-12-17T00:15:35.172Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539117460201832449",
-      "text": "Employees are the toughest audience in corporate events. They have seen every gathering you have ever thrown.\n\nAt the Asus employee gathering at The Tavia Heritage, Jakarta, the brief was one every HR team knows: make the team feel appreciated, not processed.\n\nWhat made the room work:\n\n1. A theme carried all the way through. \"Future Fantasy\" was not just a backdrop. Stage design, lighting, and content followed one idea, so the night felt intentional.\n2. Recognition got the spotlight. Service awards for employees reaching 10 years were staged with the same care as any VIP segment. The applause was the loudest of the night.\n3. The energy curve was engineered. Live band for dinner, doorprize to spike the room, DJ to close. Nobody checks their phone when the next segment keeps arriving.\n\nAn employee gathering is not a party with a logo. It is internal communication at its most visible.\n\nFrom concept to standing ovation, for the people who build the company.\n\nPlanning a year-end employee gathering? Comment \"YEAREND\" or DM us, and we'll send the corporate event production checklist we run on real projects. Free.\n\n#Truevindo #CorporateEvent #EmployeeEngagement #EventProduction",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539117457265844224",
-      "timestamp": "2026-12-17T00:01:12.541Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539111173334401024",
-      "text": "Excited to be at CVU Asia 2026!\n\nEngaging with thought leaders and practitioners on how vertical urbanism can transform our cities in Jakarta. This is a fantastic opportunity to learn about sustainable design and advanced urban systems that create livable, connected communities.\n\nLet’s connect, share insights, and inspire change together!\n\n#CVUAsia2026 #VerticalUrbanism #JakartaCities",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539111172747206657",
-      "timestamp": "2026-12-16T23:36:13.635Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539044227956023296",
-      "text": "Plumbers don't get called when things are fine.\n\nThey get called when something is leaking at 2 AM.\nSo the website has to do one job: make that person feel safe, fast.\nHere's how I designed FlowPro Plumbing. Swipe through.\nSlide 1: The first look.\nDoes it feel trustworthy in 3 seconds?\nSlide 2: The hero.\nOne headline: \"Reliable Plumbing Services for Your Home and Business.\"\nOne main button: Book a Service.\nPhone and chat shortcuts sit on the side, because nobody wants to hunt for a number in an emergency.\nSlide 3: Mobile.\nMost people will see this on a phone, mid-crisis.\nSo the headline, the button and the \"Call Now\" are all above the fold.\nSlide 4: The system.\nPlus Jakarta Sans for a clean, friendly voice.\nBlue for trust. Pink for one accent that says \"click here.\"\nDark navy and white to keep everything calm.\nGood design isn't decoration.\nIt's removing every second between a problem and a booking.\n\nMaaz Khan",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539044226844692480",
-      "timestamp": "2026-12-16T19:10:12.613Z",
       "surfaces": [
         {
           "type": "linkedin",
