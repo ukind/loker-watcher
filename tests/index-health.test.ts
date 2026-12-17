@@ -60,7 +60,7 @@ const BASE_ENV: Record<string, string | undefined> = {
     JSON.stringify({ cookies: [{ name: "session", value: "x" }] }),
   ).toString("base64"),
   LLM_ACCOUNTS: JSON.stringify([
-    { baseUrl: "https://mock.api/v1", apiKey: "test-key", model: "test-model" },
+    { id: "mock-single", baseUrl: "https://mock.api/v1", apiKey: "test-key", model: "test-model" },
   ]),
   GMAIL_USER: "alerts@example.com",
   GMAIL_APP_PASSWORD: "app-password",
@@ -190,16 +190,16 @@ const availabilityPassAll = async (): Promise<AvailabilityResult> => ({
 const THREE_ACCOUNT_ENV: Record<string, string | undefined> = {
   ...BASE_ENV,
   LLM_ACCOUNTS: JSON.stringify([
-    { baseUrl: "https://one.api/v1", apiKey: "k1", model: "m1" },
-    { baseUrl: "https://two.api/v1", apiKey: "k2", model: "m2" },
-    { baseUrl: "https://three.api/v1", apiKey: "k3", model: "m3" },
+    { id: "acct-one", baseUrl: "https://one.api/v1", apiKey: "k1", model: "m1" },
+    { id: "acct-two", baseUrl: "https://two.api/v1", apiKey: "k2", model: "m2" },
+    { id: "acct-three", baseUrl: "https://three.api/v1", apiKey: "k3", model: "m3" },
   ]),
 };
 
 const threeAccounts: LlmAccount[] = [
-  { baseUrl: "https://one.api/v1", apiKey: "k1", model: "m1" },
-  { baseUrl: "https://two.api/v1", apiKey: "k2", model: "m2" },
-  { baseUrl: "https://three.api/v1", apiKey: "k3", model: "m3" },
+  { id: "acct-one", baseUrl: "https://one.api/v1", apiKey: "k1", model: "m1" },
+  { id: "acct-two", baseUrl: "https://two.api/v1", apiKey: "k2", model: "m2" },
+  { id: "acct-three", baseUrl: "https://three.api/v1", apiKey: "k3", model: "m3" },
 ];
 
 // Temp state files (offline rule: OS temp only, cleaned up once).

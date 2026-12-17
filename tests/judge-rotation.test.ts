@@ -40,8 +40,8 @@ import {
 /** Two-account pool with distinct hosts — tests branch on URL, never call order. */
 function twoAccounts(): LlmAccount[] {
   return [
-    { baseUrl: "https://account-one.api/v1", apiKey: "key-1", model: "model-1" },
-    { baseUrl: "https://account-two.api/v1", apiKey: "key-2", model: "model-2" },
+    { id: "acct-one", baseUrl: "https://account-one.api/v1", apiKey: "key-1", model: "model-1" },
+    { id: "acct-two", baseUrl: "https://account-two.api/v1", apiKey: "key-2", model: "model-2" },
   ];
 }
 
@@ -49,9 +49,14 @@ function twoAccounts(): LlmAccount[] {
  * scan (which cascades the pool through one worker) is exposed. */
 function threeAccounts(): LlmAccount[] {
   return [
-    { baseUrl: "https://account-one.api/v1", apiKey: "key-1", model: "model-1" },
-    { baseUrl: "https://account-two.api/v1", apiKey: "key-2", model: "model-2" },
-    { baseUrl: "https://account-three.api/v1", apiKey: "key-3", model: "model-3" },
+    { id: "acct-one", baseUrl: "https://account-one.api/v1", apiKey: "key-1", model: "model-1" },
+    { id: "acct-two", baseUrl: "https://account-two.api/v1", apiKey: "key-2", model: "model-2" },
+    {
+      id: "acct-three",
+      baseUrl: "https://account-three.api/v1",
+      apiKey: "key-3",
+      model: "model-3",
+    },
   ];
 }
 

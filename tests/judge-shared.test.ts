@@ -18,10 +18,10 @@ import { allAvailabilityBlocked, exhaustionRecord } from "../src/judge-shared.js
 import { freshState } from "./judge-helpers.js";
 
 const ACCOUNTS: LlmAccount[] = [
-  { baseUrl: "https://one.api/v1", apiKey: "k1", model: "m1" },
-  { baseUrl: "https://two.api/v1", apiKey: "k2", model: "m2" },
-  { baseUrl: "https://three.api/v1", apiKey: "k3", model: "m3" },
-  { baseUrl: "https://four.api/v1", apiKey: "k4", model: "m4" },
+  { id: "acct-one", baseUrl: "https://one.api/v1", apiKey: "k1", model: "m1" },
+  { id: "acct-two", baseUrl: "https://two.api/v1", apiKey: "k2", model: "m2" },
+  { id: "acct-three", baseUrl: "https://three.api/v1", apiKey: "k3", model: "m3" },
+  { id: "acct-four", baseUrl: "https://four.api/v1", apiKey: "k4", model: "m4" },
 ];
 
 const TWO = ACCOUNTS.slice(0, 2);
