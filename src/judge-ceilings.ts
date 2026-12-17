@@ -1,22 +1,23 @@
 /**
- * Probe-measured per-account judge ceilings: the flat {baseUrl: ceiling}
- * map the probe job commits to state/judge-ceilings.json, resolved into
- * the index-keyed ceilings the rotation state enforces.
+ * Probe-measured per-account judge ceilings: the flat {id: ceiling} map
+ * the probe job commits to state/judge-ceilings.json (one key per account
+ * id), resolved into the index-keyed ceilings the rotation state enforces.
  *
  * Reader doctrine — a fourth kind between loadState (ENOENT-only degrade)
  * and readPayloadPosts (degrade-everything): a COMMITTED measured-data
  * file whose absence or corruption must never fail a run. Every account
  * without a usable entry is floored at ceiling 1 with exactly one warning
- * naming its baseUrl; the judged output is unchanged. Pool entries that
- * share one baseUrl share one ceiling silently — warnings are for missing
- * data, not for endpoint identity. File keys are trimmed before matching
- * because parseLlmAccounts trims baseUrl and a
- * stray-space key must not silently miss into the default.
+ * naming its id, index, baseUrl, and model; the judged output is
+ * unchanged. File keys are trimmed before matching because
+ * parseLlmAccounts trims ids and a stray-space key must not silently miss
+ * into the default. Old baseUrl-keyed files match nothing (no fallback,
+ * FR-8) — every seat floors at 1 until the next green probe rewrites the
+ * file wholesale.
  *
  * The committed file carries one non-ceiling key: probedAt (epoch seconds
  * of the last successful probe - the watch.yml freshness gate's clock).
- * The resolver skips it; lookups are baseUrl-keyed, so it can never
- * collide with an account.
+ * The resolver skips it; account ids may never take that literal (the
+ * parser reserves it).
  *
  * The writer lives here (not in scripts/) so the write path is
  * unit-testable: the probe script has no test suite, and this module is
@@ -27,7 +28,7 @@ import { JUDGE_CEILINGS_PATH } from "./config.js";
 import type { LlmAccount } from "./judge-account.js";
 import { writeAtomicText } from "./state.js";
 
-/** The committed file shape: trimmed baseUrl -> positive integer ceiling.
+/** The committed file shape: trimmed account id -> positive integer ceiling.
  *  One non-ceiling key rides along: probedAt, the freshness clock the
  *  resolver skips (see resolveCeilings). */
 export type CeilingsFile = Record<string, number>;
@@ -68,12 +69,12 @@ export function resolveCeilings(
   const ceilings = new Map<number, number>();
   const warnings: string[] = [];
   for (const [index, account] of accounts.entries()) {
-    const key = account.baseUrl.trim();
+    const key = account.id.trim();
     const ceiling = byKey.get(key);
     if (ceiling === undefined) {
       ceilings.set(index, 1);
       warnings.push(
-        `judge: no usable ceiling for ${key} — capping at 1 (slow waves until the probe commits ${JUDGE_CEILINGS_PATH})`,
+        `judge: no usable ceiling for account ${index + 1} [${key}] (${account.baseUrl}, model ${account.model}) — capping at 1 (slow waves until the probe commits ${JUDGE_CEILINGS_PATH})`,
       );
     } else {
       ceilings.set(index, ceiling);
