@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-17T00:41:13.410Z",
+  "writtenAt": "2026-12-17T01:09:03.161Z",
   "posts": [
     {
       "platform": "linkedin",
@@ -69,6 +69,48 @@
         {
           "type": "linkedin",
           "value": "react indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539126825877221376",
+      "text": "🚀 BEYOND MATHEMATICAL OPTIMIZATION - POWERED BY RUST.\n\nIntroducing FIRMA v0.3.0 – Fast Optimization in Rust for Mathematics and Algebra.\n\nWhat if mathematical optimization could be formulated as naturally as it appears in a textbook, while being compiled directly into native Rust?\n\nThat is the idea behind FIRMA.\n\nFIRMA is an open-source mathematical optimization ecosystem developed to bring together mathematical modeling, native compilation, high-performance computation, and industrial optimization applications.\n\nWHY FIRMA?\n\n⚡ 18 Optimization Solvers\n\nA unified FIRMA Open Solver Interface (FOSI), connecting native Rust solvers, open-source C-API engines, commercial DLL plugins, mathematical programming drivers, and GPU integration.\n\n⚡ Batched Automatic Differentiation\n\nBenchmark results demonstrate 4.6×–9.3× faster derivative evaluation compared with Other Softwares.\n\n⚡ 9 Optimization Classes\n\nFrom LP and QP to SOCP, SDP, NLP, MINLP, and Distributionally Robust Optimization.\n\n⚡ Native Rust Compilation\n\nDeclarative mathematical models are compiled into native execution, with no interpreter or JIT overhead.\n\n⚡ FIRMA Studio Desktop IDE\n\nAn integrated development environment featuring:\n\n- Live mathematical rendering with KaTeX.\n- CSV and Excel Data Studio.\n- Interactive Plotly visualization.\n- Solver Hub.\n- AI-assisted development with six AI providers.\n- Local AI integration through Ollama and LM Studio.\n\n⚡ Industrial Optimization Ecosystem\n\n- Closed-Loop Digital Twin Hub.\n- Exact Robust Optimization and DRO.\n- REST API and MCP Server.\n- HPC orchestration.\n- Out-of-core Big Data processing.\n\nBEYOND THE FEATURES: COMPUTATIONAL BENCHMARKS\n\nFIRMA's reproducible computational study covers:\n\n- 67 MATPOWER AC-OPF networks, up to 10,000 buses.\n- Nonconvex NLP problems with up to one million variables.\n- COPS 3.0 benchmark problems.\n- Large-scale LQCP and Facility Location problems.\n\nBuilt with Rust. Fully Offline. Zero Telemetry. MIT License.\n\nMy vision is to make mathematical optimization more accessible, flexible, and computationally efficient for researchers, educators, developers, and industrial engineers worldwide.\n\nFIRMA is developed in Indonesia, with a global ambition.\n\nI invite the international research and engineering community to explore, test, evaluate, and contribute to this open-source ecosystem.\n\n🌐 Official Website:\nhttps://lnkd.in/gV5r22Az\n\n💻 GitHub Repository:\nhttps://lnkd.in/g3knCuqB\n\n📥 Download FIRMA v0.3.0:\nhttps://lnkd.in/gV5r22Az\n\n#FIRMA #RustLang #MathematicalOptimization #OperationsResearch #ScientificComputing #HighPerformanceComputing #OpenSource #Engineering #DigitalTwin #Optimization",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539126824581341184",
+      "timestamp": "2026-12-17T00:38:25.492Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539124468267302912",
+      "text": "On 8 December IATA announced a SAF pilot for 2027 that runs through Singapore. SAFCo, the central buyer CAAS set up with the ticket levy, will pool the demand of Fiji Airways and Malaysia Aviation Group. Airbus, Boeing and BOC Aviation buy the environmental attributes, MIGA \"will explore guarantees\".\n\nSo Singapore's buyer now buys also for airlines of other countries. Makes sense, one tender is cheaper than ten.\n\nBut the release has no volume, no price and no guarantee amount. And SAFCo's money is a fixed levy per ticket, S$1 for economy to Bangkok. A fixed budget buys less tonnes when SAF gets expensive. For a plant developer in Malaysia or Indonesia that is a budget, not an offtake.\n\nI watch for the first contract with a tonnage and a tenor.",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539124465541038080",
+      "timestamp": "2026-12-17T00:29:03.394Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539122329222623233",
+      "text": "🏙️ 27 MW OF NEW DATA CENTER CAPACITY IN JAKARTA. BUT IS BUILDING IN THE CITY STILL THE BEST STRATEGY?\n\nIndonesia’s data center industry continues to expand.\n\nDigital Realty Bersama has announced the start of construction on Phase 2 of its CGK11 data center in East Jakarta.\n\nThe expansion will add 27 MW of IT capacity, increasing the facility’s planned total capacity from 5 MW to 32 MW.\n\nCompletion is targeted for 2028.\n\nIt’s another positive development for Indonesia’s digital infrastructure industry.\n\nBut it raises an interesting question.\n\nAs data centers become larger and more power-hungry, should we continue building them within major cities?\n\nThere are clear advantages to urban locations.\n\n🌐 Proximity to established fibre networks and connectivity hubs.\n\n🏢 Access to enterprise customers and technology ecosystems.\n\n👷 Established engineering, maintenance and operational resources.\n\n🔧 Opportunities to expand existing infrastructure.\n\nBut urban development also introduces challenges.\n\n⚡ Securing sufficient electrical capacity.\n\n🏗️ Limited land and complex construction logistics.\n\n🚛 Equipment delivery and access restrictions.\n\n🔊 Noise, heat rejection and environmental considerations.\n\n💰 Higher land and development costs.\n\nAnd when expanding an operational facility, there’s another important consideration.\n\nHow do you deliver major construction works without compromising the reliability of the existing data center?\n\nAs Southeast Asia’s digital infrastructure industry grows, perhaps we’re going to see two increasingly distinct development models.\n\n🏙️ Urban facilities focused on connectivity, enterprise services and strategic locations.\n\n🏗️ Large out-of-town campuses designed around land availability, utility infrastructure and hyperscale requirements.\n\nBoth have a place in the industry.\n\nBut which offers the best long-term opportunity?\n\n💬 LET’S HEAR FROM OUR COMMUNITY.\n\nIf you were developing a new data center in Southeast Asia, which would you choose?\n\nA. An urban location close to customers and connectivity.\n\nB. A large campus outside the city with room for expansion.\n\nC. A hybrid strategy using both.\n\nAnd for those involved in expanding operational data centers, what has been your biggest challenge?\n\nWe’d particularly welcome perspectives from engineers, contractors, developers, commissioning specialists and operators across the region.\n\n🌏 Join Data Center in Southeast Asia — an independent professional community sharing knowledge, experiences and industry developments.\n\n#DataCenter #SoutheastAsia #Indonesia #Jakarta #DataCenterConstruction #DigitalInfrastructure #Hyperscale #Colocation #DataCenterEngineering #Commissioning #CriticalInfrastructure #DataCenterDevelopment #Malaysia #Singapore #Thailand",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7539122329222623233",
+      "timestamp": "2026-12-17T00:20:33.406Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
         }
       ]
     },
@@ -195,6 +237,62 @@
         {
           "type": "linkedin",
           "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539128485034893312",
+      "text": "HubSpot pretty much invented inbound marketing. But in Japan, only 1% of its Japanese prospects were finding it through its English content.\n\nThat's Jeetu Mahtani, who took HubSpot's revenue outside the US from $3M to close to $1B ARR, on the 20VC podcast. \n\nIn Germany it went the other way: about half their German leads came through the English content before they'd localised anything. \n\nOn Japan, Harry Stebbings asked him if they were tempted to pull out.\n\nI think this is where a lot of APAC plans quietly go wrong. \n\nThe board approves a country, the first hire is a seller, and that seller lands in a market where buyers have never seen the company in their own language. \n\nIn the 2025 EF index, Japan ranks 96th of 123 for English, Indonesia 80th and Vietnam 64th. \n\nBuying groups there read and shortlist in their own language, long before any sales call. \n\nSo the rep is basically cold calling, and by month twelve it looks like a people problem. \n\nUsually it's a demand problem, and replacing the rep just restarts the clock.\n\nMahtani's fix was to hire a marketer before your first sales rep, maybe 18 to 24 months ahead, instead of having reps in \"an expensive office with no leads\".\n\nGoing into Japan, Indonesia or Vietnam as a cyber, infrastructure or ERP company, I'd:\n→ make the first hire a local-language marketer who builds your leaders' voices there, not someone translating HQ's blog\n→ give your CEO and practice heads a view on that country's real problems, where its CIOs and CISOs read\n→ in partner-led markets like Japan, make your people known to the partner's engineers, because customers often ask them first\n→ hire the first seller when there's demand to inherit, not a territory to cold call\n\nWhat I'd ask before signing off that first sales hire: how many conversations already come in from that country each month, and how many leaders at our target accounts engage with us in their language.\n--\nhow we build demand in a non-English market before the first sales hire, in the next newsletter here\nhttps://lnkd.in/eX_FJ2Mk",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539034408876568576",
+      "timestamp": "2026-12-17T00:45:01.066Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539127061932785664",
+      "text": "We are currently looking for an experienced and detail-oriented Quality Assurance (QA) Engineer to join our team at PT Timas Suplindo, based in Jakarta, Indonesia, for our offshore Oil & Gas / EPCI project operations. If you are a quality-focused professional with strong experience in quality management systems, audit governance, and offshore/fabrication compliance, we would love to hear from you.\n\nPosition: Quality Assurance (QA) Engineer \nCompany: PT Timas Suplindo \nLocation: Jakarta, Indonesia\n\nKey Responsibilities:\n-Develop, implement, and maintain project Quality Management Plans (QMP), Inspection & Test Plans (ITP), and quality procedures in line with project specifications and international standards.\n-Conduct internal and supplier/subcontractor quality audits and assessments across fabrication yards, workshops, and project activities.\n-Monitor quality documentation, vendor/subcontractor quality deliverables, and Non-Conformance Report (NCR) tracking and close-out.\n-Coordinate with project teams, clients, third-party inspectors, and certifying/classification bodies on quality compliance and reporting.\n\nKey Qualifications & Requirements:\n-Minimum Bachelor's Degree (S1) in Engineering or a relevant technical discipline.\nProven experience in Quality Assurance (QA) within the Oil & Gas, fabrication, or offshore/onshore EPCI industry.\n-Strong understanding of international codes and standards (such as ISO 9001, ASME, AWS, API, or DNV) and quality auditing practices.\n-Proficient in English (both written and spoken) with strong analytical, organizational, and stakeholder communication skills.\n-Ability to join immediately or on short notice is preferred.\n\nHow to Apply: If you meet the qualifications and are interested in this opportunity, please submit your updated CV/Resume to: recruitment.offshore@timas.com Subject Line: Quality Assurance Engineer - [Your Full Name]\n\nNote: Only shortlisted candidates will be contacted. Thank you, and we look forward to reviewing your application!",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539127059902603264",
+      "timestamp": "2026-12-17T00:39:21.772Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539126825877221376",
+      "text": "🚀 BEYOND MATHEMATICAL OPTIMIZATION - POWERED BY RUST.\n\nIntroducing FIRMA v0.3.0 – Fast Optimization in Rust for Mathematics and Algebra.\n\nWhat if mathematical optimization could be formulated as naturally as it appears in a textbook, while being compiled directly into native Rust?\n\nThat is the idea behind FIRMA.\n\nFIRMA is an open-source mathematical optimization ecosystem developed to bring together mathematical modeling, native compilation, high-performance computation, and industrial optimization applications.\n\nWHY FIRMA?\n\n⚡ 18 Optimization Solvers\n\nA unified FIRMA Open Solver Interface (FOSI), connecting native Rust solvers, open-source C-API engines, commercial DLL plugins, mathematical programming drivers, and GPU integration.\n\n⚡ Batched Automatic Differentiation\n\nBenchmark results demonstrate 4.6×–9.3× faster derivative evaluation compared with Other Softwares.\n\n⚡ 9 Optimization Classes\n\nFrom LP and QP to SOCP, SDP, NLP, MINLP, and Distributionally Robust Optimization.\n\n⚡ Native Rust Compilation\n\nDeclarative mathematical models are compiled into native execution, with no interpreter or JIT overhead.\n\n⚡ FIRMA Studio Desktop IDE\n\nAn integrated development environment featuring:\n\n- Live mathematical rendering with KaTeX.\n- CSV and Excel Data Studio.\n- Interactive Plotly visualization.\n- Solver Hub.\n- AI-assisted development with six AI providers.\n- Local AI integration through Ollama and LM Studio.\n\n⚡ Industrial Optimization Ecosystem\n\n- Closed-Loop Digital Twin Hub.\n- Exact Robust Optimization and DRO.\n- REST API and MCP Server.\n- HPC orchestration.\n- Out-of-core Big Data processing.\n\nBEYOND THE FEATURES: COMPUTATIONAL BENCHMARKS\n\nFIRMA's reproducible computational study covers:\n\n- 67 MATPOWER AC-OPF networks, up to 10,000 buses.\n- Nonconvex NLP problems with up to one million variables.\n- COPS 3.0 benchmark problems.\n- Large-scale LQCP and Facility Location problems.\n\nBuilt with Rust. Fully Offline. Zero Telemetry. MIT License.\n\nMy vision is to make mathematical optimization more accessible, flexible, and computationally efficient for researchers, educators, developers, and industrial engineers worldwide.\n\nFIRMA is developed in Indonesia, with a global ambition.\n\nI invite the international research and engineering community to explore, test, evaluate, and contribute to this open-source ecosystem.\n\n🌐 Official Website:\nhttps://lnkd.in/gV5r22Az\n\n💻 GitHub Repository:\nhttps://lnkd.in/g3knCuqB\n\n📥 Download FIRMA v0.3.0:\nhttps://lnkd.in/gV5r22Az\n\n#FIRMA #RustLang #MathematicalOptimization #OperationsResearch #ScientificComputing #HighPerformanceComputing #OpenSource #Engineering #DigitalTwin #Optimization",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539126824581341184",
+      "timestamp": "2026-12-17T00:38:25.492Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539124715299278848",
+      "text": "I sold about IDR 400M of IT hardware in 6 months.\nI'm an engineer. Sales taught me things tech work never did.\n\nAt Netmarks I was a Sales Executive. Most of my customers were Japanese manufacturing companies in Indonesia. I sold servers, UPS units, even scanners for warehouses.\n\n4 things engineers get wrong about sales (I did all of them):\n\n1. We pitch features. Customers buy less risk. A factory doesn't care about specs. It cares that the line doesn't stop.\n2. We answer the question asked. Good sales asks \"why\" one more time. The real problem is often different.\n3. We think the spec sheet closes the deal. Follow-up builds trust. So does saying \"I don't know, I'll check.\"\n4. We avoid price talk. Talking budget early saves both sides weeks.\n\nNow I'm back in infrastructure work, and this makes me better at it. I ask about the business problem first, then the tech.\n\nIf you want to move into Solutions or Pre-sales: learn to listen before you design.\n\nWhat's one sales lesson that helped your tech career?\n\n#Presales #SolutionsEngineering #ITInfrastructure #CareerGrowth",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538065373947019264",
+      "timestamp": "2026-12-17T00:30:02.291Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
         }
       ]
     },
@@ -354,6 +452,34 @@
     },
     {
       "platform": "linkedin",
+      "id": "urn:li:activity:7539029056269467648",
+      "text": "For years, we have been working at the intersection of engineering, industrial automation, advanced control systems, and artificial intelligence.\n\nOur experience spans the entire operational value chain — from the shop floor to enterprise-level intelligence.\n\nWe design and deliver solutions ranging from advanced control systems for Indonesia's National Strategic Projects (PSN), mission-critical infrastructure, industrial data ingestion, and large-scale data processing, to predictive maintenance, failure forecasting, business development, operational cost optimization, and deep learning applications for business process transformation.\n\nToday, we are taking the next step: Sovereign AI.\n\nWe develop secure, air-gapped AI capabilities that enable organizations to harness their own intelligence, retain full control over their data, and operate independently without compromising security, privacy, or operational continuity.\n\nNow, allow us to introduce NUSATEC.\n\nWe don't simply sell systems. We deliver better efficiency, smarter operations, and better business processes.\n\nWe believe technology should not merely automate what organizations already do. It should transform how they think, operate, make decisions, and create value.\n\nNUSATEC — AI + Automation.\n\nPioneering Industrial AIoT in Indonesia. Building strategic technology capabilities for Southeast Asia.\n\nWe don't just build systems. We engineer better ways forward.",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539029053564039168",
+      "timestamp": "2026-12-16T18:09:55.401Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539016385667137536",
+      "text": "🚨 🇮🇩 𝗠𝗔𝗦𝗦𝗜𝗩𝗘 𝗛𝗜𝗥𝗜𝗡𝗚 | 𝗪𝗔𝗦𝗖𝗢 𝗘𝗡𝗚𝗜𝗡𝗘𝗘𝗥𝗜𝗡𝗚 – 𝗜𝗡𝗗𝗢𝗡𝗘𝗦𝗜𝗔\n📌 Copy as received – sharing for the benefit of my professional network.\n🏢 𝗖𝗼𝗺𝗽𝗮𝗻𝘆: WASCO Engineering\n📍 𝗟𝗼𝗰𝗮𝘁𝗶𝗼𝗻: Batam, Riau Islands, Indonesia\n🏗️ 𝗜𝗻𝗱𝘂𝘀𝘁𝗿𝘆: Offshore | EPC | Fabrication\n🔧 𝗢𝗣𝗘𝗡 𝗣𝗢𝗦𝗜𝗧𝗜𝗢𝗡𝗦:\n1️⃣ Contracts Manager\n2️⃣ Structural Superintendent\n3️⃣ Architectural Superintendent\n4️⃣ Scaffolding Superintendent\n5️⃣ EIT Superintendent\n6️⃣ Lead Quantity Surveyor\n7️⃣ Quantity Surveyor\n8️⃣ Field Engineer\n9️⃣ Facility Site Engineer\n🔟 Proposal Engineer (Estimation)\n1️⃣1️⃣ Project Planner\n1️⃣2️⃣ Senior Buyer\n1️⃣3️⃣ Scaffolding Supervisor\n1️⃣4️⃣ Scaffolding Engineer\n\n✅ 𝗚𝗘𝗡𝗘𝗥𝗔𝗟 𝗥𝗘𝗤𝗨𝗜𝗥𝗘𝗠𝗘𝗡𝗧𝗦:\n🔹 Minimum 8+ years of relevant experience in the same role.\n🔹 Offshore, EPC or similar industry background.\n🔹 Good professional English communication skills (written & spoken).\n📩 𝗛𝗢𝗪 𝗧𝗢 𝗔𝗣𝗣𝗟𝗬:\nSend your updated CV to:\n📧 recruitment.batam@wascoenergy.com\n🔗 https://lnkd.in/dr4AuC9u\n📝 Email Subject: Position – Name\n⚠️ Important: WASCO does not request or collect payments at any stage of its recruitment process. Any request for payment is fraudulent.\n\n#WASCO #IndonesiaJobs #BatamJobs #HiringNow #OffshoreJobs #EPCJobs #OilAndGasJobs #EngineeringJobs #ContractsManager #StructuralEngineering #QuantitySurveyor #ProjectPlanner #ScaffoldingJobs #DocumentControl #ConstructionJobs #FabricationJobs #SuperintendentJobs #InternationalJobs #OverseasJobs #CareerOpportunities #Recruitment #JobVacancies",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539016385016999937",
+      "timestamp": "2026-12-16T17:19:34.494Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
       "id": "urn:li:activity:7539122329222623233",
       "text": "🏙️ 27 MW OF NEW DATA CENTER CAPACITY IN JAKARTA. BUT IS BUILDING IN THE CITY STILL THE BEST STRATEGY?\n\nIndonesia’s data center industry continues to expand.\n\nDigital Realty Bersama has announced the start of construction on Phase 2 of its CGK11 data center in East Jakarta.\n\nThe expansion will add 27 MW of IT capacity, increasing the facility’s planned total capacity from 5 MW to 32 MW.\n\nCompletion is targeted for 2028.\n\nIt’s another positive development for Indonesia’s digital infrastructure industry.\n\nBut it raises an interesting question.\n\nAs data centers become larger and more power-hungry, should we continue building them within major cities?\n\nThere are clear advantages to urban locations.\n\n🌐 Proximity to established fibre networks and connectivity hubs.\n\n🏢 Access to enterprise customers and technology ecosystems.\n\n👷 Established engineering, maintenance and operational resources.\n\n🔧 Opportunities to expand existing infrastructure.\n\nBut urban development also introduces challenges.\n\n⚡ Securing sufficient electrical capacity.\n\n🏗️ Limited land and complex construction logistics.\n\n🚛 Equipment delivery and access restrictions.\n\n🔊 Noise, heat rejection and environmental considerations.\n\n💰 Higher land and development costs.\n\nAnd when expanding an operational facility, there’s another important consideration.\n\nHow do you deliver major construction works without compromising the reliability of the existing data center?\n\nAs Southeast Asia’s digital infrastructure industry grows, perhaps we’re going to see two increasingly distinct development models.\n\n🏙️ Urban facilities focused on connectivity, enterprise services and strategic locations.\n\n🏗️ Large out-of-town campuses designed around land availability, utility infrastructure and hyperscale requirements.\n\nBoth have a place in the industry.\n\nBut which offers the best long-term opportunity?\n\n💬 LET’S HEAR FROM OUR COMMUNITY.\n\nIf you were developing a new data center in Southeast Asia, which would you choose?\n\nA. An urban location close to customers and connectivity.\n\nB. A large campus outside the city with room for expansion.\n\nC. A hybrid strategy using both.\n\nAnd for those involved in expanding operational data centers, what has been your biggest challenge?\n\nWe’d particularly welcome perspectives from engineers, contractors, developers, commissioning specialists and operators across the region.\n\n🌏 Join Data Center in Southeast Asia — an independent professional community sharing knowledge, experiences and industry developments.\n\n#DataCenter #SoutheastAsia #Indonesia #Jakarta #DataCenterConstruction #DigitalInfrastructure #Hyperscale #Colocation #DataCenterEngineering #Commissioning #CriticalInfrastructure #DataCenterDevelopment #Malaysia #Singapore #Thailand",
       "author": "linkedin-member",
@@ -419,6 +545,48 @@
         {
           "type": "linkedin",
           "value": "engineer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539124714934501376",
+      "text": "#WCSAbysena",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538022309413044225",
+      "timestamp": "2026-12-17T00:30:02.204Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539122329222623233",
+      "text": "🏙️ 27 MW OF NEW DATA CENTER CAPACITY IN JAKARTA. BUT IS BUILDING IN THE CITY STILL THE BEST STRATEGY?\n\nIndonesia’s data center industry continues to expand.\n\nDigital Realty Bersama has announced the start of construction on Phase 2 of its CGK11 data center in East Jakarta.\n\nThe expansion will add 27 MW of IT capacity, increasing the facility’s planned total capacity from 5 MW to 32 MW.\n\nCompletion is targeted for 2028.\n\nIt’s another positive development for Indonesia’s digital infrastructure industry.\n\nBut it raises an interesting question.\n\nAs data centers become larger and more power-hungry, should we continue building them within major cities?\n\nThere are clear advantages to urban locations.\n\n🌐 Proximity to established fibre networks and connectivity hubs.\n\n🏢 Access to enterprise customers and technology ecosystems.\n\n👷 Established engineering, maintenance and operational resources.\n\n🔧 Opportunities to expand existing infrastructure.\n\nBut urban development also introduces challenges.\n\n⚡ Securing sufficient electrical capacity.\n\n🏗️ Limited land and complex construction logistics.\n\n🚛 Equipment delivery and access restrictions.\n\n🔊 Noise, heat rejection and environmental considerations.\n\n💰 Higher land and development costs.\n\nAnd when expanding an operational facility, there’s another important consideration.\n\nHow do you deliver major construction works without compromising the reliability of the existing data center?\n\nAs Southeast Asia’s digital infrastructure industry grows, perhaps we’re going to see two increasingly distinct development models.\n\n🏙️ Urban facilities focused on connectivity, enterprise services and strategic locations.\n\n🏗️ Large out-of-town campuses designed around land availability, utility infrastructure and hyperscale requirements.\n\nBoth have a place in the industry.\n\nBut which offers the best long-term opportunity?\n\n💬 LET’S HEAR FROM OUR COMMUNITY.\n\nIf you were developing a new data center in Southeast Asia, which would you choose?\n\nA. An urban location close to customers and connectivity.\n\nB. A large campus outside the city with room for expansion.\n\nC. A hybrid strategy using both.\n\nAnd for those involved in expanding operational data centers, what has been your biggest challenge?\n\nWe’d particularly welcome perspectives from engineers, contractors, developers, commissioning specialists and operators across the region.\n\n🌏 Join Data Center in Southeast Asia — an independent professional community sharing knowledge, experiences and industry developments.\n\n#DataCenter #SoutheastAsia #Indonesia #Jakarta #DataCenterConstruction #DigitalInfrastructure #Hyperscale #Colocation #DataCenterEngineering #Commissioning #CriticalInfrastructure #DataCenterDevelopment #Malaysia #Singapore #Thailand",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7539122329222623233",
+      "timestamp": "2026-12-17T00:20:33.406Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539105735004250112",
+      "text": "I work with both Spring Boot and Quarkus, and the way they do dependency injection explains most of the other differences between them.\n\nSpring builds its context when the app starts. It finds your beans, wires them with reflection and creates proxies for things like @Transactional at runtime. If a bean is missing, you find out at startup.\n\nQuarkus does that work during the build. ArC, its CDI implementation, resolves injection points at compile time and generates the wiring as bytecode, so almost no reflection is left at runtime. A missing bean breaks the build. Quarkus also drops beans that nothing injects, which can surprise you if you look one up programmatically (@Unremovable exists for that).\n\nThe speed comes from the same place. A Quarkus service starts much faster and uses less memory, because the work Spring repeats on every start was already done once at build time. Under steady load the gap is a lot smaller, since in JVM mode both run on the same JIT. Native mode starts in milliseconds, but a native image usually has lower peak throughput than the JVM version.\n\nThe price is people. Most Java developers know Spring, and most Java job ads ask for it. Quarkus uses Jakarta annotations and a different idea of what happens at build time, so a Spring developer needs a few weeks before they stop fighting it. When you google an error, there are simply fewer answers.\n\nFor me it comes down to how the service runs. If it scales up and down all day or runs as a function, Quarkus pays off quickly. For a regular service that restarts once a week, I'd still pick Spring, mostly because of hiring.\n\nIf you've moved a team from Spring to Quarkus or back, what made you do it?\n\n#java #springboot #quarkus",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539105731933929472",
+      "timestamp": "2026-12-16T23:14:37.036Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer jakarta"
         }
       ]
     },
@@ -587,6 +755,48 @@
         {
           "type": "linkedin",
           "value": "graphic indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539121078338732032",
+      "text": "Buah Naga Buang Dondong,\n\nOke dooong\n\n🚀 WE ARE HIRING: HEAD OF SAP\n\nInterested or know someone who might be a great fit?\n  \nFeel free to send your updated CV to muhammad.mauludandy@persolapac.com\n\nLet's connect!\n  \n We are currently assisting a leading company in the IT Services & Technology Solutions industry in finding an experiencedHead of SAP to lead its SAP and ERP delivery operations.\n  \nThis is an exciting opportunity for an experienced SAP professional who combines strong technical understanding, solution design capabilities, project delivery leadership, and client-facing experience.\n\nKey Responsibilities:\n\nLead end-to-end SAP and ERP      implementation projects, from requirements gathering and solution design      through deployment, go-live, and hypercare.\nOversee SAP solution architecture      and delivery across SAP ECC and S/4HANA environments.\nManage project scope, timelines,      budgets, resources, risks, and overall delivery quality.\nLead client engagement, business      requirement analysis, solution presentations, and proposal development.\nOversee project financials,      including cost estimation, project margins, and revenue recognition.\nBuild strong relationships with      clients, internal stakeholders, and technology partners.\nEstablish delivery standards,      best practices, and reusable SAP implementation methodologies.\n\nRequirements:\n\nBachelor's degree in Information      Technology, Computer Science, Information Systems, or a related field.\nExtensive experience in SAP/ERP      implementation and project delivery.\nProven experience leading      end-to-end SAP implementation projects.\nStrong understanding of SAP ECC      and/or SAP S/4HANA.\nExperience in solution design,      business requirements gathering, and client-facing engagements.\nStrong leadership, stakeholder      management, and commercial acumen.\nExcellent communication and      problem-solving skills.\n  \n📍 Location: South Jakarta, Indonesia\n 🏢Working Arrangement: Work From Office (WFO)\n 📄Employment Type: 1-Year Contract\n  \n \n  \n \n  \n \n  \n \n  \n ⚡WE ARE HIRING: ELECTRICAL ENGINEER\nWe are currently looking for an experienced Electrical Engineer to join our client's team!\n Seeking candidates with a strong background in electrical maintenance, installation, and troubleshooting, preferably with experience inPLTS (Solar Power Plant) operations and maintenance.\n  📩 Please send your updated CV tohana.putri@persolapac.com\n\n📍 Bandung\n\n📌 Requirements:\n🔹 Technical Certificate or Associate’s Diploma in Electrical Maintenance or a related field.\n 🔹 3–5 years of experience in electrical maintenance, particularly in the installation, maintenance, and repair of electrical equipment and installations within a plant environment.\n 🔹 Practical knowledge of relevant plant equipment and electrical systems.\n 🔹 Good awareness of HSE (Health, Safety & Environment) and quality standards.\n 🔹 Strong teamwork, communication, and collaboration skills.\n 🔹 ISO awareness or working knowledge is preferred.\n 🔹 Experience in PLTS (Solar Power Plant) is highly preferred\n\n📜 Mandatory Certification:\nMust hold a valid SKTTK (Sertifikat Kompetensi Tenaga Teknik Ketenagalistrikan) issued by the Directorate General of Electricity (DJK). The certification must coverPLTS (Solar Power Plant) Operation & Maintenance (O&M).\n\n#Hiring #ElectricalEngineer #ElectricalMaintenance",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539121075503218688",
+      "timestamp": "2026-12-17T00:15:35.172Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539117460201832449",
+      "text": "Employees are the toughest audience in corporate events. They have seen every gathering you have ever thrown.\n\nAt the Asus employee gathering at The Tavia Heritage, Jakarta, the brief was one every HR team knows: make the team feel appreciated, not processed.\n\nWhat made the room work:\n\n1. A theme carried all the way through. \"Future Fantasy\" was not just a backdrop. Stage design, lighting, and content followed one idea, so the night felt intentional.\n2. Recognition got the spotlight. Service awards for employees reaching 10 years were staged with the same care as any VIP segment. The applause was the loudest of the night.\n3. The energy curve was engineered. Live band for dinner, doorprize to spike the room, DJ to close. Nobody checks their phone when the next segment keeps arriving.\n\nAn employee gathering is not a party with a logo. It is internal communication at its most visible.\n\nFrom concept to standing ovation, for the people who build the company.\n\nPlanning a year-end employee gathering? Comment \"YEAREND\" or DM us, and we'll send the corporate event production checklist we run on real projects. Free.\n\n#Truevindo #CorporateEvent #EmployeeEngagement #EventProduction",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539117457265844224",
+      "timestamp": "2026-12-17T00:01:12.541Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539111173334401024",
+      "text": "Excited to be at CVU Asia 2026!\n\nEngaging with thought leaders and practitioners on how vertical urbanism can transform our cities in Jakarta. This is a fantastic opportunity to learn about sustainable design and advanced urban systems that create livable, connected communities.\n\nLet’s connect, share insights, and inspire change together!\n\n#CVUAsia2026 #VerticalUrbanism #JakartaCities",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539111172747206657",
+      "timestamp": "2026-12-16T23:36:13.635Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
         }
       ]
     },
