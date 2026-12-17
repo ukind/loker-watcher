@@ -1,10 +1,10 @@
 # .github/workflows/ — CI gate + scheduled production run
 
 ## Responsibility
-Three workflows: `ci.yml` verifies changes (typecheck, lint, test — read-only, no secrets); `watch.yml` runs the pipeline every 10 minutes with secrets, then commits `state/seen-posts.json` (+ the health file + the glints leg file) back as `github-actions[bot]`. A dispatch-only `probe` job inside watch.yml measures the LLM endpoint and commits `state/judge-ceilings.json`. `probe-glints.yml` is the dispatch-only Glints transport spike: no cron, no state write, no secrets — it runs the same anonymous walk the hosted leg will use and uploads `captures/` as an artifact.
+Three workflows: `ci.yml` verifies changes (typecheck, lint, test — read-only, no secrets); `watch.yml` runs the pipeline every 10 minutes with secrets, then commits `state/seen-posts.json` (+ the health file + the glints leg file) back as `github-actions[bot]`. A dispatch-only `probe` job inside watch.yml measures the LLM endpoint and commits `state/judge-ceilings.json`. `probe-glints.yml` is the dispatch-only Glints transport spike, now the AUTHENTICATED gate (Slice 3): no cron, no state write — it REQUIRES the `GLINTS_SESSION_STATE` secret (a preflight step exits 1 when it is unset; local `npm run probe-glints` keeps the anonymous path, D8), runs the authenticated 'all' walk the hosted leg will use, and uploads `captures/` as an artifact.
 
 ## Sync points (break these and the workflow silently misbehaves)
-- Step `env:` keys ↔ `ENV_NAMES` in `src/config.ts` — watch.yml maps 5 of the 7 ENV_NAMES (`HEARTBEAT_ENABLED` via `vars.` — the one non-secret knob); the LinkedIn names (`LINKEDIN_COOKIES_FILE`, `LINKEDIN_PROFILE_DIR`) are deliberately NOT mapped — PC-only, never enter Actions; unset means enabled
+- Step `env:` keys ↔ `ENV_NAMES` in `src/config.ts` — watch.yml maps 6 of the 8 ENV_NAMES (`HEARTBEAT_ENABLED` via `vars.` — the one non-secret knob; `GLINTS_SESSION_STATE` via `secrets.` — Slice 5 production enable, unset degrades to the anonymous walk, D8); the LinkedIn names (`LINKEDIN_COOKIES_FILE`, `LINKEDIN_PROFILE_DIR`) are deliberately NOT mapped — PC-only, never enter Actions; unset means enabled
 - `jq '.seenPostIds | length'` ↔ `AppState.seenPostIds` in `src/state.ts` — renaming the field would silently read as "0 new"; jq `length` counts KEYS, so it is shape-agnostic across the v2 map (and v1 arrays)
 - `node-version: 22` ↔ `engines.node` in package.json
 - `state/judge-ceilings.json` keys ↔ the pool's account `id`s (`parseLlmAccounts` trims and de-duplicates ids; `resolveCeilings` trims both sides; twins on one baseUrl no longer share a reading)
@@ -16,7 +16,10 @@ Three workflows: `ci.yml` verifies changes (typecheck, lint, test — read-only,
 ```
 ci.yml      # push(main, paths-ignore: state/** — the bot's data commits are not code and
             #   must not re-run the gate)+PRs+dispatch | permissions: contents: read | timeout 10
-            # checkout@v4 → setup-node@v4 (node 22, npm cache) → npm ci → typecheck → lint → test → knip
+            #   checkout → setup-node (node 22, npm cache) → npm ci → typecheck → lint → test → coverage
+            #   (non-gating) → knip → check-circular → check-deps → the madge cycles assertion (a nonzero
+            #   "Processed N files" count; .madgerc skipTypeImports) → npm audit --audit-level=critical
+            #   (dev deps included — the F017 chain is dev-only)
 watch.yml   # cron */10 + dispatch (typed input: force — re-probe ignoring the freshness window)
             # | permissions: contents: write | concurrency: watch (cancel)
             # job probe: dispatch-only GATE, timeout 10, behind the Freshness gate (8h)
@@ -24,7 +27,9 @@ watch.yml   # cron */10 + dispatch (typed input: force — re-probe ignoring the
             # job watch: needs probe (serialization) — schedule ticks skip the probe and
             #   watch's if keeps them alive on the committed ceilings; timeout 8 (< the 10-min cron)
             #   → npm ci (checkout fetch-depth: 0)
-            #   → ms-playwright cache (lockfile hash) → playwright install --only-shell chromium
+            #   → ms-playwright cache (lockfile hash, -full suffix) → playwright install chromium (the FULL
+            #   build — the hardened Glints factory launches channel "chromium"; run 48935006517 proved the
+            #   headless shell cannot serve it; --with-deps still not needed)
             #   → Run watcher (step-scoped secrets) → Commit health (failure path) → Commit state
 ```
 
@@ -58,6 +63,9 @@ README documents an external cron dispatching watch.yml by filename — a wrong-
   env:
     HEARTBEAT_ENABLED: ${{ vars.HEARTBEAT_ENABLED }}   # the one non-secret knob: vars., not secrets.; unset = enabled
     THREADS_SESSION_STATE: ${{ secrets.THREADS_SESSION_STATE }}
+    GLINTS_SESSION_STATE: ${{ secrets.GLINTS_SESSION_STATE }}   # Slice 5 (D9): unset maps to an empty string,
+    #   resolveSession reads null, the run falls back to the anonymous walk (D8) — no fail preflight here
+    #   (that gate lives in probe-glints.yml)
     # no LinkedIn secret: the PC loop pushes state/linkedin-posts.json and
     # this job reads it from the checkout — an absent/stale payload
     # degrades to a threads-only run (src/linkedin-payload.ts, D13)
@@ -66,7 +74,7 @@ README documents an external cron dispatching watch.yml by filename — a wrong-
     GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
   run: npx tsx src/index.ts  # a non-zero exit fails the step → the commit step is skipped
 ```
-Secrets exist only inside this step; the commit-back steps run secret-free. Playwright installs with `--only-shell` — headless-only, the runner image carries the chromium shared libs. The `ms-playwright` cache step (lockfile-hash key) sits ahead of the install, which stays UNCONDITIONAL: a miss self-heals, a hit is a fast no-op.
+Secrets exist only inside this step; the commit-back steps run secret-free. Playwright installs the FULL chromium build — the hardened Glints factory launches channel "chromium", and run 48935006517 proved the headless shell cannot serve it; the runner image carries the chromium shared libs, so --with-deps is still not needed. The `ms-playwright` cache step (lockfile-hash key, `-full` suffix so shell-only entries cannot hit) sits ahead of the install, which stays UNCONDITIONAL: a miss self-heals, a hit is a fast no-op.
 
 ## Commit-back: three invokers (Commit state, Commit ceilings, Commit health); bot identity, no-op guard, deltas, state-set rebase skips, lease push
 ```yaml
@@ -140,9 +148,9 @@ The skip-set grows to the four committed state files
 (`state/seen-posts.json`, `state/judge-ceilings.json`, `state/judge-health.json`, `state/glints-leg.json`).
 
 The script re-establishes errexit itself and exits 0 on push, 1 on a conflict outside the committed state set (`state/seen-posts.json`, `state/judge-ceilings.json`, `state/judge-health.json`, `state/glints-leg.json`) or a second push failure. Each invoker calls it once; the single retry lives inside it. The rebase target is the CHECKOUT BRANCH's own remote head (`git branch --show-current`), not origin/main — a dispatch of a non-main branch must land its commit-back on its own remote head, or its push fights the sibling job's push (run 885). Any conflicted path outside that set aborts the run loudly.
-Accepted cost (F021): a skipped state conflict means the next run re-judges — or the next green probe overwrites the ceilings; the audit tolerates one duplicate digest or one stale-ceiling stretch. The commit-back steps are the only production writers to `state/`: the watch job owns `state/seen-posts.json`, `state/judge-health.json`, AND `state/glints-leg.json` (the success-path Commit state step + the guarded failure-path Commit health step), the probe job owns `state/judge-ceilings.json`.
+Accepted cost (F021): a skipped state conflict means the next run re-judges — or the next green probe overwrites the ceilings; the audit tolerates one duplicate digest or one stale-ceiling stretch. The commit-back steps are the only HOSTED commit-back writers to `state/` (the PC loop writes `state/linkedin-posts.json` through its own rebase+retry push): the watch job owns `state/seen-posts.json`, `state/judge-health.json`, AND `state/glints-leg.json` (the success-path Commit state step + the guarded failure-path Commit health step), the probe job owns `state/judge-ceilings.json`.
 
-State history growth (N017): accepted and documented (2026-11-03). Every match run rewrites the ~1.6 MB seen-state file; prune keeps the file bounded to the 72h window, but git history accumulates one near-full-file rewrite per run, so clone size and CI checkout cost grow without bound. The policy is (a) accept and document. Revisit at 150 MiB loose objects or a 30 s checkout (the N043 threshold): (b) periodic squash of state/ commits via git-filter-repo, or (c) move seen-state out of git (cache/artifact; a redesign).
+State history growth: superseded by the root policy — N043, "gc once, document, no schedule" (see `.rpiv/guidance/architecture.md`, "State history policy" and the F001 gc record there). The revisit trigger (150 MiB loose objects or a 30 s checkout) and the escalation options (periodic squash of state/ commits via git-filter-repo, or moving seen-state out of git) live there too.
 
 ## The probe job: a freshness-gated walk of every account
 ```yaml
@@ -186,7 +194,7 @@ probe:
 
 ## Architectural Boundaries
 - **No build step**: TS runs via tsx; `tsc --noEmit` is typecheck-only
-- **`npm ci`, never `npm install`**; only official `actions/*` at major tags (`@v4`)
+- **`npm ci`, never `npm install`**; only official `actions/*` — watch.yml and ci.yml pin by commit SHA with a `# vX.Y.Z` comment; probe-glints.yml still rides `@v4` tags
 - **ci.yml ignores `state/**` pushes** — the bot's ~10 data commits a day never re-run the gate
 - **Measured-evidence comments** (run ids, dates, timings) defend every non-obvious constant — update them when the value changes
 
@@ -209,7 +217,7 @@ probe:
 4. Shared state or a rate-limited API ⇒ a `concurrency` group with a unique hardcoded name, `cancel-in-progress: false`
 5. `timeout-minutes` strictly below the cron interval, with the envelope-arithmetic comment
 5b. Job reads committed measured data (a producer-stamped `probedAt`-style clock)? Add a boolean `workflow_dispatch` input (`force`), a first-step freshness gate (jq read + `GITHUB_OUTPUT`), and `if: steps.<id>.outputs.fresh != 'true'` on every producer-side step — a skipped window must leave the job GREEN for its dependents
-6. Setup prologue: checkout → setup-node (22, npm cache) → `npm ci`; add `fetch-depth: 0` only when a later step rebases or pushes; add `playwright install --only-shell chromium` (lockfile-hash cache ahead of it) only if a browser is driven
+6. Setup prologue: checkout → setup-node (22, npm cache) → `npm ci`; add `fetch-depth: 0` only when a later step rebases or pushes; add `playwright install chromium` (lockfile-hash cache ahead, `-full` key suffix) only if a browser is driven — the full build whenever a channel needs it (the Glints precedent)
 7. Pushing state? Keep the YAML head (bot identity, state-file-only add, no-op guard, jq delta commit) and invoke `scripts/commit-state-rebase.sh` exactly once — the single retry lives inside the script; keep the jq path in sync with `AppState`
 8. Verify with a manual dispatch before trusting the cron
 </important if>
