@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-17T01:34:45.102Z",
+  "writtenAt": "2026-12-17T02:19:59.668Z",
   "posts": [
     {
       "platform": "linkedin",
@@ -144,6 +144,48 @@
     },
     {
       "platform": "linkedin",
+      "id": "urn:li:activity:7539136054809956352",
+      "text": "On 10 December, the CVU 2026 Asia Conference wrapped up by going out and seeing firsthand some of Jakarta’s most remarkable buildings and spaces.\n\nDelegates got behind-the-scenes tours guided by the developers, architects, engineers and project team members for Autograph Tower, Menara Astra, Two Sudirman, MRT Jakarta Monas Station, and walking tours of Kota Tua, PIK 2 and the Indonesia Design District. \n\nA big thank you to our generous tour hosts: PT Putragaya Wahana, Astra Property, Facade Access Solutions (part of Alimak Group), Two Sudirman, PT. MRT Jakarta, Arup, Agung Sedayu Group, and TOWNLAND.\n\nAnd to the presenters for sharing their time, expertise, buildings, and spaces with us. This was a memorable day!\n\n#cvuAsia2026 #verticalurbanism",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539116968927354880",
+      "timestamp": "2026-12-17T01:15:05.841Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539134936621137920",
+      "text": "WE ARE HIRING!\nAsian Technology Solutions is looking for talented professionals to join our team for the following positions:\n\n1. Cyber Security Engineer\n- Around 5 years of experience in Cybersecurity, Security Engineering, or IT Infrastructure.\n- Bachelor's degree in IT, Computer Science, or related fields.\n- Hands-on experience with cybersecurity tools and security platforms.\n- Familiar with Palo Alto Networks products (Cortex XDR, XSIAM, XSOAR, NGFW, and Prisma Access).\n- Knowledge of AWS, Azure, or Google Cloud is a plus.\n- Good understanding of networking, Windows/Linux, and security fundamentals.\n\n2. Angular Developer\n- Minimum 3 years of experience in Frontend Development.\n- Bachelor's degree in IT, Computer Science, or related fields.\n- Proficient in HTML, JavaScript, CSS, and Bootstrap.\n- Strong knowledge of Angular (Angular 2+).\n- Understanding of OOP, MVC/MVVM, and Modular Architecture.\n- Familiar with Agile methodology, Git, Jira, and SonarQube.\n\n3. Android Developer\n- 3–5 years of experience in Software Development.\n- Strong proficiency in Kotlin and Android Development.\n- Experienced in REST API integration.\n- Familiar with Android Jetpack, Room/SQLite, Retrofit2, Coroutines, and Dependency Injection.\n- Understanding of MVVM, OOP, SOLID Principles, and Modular Architecture.\n- Familiar with Git, CI/CD, and Agile methodology.\n- Banking industry experience is a plus.\n\nInterested in these opportunities?\nApply through LinkedIn or send your updated CV via WhatsApp.\n📩 LinkedIn: https://lnkd.in/gKyh-x8D\n📱 WhatsApp: +62 877-9408-5846\n\nTri Novi Talitha Syahla Zidan Maulana Atsal Nurprayoga Nor Akhila Bernadetta Putri Aprilia Wijaya Asiatek Solusi Indonesia\n\n#WeAreHiring #CyberSecurity #AngularDeveloper #AndroidDeveloper #ITJobs #JobOpportunity #Recruitment",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539134935622877184",
+      "timestamp": "2026-12-17T01:10:39.244Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539133009984241664",
+      "text": "Indonesia's energy transition is also a contractual challenge.\n\nA renewable energy project may have excellent technology, experienced developers and access to financing.\n\nYet it can still fail to reach financial close.\n\nWhy?\n\nBecause lenders and investors need certainty over future revenue.\n\nA Power Purchase Agreement plays a central role in providing that certainty.\n\nFive contractual issues deserve particular attention:\n\n1. Electricity tariff and payment mechanism.\n2. Grid connection responsibilities.\n3. Compensation for curtailment.\n4. Changes in laws and regulations.\n5. Early termination and termination payments.\n\nEach provision can directly affect the project's financial viability.\n\nIndonesia's renewable energy ambitions must therefore be supported by contractual structures that allow projects to secure financing and enter construction.\n\nThe success of our energy transition should not only be measured by announced generation capacity.\n\nIt should also be measured by how many projects reach financial close and become operational.\n\n#EnergyTransition #RenewableEnergy #Indonesia #ProjectFinance #EnergyLaw",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539133009447464960",
+      "timestamp": "2026-12-17T01:02:59.898Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
       "id": "urn:li:activity:7539126825877221376",
       "text": "🚀 BEYOND MATHEMATICAL OPTIMIZATION - POWERED BY RUST.\n\nIntroducing FIRMA v0.3.0 – Fast Optimization in Rust for Mathematics and Algebra.\n\nWhat if mathematical optimization could be formulated as naturally as it appears in a textbook, while being compiled directly into native Rust?\n\nThat is the idea behind FIRMA.\n\nFIRMA is an open-source mathematical optimization ecosystem developed to bring together mathematical modeling, native compilation, high-performance computation, and industrial optimization applications.\n\nWHY FIRMA?\n\n⚡ 18 Optimization Solvers\n\nA unified FIRMA Open Solver Interface (FOSI), connecting native Rust solvers, open-source C-API engines, commercial DLL plugins, mathematical programming drivers, and GPU integration.\n\n⚡ Batched Automatic Differentiation\n\nBenchmark results demonstrate 4.6×–9.3× faster derivative evaluation compared with Other Softwares.\n\n⚡ 9 Optimization Classes\n\nFrom LP and QP to SOCP, SDP, NLP, MINLP, and Distributionally Robust Optimization.\n\n⚡ Native Rust Compilation\n\nDeclarative mathematical models are compiled into native execution, with no interpreter or JIT overhead.\n\n⚡ FIRMA Studio Desktop IDE\n\nAn integrated development environment featuring:\n\n- Live mathematical rendering with KaTeX.\n- CSV and Excel Data Studio.\n- Interactive Plotly visualization.\n- Solver Hub.\n- AI-assisted development with six AI providers.\n- Local AI integration through Ollama and LM Studio.\n\n⚡ Industrial Optimization Ecosystem\n\n- Closed-Loop Digital Twin Hub.\n- Exact Robust Optimization and DRO.\n- REST API and MCP Server.\n- HPC orchestration.\n- Out-of-core Big Data processing.\n\nBEYOND THE FEATURES: COMPUTATIONAL BENCHMARKS\n\nFIRMA's reproducible computational study covers:\n\n- 67 MATPOWER AC-OPF networks, up to 10,000 buses.\n- Nonconvex NLP problems with up to one million variables.\n- COPS 3.0 benchmark problems.\n- Large-scale LQCP and Facility Location problems.\n\nBuilt with Rust. Fully Offline. Zero Telemetry. MIT License.\n\nMy vision is to make mathematical optimization more accessible, flexible, and computationally efficient for researchers, educators, developers, and industrial engineers worldwide.\n\nFIRMA is developed in Indonesia, with a global ambition.\n\nI invite the international research and engineering community to explore, test, evaluate, and contribute to this open-source ecosystem.\n\n🌐 Official Website:\nhttps://lnkd.in/gV5r22Az\n\n💻 GitHub Repository:\nhttps://lnkd.in/g3knCuqB\n\n📥 Download FIRMA v0.3.0:\nhttps://lnkd.in/gV5r22Az\n\n#FIRMA #RustLang #MathematicalOptimization #OperationsResearch #ScientificComputing #HighPerformanceComputing #OpenSource #Engineering #DigitalTwin #Optimization",
       "author": "linkedin-member",
@@ -200,43 +242,99 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539119508129755136",
-      "text": "Natural or alkalized cocoa powder?\nFor food manufacturers, this distinction goes beyond appearance. It can influence flavour, acidity and formulation suitability.\nAlthough both begin with cocoa beans, their processing methods differ.\nNATURAL COCOA\nNot treated through alkalization.\nRetains its naturally acidic characteristics.\nOften presents brighter cocoa notes and lighter or reddish-brown colour.\nALKALIZED COCOA\nTreated with an alkaline agent.\nHas reduced acidity and a higher pH.\nOften develops a milder flavour profile and deeper brown colour.\nThese are general tendencies rather than fixed specifications. Actual characteristics depend on the cocoa beans, processing conditions and product formulation.\nSo, which one is better?\nNeither. The right choice depends on the intended application, desired flavour and colour, pH requirements and interaction with other ingredients.\nFor manufacturers and product developers, understanding these differences is an important part of selecting the right cocoa ingredient.\nWorking on a cocoa-based product? Let's discuss your ingredient requirements.\n#NaturalCocoa #AlkalizedCocoa #CocoaPowder #FoodIngredients #FoodManufacturing #FoodFormulation #B2BIngredients #MAI",
+      "id": "urn:li:activity:7539147368726941696",
+      "text": "https://lnkd.in/epifPiXZ",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539119506858614784",
-      "timestamp": "2026-12-17T00:09:20.805Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7533936945719263233",
+      "timestamp": "2026-12-17T02:00:03.289Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "developer indonesia"
+          "value": "engineer indonesia"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539108448362201088",
-      "text": "What gives Sojitz a foothold in Indonesia’s rooftop solar market? Its relationships with industrial tenants may matter as much as the solar technology itself.\n\nSojitz’s strategy combines access to factory customers with local solar development. It holds 49% of PT Surya Nippon Nusantara (SNN), alongside PT Energi Mitra Investama (EMI), the parent of SUN Energy, which holds 51%. Sojitz identified the GIIC industrial estate in Deltamas, which it helps operate, as a starting point for SNN’s plan to install 100 MWp by 2030. That figure is a target, not installed capacity.\n\nThe model is already reaching customers beyond Deltamas. In August 2026, SUN Energy reported that a 2.2 MWp rooftop system developed with SNN had been commissioned at PT Widatra Bhakti’s pharmaceutical plant in Pasuruan, East Java.\n\nSojitz has also named battery storage as a potential next step. When a developer already knows a factory’s load profile through a rooftop solar project, it has a better starting point for deciding whether a battery would solve a problem worth paying for.\n\nSources:\nhttps://lnkd.in/gM-rSM_N\nhttps://lnkd.in/gsd6EqxP\n\nFor those working with industrial customers in Indonesia: what usually gets a battery project on the table first, costly outages or the chance to use more of the factory’s own solar generation?",
+      "id": "urn:li:activity:7539144665535614977",
+      "text": "https://lnkd.in/g8ZVft3R",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539108445900197888",
-      "timestamp": "2026-12-16T23:25:23.951Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539144664692559872",
+      "timestamp": "2026-12-17T01:49:18.798Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "developer indonesia"
+          "value": "engineer indonesia"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539104982009180160",
-      "text": "Has Bali Become More Expensive? That Depends on Where You Call Home.\n\nWhen we discuss the rising cost of a Bali holiday, we tend to focus on hotel rates, restaurant bills and transport costs on the island. But how much have consumer prices risen at home for Bali’s international visitors?\n\nI reviewed 30 years of IMF consumer price data for Bali’s major international source markets. The gap between Japan and Australia alone is striking.\nCumulative increases in domestic consumer prices between 1995 and 2025 include:\n▪️ India — 517.5%\n▪️ South Korea — 124.3%\n▪️ Australia — 119.5%\n▪️ United Kingdom — 107.1%\n▪️ New Zealand — 102.1%\n▪️ China — 79.0%\n▪️ Japan — 16.7%\nRussia represents an exceptional case, with consumer prices increasing more than 44-fold over the period, reflecting its distinctive economic and monetary history.\n\nBetween 2019 and 2025, consumer prices increased by:\n▪️ Russia — 56.6%\n▪️ India — 35.8%\n▪️ United Kingdom — 28.0%\n▪️ New Zealand — 26.8%\n▪️ Australia — 23.9%\n▪️ Euro Area — 23.0%\n▪️ Singapore — 17.4%\n▪️ South Korea — 17.2%\n▪️ Japan — 11.9%\n▪️ Malaysia — 10.8%\n▪️ China — 6.0%\n\nWhy should Bali’s hotel owners, developers and investors care?\nConsider a hypothetical Bali resort that increased its rupiah-denominated room rates by 30% between 2019 and 2025.\nAssuming unchanged exchange rates, the increase in room rates relative to domestic consumer prices in each source market would have been approximately:\n\n🇮🇳 India — −4.3%\n🇬🇧 United Kingdom — +1.6%\n🇦🇺 Australia — +4.9%\n🇯🇵 Japan — +16.2%\n🇨🇳 China — +22.6%\nThe same resort. The same room. The same nominal price increase. Five materially different relative price outcomes.\n\nIntroduce exchange rate movements, disposable income growth, airfares and competing destination prices, and the picture becomes considerably more complex.\n\nFor hotel investors, this has important implications for:\n▪️ Sustainable average daily rate growth\n▪️ Source market diversification\n▪️ Price elasticity of accommodation demand\n▪️ International destination competitiveness\n▪️ Long-term revenue forecasting and investment underwriting\n\nDomestic inflation alone cannot establish whether international travel has become more affordable. Household income, currency movements and discretionary expenditure ultimately matter.\n\nBali does not have a single international affordability profile. It has a collection of source-market-specific affordability profiles, each evolving at a different rate.\n\nIn my view, understanding these differences should become a fundamental component of hotel market and financial feasibility studies in Bali.\nHow much of Bali’s future hotel room rate growth can its international source markets sustainably absorb?\n\nSource: IMF Consumer Price Index Database. Analysis by PT. Hotel Investment Advisory. Hypothetical illustration assumes constant exchange rates.\n\n#Bali #HotelInvestment #TourismEconomics #HotelDevelopment #HospitalityInvestment #RevenueManagement #Indonesia",
+      "id": "urn:li:activity:7539143299497013249",
+      "text": "WE ARE HIRING!\n\nPT Bakrie Metal Industries is looking for several positions to join our Project Team.\n1. PMCOW / Site Operation\n2. Site Engineer / Quantity Engineer\n3. Supervisor Civil\n\nHow to Apply:\nPlease submit your updated CV along with your Portfolio (PDF format) to:\n📩 hrd.bmi@bakriemetal.co.id CC to:afnan.achmadia@bakriemetal.co.id\n\nSubject Email: [Position] - [Your Name]\n\nPlacement: Duri, Riau, Indonesia\n\nDeadline: December 20th, 2026\n\nSource: Afnan Achmadia",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539104978817277952",
-      "timestamp": "2026-12-16T23:11:37.508Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539143298553327616",
+      "timestamp": "2026-12-17T01:43:53.109Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "developer indonesia"
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539142348593709056",
+      "text": "🚨 HIRING🚨 \n📍 Location: Batam Yard, Indonesia\n📅 Duration:  1 \n🏭 Project: Oil and Gas - FPSO Topside Modules Project\n\nPosition : Topside Construction Manager (Overall)\nPosition : Topside Construction Engineer/QAQC Engineer\n\n***Mandatory experience: FPSO topside module fabrication and integration, covering Process, Compressor, E-House, GTG and Utility Modules.*** candidate more to Indonesia\n\nPlease submit cv's to c.abang@brunel.net\n\n#TopsideConstructionManager #TopsideConstruction #Batam #TopsideConstructionEngineer #QAQC #Indonesia #FPSO #Tosidemodule #Oilandgas #Opentowork",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539142348140818432",
+      "timestamp": "2026-12-17T01:40:06.396Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539144817856102400",
+      "text": "https://lnkd.in/g8ZVft3R",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539144773643956224",
+      "timestamp": "2026-12-17T01:49:55.114Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539142571969880064",
+      "text": "🚀 WE ARE HIRING: SALES ENGINEER 🚀\n📍 Location: Batakan, Balikpapan – East Kalimantan\n\nPT Tradecorp Indonesia is a company engaged in containers (sales, rental & modification), modular / prefabricated buildings, LGS and portacamps. We are looking for a Sales Engineer who is ready to grow our business in East Kalimantan.\n\nResponsibilities:\n- Identify and develop new clients, particularly in the mining, oil & gas, construction, EPC and industrial sectors.\n- Achieve monthly, quarterly and annual sales targets.\n- Deliver product presentations and technical consultations to clients.\n- Translate client requirements into technical and commercial solutions (container modification, modular building, LGS or portacamp).\n- Coordinate with the design, engineering and production teams on technical specifications.\n- Conduct site surveys when needed, and monitor projects through to handover.\n- Follow up on payments, and report sales activities and the pipeline regularly.\n\nQualifications:\n- Diploma or Bachelor's degree, preferably in Civil, Mechanical or Industrial Engineering, or a related field.\n- 3–5 years of experience in B2B sales, preferably in the container, modular building, logistics or construction industry.\n- Strong communication, presentation and negotiation skills, with a target-driven mindset.\n- Good command of English, both spoken and written.\n- An existing client network in the mining, oil & gas, construction or industrial sectors in Kalimantan is an advantage.\n- Willing to conduct field visits and travel to project sites.\n- Has a valid driving license (SIM A/C). Having a personal vehicle is an advantage.\n- Willing to be based in Batakan, Balikpapan.\n\nIf you are interested in this opportunity, please submit your updated CV via the following link: https://lnkd.in/ggRPWWNu\n\nThank you.\n\nSource: Fatwa Muhammad Taufan",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539142570451382272",
+      "timestamp": "2026-12-17T01:40:59.653Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539139815494148096",
+      "text": "🏦 Kredivo Group, Krom, Akulaku Group andPT Bank Neo Commerce Tbk.\nKrom tripled its disclosed financing cooperation limit to IDR 15 trillion in 2025.\nBut how many independent earnings engines does vertical integration actually create?\n\n📱 Same customer.\n💳 Same purchase.\n🏦 Another institution earning from it.\n\nA group can capture more value from each customer without diversifying its exposure.\n\nIf that customer stops spending, how many businesses feel it?\n\n📑 INDONESIA’S BNPL INDUSTRIES: FOUR MODELS, FOUR EXPOSURES | PART II OF IV\n\n🔗 https://lnkd.in/eaeRZHzD\n\n#BNPL #Indonesia #DigitalBanking #Fintech #AtticusAdvisory",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538658348477386752",
+      "timestamp": "2026-12-17T01:30:02.458Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
         }
       ]
     },
@@ -247,6 +345,20 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539137983321612288",
       "timestamp": "2026-12-17T01:22:46.264Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539140331963961344",
+      "text": "📢 WE'RE HIRING | SALES ENGINEER - DIVISION STEEL\n\nIkimura Group is expanding its team and inviting talented individuals with experience or a strong interest in Technical Sales / Industrial Sales to join us.\n\nQualifications:\n• Diploma (D3) or Bachelor's degree (S1) in Engineering, preferably in Mechanical Engineering, Industrial Engineering, Metallurgical Engineering, or a related field.\n• Strong interest in Sales Engineering / Technical Sales.\n• Basic understanding of the steel, manufacturing, machining, or metalworking industries.\n• Ability to understand technical specifications and identify customer requirements.\n• Good communication, negotiation, and presentation skills.\n• Understanding of CNC machine operations and machining processes.\n• Strong problem-solving and interpersonal skills.\n• Target-driven, results-oriented, and self-motivated.\n• Willingness to conduct regular customer visits.\n• A valid Indonesian driving license (SIM A and/or SIM C) is an advantage.\n• Fresh graduates are welcome to apply, particularly those with an engineering background and an interest in sales.\n• Ability to read and interpret engineering drawings.\n\nKey Responsibilities:\n• Achieve sales targets established and approved by the company.\n• Identify, approach, and develop new customers in the steel and manufacturing industries.\n• Maintain and strengthen relationships with existing customers.\n• Identify customers' technical requirements and recommend appropriate product solutions.\n• Understand product specifications and applications to meet customer needs.\n• Conduct sales prospecting through customer visits, phone calls, emails, and other communication channels.\n• Visit customers and deliver product presentations.\n• Respond to and follow up on customer inquiries regarding pricing, specifications, and product requirements.\n• Prepare and submit quotations based on customer requirements and company policies.\n• Follow up on submitted quotations and drive opportunities toward successful deal closures.\n• Negotiate with customers within the authorized limits set by the company.\n• Monitor customer orders, product deliveries, and ongoing customer requirements.\n• Handle customer complaints and coordinate with internal teams to provide appropriate after-sales support.\n• Collaborate with internal teams regarding customer requirements, product availability, orders, and deliveries.\n• Identify new project opportunities and emerging market needs.\n• Prepare regular sales activity reports and sales progress updates as requested by the Sales Manager.\n\nLocation: North Jakarta, Indonesia\nReady to grow your career in technical sales?\nJoin Ikimura and build your career with us!\n\n📩 Apply now and send your cv to : hrd@ikimura.co.id\nEmail Subject: Sales Engineer Steel_Name\n\nSource: Alresna Ramadhani Asodepa",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539140329854316544",
+      "timestamp": "2026-12-17T01:32:05.594Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -270,11 +382,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539140034394947584",
-      "text": "hr-recruitment@raintbk.com",
+      "id": "urn:li:activity:7539137888786030592",
+      "text": "Open Positions – PT Titian Servis Indonesia TITIAN\nURGENTLY NEEDED! \n\nWe are seeking experienced professionals to join our team. The available position:\n\n1. CIVIL ENGINEER\n*Possession of Strong Experience on Scaffolding-Painting-Insulation-Civil Works including earthwork, concrete works and other associated civil maintenance activities \n*Good working knowledge of applicable civil and structural codes and standards, including SNI, PBI, ACI, AISC, and ASTM, as applicable.\n*Proficient in civil engineering materials, construction methods, work execution, inspection requirements, method statements, and Inspection & Test Plans (ITP).\n*Capable of reviewing engineering drawings, specifications, material requirements, quantity take-offs, and technical documentation.\n*Experienced in planning, coordination, and execution of civil maintenance/project works, including field supervision and quality control.\n*Experienced in Turnaround planning and execution, including site execution supervision and coordination with multidisciplinary teams.\n*Familiar with HSE requirements, Permit to Work (PTW), risk assessment/JSA, and quality requirements applicable to civil construction and maintenance activities.\n*Fluent in English, both oral and written.\n*Computer literate, including proficiency in Microsoft Office and commonly used engineering/documentation applications.\n\nRequirements:\n*Bachelor’s degree in Civil Engineering\n*Minimum 3-4 years as Civil Engineer experience in the Oil & Gas industry.\n\n📩 How to Apply:\nSend your updated CV (PDF format) to: recruitment@titianservices.com\nEmail subject: CIVIL ENGINEER – LINKEDIN\n\n*Please be aware of fraudulent recruitment activities. Our recruitment process is entirely free of charge!",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539140033044361216",
-      "timestamp": "2026-12-17T01:30:54.648Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539137887913566208",
+      "timestamp": "2026-12-17T01:22:23.095Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -303,6 +415,20 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539135808868548608",
       "timestamp": "2026-12-17T01:14:07.372Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539140034394947584",
+      "text": "hr-recruitment@raintbk.com",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539140033044361216",
+      "timestamp": "2026-12-17T01:30:54.648Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -424,43 +550,29 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539122329222623233",
-      "text": "🏙️ 27 MW OF NEW DATA CENTER CAPACITY IN JAKARTA. BUT IS BUILDING IN THE CITY STILL THE BEST STRATEGY?\n\nIndonesia’s data center industry continues to expand.\n\nDigital Realty Bersama has announced the start of construction on Phase 2 of its CGK11 data center in East Jakarta.\n\nThe expansion will add 27 MW of IT capacity, increasing the facility’s planned total capacity from 5 MW to 32 MW.\n\nCompletion is targeted for 2028.\n\nIt’s another positive development for Indonesia’s digital infrastructure industry.\n\nBut it raises an interesting question.\n\nAs data centers become larger and more power-hungry, should we continue building them within major cities?\n\nThere are clear advantages to urban locations.\n\n🌐 Proximity to established fibre networks and connectivity hubs.\n\n🏢 Access to enterprise customers and technology ecosystems.\n\n👷 Established engineering, maintenance and operational resources.\n\n🔧 Opportunities to expand existing infrastructure.\n\nBut urban development also introduces challenges.\n\n⚡ Securing sufficient electrical capacity.\n\n🏗️ Limited land and complex construction logistics.\n\n🚛 Equipment delivery and access restrictions.\n\n🔊 Noise, heat rejection and environmental considerations.\n\n💰 Higher land and development costs.\n\nAnd when expanding an operational facility, there’s another important consideration.\n\nHow do you deliver major construction works without compromising the reliability of the existing data center?\n\nAs Southeast Asia’s digital infrastructure industry grows, perhaps we’re going to see two increasingly distinct development models.\n\n🏙️ Urban facilities focused on connectivity, enterprise services and strategic locations.\n\n🏗️ Large out-of-town campuses designed around land availability, utility infrastructure and hyperscale requirements.\n\nBoth have a place in the industry.\n\nBut which offers the best long-term opportunity?\n\n💬 LET’S HEAR FROM OUR COMMUNITY.\n\nIf you were developing a new data center in Southeast Asia, which would you choose?\n\nA. An urban location close to customers and connectivity.\n\nB. A large campus outside the city with room for expansion.\n\nC. A hybrid strategy using both.\n\nAnd for those involved in expanding operational data centers, what has been your biggest challenge?\n\nWe’d particularly welcome perspectives from engineers, contractors, developers, commissioning specialists and operators across the region.\n\n🌏 Join Data Center in Southeast Asia — an independent professional community sharing knowledge, experiences and industry developments.\n\n#DataCenter #SoutheastAsia #Indonesia #Jakarta #DataCenterConstruction #DigitalInfrastructure #Hyperscale #Colocation #DataCenterEngineering #Commissioning #CriticalInfrastructure #DataCenterDevelopment #Malaysia #Singapore #Thailand",
+      "id": "urn:li:activity:7539137111396958208",
+      "text": "Hello LinkedIn network! 👋\n\nI am actively #OpenToWork for full-time roles in Quality Assurance (QA), Quality Control (QC) or Process/Production across Greater Jakarta & Bandung.\n\nWith a Bachelor’s in Textile Chemistry, experience as a Supporting Colorfastness Engineer at Bureau Veritas CPS, and certifications in ISO 9001:2015, ISO 19011:2018, and BNSP Printing, I am ready to contribute to quality excellence and process consistency.\n\nFeel free to reach out via DM or email atnurrohmandeni154@gmail.com. Thank you!\n\n#OpenToWork #QualityAssurance #QualityControl #ISO9001 #HiringIndonesia",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7539122329222623233",
-      "timestamp": "2026-12-17T00:20:33.406Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539137110612779008",
+      "timestamp": "2026-12-17T01:19:17.751Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "engineer jakarta"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539121078338732032",
-      "text": "Buah Naga Buang Dondong,\n\nOke dooong\n\n🚀 WE ARE HIRING: HEAD OF SAP\n\nInterested or know someone who might be a great fit?\n  \nFeel free to send your updated CV to muhammad.mauludandy@persolapac.com\n\nLet's connect!\n  \n We are currently assisting a leading company in the IT Services & Technology Solutions industry in finding an experiencedHead of SAP to lead its SAP and ERP delivery operations.\n  \nThis is an exciting opportunity for an experienced SAP professional who combines strong technical understanding, solution design capabilities, project delivery leadership, and client-facing experience.\n\nKey Responsibilities:\n\nLead end-to-end SAP and ERP      implementation projects, from requirements gathering and solution design      through deployment, go-live, and hypercare.\nOversee SAP solution architecture      and delivery across SAP ECC and S/4HANA environments.\nManage project scope, timelines,      budgets, resources, risks, and overall delivery quality.\nLead client engagement, business      requirement analysis, solution presentations, and proposal development.\nOversee project financials,      including cost estimation, project margins, and revenue recognition.\nBuild strong relationships with      clients, internal stakeholders, and technology partners.\nEstablish delivery standards,      best practices, and reusable SAP implementation methodologies.\n\nRequirements:\n\nBachelor's degree in Information      Technology, Computer Science, Information Systems, or a related field.\nExtensive experience in SAP/ERP      implementation and project delivery.\nProven experience leading      end-to-end SAP implementation projects.\nStrong understanding of SAP ECC      and/or SAP S/4HANA.\nExperience in solution design,      business requirements gathering, and client-facing engagements.\nStrong leadership, stakeholder      management, and commercial acumen.\nExcellent communication and      problem-solving skills.\n  \n📍 Location: South Jakarta, Indonesia\n 🏢Working Arrangement: Work From Office (WFO)\n 📄Employment Type: 1-Year Contract\n  \n \n  \n \n  \n \n  \n \n  \n ⚡WE ARE HIRING: ELECTRICAL ENGINEER\nWe are currently looking for an experienced Electrical Engineer to join our client's team!\n Seeking candidates with a strong background in electrical maintenance, installation, and troubleshooting, preferably with experience inPLTS (Solar Power Plant) operations and maintenance.\n  📩 Please send your updated CV tohana.putri@persolapac.com\n\n📍 Bandung\n\n📌 Requirements:\n🔹 Technical Certificate or Associate’s Diploma in Electrical Maintenance or a related field.\n 🔹 3–5 years of experience in electrical maintenance, particularly in the installation, maintenance, and repair of electrical equipment and installations within a plant environment.\n 🔹 Practical knowledge of relevant plant equipment and electrical systems.\n 🔹 Good awareness of HSE (Health, Safety & Environment) and quality standards.\n 🔹 Strong teamwork, communication, and collaboration skills.\n 🔹 ISO awareness or working knowledge is preferred.\n 🔹 Experience in PLTS (Solar Power Plant) is highly preferred\n\n📜 Mandatory Certification:\nMust hold a valid SKTTK (Sertifikat Kompetensi Tenaga Teknik Ketenagalistrikan) issued by the Directorate General of Electricity (DJK). The certification must coverPLTS (Solar Power Plant) Operation & Maintenance (O&M).\n\n#Hiring #ElectricalEngineer #ElectricalMaintenance",
+      "id": "urn:li:activity:7539136054809956352",
+      "text": "On 10 December, the CVU 2026 Asia Conference wrapped up by going out and seeing firsthand some of Jakarta’s most remarkable buildings and spaces.\n\nDelegates got behind-the-scenes tours guided by the developers, architects, engineers and project team members for Autograph Tower, Menara Astra, Two Sudirman, MRT Jakarta Monas Station, and walking tours of Kota Tua, PIK 2 and the Indonesia Design District. \n\nA big thank you to our generous tour hosts: PT Putragaya Wahana, Astra Property, Facade Access Solutions (part of Alimak Group), Two Sudirman, PT. MRT Jakarta, Arup, Agung Sedayu Group, and TOWNLAND.\n\nAnd to the presenters for sharing their time, expertise, buildings, and spaces with us. This was a memorable day!\n\n#cvuAsia2026 #verticalurbanism",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539121075503218688",
-      "timestamp": "2026-12-17T00:15:35.172Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539116968927354880",
+      "timestamp": "2026-12-17T01:15:05.841Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539121225504305153",
-      "text": "jejenlesmanabinsulaiman@gmail.com",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539121224669466624",
-      "timestamp": "2026-12-17T00:16:10.259Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "engineer jakarta"
         }
       ]
     },
@@ -550,11 +662,39 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539124714934501376",
-      "text": "#WCSAbysena",
+      "id": "urn:li:activity:7539015257856557056",
+      "text": "CBRE Data Centre Solutions (DCS) is growing, and we’re expanding our team in Jakarta, Indonesia!\n\nAs our business continues to expand rapidly across the region, we’re looking for talented professionals who are ready to take the next step in their careers and grow with us.\n\nAt CBRE DCS, you’ll have the opportunity to work in an environment where teamwork matters, people support one another, knowledge is shared, and continuous learning and development are encouraged.\n\nWe’re currently looking for passionate and driven professionals to join our Jakarta team in the following positions:\n* Lead Mechanical Engineer\n* Lead Electrical Engineer\n* Shift Lead\n* BMS/NOC Technician\n\nWhether you’re looking for your next career challenge or an opportunity to develop your expertise in the data centre industry, we’d love to hear from you.\n\nExplore the opportunities and apply through https://lnkd.in/gbyS6tYd.\n\nAlternatively, feel free to reach out to Welly Fitra andTytania F. directly for further information.\n\nLet’s grow together!\n\n#CBRE #CBREDCS #JakartaJobs #DataCentres #Hiring #CareerOpportunities #EngineeringJobs #DataCentreCareers",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538022309413044225",
-      "timestamp": "2026-12-17T00:30:02.204Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539010736757391360",
+      "timestamp": "2026-12-16T17:15:05.603Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539137315118592000",
+      "text": "🚀 WE’RE HIRING .Net Developer\nHalo teman-teman area Jakarta! \nPerkenalkan Saya Muhamad Yusuf Alfari Freelance Tech Recruiter MSBU\nMSBU Konsultan sedang membuka lowongan untuk posis i.Net Developer\n📍 Lokasi: Jakarta (WFO) (Transportation)\nLevel Expectations Middle Level (3-5 years) \n• Implement microservices dengan 70% teknologi di atas \n• Debug distributed systems issues \n• Design database schema dan optimize queries\n• Setup RabbitMQ/Kafka untuk messaging \n• Write comprehensive tests \n• Mentor 1-2 junior developers  \nSenior Level (5+ years)\n • Design complete microservices architecture \n• Make technology decisions dan trade-off analysis \n• Performance tuning dan capacity planning \n• Lead technical discussions • Troubleshoot production issues \n• Mentor team dan code review leadership\nBenefit\n💼 Tipe Pekerjaan: Kontrak\n🎁 Benefit: BPJS TK, BPJS Kesehatan\nBagi Kandidat Memiliki Kualifikasi Sesuai Diatas\nSilahkan Hubungi Dan Kirim CV Ke Whatsapp+6281511552473\nSilahkan Kirim CV Pada Link Berikut :\nhttps://lnkd.in/g4VJUdX7\n#infoloker #lokerupdate #lokerNetDeveloper #lokerOfficialmsbu #lokermsbukonsultan #loker2026 #lokerfree #hiringurgent\nMSBU Konsultan\nLoker Jabodetabek - Lowongan Jakarta Bogor Depok Tangerang Bekasi",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539137314443235328",
+      "timestamp": "2026-12-17T01:20:06.322Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539136054809956352",
+      "text": "On 10 December, the CVU 2026 Asia Conference wrapped up by going out and seeing firsthand some of Jakarta’s most remarkable buildings and spaces.\n\nDelegates got behind-the-scenes tours guided by the developers, architects, engineers and project team members for Autograph Tower, Menara Astra, Two Sudirman, MRT Jakarta Monas Station, and walking tours of Kota Tua, PIK 2 and the Indonesia Design District. \n\nA big thank you to our generous tour hosts: PT Putragaya Wahana, Astra Property, Facade Access Solutions (part of Alimak Group), Two Sudirman, PT. MRT Jakarta, Arup, Agung Sedayu Group, and TOWNLAND.\n\nAnd to the presenters for sharing their time, expertise, buildings, and spaces with us. This was a memorable day!\n\n#cvuAsia2026 #verticalurbanism",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539116968927354880",
+      "timestamp": "2026-12-17T01:15:05.841Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -569,6 +709,20 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539133520846417920",
       "timestamp": "2026-12-17T01:05:01.884Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539124714934501376",
+      "text": "#WCSAbysena",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7538022309413044225",
+      "timestamp": "2026-12-17T00:30:02.204Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -597,62 +751,6 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539105731933929472",
       "timestamp": "2026-12-16T23:14:37.036Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539001839917215745",
-      "text": "Your nerdy cousin in tech (and your mother) will probably talk about AI at Christmas dinner 🍽️ 🎄. They might even wonder if it is taking your job.\n \nOur Cloud Trends 2027 report gives you something better to say than \"I asked ChatGPT\". Devoteam experts graded last year's trends and didn't hold back on what's coming. To help you, here are a few lines to drop between the blinis and the croquettes:\n \n1/ Fully autonomous agents doing the job while you watch?: \"Right now, that's a dream.\"\n2/ Will AI take your job? Human developers are making a comeback, because \"everything is great until something breaks.\"\n3/ Superintelligence in 2027? One expert: \"We all have seen the Terminator.\" The other is a sceptic.\n4/ \"Stop saying you do AI because you prompt a chatbot.\"\n5/ Sometimes AI is \"a bazooka on a mosquito.\"\n6/ Asking an LLM what time it is in Jakarta? \"Use your brain.\"\n \nNot much of a reader? The report looks like a 90s computer magazine: no free CD-ROM, but a free trends bingo. Tick your bets for 2027, and we'll see who was right next year. https://lnkd.in/gEhqfVje\n\nThank you, Aleksandra Juda, Kseniia Satsiuk, Rute Marques, Julien Lemarchal andAudrey Yau for making it, and to our experts for sharing their insights. ✨",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539001837539008512",
-      "timestamp": "2026-12-16T16:21:46.517Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538984160707715072",
-      "text": "Building Headless REST APIs in Liferay 7.4 Using REST Builder – 8 Things Every Developer Should Know\nWhen building custom REST APIs in Liferay DXP, REST Builder is one of the most powerful tools available.\nHowever, there are a few important configurations and development practices that you need to understand before starting.\nAfter working through a REST Builder implementation, I've put together this practical checklist to help developers avoid common mistakes.\n🔹 1. Understand the Module Structure\nREST Builder requires two modules:\n*-api – Contains API definitions and generated interfaces.\n*-impl – Contains resource implementations and business logic.\nCreate both modules using Blade CLI:\nblade create -t rest-builder \\\n-p com.example.demo \\\nmy-module\n🔹 2. Configure rest-config.yaml\nThis configuration file is essential for REST Builder.\nImportant properties include:\napiDir\napiPackagePath\napplication.baseURI\napplication.className\napplication.name\nThese define the API module location, Java package structure and JAX-RS application configuration.\n🔹 3. Understand rest-openapi.yaml\nThis is the foundation of your REST API.\nREST Builder uses the OpenAPI specification to generate Java code.\nRemember:\nSchema → DTO\nTag → Resource\noperationId → Java method\ninfo.version → API version (e.g. /v1.0/)\na\n🔹 4. Execute the buildREST Task\nOnce your YAML configurations are ready, execute:\n./gradlew buildREST\nREST Builder generates:\nDTO classes\nResource interfaces\nBase resource classes\nGraphQL query and mutation classes\nOSGi configuration properties\n🔹 5. Implement Business Logic in the Right Place\nAlways write your custom business logic inside *ResourceImpl classes.\nWhy?\nGenerated Base classes can be overwritten during subsequent REST Builder executions.\nExisting ResourceImpl classes are preserved.\nAvoid modifying generated classes directly.\n🔹 6. Deploy Both Modules\nDeploy both:\nAPI JAR\nImplementation JAR\nVerify the Liferay logs and ensure both OSGi bundles reach the STARTED state.\n🔹 7. Maintain Version Compatibility\nAlways align your configuration with your Liferay environment.\nFor example, in a Liferay 7.4 GA132 setup:\nUse the appropriate javax Java namespace.\nAvoid switching to jakarta unnecessarily.\nPin the REST Builder version (e.g. 1.0.222 for this setup).\nUse the required JDK for your Gradle build environment (JDK 17 in this setup).\n🔹 8. Test Authentication and Environment Configuration\nA few easily overlooked things:\nVerify the actual Tomcat port from server.xml.\nUse valid Basic Authentication credentials.\nOn a fresh database, ensure the user has accepted the Terms of Use and configured a new password.\nOtherwise, you may encounter unexpected HTTP 403 responses.\n One YAML. Multiple API Capabilities.\nOne of the biggest advantages of Liferay REST Builder is that it can generate multiple API capabilities from a single OpenAPI definition:\n✅ REST APIs\n✅ GraphQL support\n✅ OpenAPI documentation\n✅ API Explorer integration",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538984157884919808",
-      "timestamp": "2026-12-16T15:11:31.465Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538942757386625025",
-      "text": "We're #hiring a new Golang Developer in Jakarta Metropolitan Area. Apply today or share this post with your network.",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538942756778328065",
-      "timestamp": "2026-12-16T12:27:00.144Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7538936162996908032",
-      "text": "This is how I helped a botanical skincare brand get a UI kit that keeps its calm, natural feel and leaves nothing for developers to guess.\n\nSkincare brands sell a feeling. Websites run on rules.\n\nVeda's look is leaves, stone and soft green. Beautiful in a photo, but a mood alone doesn't tell a developer what a button does when you press it.\n\nWhen those rules are missing, teams fill the gaps themselves, and the brand slowly drifts.\n\nWhat I found:\nShoppers don't search by product name. They search by problem: dry skin, dullness, irritation. The interface had to speak that language.\n\nWhat I designed:\n→ Search and sorting built around needs: \"serum for dry skin\", \"serum for calm\", categories like Hydration and Calm\n→ A tight palette of 3 colors and Plus Jakarta Sans in 3 weights, so the calm look holds on every screen\n→ Every component in every state: default, hover, pressed, focus, disabled, plus plain error messages\n\nThe result:\nA kit the team can build from straight away. What gets designed is what gets shipped, and shoppers find their product by the problem they want to solve.\n\nOne lesson you can use:\nDesign the disabled and error states before anyone asks. That's where most handoffs break.\n\nIf your brand looks great in photos but feels different on screen, I can help. DM me, or see the full case study (link in the first comment).\n\nWhich state do you think gets forgotten most: focus, disabled or error?\n\n#ProductDesign #UIDesign #UXDesign #DesignSystems #Ecommerce",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538912014090358785",
-      "timestamp": "2026-12-16T12:00:47.919Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -699,6 +797,62 @@
         {
           "type": "linkedin",
           "value": "graphic indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539146615991939073",
+      "text": "Excited to be at CVU Asia 2026!\n\nTaking part in conversations about how vertical urbanism can redefine our cities with global thought leaders in Jakarta.\n\nLet’s collaborate and drive the future of urban design together!\n\n#CVUAsia2026 #VerticalUrbanism #JakartaCities",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539146615404765184",
+      "timestamp": "2026-12-17T01:57:03.823Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539137315118592000",
+      "text": "🚀 WE’RE HIRING .Net Developer\nHalo teman-teman area Jakarta! \nPerkenalkan Saya Muhamad Yusuf Alfari Freelance Tech Recruiter MSBU\nMSBU Konsultan sedang membuka lowongan untuk posis i.Net Developer\n📍 Lokasi: Jakarta (WFO) (Transportation)\nLevel Expectations Middle Level (3-5 years) \n• Implement microservices dengan 70% teknologi di atas \n• Debug distributed systems issues \n• Design database schema dan optimize queries\n• Setup RabbitMQ/Kafka untuk messaging \n• Write comprehensive tests \n• Mentor 1-2 junior developers  \nSenior Level (5+ years)\n • Design complete microservices architecture \n• Make technology decisions dan trade-off analysis \n• Performance tuning dan capacity planning \n• Lead technical discussions • Troubleshoot production issues \n• Mentor team dan code review leadership\nBenefit\n💼 Tipe Pekerjaan: Kontrak\n🎁 Benefit: BPJS TK, BPJS Kesehatan\nBagi Kandidat Memiliki Kualifikasi Sesuai Diatas\nSilahkan Hubungi Dan Kirim CV Ke Whatsapp+6281511552473\nSilahkan Kirim CV Pada Link Berikut :\nhttps://lnkd.in/g4VJUdX7\n#infoloker #lokerupdate #lokerNetDeveloper #lokerOfficialmsbu #lokermsbukonsultan #loker2026 #lokerfree #hiringurgent\nMSBU Konsultan\nLoker Jabodetabek - Lowongan Jakarta Bogor Depok Tangerang Bekasi",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539137314443235328",
+      "timestamp": "2026-12-17T01:20:06.322Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539136508880965632",
+      "text": "BAGSMART is #Hiring: Livestream Host 🎥\n\nAtBAGSMART, we design smart, functional backpacks, luggage, bags and organizers that make daily routines and travel effortless. Today, we ship to 140+ countries and are proud to be anAmazon #1 Best Seller, recognized by the PEOPLE Magazine | PEOPLE.com Travel Awards andNBC News Select Awards.\n\nReady to bring our products to life on screen? We’re looking for an energetic, engagingLivestream Host to join our team!\n\nWhat we’re looking for:\n👉 Willing to Work From Office (WFO) in Sunter, North Jakarta\n👉 Previous experience as a Livestream Host (a relevant background in live streaming e-commerce especially in bags industry is a plus)\n👉 Available to join as soon as possible\n\nReady to apply?\n👉 Submit your application here: bit.ly/HiringBagsmart\n📩 Or email your CV and details directly to fadhlan@bagsmart.com\n\nKnow someone who’d crush this role? Tag them below! 👇\n\n#LivestreamHost #TikTok #Shopee #InfoLoker #JobOpportunity #FreshGraduates #SocialMedia #LiveCommerce #JakartaJobs #InfoLoker #CareerOpportunity #LowonganKerja #LokerJakarta",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539136507291295744",
+      "timestamp": "2026-12-17T01:16:54.100Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539136054809956352",
+      "text": "On 10 December, the CVU 2026 Asia Conference wrapped up by going out and seeing firsthand some of Jakarta’s most remarkable buildings and spaces.\n\nDelegates got behind-the-scenes tours guided by the developers, architects, engineers and project team members for Autograph Tower, Menara Astra, Two Sudirman, MRT Jakarta Monas Station, and walking tours of Kota Tua, PIK 2 and the Indonesia Design District. \n\nA big thank you to our generous tour hosts: PT Putragaya Wahana, Astra Property, Facade Access Solutions (part of Alimak Group), Two Sudirman, PT. MRT Jakarta, Arup, Agung Sedayu Group, and TOWNLAND.\n\nAnd to the presenters for sharing their time, expertise, buildings, and spaces with us. This was a memorable day!\n\n#cvuAsia2026 #verticalurbanism",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539116968927354880",
+      "timestamp": "2026-12-17T01:15:05.841Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
         }
       ]
     },
@@ -779,62 +933,6 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539044226844692480",
       "timestamp": "2026-12-16T19:10:12.613Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539037788567080960",
-      "text": "https://lnkd.in/dPgwn9HJ",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539037787531071491",
-      "timestamp": "2026-12-16T18:44:37.343Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539027157122052096",
-      "text": "Visual perception directly dictates pricing power. If your graphics look like a cheap template made in 2012, prospects will fight you on price every single time. 🎨💎\n\nWhen you examine elite brands and luxury SaaS platforms, notice how understated, elegant typography instantly signals quiet authority and high ticket value.\n\nHere are my 3 go-to typography pairings available directly inside Canva:\n\n1. THE LUXURY EDITORIAL PAIRING:\n- Header: Instrument Serif (Italic or Regular)\n- Body: General Sans or Inter\n- The Vibe: High-end editorial, prestigious advisory, quiet confidence. (This is the exact aesthetic we use across HIGHFUNNEL DIGITAL!)\n\n2. THE ENTERPRISE TECH PAIRING:\n- Header: Syne (Bold or Extra Bold)\n- Body: Plus Jakarta Sans\n- The Vibe: Modern, cutting-edge AI and MarTech, high-velocity infrastructure.\n\n3. THE MODERN MINIMALIST PAIRING:\n- Header: Playfair Display or Cormorant Garamond\n- Body: Montserrat or DM Sans\n- The Vibe: Bespoke consulting, executive coaching, high-trust client relationships.\n\nDesign Rules for High-Ticket Visuals:\n- Stick to 2 fonts maximum.\n- Use generous negative space (let the content breathe).\n- Maintain high contrast: Deep dark backgrounds (#0A1E2F) with crisp white text and a signature accent color (like Teal #14B8A6).\n\nElevate your visual perception, and your premium pricing will follow naturally.\n\n👉 Comment \"FONTS\" below and I'll send you our complete High-Ticket Brand Style Guide!\nhttps://lnkd.in/ddjV7XsD",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539027155805081600",
-      "timestamp": "2026-12-16T18:02:22.609Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539018702772400129",
-      "text": "🚀 Project Development Update | Helpdesk & Ticket Management System\nI'm excited to share an update on my new backend development project: Helpdesk & Ticket Management System, built using Java and Spring Boot.\nI've started building the backend architecture and have made good progress with the initial entity and database design.\n💻 Technology Stack:\nJava 25\nSpring Boot 4.x\nSpring WebMVC\nSpring Data JPA\nHibernate\nPostgreSQL\nLombok\nJakarta Bean Validation\nMaven\n🛠️ What I've Implemented So Far:\n✅ Created the Spring Boot project and configured Maven dependencies.\n✅ Configured PostgreSQL database connectivity.\n✅ Created the initial entity classes:\nUser\nTeam\nCategory\nTicket\nComment\n✅ Started implementing JPA entity relationships:\nOne-to-Many\nMany-to-One\n✅ Used Java Enums for user roles, ticket priorities, and ticket statuses.\n✅ Started creating request and response DTO structures.\n📚 What I'm Learning Through This Project:\nUnderstanding real-world database relationships.\nImplementing entity mapping using JPA and Hibernate.\nDesigning a layered backend architecture.\nStructuring REST APIs using Spring Boot.\nWriting clean and maintainable Java code.\n🚧 What's Next?\nI'll be working on Repository, Service, and Controller layers, followed by REST API development, exception handling, validation, and Postman testing.\nThis project is still under development, and I'm looking forward to sharing more updates as I make progress.\nEvery project brings new challenges, and every challenge is an opportunity to learn something new! 💪\n🔗 GitHub Repository:\nhttps://lnkd.in/dHnnYKuQ\n#Java #SpringBoot #BackendDevelopment #PostgreSQL #Hibernate #SpringDataJPA #JavaDeveloper #LearningJourney #SoftwareDevelopment",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539018701552046080",
-      "timestamp": "2026-12-16T17:28:46.935Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539002906474283008",
-      "text": "[𝐖𝐡𝐚𝐭 𝐈𝐟 𝐖𝐞 𝐁𝐮𝐢𝐥𝐭 𝐚 𝐅𝐢𝐬𝐡𝐢𝐧𝐠 𝐆𝐚𝐦𝐞 𝐓𝐡𝐚𝐭 𝐅𝐞𝐥𝐭 𝐋𝐢𝐤𝐞 𝐇𝐨𝐦𝐞?]\n\nYou can spot Monas, Jakarta’s National Monument, from the dock in Mancing Plenger. Our favorite detail is easier to miss.\n\nThe tire shop is open 24 hours a day. The warung next door is open 25.\n\nWe built the neighborhood before we added fishing. One question in our early design notes shaped what came next.\n\nCould catching a fish give you a reason to knock on a door you’d always walked past?\n\nAt that little corner shop, Patin needs help filling an order. You can start a shift on your own. Once you’ve caught the first fish, a friend can join without making the order any bigger.\n\nThat’s the feeling we wanted. You tell a friend, “Meet me at the warung,” and you both know exactly where to go.\n\nPlay Mancing Plenger on Roblox.\nhttps://lnkd.in/g5mg2CYw\n\n#GZRStudios #GameDevelopment #Roblox",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539002905392037889",
-      "timestamp": "2026-12-16T16:26:00.804Z",
       "surfaces": [
         {
           "type": "linkedin",
