@@ -1,9 +1,6 @@
 {
   "version": 3,
   "seenPostIds": {
-    "4051739125023377218": "2026-12-14T05:14:09.454Z",
-    "4051634334894204184": "2026-12-14T05:14:09.454Z",
-    "4051548765924915207": "2026-12-14T05:14:09.454Z",
     "4051587149647333511": "2026-12-14T05:24:24.248Z",
     "4051556289700228714": "2026-12-14T05:24:24.248Z",
     "4051689052817085614": "2026-12-14T05:24:24.248Z",
@@ -118834,18 +118831,347 @@
     "urn:li:activity:7539179619535691776": "2026-12-17T05:06:42.469Z",
     "urn:li:activity:7539178012903268352": "2026-12-17T05:06:42.469Z",
     "urn:li:activity:7539178089793101825": "2026-12-17T05:06:42.469Z",
-    "urn:li:activity:7539177568718139392": "2026-12-17T05:06:42.469Z"
+    "urn:li:activity:7539177568718139392": "2026-12-17T05:06:42.469Z",
+    "4053914688882417781": "2026-12-17T05:16:26.215Z",
+    "4053914488981882176": "2026-12-17T05:16:26.215Z",
+    "4053914464446266942": "2026-12-17T05:16:26.215Z",
+    "4053914431929714351": "2026-12-17T05:16:26.215Z",
+    "4053914356072851967": "2026-12-17T05:16:26.215Z",
+    "4053914332434051291": "2026-12-17T05:16:26.215Z",
+    "4053914234471384350": "2026-12-17T05:16:26.215Z",
+    "4053914182134625429": "2026-12-17T05:16:26.215Z",
+    "4053914058654703047": "2026-12-17T05:16:26.215Z",
+    "4053913997804403900": "2026-12-17T05:16:26.215Z",
+    "4053913937003458678": "2026-12-17T05:16:26.215Z",
+    "4053913856649670316": "2026-12-17T05:16:26.215Z",
+    "4053913854326023810": "2026-12-17T05:16:26.215Z",
+    "4053913818875238661": "2026-12-17T05:16:26.215Z",
+    "4053857432280232719": "2026-12-17T05:16:26.215Z",
+    "4053913812977550213": "2026-12-17T05:16:26.215Z",
+    "4053913473340349474": "2026-12-17T05:16:26.215Z",
+    "4053913336084921995": "2026-12-17T05:16:26.215Z",
+    "4053913180384597674": "2026-12-17T05:16:26.215Z",
+    "4053913060636186818": "2026-12-17T05:16:26.215Z",
+    "4053913063271228124": "2026-12-17T05:16:26.215Z",
+    "4053912787570881447": "2026-12-17T05:16:26.215Z",
+    "4053505219442310590": "2026-12-17T05:16:26.215Z",
+    "4053912892974538738": "2026-12-17T05:16:26.215Z",
+    "4053912785876705225": "2026-12-17T05:16:26.215Z",
+    "4053912603953077695": "2026-12-17T05:16:26.215Z",
+    "4053912525779505864": "2026-12-17T05:16:26.215Z",
+    "4053912523497852582": "2026-12-17T05:16:26.215Z",
+    "4053912524412190915": "2026-12-17T05:16:26.215Z",
+    "4053912457723281318": "2026-12-17T05:16:26.215Z",
+    "4053912448000020993": "2026-12-17T05:16:26.215Z",
+    "4053912427851178293": "2026-12-17T05:16:26.215Z",
+    "4053912193405679533": "2026-12-17T05:16:26.215Z",
+    "4053912195586669069": "2026-12-17T05:16:26.215Z",
+    "4053911890233580253": "2026-12-17T05:16:26.215Z",
+    "4053911762021654587": "2026-12-17T05:16:26.215Z",
+    "4053911624902461925": "2026-12-17T05:16:26.215Z",
+    "4053911478406102925": "2026-12-17T05:16:26.215Z",
+    "4053911398316731438": "2026-12-17T05:16:26.215Z",
+    "4053911366305956832": "2026-12-17T05:16:26.215Z",
+    "4053911323313960801": "2026-12-17T05:16:26.215Z",
+    "4053910971932997900": "2026-12-17T05:16:26.215Z",
+    "4053910914184013091": "2026-12-17T05:16:26.215Z",
+    "4053910874273064288": "2026-12-17T05:16:26.215Z",
+    "4053910826308034351": "2026-12-17T05:16:26.215Z",
+    "4053910310926579243": "2026-12-17T05:16:26.215Z",
+    "4053908769444356977": "2026-12-17T05:16:26.215Z",
+    "4053908558621874072": "2026-12-17T05:16:26.215Z",
+    "4053907908488798850": "2026-12-17T05:16:26.215Z",
+    "4053914524213792037": "2026-12-17T05:16:26.215Z",
+    "4053906775539306787": "2026-12-17T05:16:26.215Z",
+    "4053908679510092021": "2026-12-17T05:16:26.215Z",
+    "4053905538773242340": "2026-12-17T05:16:26.215Z",
+    "4053905485044228784": "2026-12-17T05:16:26.215Z",
+    "4053914570670078537": "2026-12-17T05:16:26.215Z",
+    "4053914228583581018": "2026-12-17T05:16:26.215Z",
+    "4053914138346355455": "2026-12-17T05:16:26.215Z",
+    "4053914127081646558": "2026-12-17T05:16:26.215Z",
+    "4053913968686853524": "2026-12-17T05:16:26.215Z",
+    "4053913745500445006": "2026-12-17T05:16:26.215Z",
+    "4053913526816935096": "2026-12-17T05:16:26.215Z",
+    "4053913395191983724": "2026-12-17T05:16:26.215Z",
+    "4053913370176953698": "2026-12-17T05:16:26.215Z",
+    "4053913345404889369": "2026-12-17T05:16:26.215Z",
+    "4053913301532833871": "2026-12-17T05:16:26.215Z",
+    "4053913281508894957": "2026-12-17T05:16:26.215Z",
+    "4053913270997932289": "2026-12-17T05:16:26.215Z",
+    "4053913218996048889": "2026-12-17T05:16:26.215Z",
+    "4053913131688480387": "2026-12-17T05:16:26.215Z",
+    "4053913132191590611": "2026-12-17T05:16:26.215Z",
+    "4053913114123665990": "2026-12-17T05:16:26.215Z",
+    "4053913049966561450": "2026-12-17T05:16:26.215Z",
+    "4053913045621150198": "2026-12-17T05:16:26.215Z",
+    "4053913042718811900": "2026-12-17T05:16:26.215Z",
+    "4053912909121751742": "2026-12-17T05:16:26.215Z",
+    "4053912842180010970": "2026-12-17T05:16:26.215Z",
+    "4053912821847061174": "2026-12-17T05:16:26.215Z",
+    "4053912823113756599": "2026-12-17T05:16:26.215Z",
+    "4053912564912831038": "2026-12-17T05:16:26.215Z",
+    "4053912410502935759": "2026-12-17T05:16:26.215Z",
+    "4053912325920537730": "2026-12-17T05:16:26.215Z",
+    "4053912364004581974": "2026-12-17T05:16:26.215Z",
+    "4053912147050266439": "2026-12-17T05:16:26.215Z",
+    "4053912069194405649": "2026-12-17T05:16:26.215Z",
+    "4053911227910522022": "2026-12-17T05:16:26.215Z",
+    "4053911950043905568": "2026-12-17T05:16:26.215Z",
+    "4053913502271918362": "2026-12-17T05:16:26.215Z",
+    "4053911886717911732": "2026-12-17T05:16:26.215Z",
+    "4053911786063986743": "2026-12-17T05:16:26.215Z",
+    "4053911705499202615": "2026-12-17T05:16:26.215Z",
+    "4053911707000737150": "2026-12-17T05:16:26.215Z",
+    "4053911632433549263": "2026-12-17T05:16:26.215Z",
+    "4053911437567026845": "2026-12-17T05:16:26.215Z",
+    "4053911332088439379": "2026-12-17T05:16:26.215Z",
+    "4053911329446298130": "2026-12-17T05:16:26.215Z",
+    "4053911326191433712": "2026-12-17T05:16:26.215Z",
+    "4053911210084603133": "2026-12-17T05:16:26.215Z",
+    "4053911055977649303": "2026-12-17T05:16:26.215Z",
+    "4053910914235263134": "2026-12-17T05:16:26.215Z",
+    "4053914793882681210": "2026-12-17T05:16:26.215Z",
+    "4053908413926094455": "2026-12-17T05:16:26.215Z",
+    "4053908223681592991": "2026-12-17T05:16:26.215Z",
+    "4053907953661152175": "2026-12-17T05:16:26.215Z",
+    "4053906898146584219": "2026-12-17T05:16:26.215Z",
+    "4053905507709639609": "2026-12-17T05:16:26.215Z",
+    "4053914534170628551": "2026-12-17T05:16:26.215Z",
+    "4053913833848438448": "2026-12-17T05:16:26.215Z",
+    "4053913006780747688": "2026-12-17T05:16:26.215Z",
+    "4053913006983227402": "2026-12-17T05:16:26.215Z",
+    "4053912958120080166": "2026-12-17T05:16:26.215Z",
+    "4053526603136962079": "2026-12-17T05:16:26.215Z",
+    "4053912733707989468": "2026-12-17T05:16:26.215Z",
+    "4053912477838261310": "2026-12-17T05:16:26.215Z",
+    "4053912418916640522": "2026-12-17T05:16:26.215Z",
+    "4053911293668107453": "2026-12-17T05:16:26.215Z",
+    "4053911075708031510": "2026-12-17T05:16:26.215Z",
+    "4053910113425007639": "2026-12-17T05:16:26.215Z",
+    "4053909973637370582": "2026-12-17T05:16:26.215Z",
+    "4053907691517451619": "2026-12-17T05:16:26.215Z",
+    "4053906158817318936": "2026-12-17T05:16:26.215Z",
+    "4053905470413911079": "2026-12-17T05:16:26.215Z",
+    "4053915063600620887": "2026-12-17T05:16:26.215Z",
+    "4053914832017178721": "2026-12-17T05:16:26.215Z",
+    "4053912083826442572": "2026-12-17T05:16:26.215Z",
+    "4053236475311208355": "2026-12-17T05:16:26.215Z",
+    "4053909902276368582": "2026-12-17T05:16:26.215Z",
+    "4053915163042661880": "2026-12-17T05:16:26.215Z",
+    "4053319621776433203": "2026-12-17T05:16:26.215Z",
+    "4053913322798391312": "2026-12-17T05:16:26.215Z",
+    "4053911596262643380": "2026-12-17T05:16:26.215Z",
+    "4053913189478252931": "2026-12-17T05:16:26.215Z",
+    "4053903281172241696": "2026-12-17T05:16:26.215Z",
+    "4053913136671991128": "2026-12-17T05:16:26.215Z",
+    "4053912972213089923": "2026-12-17T05:16:26.215Z",
+    "4053911849514824517": "2026-12-17T05:16:26.215Z",
+    "4053910819200734875": "2026-12-17T05:16:26.215Z",
+    "4053908554922414888": "2026-12-17T05:16:26.215Z",
+    "4053580344192075511": "2026-12-17T05:16:26.215Z",
+    "4053907298469261180": "2026-12-17T05:16:26.215Z",
+    "4053907058361337345": "2026-12-17T05:16:26.215Z",
+    "4053905269927019594": "2026-12-17T05:16:26.215Z",
+    "4053915140030280562": "2026-12-17T05:16:26.215Z",
+    "4053873186227472598": "2026-12-17T05:16:26.215Z",
+    "4053915046111189836": "2026-12-17T05:16:26.215Z",
+    "4053915207717112024": "2026-12-17T05:16:26.215Z",
+    "4053915197543136746": "2026-12-17T05:16:26.215Z",
+    "4053915179917878087": "2026-12-17T05:16:26.215Z",
+    "4053910769783524306": "2026-12-17T05:16:26.215Z",
+    "4053910106035973445": "2026-12-17T05:16:26.215Z",
+    "4053910018291125889": "2026-12-17T05:16:26.215Z",
+    "4053911414615062876": "2026-12-17T05:16:26.215Z",
+    "4053915378485780595": "2026-12-17T05:16:26.215Z",
+    "4053915364140979778": "2026-12-17T05:16:26.215Z",
+    "4053893997935086611": "2026-12-17T05:16:26.215Z",
+    "4053887930398463926": "2026-12-17T05:16:26.215Z",
+    "4053907096855697862": "2026-12-17T05:16:26.215Z",
+    "4053832929423947722": "2026-12-17T05:16:26.215Z",
+    "4053793553976137038": "2026-12-17T05:16:26.215Z",
+    "4053915447993056039": "2026-12-17T05:16:26.215Z",
+    "4053913087966908296": "2026-12-17T05:16:26.215Z",
+    "4053912129165500223": "2026-12-17T05:16:26.215Z",
+    "4053911143043304586": "2026-12-17T05:16:26.215Z",
+    "4053911008926985776": "2026-12-17T05:16:26.215Z",
+    "4053914352692156141": "2026-12-17T05:16:26.215Z",
+    "4053904233371755349": "2026-12-17T05:16:26.215Z",
+    "4053914139386333210": "2026-12-17T05:16:26.215Z",
+    "4053332890364363865": "2026-12-17T05:16:26.215Z",
+    "4053914126552111276": "2026-12-17T05:16:26.215Z",
+    "4053914101864360497": "2026-12-17T05:16:26.215Z",
+    "4052611802039202977": "2026-12-17T05:16:26.215Z",
+    "4053914057848158628": "2026-12-17T05:16:26.215Z",
+    "4053913896099001446": "2026-12-17T05:16:26.215Z",
+    "4053913832817270459": "2026-12-17T05:16:26.215Z",
+    "4053913751287582449": "2026-12-17T05:16:26.215Z",
+    "4053915246187991013": "2026-12-17T05:16:26.215Z",
+    "4053914941807479057": "2026-12-17T05:16:26.215Z",
+    "4053914893698841917": "2026-12-17T05:16:26.215Z",
+    "4053914825029673555": "2026-12-17T05:16:26.215Z",
+    "4053913533753968769": "2026-12-17T05:16:26.215Z",
+    "4053913601400087722": "2026-12-17T05:16:26.215Z",
+    "4053913554215194966": "2026-12-17T05:16:26.215Z",
+    "4053913422101710218": "2026-12-17T05:16:26.215Z",
+    "4053912892486971125": "2026-12-17T05:16:26.215Z",
+    "4053912955786409191": "2026-12-17T05:16:26.215Z",
+    "4053912769526941190": "2026-12-17T05:16:26.215Z",
+    "4053853011121936752": "2026-12-17T05:16:26.215Z",
+    "4053912489942979313": "2026-12-17T05:16:26.215Z",
+    "4053912356244723140": "2026-12-17T05:16:26.215Z",
+    "4052444734949619480": "2026-12-17T05:16:26.215Z",
+    "4053914237281777188": "2026-12-17T05:16:26.215Z",
+    "4053912357453777721": "2026-12-17T05:16:26.215Z",
+    "4053901085346364365": "2026-12-17T05:16:26.215Z",
+    "4053912077659704098": "2026-12-17T05:16:26.215Z",
+    "4053902533344794113": "2026-12-17T05:16:26.215Z",
+    "4053912046789631309": "2026-12-17T05:16:26.215Z",
+    "4053911955094235992": "2026-12-17T05:16:26.215Z",
+    "4053911764848556617": "2026-12-17T05:16:26.215Z",
+    "4053298341237209387": "2026-12-17T05:16:26.215Z",
+    "4053911614718080557": "2026-12-17T05:16:26.215Z",
+    "4053911532324681968": "2026-12-17T05:16:26.215Z",
+    "4053870053249140690": "2026-12-17T05:16:26.215Z",
+    "4053911272630605176": "2026-12-17T05:16:26.215Z",
+    "4053911077586727296": "2026-12-17T05:16:26.215Z",
+    "4053910068932498108": "2026-12-17T05:16:26.215Z",
+    "4053909787000394791": "2026-12-17T05:16:26.215Z",
+    "4053280409823456270": "2026-12-17T05:16:26.215Z",
+    "4053912531886965151": "2026-12-17T05:16:26.215Z",
+    "4053907641595957199": "2026-12-17T05:16:26.215Z",
+    "4053915473737224161": "2026-12-17T05:16:26.215Z",
+    "4053914077008994556": "2026-12-17T05:16:26.215Z",
+    "4053912420007459466": "2026-12-17T05:16:26.215Z",
+    "4053908363587206518": "2026-12-17T05:16:26.215Z",
+    "4053901538363538020": "2026-12-17T05:16:26.215Z",
+    "4053746184220568724": "2026-12-17T05:16:26.215Z",
+    "4053915603851845182": "2026-12-17T05:16:26.215Z",
+    "4053906279756251051": "2026-12-17T05:16:26.215Z",
+    "4053898744126128096": "2026-12-17T05:16:26.215Z",
+    "4053872449841964991": "2026-12-17T05:16:26.215Z",
+    "4053897029000239678": "2026-12-17T05:16:26.215Z",
+    "4053885828901145840": "2026-12-17T05:16:26.215Z",
+    "4053912382433560475": "2026-12-17T05:16:26.215Z",
+    "4053912354625339376": "2026-12-17T05:16:26.215Z",
+    "4053908720555381396": "2026-12-17T05:16:26.215Z",
+    "4053915199035933920": "2026-12-17T05:16:26.215Z",
+    "4053911554830632051": "2026-12-17T05:16:26.215Z",
+    "4053885035556459498": "2026-12-17T05:16:26.215Z",
+    "4053884682797436862": "2026-12-17T05:16:26.215Z",
+    "4053914034419886541": "2026-12-17T05:16:26.215Z",
+    "4053915794098659682": "2026-12-17T05:16:26.215Z",
+    "4053913992619222397": "2026-12-17T05:16:26.215Z",
+    "4053894727425141027": "2026-12-17T05:16:26.215Z",
+    "4053915371740300016": "2026-12-17T05:16:26.215Z",
+    "4053851962687923042": "2026-12-17T05:16:26.215Z",
+    "4053915139459774148": "2026-12-17T05:16:26.215Z",
+    "4053904011174196493": "2026-12-17T05:16:26.215Z",
+    "4053909195317784340": "2026-12-17T05:16:26.215Z",
+    "4053907842461754361": "2026-12-17T05:16:26.215Z",
+    "4053904809743912627": "2026-12-17T05:16:26.215Z",
+    "4053904484660912988": "2026-12-17T05:16:26.215Z",
+    "4053912040499043796": "2026-12-17T05:16:26.215Z",
+    "4053911392420298060": "2026-12-17T05:16:26.215Z",
+    "4053894472690224773": "2026-12-17T05:16:26.215Z",
+    "4053903481049025723": "2026-12-17T05:16:26.215Z",
+    "4053908671927652942": "2026-12-17T05:16:26.215Z",
+    "4053907173823020337": "2026-12-17T05:16:26.215Z",
+    "4053903461745259855": "2026-12-17T05:16:26.215Z",
+    "4053896712943324629": "2026-12-17T05:16:26.215Z",
+    "4053910755471619256": "2026-12-17T05:16:26.215Z",
+    "4053886675846750390": "2026-12-17T05:16:26.215Z",
+    "4053900318366519368": "2026-12-17T05:16:26.215Z",
+    "4053875590838697496": "2026-12-17T05:16:26.215Z",
+    "4053903777795561619": "2026-12-17T05:16:26.215Z",
+    "4053893442400701537": "2026-12-17T05:16:26.215Z",
+    "4053890991005799223": "2026-12-17T05:16:26.215Z",
+    "4053909701384989439": "2026-12-17T05:16:26.215Z",
+    "4053892545323759183": "2026-12-17T05:16:26.215Z",
+    "4053891924491465869": "2026-12-17T05:16:26.215Z",
+    "4053886716784965202": "2026-12-17T05:16:26.215Z",
+    "4053890364973048640": "2026-12-17T05:16:26.215Z",
+    "4053908512735494696": "2026-12-17T05:16:26.215Z",
+    "4053887616127371917": "2026-12-17T05:16:26.215Z",
+    "4053887811027774338": "2026-12-17T05:16:26.215Z",
+    "4053891895029770612": "2026-12-17T05:16:26.215Z",
+    "4053809249986323303": "2026-12-17T05:16:26.215Z",
+    "4053858616649963232": "2026-12-17T05:16:26.215Z",
+    "4053884260893141235": "2026-12-17T05:16:26.215Z",
+    "4053869449907869674": "2026-12-17T05:16:26.215Z",
+    "4053851729703486107": "2026-12-17T05:16:26.215Z",
+    "4053911753826446978": "2026-12-17T05:16:26.215Z",
+    "4053896439029639286": "2026-12-17T05:16:26.215Z",
+    "4053902390596786544": "2026-12-17T05:16:26.215Z",
+    "4053908243956831530": "2026-12-17T05:16:26.215Z",
+    "4053902792083675721": "2026-12-17T05:16:26.215Z",
+    "4053894558864920379": "2026-12-17T05:16:26.215Z",
+    "4053906615686071879": "2026-12-17T05:16:26.215Z",
+    "4053879822279107109": "2026-12-17T05:16:26.215Z",
+    "4053903926836004286": "2026-12-17T05:16:26.215Z",
+    "4053897402789365031": "2026-12-17T05:16:26.215Z",
+    "4053909670816725071": "2026-12-17T05:16:26.215Z",
+    "4053857677227599382": "2026-12-17T05:16:26.215Z",
+    "4053863209765612966": "2026-12-17T05:16:26.215Z",
+    "4053909909297949880": "2026-12-17T05:16:26.215Z",
+    "4053858012552667072": "2026-12-17T05:16:26.215Z",
+    "4053888317062300635": "2026-12-17T05:16:26.215Z",
+    "4053845426805421564": "2026-12-17T05:16:26.215Z",
+    "4053894345592998830": "2026-12-17T05:16:26.215Z",
+    "4053835180682703922": "2026-12-17T05:16:26.215Z",
+    "4053855914696968547": "2026-12-17T05:16:26.215Z",
+    "4053858332292609428": "2026-12-17T05:16:26.215Z",
+    "4053821706061581598": "2026-12-17T05:16:26.215Z",
+    "4053831293862908705": "2026-12-17T05:16:26.215Z",
+    "4053911544345473375": "2026-12-17T05:16:26.215Z",
+    "4053853678629629292": "2026-12-17T05:16:26.215Z",
+    "4053387930848331364": "2026-12-17T05:16:26.215Z",
+    "4053805200335241791": "2026-12-17T05:16:26.215Z",
+    "4053888493725827727": "2026-12-17T05:16:26.215Z",
+    "4053705894559609343": "2026-12-17T05:16:26.215Z",
+    "4053892133854388741": "2026-12-17T05:16:26.215Z",
+    "4053893108056239999": "2026-12-17T05:16:26.215Z",
+    "4053899123368479244": "2026-12-17T05:16:26.215Z",
+    "4053884725823795868": "2026-12-17T05:16:26.215Z",
+    "4053789908790957220": "2026-12-17T05:16:26.215Z",
+    "4053707579712649579": "2026-12-17T05:16:26.215Z",
+    "4053800866610676882": "2026-12-17T05:16:26.215Z",
+    "4053851504058122152": "2026-12-17T05:16:26.215Z",
+    "4053835131366445519": "2026-12-17T05:16:26.215Z",
+    "4053914550695644338": "2026-12-17T05:16:26.215Z",
+    "4053908312383030171": "2026-12-17T05:16:26.215Z",
+    "4053833742205364907": "2026-12-17T05:16:26.215Z",
+    "4053874248921649955": "2026-12-17T05:16:26.215Z",
+    "4053855256149486240": "2026-12-17T05:16:26.215Z",
+    "4053783002006932278": "2026-12-17T05:16:26.215Z",
+    "4053885270722669395": "2026-12-17T05:16:26.215Z",
+    "4053897678244668253": "2026-12-17T05:16:26.215Z",
+    "4053884539378592960": "2026-12-17T05:16:26.215Z",
+    "4053861965030796879": "2026-12-17T05:16:26.215Z",
+    "4053796900838756693": "2026-12-17T05:16:26.215Z",
+    "4053891135843360224": "2026-12-17T05:16:26.215Z",
+    "4053901342816415651": "2026-12-17T05:16:26.215Z",
+    "4053591204376858758": "2026-12-17T05:16:26.215Z",
+    "4053905609967499944": "2026-12-17T05:16:26.215Z",
+    "4053796951640700532": "2026-12-17T05:16:26.215Z",
+    "4053866937864963669": "2026-12-17T05:16:26.215Z",
+    "4053873751268586527": "2026-12-17T05:16:26.215Z",
+    "4053723278471618807": "2026-12-17T05:16:26.215Z",
+    "4053889122905063735": "2026-12-17T05:16:26.215Z",
+    "4053868869735825025": "2026-12-17T05:16:26.215Z",
+    "4053793616874438829": "2026-12-17T05:16:26.215Z",
+    "4053914086168115231": "2026-12-17T05:16:26.215Z",
+    "4053908779954874767": "2026-12-17T05:16:26.215Z",
+    "4053771095743454408": "2026-12-17T05:16:26.215Z",
+    "4053909704715775184": "2026-12-17T05:16:26.215Z",
+    "4053861294612465617": "2026-12-17T05:16:26.215Z",
+    "4053913305491665673": "2026-12-17T05:16:26.215Z",
+    "4053882592842800226": "2026-12-17T05:16:26.215Z",
+    "4053817060466996906": "2026-12-17T05:16:26.215Z",
+    "4053785262114870001": "2026-12-17T05:16:26.215Z",
+    "4053913954962421943": "2026-12-17T05:16:26.215Z"
   },
   "judgedPairs": {
-    "4051739125023377218": {
-      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\"]]": "2026-12-14T05:14:09.454Z"
-    },
-    "4051634334894204184": {
-      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\"]]": "2026-12-14T05:14:09.454Z"
-    },
-    "4051548765924915207": {
-      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\"]]": "2026-12-14T05:14:09.454Z"
-    },
     "4051587149647333511": {
       "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\"]]": "2026-12-14T05:24:24.248Z"
     },
@@ -163010,7 +163336,8 @@
       "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\"]]": "2026-12-14T17:35:38.281Z"
     },
     "4052109241523327262": {
-      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\"]]": "2026-12-14T17:35:38.281Z"
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\"]]": "2026-12-14T17:35:38.281Z",
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
     },
     "4052108154452168939": {
       "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\"]]": "2026-12-14T17:35:38.281Z"
@@ -476328,6 +476655,1020 @@
     },
     "urn:li:activity:7539177568718139392": {
       "[[\"graphic designer\",\"graphic design\",\"desainer grafis\",\"ui designer\",\"ux designer\",\"product designer\",\"visual designer\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:06:42.469Z"
+    },
+    "4053914688882417781": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914488981882176": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914464446266942": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914431929714351": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914356072851967": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914332434051291": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914234471384350": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914182134625429": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914058654703047": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913997804403900": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913937003458678": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913856649670316": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913854326023810": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913818875238661": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053857432280232719": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913812977550213": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913473340349474": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913336084921995": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913180384597674": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913060636186818": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913063271228124": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912787570881447": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053505219442310590": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912892974538738": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912785876705225": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912603953077695": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912525779505864": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912523497852582": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912524412190915": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912457723281318": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912448000020993": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912427851178293": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912193405679533": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912195586669069": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911890233580253": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911762021654587": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911624902461925": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911478406102925": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911398316731438": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911366305956832": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911323313960801": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053910971932997900": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053910914184013091": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053910874273064288": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053910826308034351": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053910310926579243": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053908769444356977": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053908558621874072": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053907908488798850": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914524213792037": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053906775539306787": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053908679510092021": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053905538773242340": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053905485044228784": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914570670078537": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914228583581018": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914138346355455": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914127081646558": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913968686853524": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913745500445006": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913526816935096": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913395191983724": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913370176953698": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913345404889369": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913301532833871": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913281508894957": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913270997932289": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913218996048889": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913131688480387": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913132191590611": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913114123665990": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913049966561450": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913045621150198": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913042718811900": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912909121751742": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912842180010970": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912821847061174": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912823113756599": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912564912831038": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912410502935759": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912325920537730": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912364004581974": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912147050266439": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912069194405649": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911227910522022": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911950043905568": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913502271918362": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911886717911732": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911786063986743": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911705499202615": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911707000737150": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911632433549263": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911437567026845": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911332088439379": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911329446298130": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911326191433712": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911210084603133": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911055977649303": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053910914235263134": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914793882681210": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053908413926094455": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053908223681592991": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053907953661152175": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053906898146584219": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053905507709639609": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914534170628551": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913833848438448": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913006780747688": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913006983227402": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912958120080166": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053526603136962079": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912733707989468": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912477838261310": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912418916640522": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911293668107453": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911075708031510": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053910113425007639": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053909973637370582": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053907691517451619": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053906158817318936": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053905470413911079": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915063600620887": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914832017178721": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912083826442572": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053236475311208355": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053909902276368582": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915163042661880": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053319621776433203": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913322798391312": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911596262643380": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913189478252931": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053903281172241696": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913136671991128": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912972213089923": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911849514824517": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053910819200734875": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053908554922414888": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053580344192075511": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053907298469261180": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053907058361337345": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053905269927019594": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915140030280562": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053873186227472598": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915046111189836": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915207717112024": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915197543136746": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915179917878087": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053910769783524306": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053910106035973445": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053910018291125889": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911414615062876": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915378485780595": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915364140979778": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053893997935086611": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053887930398463926": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053907096855697862": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053832929423947722": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053793553976137038": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915447993056039": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913087966908296": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912129165500223": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911143043304586": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911008926985776": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914352692156141": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053904233371755349": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914139386333210": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053332890364363865": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914126552111276": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914101864360497": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4052611802039202977": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914057848158628": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913896099001446": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913832817270459": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913751287582449": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915246187991013": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914941807479057": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914893698841917": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914825029673555": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913533753968769": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913601400087722": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913554215194966": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913422101710218": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912892486971125": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912955786409191": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912769526941190": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053853011121936752": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912489942979313": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912356244723140": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4052444734949619480": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914237281777188": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912357453777721": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053901085346364365": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912077659704098": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053902533344794113": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912046789631309": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911955094235992": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911764848556617": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053298341237209387": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911614718080557": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911532324681968": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053870053249140690": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911272630605176": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911077586727296": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053910068932498108": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053909787000394791": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053280409823456270": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912531886965151": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053907641595957199": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915473737224161": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914077008994556": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912420007459466": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053908363587206518": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053901538363538020": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053746184220568724": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915603851845182": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053906279756251051": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053898744126128096": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053872449841964991": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053897029000239678": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053885828901145840": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912382433560475": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912354625339376": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053908720555381396": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915199035933920": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911554830632051": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053885035556459498": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053884682797436862": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914034419886541": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915794098659682": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913992619222397": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053894727425141027": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915371740300016": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053851962687923042": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053915139459774148": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053904011174196493": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053909195317784340": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053907842461754361": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053904809743912627": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053904484660912988": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053912040499043796": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911392420298060": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053894472690224773": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053903481049025723": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053908671927652942": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053907173823020337": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053903461745259855": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053896712943324629": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053910755471619256": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053886675846750390": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053900318366519368": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053875590838697496": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053903777795561619": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053893442400701537": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053890991005799223": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053909701384989439": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053892545323759183": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053891924491465869": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053886716784965202": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053890364973048640": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053908512735494696": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053887616127371917": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053887811027774338": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053891895029770612": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053809249986323303": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053858616649963232": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053884260893141235": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053869449907869674": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053851729703486107": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911753826446978": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053896439029639286": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053902390596786544": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053908243956831530": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053902792083675721": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053894558864920379": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053906615686071879": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053879822279107109": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053903926836004286": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053897402789365031": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053909670816725071": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053857677227599382": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053863209765612966": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053909909297949880": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053858012552667072": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053888317062300635": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053845426805421564": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053894345592998830": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053835180682703922": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053855914696968547": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053858332292609428": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053821706061581598": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053831293862908705": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053911544345473375": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053853678629629292": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053387930848331364": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053805200335241791": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053888493725827727": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053705894559609343": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053892133854388741": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053893108056239999": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053899123368479244": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053884725823795868": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053789908790957220": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053707579712649579": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053800866610676882": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053851504058122152": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053835131366445519": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914550695644338": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053908312383030171": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053833742205364907": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053874248921649955": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053855256149486240": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053783002006932278": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053885270722669395": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053897678244668253": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053884539378592960": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053861965030796879": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053796900838756693": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053891135843360224": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053901342816415651": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053591204376858758": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053905609967499944": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053796951640700532": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053866937864963669": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053873751268586527": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053723278471618807": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053889122905063735": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053868869735825025": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053793616874438829": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053914086168115231": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053908779954874767": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053771095743454408": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053909704715775184": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053861294612465617": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913305491665673": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053882592842800226": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053817060466996906": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053785262114870001": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
+    },
+    "4053913954962421943": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack engineer\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-17T05:16:26.215Z"
     }
   }
 }
