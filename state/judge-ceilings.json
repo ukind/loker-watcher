@@ -1,6 +1,10 @@
 {
-  "https://openrouter.ai/api/v1": 32,
-  "https://api.z.ai/api/coding/paas/v4": 4,
-  "https://api.surplusintelligence.ai/v1": 1,
-  "probedAt": 1797396234
+  "nemotron-3.5-super-vl": 32,
+  "glm-5.3-flash": 4,
+  "glm-5.3-flash-2": 4,
+  "deepseek-v4.1-flash-1017": 1,
+  "deepseek-v4.1-flash": 32,
+  "gpt-6.2-sol": 32,
+  "glm-5.3-flash-surplus": 32,
+  "probedAt": 1797559972
 }
