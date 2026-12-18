@@ -7,7 +7,7 @@ and AGENTS link here instead of restating it.
 | File | Writer | Committed back by | Absent or malformed |
 |---|---|---|---|
 | `state/seen-posts.json` | watch run, after match runs | watch job Commit state step | absent starts fresh; a bad schema version fails visibly |
-| `state/judge-ceilings.json` | probe job | probe job | degrade: every account floors at ceiling 1 with one warning |
+| `state/judge-ceilings.json` | probe job | probe job | degrade: every account floors at ceiling 1, one warning per account |
 | `state/judge-health.json` | watch run flush (success path; best-effort on exhaustion) | watch job (Commit state step on success, Commit health step on failure) | reads as everything healthy, never fails a run |
 | `state/glints-leg.json` | watch run fetch stage, change-gated | watch job Commit state step | reads as no episode open, never fails a run |
 | `state/linkedin-posts.json` | always-on PC loop, dedicated clone of main (hosted run only reads it) | PC loop push | absent or stale degrades to a threads-only run with one log line |
@@ -15,14 +15,16 @@ and AGENTS link here instead of restating it.
 ## Architecture
 
 ```
-.github/workflows/  # ci.yml gate + watch.yml: cron */10 → npx tsx src/index.ts → state commit-back via scripts/commit-state-rebase.sh (+ dispatch-only probe job behind an 8h freshness gate) + probe-glints.yml (dispatch-only transport spike: no cron, no state write, captures uploaded as an artifact)
-src/                # the pipeline: fetch (threads Playwright walks + the PC-linked linkedin payload read + the hosted anonymous glints walk: a page-issued searchJobsV3 GraphQL POST per surface + the detail-page enrichment) →
+.github/workflows/  # ci.yml gate + watch.yml: cron */10 → npx tsx src/index.ts → state commit-back via scripts/commit-state-rebase.sh (+ dispatch-only probe job behind an 8h freshness gate) + probe-glints.yml (dispatch-only transport spike: no cron, no state write, requires the GLINTS_SESSION_STATE secret — the authenticated gate; captures uploaded as an artifact)
+src/                # the pipeline: fetch (threads Playwright walks + the PC-linked linkedin payload read + the hosted glints walk — anonymous by default, authenticated 'all' when GLINTS_SESSION_STATE resolves: a page-issued searchJobsV3 GraphQL POST per surface + the detail-page enrichment; the acquisition span lives in watcher-acquisition.ts, pair tasks in judge-tasks.ts, the shared capture core in capture-core.ts, the log seam in logger.ts) →
                     #   extract → dedupe → recency → seen → judge (orchestration + prompts + dispatch) →
                     #   notify → persist
 tests/              # offline unit suite (node:test via tsx), ~1:1 with src module names + script/hook subprocess tests
-scripts/            # commit-state-rebase.sh (commit-back body for ALL FOUR state files: rebase + skip + push + one internal retry), probe-judge.ts (LLM endpoint gate → state/judge-ceilings.json), the PC-local LinkedIn leg (fetch/watch/probe/login/chain), the glints pair (probe-glints.ts the live spike, replay-glints.ts the offline replay), + Claude Code hooks
+scripts/            # commit-state-rebase.sh (commit-back body for ALL FOUR state files: rebase + skip + push + one internal retry), probe-judge.ts (LLM endpoint gate → state/judge-ceilings.json), the PC-local LinkedIn leg (fetch/watch/probe/login/chain), the glints pair (probe-glints.ts the live spike, replay-glints.ts the offline replay) + the internal replay pair (replay-skeleton.ts, replay-report.ts — no npm scripts), + Claude Code hooks
 .claude/, .cursor/, # agent meta: hook registration + agents/commands/skills | editor rules | husky pre-commit
 .husky/             #   (lint-staged)
+biome.json, .madgerc, # lint+format scope (biome runs over src tests scripts wholesale) | the madge
+TECH_DEBT_AUDIT.md #   type-import skip | the root tech-debt audit ledger (the F-numbers' owning artifact)
 state/              # runtime state only: seen-posts.json (watch job) + judge-ceilings.json (probe job) + judge-health.json (watch job) + glints-leg.json (watch job, the fetch stage) + linkedin-posts.json (PC loop, its own clone of main — the hosted run only reads it)
 ```
 
@@ -46,6 +48,7 @@ Detailed guidance:
 | `npm run knip` | unused-export check (CI gate; runs on defaults, no config file; `check-circular` and `check-deps` run after it) |
 | `npm run check-circular` | `madge --circular src` (CI step after knip; fails the job on a cycle) |
 | `npm run check-deps` | `depcheck` (CI step after knip; fails the job on an unused dependency) |
+| `npm run coverage` | non-gating coverage report (ci.yml runs it with `continue-on-error: true`) |
 | `npm start` | run the watcher locally (needs LLM_* and GMAIL_* env vars; an absent or stale `state/linkedin-posts.json` degrades to a threads-only run with one log line) |
 | `npx tsx scripts/probe-judge.ts` | gate every LLM_ACCOUNTS entry: latency, bulk shape, per-account `ceiling=N`; exit 1 on a dead account (needs LLM_ACCOUNTS) |
 | `npm run fetch-linkedin` / `watch-linkedin` | PC leg: one LinkedIn fetch tick / the always-on loop (tick + wake band from `watcher.config.json`, 60 min default) from a dedicated clone of main |
@@ -60,11 +63,11 @@ Detailed guidance:
 
 ## Business Context
 
-A scheduled GitHub Actions run is the only hosted runtime. Zero-match runs email a status digest (the heartbeat) instead — `HEARTBEAT_ENABLED` unset means enabled. A dark LinkedIn leg (absent or stale `state/linkedin-posts.json` — the PC loop is off) degrades to a threads-only run with one log line; the heartbeat still fires and renders the leg state. A blocked Glints leg (the Cloudflare challenge — the anonymous walk is challenged and the explore-capture fallback cannot recover) degrades the run the same way and sends ONE alarm per episode (the committed `state/glints-leg.json` bit; the heartbeat renders the leg line). The first hosted run that turns `platforms.glints` on waits for a green probe-glints dispatch (the live spike); until then the flag stays false and the arm stays empty. Operator configuration lives in `watcher.config.json`; a typo stops the run with an error that names the problem. Repo doctrine: probe-measured values are committed data, not env knobs (per-account judge ceilings in `state/judge-ceilings.json`, freshness stamped with `probedAt`); other tuning values are hard-coded module constants, except the operator-configurable cadence keys in `watcher.config.json` (`linkedinWakeMinMinutes` / `linkedinWakeMaxMinutes`).
+A scheduled GitHub Actions run is the only hosted runtime. Zero-match runs email a status digest (the heartbeat) instead — `HEARTBEAT_ENABLED` unset means enabled. A dark LinkedIn leg (absent or stale `state/linkedin-posts.json` — the PC loop is off) degrades to a threads-only run with one log line; the heartbeat still fires and renders the leg state. A blocked Glints leg (the Cloudflare challenge — the walk is challenged and the explore-capture fallback cannot recover) degrades the run the same way and sends ONE alarm per episode (the committed `state/glints-leg.json` bit; the heartbeat renders the leg line). The first hosted run that turns `platforms.glints` on waits for a green probe-glints dispatch (the live spike, now the AUTHENTICATED gate — it requires the `GLINTS_SESSION_STATE` secret; the hosted run maps the same secret and falls back to the anonymous walk while it is unset); until then the flag stays false and the arm stays empty. Operator configuration lives in `watcher.config.json`; a typo stops the run with an error that names the problem. Repo doctrine: probe-measured values are committed data, not env knobs (per-account judge ceilings in `state/judge-ceilings.json`, freshness stamped with `probedAt`); the operator-configurable keys live in `watcher.config.json` (`keywords`, `surfaces`, `platforms`, `recencyHours`, `reasoningEffort`, `scrollRounds`, `linkedinWakeMinMinutes` / `linkedinWakeMaxMinutes`); the remaining tuning values are hard-coded module constants (`ENRICHMENT_CAP`, `AUTHENTICATED_ALL_MAX_PAGES`, `WAIT_BUDGET_MS`, the 8h freshness window).
 
 ## Capture retention (canonical)
 
-Both capture sinks share one policy: keep the newest 20 session stamps under
+Both capture sinks share one policy, implemented once in `src/capture-core.ts` (F002 — both platform capture modules delegate to it): keep the newest 20 session stamps under
 `captures/` and prune the rest after every write; a body over 8 MB (measured
 in UTF-8 bytes) is skipped whole with one warning, never truncated. At the
 measured ~85 MB per LinkedIn walk, 20 sessions is ~1.7 GB steady state on the

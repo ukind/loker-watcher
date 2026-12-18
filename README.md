@@ -30,7 +30,7 @@ Need Node 22 or more.
 3. Set shell variables:
 
    ```bash
-   export LLM_ACCOUNTS='[{"baseUrl":"https://api.openai.com/v1","apiKey":"your-key","model":"gpt-4o-mini"}]'
+   export LLM_ACCOUNTS='[{"id":"my-account-1","baseUrl":"https://api.openai.com/v1","apiKey":"your-key","model":"gpt-4o-mini"}]'
    export GMAIL_USER=you@gmail.com GMAIL_APP_PASSWORD=your-app-password
    ```
 
@@ -55,7 +55,7 @@ Deep detail: [pipeline guidance](./.rpiv/guidance/src/architecture.md).
 
 | Name | Example value | Purpose |
 |---|---|---|
-| `LLM_ACCOUNTS` | `[{"baseUrl":"https://api.openai.com/v1","apiKey":"your-key","model":"gpt-4o-mini"}]` | Judge account pool. See Judge pool below. |
+| `LLM_ACCOUNTS` | `[{"id":"my-account-1","baseUrl":"https://api.openai.com/v1","apiKey":"your-key","model":"gpt-4o-mini"}]` | Judge account pool. See Judge pool below. |
 | `GMAIL_USER` | `you@gmail.com` | Sender and recipient. |
 | `GMAIL_APP_PASSWORD` | `your-app-password` | Gmail SMTP password. App password needs 2FA. |
 | `THREADS_SESSION_STATE` | base64 storageState | Threads login session. See Refresh below. |

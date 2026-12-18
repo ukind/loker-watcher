@@ -14,8 +14,9 @@ import type { LlmAccount } from "../src/judge-account.js";
 import type { CeilingsFile } from "../src/judge-ceilings.js";
 import type { ProbeOutcome } from "../src/judge-ramp.js";
 
-/** One account; the padded baseUrl pins the trimmed ceilings-file key. */
+/** One account; the id keys the committed ceilings file. */
 const ACCOUNT: LlmAccount = {
+  id: "probe-acct",
   baseUrl: " https://probe.api/v1 ",
   apiKey: "key",
   model: "model",
@@ -45,7 +46,7 @@ function legReturning(
   return async (index, account) => ({
     probe: {
       position: index + 1,
-      label: `account ${index + 1} (${account.baseUrl})`,
+      label: `account ${index + 1} [${account.id}] (${account.baseUrl}, model ${account.model})`,
       minimal,
       bulk: { kind: "ok" },
       bulkAgain: { kind: "ok" },
@@ -122,7 +123,7 @@ describe("main — probe entry seam (F014)", () => {
     assert.equal(await pending, 1);
     await observed;
     assert.equal(mainSettled, true);
-    assert.deepEqual(written[0], { "https://probe.api/v1": 4, probedAt: 1_700_000_000 });
+    assert.deepEqual(written[0], { "probe-acct": 4, probedAt: 1_700_000_000 });
     assert.ok(
       errors.mock.calls.some((call) => call.arguments.join(" ").includes("auth-dead: HTTP 401")),
     );
@@ -141,9 +142,102 @@ describe("main — probe entry seam (F014)", () => {
       now: () => NOW_MS,
     });
     assert.equal(code, 0);
-    assert.deepEqual(written, [{ "https://probe.api/v1": 8, probedAt: 1_700_000_000 }]);
+    assert.deepEqual(written, [{ "probe-acct": 8, probedAt: 1_700_000_000 }]);
     assert.ok(
       logs.mock.calls.some((call) => call.arguments.join(" ").includes("all accounts verified")),
+    );
+  });
+
+  it("keys the file by account id, not baseUrl — the baseUrl never leaks into the file", async () => {
+    const written: CeilingsFile[] = [];
+    const code = await main({
+      config: CONFIG,
+      resolveAccounts: () => [ACCOUNT],
+      probeAccount: legReturning({ kind: "ok" }, 8),
+      writeCeilings: async (entries) => {
+        written.push(entries);
+      },
+      now: () => NOW_MS,
+    });
+    assert.equal(code, 0);
+    assert.deepEqual(Object.keys(written[0] ?? {}), ["probe-acct", "probedAt"]);
+    assert.ok(!JSON.stringify(written).includes("probe.api")); // no baseUrl in the file
+  });
+
+  it("writes every id entry, then returns 1 naming the duplicate exact tuple — never the tuple values", async (t) => {
+    const errors = t.mock.method(console, "error", console.error.bind(console));
+    const written: CeilingsFile[] = [];
+    const twins: LlmAccount[] = [
+      { id: "twin-a", baseUrl: "https://twin.api/v1", apiKey: "secret-a", model: "m" },
+      { id: "twin-b", baseUrl: "https://twin.api/v1", apiKey: "secret-a", model: "m" },
+    ];
+    const code = await main({
+      config: CONFIG,
+      resolveAccounts: () => twins,
+      probeAccount: legReturning({ kind: "ok" }, 4),
+      writeCeilings: async (entries) => {
+        written.push(entries);
+      },
+      now: () => NOW_MS,
+    });
+    assert.equal(code, 1);
+    // write-before-gate: BOTH readings landed before the gate fired
+    assert.deepEqual(written[0], { "twin-a": 4, "twin-b": 4, probedAt: 1_700_000_000 });
+    const lines = errors.mock.calls.map((call) => call.arguments.join(" "));
+    const duplicate = lines.find((line) => line.includes("duplicate account tuple"));
+    assert.ok(duplicate !== undefined);
+    assert.match(duplicate, /account 1 \[twin-a\]/);
+    assert.match(duplicate, /account 2 \[twin-b\]/);
+    assert.ok(!JSON.stringify(lines).includes("secret-a")); // never the apiKey
+  });
+
+  it("lands a hostile '__proto__' id as a real own key, counted and JSON-round-trippable", async (t) => {
+    const logs = t.mock.method(console, "log", console.log.bind(console));
+    const written: CeilingsFile[] = [];
+    const code = await main({
+      config: CONFIG,
+      resolveAccounts: () => [
+        { id: "__proto__", baseUrl: "https://proto.api/v1", apiKey: "k", model: "m" },
+      ],
+      probeAccount: legReturning({ kind: "ok" }, 7),
+      writeCeilings: async (entries) => {
+        written.push(entries);
+      },
+      now: () => NOW_MS,
+    });
+    assert.equal(code, 0);
+    const record = written[0] as Record<string, number>;
+    // A bracket-literal subscript trips Biome's useLiteralKeys; a variable
+    // subscript does not. Both read the own key: the own data property
+    // shadows the inherited __proto__ accessor (the computed-key D9 pin).
+    const protoKey = "__proto__";
+    assert.ok(Object.hasOwn(record, protoKey)); // own data property, not the prototype
+    assert.equal(record[protoKey], 7);
+    const roundTripped = JSON.parse(JSON.stringify(record)) as Record<string, number>;
+    assert.equal(roundTripped[protoKey], 7); // survives the stringify/parse round trip
+    const committed = logs.mock.calls
+      .map((call) => call.arguments.join(" "))
+      .find((line) => line.includes("committed"));
+    assert.match(committed ?? "", /committed 1 ceiling\(s\)/); // the count includes the hostile key
+  });
+
+  it("carries id, 1-based number, baseUrl, and model in the dead-gate seat label", async (t) => {
+    const errors = t.mock.method(console, "error", console.error.bind(console));
+    const code = await main({
+      config: CONFIG,
+      resolveAccounts: () => [ACCOUNT],
+      probeAccount: legReturning({ kind: "refused", status: 401 }, 4),
+      writeCeilings: async () => {},
+      now: () => NOW_MS,
+    });
+    assert.equal(code, 1);
+    const lines = errors.mock.calls.map((call) => call.arguments.join(" "));
+    assert.ok(
+      lines.some((line) =>
+        line.includes(
+          "account 1 [probe-acct] ( https://probe.api/v1 , model model) — auth-dead: HTTP 401",
+        ),
+      ),
     );
   });
 });

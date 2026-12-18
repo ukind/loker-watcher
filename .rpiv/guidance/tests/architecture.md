@@ -1,7 +1,7 @@
 # tests/ — offline unit test suite
 
 ## Responsibility
-Full-pipeline offline verification of src/ (plus the commit-state-rebase shell script in scripts/, the scripts/fetch-linkedin.ts CLI, and the two Claude hooks in scripts/hooks/) via `node:test` + `tsx` (`tsx --test tests/*.test.ts`). Zero network, zero browser, zero writes inside the repo, zero mocking libraries — every double is a hand-written literal. The bash-spawning suite resolves bash once at module scope (MINGW/MSYS gate + `git --exec-path` fallback) and skips EXPLICITLY — naming the problem — when none resolves; `npm test` still exits 0. Per-test conditional skips use `t.skip("reason")` inside the one it() that needs a real binary (read-only probes only).
+Full-pipeline offline verification of src/ (plus every scripts/ CLI entry — commit-state-rebase.sh through the replay pair — and the two Claude hooks in scripts/hooks/) via `node:test` + `tsx` (`tsx --test "tests/**/*.test.ts"` — the recursive glob; test-layout.test.ts pins the literal and keeps every suite flat). Zero network, zero browser, zero writes inside the repo, zero mocking libraries — every double is a hand-written literal. The bash-spawning suite resolves bash once at module scope (MINGW/MSYS gate + `git --exec-path` fallback) and skips EXPLICITLY — naming the problem — when none resolves; `npm test` still exits 0. Per-test conditional skips use `t.skip("reason")` inside the one it() that needs a real binary (read-only probes only).
 
 ## Dependencies
 - **node:test + node:assert/strict**, run via tsx — the only runner/assertion stack
@@ -50,7 +50,12 @@ env-file.ts        → env-file.test.ts            # parser pins + merge contrac
                                                  #   wins; missing = quiet no-op) + the hoisted upsertDotEnvLine writer pins
 login-linkedin.ts (core) → login-linkedin.test.ts  # context seam injected, sleeps/clock injected — no headed Chromium in tests
 fetch-threads.ts   → fetch-threads.test.ts   # structural PageLike/ContextLike doubles
-index.ts           → index.test.ts           # full offline runWatcher runs via WatcherDeps doubles
+index.ts           → index.test.ts           # full offline runWatcher runs via WatcherDeps doubles (the residual:
+#                                              #   runWatcher core + timeStage + dedupePosts) + the F014 verbatim-move
+#                                              #   splits: index-glints.test.ts (the third acquisition arm, the notify
+#                                              #   three-way filter, the leg degrades), index-health.test.ts (the health
+#                                              #   flush lifecycle + the availability pre-check), index-notify.test.ts
+#                                              #   (email-per-surface, FR2/FR5/FR7/FR8/FR9, orphan skips)
 judge.ts           → judge.test.ts           # residual: env parsing, pools/pipeline, payload pins
 judge-prompts.ts   → judge.test.ts           # covered through judge.ts's facade (buildBulkMessages)
 judge-dispatch.ts  → judge.test.ts, judge-rotation.test.ts   # covered through judge.ts's facade
@@ -62,6 +67,13 @@ judge-ceilings.ts  → judge-ceilings.test.ts  # committed ceilings: resolver ma
 #                                              #   degrade lattice, atomic writer round-trip
 judge-health.ts    → judge-health.test.ts    # committed health: reader degrade matrix, tick-merge matrix,
 #                                              #   byte-stability gate, episode lifecycle, one-alarm gate
+judge-tasks.ts     → judge-tasks.test.ts     # the pair resolver: effective-pair fallback, stamp-order tasks,
+#                                              #   duplicate-configured first-wins, the pending drop
+judge-shared.ts    → judge-shared.test.ts    # F015 direct predicate suite: allAvailabilityBlocked + exhaustionRecord
+#                                              #   (the cap threshold imported from the judge-cap leaf, never a local
+#                                              #   literal)
+watcher-acquisition.ts → watcher-acquisition.test.ts  # Slice 5: the glints session/'all' forwarding and the
+#                                              #   session-cleanup contracts (offline doubles)
 judge-helpers.ts   — shared fixtures + canonical freshState + the fakeFetch/recordingSleep factories (not
 #                      *.test.ts, never executed directly; consumed by the judge suites)
 pool.ts            → pool.test.ts             # claim order, width clamp, empty/zero-width no-ops, rejecting worker
@@ -73,6 +85,10 @@ recency.ts         → recency.test.ts
 state.ts           → state.test.ts           # v2 schema, migration, prune, atomic write
 threads-session.ts → session.test.ts         # GRANDFATHERED name drift — new files mirror <module>.test.ts
 browser-constants.ts — no test (two string constants, exercised transitively by both factory suites)
+capture-core.ts, logger.ts, judge-cap.ts — no direct suites: covered transitively (capture-core through
+#                       both capture suites; logger through every suite's console spies, F014; judge-cap
+#                       through judge-shared's imported leaf)
+replay-report.ts, replay-skeleton.ts — covered through both replay suites (the F005/F016 extractions)
 scripts/fetch-linkedin.ts → fetch-linkedin.test.ts   # CLI suite: scriptGit argv-transcript doubles (the transcript IS
 #                                              #   the oracle), contextFactory pass-through, parked deferred() flush,
 #                                              #   marker-file episode edges (preflight, rebase/retry, leg-dead)
@@ -80,8 +96,10 @@ watch-linkedin.ts  → watch-linkedin.test.ts   # cadence transcript (band-injec
 #                                              #   tick-before-sleep order, cap 0, both fault arms, the
 #                                              #   entry-guard pin (importing starts no loop) — the suite
 #                                              #   deliberately supersedes the old NO-TESTS-BY-DESIGN line
-scripts/probe-judge.ts — NO TESTS BY DESIGN: it drives a LIVE LLM endpoint (the dispatch gate is its check);
-#                                              #   its decision engine lives in src/judge-ramp.ts (suite above)
+scripts/probe-judge.ts → probe-judge.test.ts  # the entry-seam suite: main(deps) RETURNS its exit code (ProbeJudgeDeps
+#                                              #   injects probeAccount + the ceilings writer), so the write-before-gate
+#                                              #   order and the entry-guard import pin run offline; the ramp decision
+#                                              #   engine stays in src/judge-ramp.ts (suite above)
 probe-linkedin.ts  → probe-linkedin.test.ts   # the runProbe rewrite: entry-guard import pin, pass path under
 #                                             #   a pinned clock, the 10-post floor, the TAGGED local gates
 #                                             #   (floor, no-surfaces) disjoint from the walk's halt/leg-dead/
@@ -94,6 +112,11 @@ replay-linkedin.ts → replay-linkedin.test.ts  # offline replay: pure printer o
 reset-linkedin.ts  → reset-linkedin.test.ts   # idempotent deletes: cookie file → profile → halt latch in order,
 #                                             #   removed/absent outcomes, failure throws naming the path
 scripts/hooks/*    → gate-destructive.test.ts, format-on-edit.test.ts   # black-box spawnSync; import no src code
+test-layout.test.ts                            # the layout pins: every suite flat (the recursive glob reaches them),
+#                                              #   the package.json test literal, a >= 37-suite floor
+package-gates.test.ts                          # F008/F009/F018: lint and format operand lists stay equal, the recursive
+#                                              #   test glob, the madge/depcheck pins + their CI steps (reads
+#                                              #   package.json + ci.yml by URL-relative path, never cwd)
 scripts/commit-state-rebase.sh → commit-state-rebase.test.ts   # black-box scratch-repo git scenarios; bash gate + explicit skip
 ```
 

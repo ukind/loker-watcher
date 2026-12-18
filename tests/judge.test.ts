@@ -23,11 +23,21 @@ describe("resolveJudgeConfig", () => {
   it("returns the parsed account pool from LLM_ACCOUNTS", () => {
     const accounts = resolveJudgeConfig({
       LLM_ACCOUNTS: JSON.stringify([
-        { baseUrl: "https://api.openai.com/v1", apiKey: "secret-key", model: "gpt-4o-mini" },
+        {
+          id: "openrouter-main",
+          baseUrl: "https://api.openai.com/v1",
+          apiKey: "secret-key",
+          model: "gpt-4o-mini",
+        },
       ]),
     });
     assert.deepEqual(accounts, [
-      { baseUrl: "https://api.openai.com/v1", apiKey: "secret-key", model: "gpt-4o-mini" },
+      {
+        id: "openrouter-main",
+        baseUrl: "https://api.openai.com/v1",
+        apiKey: "secret-key",
+        model: "gpt-4o-mini",
+      },
     ]);
   });
 
@@ -40,11 +50,16 @@ describe("parseLlmAccounts", () => {
   it("parses a valid pool in order, trimming fields", () => {
     const accounts = parseLlmAccounts({
       LLM_ACCOUNTS: JSON.stringify([
-        { baseUrl: " https://api.a.com/v1 ", apiKey: " key-a ", model: " model-a " },
+        {
+          id: " acct-a ",
+          baseUrl: " https://api.a.com/v1 ",
+          apiKey: " key-a ",
+          model: " model-a ",
+        },
       ]),
     });
     assert.deepEqual(accounts, [
-      { baseUrl: "https://api.a.com/v1", apiKey: "key-a", model: "model-a" },
+      { id: "acct-a", baseUrl: "https://api.a.com/v1", apiKey: "key-a", model: "model-a" },
     ]);
   });
 
@@ -79,10 +94,48 @@ describe("parseLlmAccounts", () => {
   });
 
   it("throws naming the index and field for a missing or blank field", () => {
-    const missing = JSON.stringify([{ baseUrl: "https://a", apiKey: "k" }]);
+    const missing = JSON.stringify([{ id: "a", baseUrl: "https://a", apiKey: "k" }]);
     assert.throws(() => parseLlmAccounts({ LLM_ACCOUNTS: missing }), /LLM_ACCOUNTS\[0\]\.model/);
-    const blank = JSON.stringify([{ baseUrl: "https://a", apiKey: "  ", model: "m" }]);
+    const blank = JSON.stringify([{ id: "a", baseUrl: "https://a", apiKey: "  ", model: "m" }]);
     assert.throws(() => parseLlmAccounts({ LLM_ACCOUNTS: blank }), /LLM_ACCOUNTS\[0\]\.apiKey/);
+  });
+
+  it("throws naming the id field when id is missing or blank", () => {
+    const missing = JSON.stringify([{ baseUrl: "https://a", apiKey: "k", model: "m" }]);
+    assert.throws(() => parseLlmAccounts({ LLM_ACCOUNTS: missing }), /LLM_ACCOUNTS\[0\]\.id/);
+    const blank = JSON.stringify([{ id: "   ", baseUrl: "https://a", apiKey: "k", model: "m" }]);
+    assert.throws(() => parseLlmAccounts({ LLM_ACCOUNTS: blank }), /LLM_ACCOUNTS\[0\]\.id/);
+  });
+
+  it("throws naming the id field when two entries share an id after trimming", () => {
+    const dup = JSON.stringify([
+      { id: "acct-a", baseUrl: "https://a", apiKey: "k1", model: "m1" },
+      { id: " acct-a ", baseUrl: "https://b", apiKey: "k2", model: "m2" },
+    ]);
+    assert.throws(() => parseLlmAccounts({ LLM_ACCOUNTS: dup }), /LLM_ACCOUNTS\[1\]\.id/);
+  });
+
+  it("throws naming the id field when id is the reserved probedAt literal", () => {
+    const reserved = JSON.stringify([
+      { id: "probedAt", baseUrl: "https://a", apiKey: "k", model: "m" },
+    ]);
+    assert.throws(() => parseLlmAccounts({ LLM_ACCOUNTS: reserved }), /LLM_ACCOUNTS\[0\]\.id/);
+    const padded = JSON.stringify([
+      { id: " probedAt ", baseUrl: "https://a", apiKey: "k", model: "m" },
+    ]);
+    assert.throws(() => parseLlmAccounts({ LLM_ACCOUNTS: padded }), /LLM_ACCOUNTS\[0\]\.id/);
+  });
+
+  it("keeps two same-tuple entries apart when only their ids differ", () => {
+    const twins = JSON.stringify([
+      { id: "acct-a", baseUrl: "https://a", apiKey: "k", model: "m" },
+      { id: "acct-b", baseUrl: "https://a", apiKey: "k", model: "m" },
+    ]);
+    const accounts = parseLlmAccounts({ LLM_ACCOUNTS: twins });
+    assert.deepEqual(
+      accounts.map((account) => account.id),
+      ["acct-a", "acct-b"],
+    );
   });
 });
 
@@ -773,8 +826,8 @@ describe("negative keywords ride the judge system prompt", () => {
 describe("health ledger stamps (the four branch sites)", () => {
   function twoAccounts(): LlmAccount[] {
     return [
-      { baseUrl: "https://account-one.api/v1", apiKey: "key-1", model: "model-1" },
-      { baseUrl: "https://account-two.api/v1", apiKey: "key-2", model: "model-2" },
+      { id: "acct-one", baseUrl: "https://account-one.api/v1", apiKey: "key-1", model: "model-1" },
+      { id: "acct-two", baseUrl: "https://account-two.api/v1", apiKey: "key-2", model: "model-2" },
     ];
   }
 
@@ -950,16 +1003,21 @@ describe("health ledger stamps (the four branch sites)", () => {
 describe("judgePosts blocked mask (availability pre-check refusals)", () => {
   function twoAccounts(): LlmAccount[] {
     return [
-      { baseUrl: "https://account-one.api/v1", apiKey: "key-1", model: "model-1" },
-      { baseUrl: "https://account-two.api/v1", apiKey: "key-2", model: "model-2" },
+      { id: "acct-one", baseUrl: "https://account-one.api/v1", apiKey: "key-1", model: "model-1" },
+      { id: "acct-two", baseUrl: "https://account-two.api/v1", apiKey: "key-2", model: "model-2" },
     ];
   }
 
   function threeAccounts(): LlmAccount[] {
     return [
-      { baseUrl: "https://account-one.api/v1", apiKey: "key-1", model: "model-1" },
-      { baseUrl: "https://account-two.api/v1", apiKey: "key-2", model: "model-2" },
-      { baseUrl: "https://account-three.api/v1", apiKey: "key-3", model: "model-3" },
+      { id: "acct-one", baseUrl: "https://account-one.api/v1", apiKey: "key-1", model: "model-1" },
+      { id: "acct-two", baseUrl: "https://account-two.api/v1", apiKey: "key-2", model: "model-2" },
+      {
+        id: "acct-three",
+        baseUrl: "https://account-three.api/v1",
+        apiKey: "key-3",
+        model: "model-3",
+      },
     ];
   }
 
@@ -1152,9 +1210,9 @@ describe("judgePosts blocked mask (availability pre-check refusals)", () => {
 describe("judgePosts release-outstanding park (the paid-park regression)", () => {
   it("rewound 429 batches queue on the free release queue while healthy peers hold slots — zero budget draw", async () => {
     const accounts: LlmAccount[] = [
-      { baseUrl: "https://rate-limited.api/v1", apiKey: "k0", model: "m0" },
-      { baseUrl: "https://healthy-one.api/v1", apiKey: "k1", model: "m1" },
-      { baseUrl: "https://healthy-two.api/v1", apiKey: "k2", model: "m2" },
+      { id: "rate-limited", baseUrl: "https://rate-limited.api/v1", apiKey: "k0", model: "m0" },
+      { id: "healthy-one", baseUrl: "https://healthy-one.api/v1", apiKey: "k1", model: "m1" },
+      { id: "healthy-two", baseUrl: "https://healthy-two.api/v1", apiKey: "k2", model: "m2" },
     ];
     const allIds = Array.from({ length: 21 }, (_, i) => id19(i + 1)); // 3 batches: 10/10/1
     const ceilings = new Map([

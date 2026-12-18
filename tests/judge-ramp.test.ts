@@ -14,7 +14,7 @@ import {
 } from "../src/judge-ramp.js";
 import { fakeFetch, ok } from "./judge-helpers.js";
 
-const ACCOUNT = { baseUrl: "https://one.api/v1", apiKey: "k", model: "m" };
+const ACCOUNT = { id: "acct-one", baseUrl: "https://one.api/v1", apiKey: "k", model: "m" };
 const PAYLOAD = { messages: [{ role: "user", content: "probe" }] };
 
 /** The counting refusal double: ok for the first `refuseFrom - 1` calls, 429 after. */

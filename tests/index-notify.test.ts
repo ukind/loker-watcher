@@ -65,7 +65,7 @@ const BASE_ENV: Record<string, string | undefined> = {
     JSON.stringify({ cookies: [{ name: "session", value: "x" }] }),
   ).toString("base64"),
   LLM_ACCOUNTS: JSON.stringify([
-    { baseUrl: "https://mock.api/v1", apiKey: "test-key", model: "test-model" },
+    { id: "mock-single", baseUrl: "https://mock.api/v1", apiKey: "test-key", model: "test-model" },
   ]),
   GMAIL_USER: "alerts@example.com",
   GMAIL_APP_PASSWORD: "app-password",

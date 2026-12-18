@@ -33,8 +33,18 @@
  * seconds) - the dispatch probe job skips itself for 8h after a success; a
  * failed probe never starts the window.
  *
+ * Revision 2026-12-16 (per-account identity): entries key by the account's
+ * required id (parseLlmAccounts validates presence, post-trim uniqueness,
+ * and the reserved "probedAt" literal). The record builds through
+ * Object.fromEntries over [id, ceiling] pairs, so an exotic id like
+ * "__proto__" still lands as an own key (a plain-object assignment would
+ * silently drop it). Probe lines carry the seat label: id, 1-based number,
+ * baseUrl, and model. An exact duplicate tuple (baseUrl, apiKey, model)
+ * writes its readings, then fails the gate naming both seats — never the
+ * tuple values (the tuple contains the apiKey).
+ *
  * Usage:
- *   LLM_ACCOUNTS='[{"baseUrl":"https://api.example.com/v1","apiKey":"key","model":"model"}]' npx tsx scripts/probe-judge.ts
+ *   LLM_ACCOUNTS='[{"id":"acct-1","baseUrl":"https://api.example.com/v1","apiKey":"key","model":"model"}]' npx tsx scripts/probe-judge.ts
  * Exits 1 when any account is auth-dead (401/403) or has a failed leg,
  * so a rotten key in the pool fails the gating probe job loudly. A 429-
  * refused leg is data (the account is busy), not a gate failure — the
@@ -126,7 +136,7 @@ async function probeAccount(
   account: LlmAccount,
   config: WatcherConfig,
 ): Promise<{ probe: AccountProbe; ceiling: number }> {
-  const label = `account ${index + 1} (${account.baseUrl})`;
+  const label = `account ${index + 1} [${account.id}] (${account.baseUrl}, model ${account.model})`;
   console.log(`probe: === ${label} ===`);
 
   const minimal = await probeFetch(
@@ -221,10 +231,18 @@ export async function main(deps: ProbeJudgeDeps = {}): Promise<number> {
   const settled = await Promise.allSettled(
     accounts.map((account, index) => runProbeAccount(index, account, config)),
   );
-  const ceilings: Record<string, number> = {};
+  // Pool-order collector: settled[index] matches accounts[index]. Entries
+  // collect as [id, ceiling] pairs and build the record through
+  // Object.fromEntries (CreateDataProperty), so even a hostile id like
+  // "__proto__" lands as a real own key instead of tripping the inherited
+  // setter (a plain-object assignment would drop it, undercount the file,
+  // and silently floor that seat at 1 in the reader).
+  const ceilingPairs: Array<[string, number]> = [];
   const dead: string[] = [];
+  const labels = new Map<number, string>();
   for (const [index, account] of accounts.entries()) {
-    const label = `account ${index + 1} (${account.baseUrl})`;
+    const label = `account ${index + 1} [${account.id}] (${account.baseUrl}, model ${account.model})`;
+    labels.set(index, label);
     const outcome = settled[index];
     if (outcome?.status !== "fulfilled") {
       const reason = outcome?.status === "rejected" ? String(outcome.reason) : "missing result";
@@ -232,13 +250,33 @@ export async function main(deps: ProbeJudgeDeps = {}): Promise<number> {
       continue;
     }
     const { probe, ceiling } = outcome.value;
-    // File key = trimmed baseUrl (resolveCeilings trims both sides). Twins
-    // sharing a baseUrl share one reading — last write wins; one entry per
-    // endpoint is the file's shape.
-    ceilings[account.baseUrl.trim()] = ceiling;
+    // File key = the account id (the parser trims and de-duplicates; the
+    // reader trims both sides). One entry per account — the per-account
+    // identity the FRD requires.
+    ceilingPairs.push([account.id, ceiling]);
     const cause = classifyDead(probe);
     if (cause !== null) {
       dead.push(`${label} — ${cause}`);
+    }
+  }
+
+  // Duplicate exact tuples (same baseUrl, apiKey, model) are secret
+  // authoring errors (FRD D8): detected here, reported through the
+  // after-write gate below — write-before-gate is load-bearing, so the
+  // readings still land before the run fails. The tuple key is the
+  // JSON-encoded triple: collision-free for any field values (a |-joined
+  // key could collide when a field contains a |), and it is never logged
+  // (it carries the apiKey) — the report names the two seat LABELS.
+  const tupleSeen = new Map<string, number>();
+  for (const [index, account] of accounts.entries()) {
+    const tuple = JSON.stringify([account.baseUrl, account.apiKey, account.model]);
+    const first = tupleSeen.get(tuple);
+    if (first !== undefined) {
+      dead.push(
+        `duplicate account tuple — ${labels.get(first) ?? "account ?"} and ${labels.get(index) ?? "account ?"} share baseUrl, apiKey, and model; remove the duplicate entry or correct its credentials/model`,
+      );
+    } else {
+      tupleSeen.set(tuple, index);
     }
   }
 
@@ -253,6 +291,7 @@ export async function main(deps: ProbeJudgeDeps = {}): Promise<number> {
   // gate on a stale window. The COMMIT only lands on a green gate (the
   // Commit step is skipped on failure), so a red probe never starts a
   // window.
+  const ceilings: Record<string, number> = Object.fromEntries(ceilingPairs);
   ceilings.probedAt = Math.floor(now() / 1000);
   await writeCeilings(ceilings, JUDGE_CEILINGS_PATH, now);
   const ceilingCount = Object.keys(ceilings).length - 1; // minus probedAt

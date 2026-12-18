@@ -4,25 +4,29 @@
 The entire application: a single-shot CLI pipeline that fetches job posts from Threads, LinkedIn, and Glints surfaces, filters them, judges candidates in bulk against the configured keywords through an OpenAI-compatible LLM, emails matches, and persists judged post ids. One exported unit seam — `runWatcher(deps)` — no server, no daemon.
 
 ## Dependencies and consumers
-- **playwright**: THREE dynamic-import quarantine sites — the chromium ContextFactory in fetch-threads.ts, the LinkedIn-local headed persistent-profile context factory in linkedin-context.ts (own `await import("playwright")`), AND the login helper's headed `launchPersistentContext` in scripts/login-linkedin.ts; no new runtime dep. The hosted glints walk rides the SHARED chromium ContextFactory from fetch-threads.ts (the anonymous zero-arg call shape) — no fourth site
+- **playwright**: THREE dynamic-import quarantine sites — the chromium ContextFactory in fetch-threads.ts, the LinkedIn-local headed persistent-profile context factory in linkedin-context.ts (own `await import("playwright")`), AND the login helper's headed `launchPersistentContext` in scripts/login-linkedin.ts; no new runtime dep. The hosted glints walk rides the SHARED factories from fetch-threads.ts (the anonymous zero-arg call shape, or hardenedChromiumContextFactory when a session resolved) — no fourth site
 - **nodemailer**: single creation site in email.ts (heartbeat + exhaustion + leg-dead/halt alarms ride `sendText`); **the LLM client is raw `fetch` + `AbortSignal.timeout`** — no SDK
 - **Consumers**: watch.yml runs `npx tsx src/index.ts` on the cron then commits state back; tests/ drive the seams offline; scripts/probe-judge.ts imports buildBulkMessages, resolveJudgeConfig, loadWatcherConfig
 
 ## Module Structure (role groups; imports point downward only)
 ```
-index.ts                                 # ENTRY: runWatcher(deps) / WatcherDeps / timeStage; guarded CLI bootstrap | pipeline-helpers.ts (N075 pure helpers), judge-ramp.ts (N080 ramp)
+index.ts                                 # ENTRY: runWatcher(deps) / WatcherDeps / timeStage; guarded CLI bootstrap | pipeline-helpers.ts (N075 pure helpers), judge-ramp.ts (N080 ramp), judge-tasks.ts (per-surface pair resolver), logger.ts (F007 log seam)
 types.ts, config.ts, config-file.ts,     # LEAVES + CONFIG: contracts | ENV_NAMES, paths | watcher.config.json |
 sleep.ts                                 #   the sleep seam (N060)
-judge-ceilings.ts, judge-health.ts       #   validation (closed ALLOWED_KEYS incl. candidateTerms, scrollRounds,
-                                         #   reasoningEffort) | the committed judge ceilings + provider health reader/writer
+judge-cap.ts, judge-ceilings.ts,         #   the cap-threshold leaf (F006: HARD_FAIL_TICKS_TO_CAP, zero imports, the
+judge-health.ts                          #   single definition) | validation (closed ALLOWED_KEYS incl. candidateTerms,
+                                         #   scrollRounds, reasoningEffort) | the committed judge ceilings + provider health reader/writer
 env-file.ts                              # PC-script support: <cwd>/.env auto-load (fills ONLY unset keys, real env wins)
                                          #   + the shared .env line writer upsertDotEnvLine (hoisted here Phase 9;
                                          #   login-linkedin imports it)
 threads-session.ts, fetch-threads.ts,    # ACQUISITION: session secret → storageState | Threads walker + *Like seam +
-linkedin-*.ts, glints-*.ts, extract.ts   #   contextFactory | the PC-leg linkedin family (parser/session/fetch/context/
-                                         #   walk/behavior/capture/payload) | the hosted glints family
-                                         #   (parser/walk/enrich/leg/capture + the fetch-glints
-                                         #   orchestration) | data-sjs walk
+watcher-acquisition.ts,                  #   contextFactory | the acquisition stage itself (F003 D10: the per-platform
+linkedin-*.ts, glints-*.ts, extract.ts,  #   arms moved VERBATIM out of runWatcher — one-way edge, no runtime import
+capture-core.ts                          #   back into index; resolves the glints session for the 'all' arm) | the
+                                         #   PC-leg linkedin family (parser/session/fetch/context/walk/behavior/
+                                         #   capture/payload) | the hosted glints family (parser/walk/enrich/leg/
+                                         #   capture + the fetch-glints orchestration) | data-sjs walk | the shared
+                                         #   capture sink core (F002)
 recency.ts, judge-account.ts, judge.ts, judge-prompts.ts,  # FUNNEL: window filter | judge orchestration + prompts + dispatch core |
 judge-dispatch.ts, judge-availability.ts,#   the pre-dispatch availability check | rotation | parsers |
 judge-rotation.ts, judge-parse.ts,       #   bounded shared runPool (zero imports) |
@@ -33,34 +37,37 @@ email.ts, heartbeat.ts, state.ts         # NOTIFY + PERSIST: digest/alarm/heartb
 
 ## Funnel gates fix the ordering (the correctness invariant)
 ```typescript
-// The ORDER is the argument (src/index.ts runWatcher). BEFORE Gate 1 the health resolve runs — hoisted so
-// the degraded-accounts line rides EVERY email; the recorded trade: malformed LLM_ACCOUNTS now exit-1s even a Gate-1 tick.
+// The ORDER is the argument (src/index.ts runWatcher). Acquisition runs as ONE timeStage span —
+// acquireWatcherPosts (src/watcher-acquisition.ts, F003 D10: the arms moved out VERBATIM, one-way edge,
+// no runtime import back into index). BEFORE Gate 1 the health resolve runs — hoisted so the
+// degraded-accounts line rides EVERY email; the recorded trade: malformed LLM_ACCOUNTS now exit-1s even
+// a Gate-1 tick. Candidate selection is TASK-AWARE (src/judge-tasks.ts): resolveJudgeTasks joins each
+// post's surface stamps to the raw config surfaces — one task per distinct EFFECTIVE keyword pair;
+// pendingJudgeTasks drops pairs state records as judged, so a seen post with an unjudged pair re-enters.
+// skipped counts PENDING PAIRS, never posts. The tick health flush runs right after the judge stage.
 if (!platforms.threads && !platforms.linkedin && !platforms.glints) {   // parked run: all three platform flags false — sits AFTER the
-  return { judged: 0, matches: 0, skipped: 0, saved: false };   // secret resolve, BEFORE any state read/heartbeat/write
+  return { judged: 0, matches: 0, skipped: 0, saved: false };   // secret + health resolve, BEFORE any state read/heartbeat/write
 }
-if (newPosts.length === 0) {   // Gate 1: nothing unseen — heartbeat(stats, riders…) fires (best-effort), NO disk write
+if (candidatePosts.length === 0) {   // Gate 1: no pending pair — heartbeat(stats, riders…) fires (best-effort), NO disk write
   return { judged: 0, matches: 0, skipped: 0, saved: false };   // state stays byte-identical
 }
 if (judgeAccounts.length > 0 && !availability.degraded && failures.length === judgeAccounts.length) {
   // all-down skip: EVERY account refused the availability pre-check — ONE exhaustion alarm, still a
   await flushAndSendExhaustionAlarm(judgeAccounts, health, []);   // GREEN exit 0, nothing persisted
-  return { judged: 0, matches: 0, skipped: newPosts.length, saved: false };
+  return { judged: 0, matches: 0, skipped: pendingTasks.length, saved: false };
 }
-if (matches.length === 0) {                     // Gate 2: judged, zero matches — heartbeat, THEN persist
-  await heartbeat(stats, recent, judged, candidateTerms, env, now, transport);
-  await flushTickHealth(health);                // the tick flush sits between the judge stage and Gate 2
-  await persistJudged(state, judged, statePath, now());   // zero-match runs still mark seen
-  return { judged, matches: 0, skipped, saved: true };
+if (matches.length === 0) {          // Gate 2: judged, zero matches — heartbeat, THEN persist (finishAfterJudge:
+  return finishAfterJudge(heartbeat, state, judged, judgedPairs, statePath, now);   // timeStage(notify) → persistJudged — zero-match runs still mark seen)
 }
-await sendDigest(matches, resolveEmailConfig(env), transport);  // notify BEFORE persist — a failed send exits 1;
-                                              // the digest carries the linkedinLeg + degradedLine riders
-await persistJudged(state, judged, statePath, now());   // state untouched: next run re-judges + re-sends
+// match path: groupMatchesBySurface → sendSurfaceDigest per configured surface group (FR2/FR5/FR6/FR7/FR8/FR9 —
+// one timing pair, riders on every email, orphan matches warn with the remedy), then finishAfterJudge persists —
+// notify BEFORE persist: a failed send exits 1; state untouched: next run re-judges + re-sends
 ```
 Every stage is wrapped in `timeStage` and logs one stable pair: `timing: <stage> <N>ms` then `<stage>: <counts>`.
 
 ## Dependency injection: WatcherDeps is the unit seam
 ```typescript
-// WatcherDeps (runWatcher(deps = {})) — every field optional, production default inline (13 fields):
+// WatcherDeps (runWatcher(deps = {})) — every field optional, production default inline (15 fields):
 env?: Record<string, string | undefined>;  config?: WatcherConfig;   // process.env | loadWatcherConfig()
 contextFactory?: ContextFactory;           // chromiumContextFactory — the Threads factory (Playwright rides
                                            //   the dynamic-import quarantine, never a test-time import)
@@ -69,6 +76,8 @@ now?: () => number;  sleepFn?: (ms: number) => Promise<void>;          // Date.n
 linkedinFetch?: (payloadPath, now) => Promise<PayloadRead>;  judgeCeilings?;  judgeHealth?;  judgeAvailability?;
 judgeHealthPath?: string;  // PC-leg payload read | ceilings/health/availability readers (degrade, never fail) |
                            //   the health flush target — default dirname(statePath)/judge-health.json
+glintsFetch?: FetchGlintsFn;  logger?: Logger;  // the hosted glints walk (the episode + tagged errors fire INSIDE;
+                           //   a dark leg degrades the run, never fails it) | the F007 log seam (default: defaultLogger)
 ```
 Function-level idiom: I/O is an optional trailing param with the production default — judgePost, sendText, saveState, filterRecent.
 
@@ -95,8 +104,8 @@ const state: RotationState = { accounts, cooldownUntil: new Map(), ceilings, inF
 // pinnedStart seat (the backoff sleep runs with the slot released); transport error → batch deferred whole.
 // Pool width = Σ per-account ceilings (a health-capped account counts 1 until its probe rejoins it). The
 // ceilings come from state/judge-ceilings.json — the committed, degrade-everything reader (src/judge-ceilings.ts
-// loadAccountCeilings: absent/malformed floors every account at ceiling 1 with one warning naming the baseUrl;
-// it never fails a run, and it skips the probedAt freshness key).
+// loadAccountCeilings: absent/malformed floors every account at ceiling 1 with one warning naming the account
+// id, its 1-based index, baseUrl, and model; it never fails a run, and it skips the probedAt freshness key).
 // Terminal RETURNED, never thrown in the core; judgePosts drains, then throws AFTER Promise.all: ONE alarm email, exit(1).
 
 Health circuit (the provider-health boundary): RotationState carries healthMarks / probedThisTick /
@@ -105,10 +114,11 @@ at effective ceiling 1 until its probe claims it; a success deletes the mark AND
 the committed ceiling for the rest of the tick). The dispatch core stamps the ledger at the four branch sites
 (429 never counts; the mid-backoff branch never stamps; a parse-miss resolve stamps nothing — a model failure
 is not an account outcome). An all-health-blocked pick with no active cooldown exhausts immediately (an
-uncapped account never blocks — the zero-charge ceiling wait survives). judge-rotation.ts keeps its
-ZERO-RUNTIME-IMPORT identity with two sync idioms: a PAIRED constant (HARD_FAIL_TICKS_TO_CAP exported from
-judge-health + a MUST-stay-equal local copy) and a STRUCTURAL SLICE (OutcomeLedgerState redeclares the
-rotation fields instead of importing RotationState). Flushing is CHANGE-GATED — flushHealthIfChanged
+uncapped account never blocks — the zero-charge ceiling wait survives). judge-rotation stays acyclic: it RUNTIME-imports the zero-import judge-cap.ts leaf (F006:
+HARD_FAIL_TICKS_TO_CAP lives there — the single definition; the former paired local copy is deleted, and
+judge-health, judge-shared, and judge import the same leaf) while its ONLY judge-health edge is TYPE-ONLY
+(erased by verbatimModuleSyntax, invisible to madge under .madgerc skipTypeImports — the ci.yml cycles
+gate asserts a nonzero Processed count). Flushing is CHANGE-GATED — flushHealthIfChanged
 canonicalizes the envelope (sorted keys) and writes only on a content difference, so no-op ticks keep the
 committed file byte-identical: the tick flush rides the success path (after the judge stage), the exhaustion
 flush rides main's entry-module catch (episode OPEN, best-effort, never masking exit 1), and the alarm gates
@@ -173,15 +183,22 @@ RotationExhausted carries .health (TickOutcomes) to the catch for that flush.
 // PC script (missing .env = quiet normal).
 ```
 
-## glints-*.ts: the third platform is a hosted anonymous walk (2026-12-05)
+## glints-*.ts: the third platform is a hosted anonymous-or-authenticated walk (2026-12-05; the authenticated 'all' arm, Slice 5)
 
 ```typescript
 // SPEC OF RECORD: the no-auth searchJobsV3 GraphQL endpoint (confirmed
 // first-hand 2026-12-05 — search and detail pages render fully to
 // anonymous browsers). fetch-glints.ts: the ORCHESTRATION — the
-// committed episode read, ONE shared browser context (the fetch-threads
-// ContextFactory), ONE paced origin navigation to the allowed main
-// board, the runPool surface walk, the JOIN (a 403 anywhere = the
+// committed episode read, ONE shared browser context (the ANONYMOUS
+// fetch-threads ContextFactory without a session; the HARDENED
+// hardenedChromiumContextFactory with one — deps.sessionStatePath,
+// resolved by watcher-acquisition from GLINTS_SESSION_STATE; unset
+// degrades to the anonymous walk, D8; a session unlocks the 'all'
+// surface: paced pages up to AUTHENTICATED_ALL_MAX_PAGES (16,
+// glints-walk.ts) with the pagination-summary sidecar; index.ts renders
+// the target/actual/shortfall evidence lines), ONE paced origin
+// navigation to the allowed main board, the runPool surface walk, the
+// JOIN (a 403 anywhere = the
 // IP-level Cloudflare challenge → drain the pool, throw the tagged
 // GlintsBlocked; every surface faulted without a challenge → the tagged
 // GlintsAllFaulted, the schema-break signature; a partial fault
@@ -244,13 +261,15 @@ return pruneState(migrateState(parsed, nowMs), recencyHours, nowMs);  // ENOENT 
 function stateTempPath(dir: string, nowMs = Date.now()): string {
   return join(dir, `.\${nowMs}.<random>.tmp`);  // unique sibling temp — never a shared literal, never os.tmpdir
 }
-// writeStateAtomic: mkdir inside try → write temp → rename; failure unlinks temp, rejects
-// `state: atomic write failed for <target>`. saveState gate: no new ids and no new pair records ⇒ {saved:false}, file untouched.
+// writeAtomicText (F003): THE one atomic primitive — unique sibling temp + rename + an errorPrefix
+// option naming the caller; writeStateAtomic and six module writers (capture-core, env-file, glints-leg,
+// judge-ceilings, judge-health, linkedin-payload) delegate to it. saveState gate: no new ids and no new
+// pair records ⇒ {saved:false}, file untouched.
 ```
 
 ## Architectural Boundaries
 - **No silent fallbacks**: config/state/optional-env faults exit non-zero naming the problem; the only sanctioned best-effort calls are heartbeat, the exhaustion alarm, and temp cleanup
-- **Pipeline shape lives only in `index.ts`** (the pure dedupe/label helpers live in `pipeline-helpers.ts` (N075); the probe's ramp decision machinery lives in `judge-ramp.ts` (N080); stages never import each other); **every `state/` write goes through ONE atomic idiom — `stateTempPath` + temp/rename from state.ts — via SEVEN writers, one file each** (state.ts seen-posts, judge-ceilings.ts ceilings, judge-health.ts health, glints-leg.ts the glints episode bit, linkedin-payload.ts payload, and fetch-linkedin.ts's two flag writers: the episode marker and the halt latch); the workflow is the git committer
+- **Pipeline shape lives only in `index.ts`** (the acquisition span in `watcher-acquisition.ts` (F003 D10) and the pure dedupe/label helpers in `pipeline-helpers.ts` (N075); the probe's ramp decision machinery lives in `judge-ramp.ts` (N080); stages never import each other); **every atomic file write — `state/`, `captures/`, and `.env` — goes through ONE primitive: `writeAtomicText` (F003) in state.ts (temp + rename + a caller-named errorPrefix); every writer keeps one file each** (state.ts seen-posts, judge-ceilings.ts ceilings, judge-health.ts health, glints-leg.ts the glints episode bit, linkedin-payload.ts payload, env-file's .env line, capture-core's capture bodies under captures/, and fetch-linkedin.ts's two flag writers: the episode marker and the halt latch); the workflow is the git committer
 - **Secrets are env-only** (names in `ENV_NAMES`); **no classes** — tagged errors = name constant + factory + type guard (`rotationExhausted` / `isRotationExhausted`)
 
 <important if="you are adding a new pipeline stage">
@@ -284,8 +303,8 @@ function stateTempPath(dir: string, nowMs = Date.now()): string {
 
 <important if="you are adding an LLM account to the judge pool">
 ## Adding an LLM Account
-1. Edit the `LLM_ACCOUNTS` GitHub secret: JSON array of `{baseUrl, apiKey, model}` — the dispatch dial starts each call at the next account, so pool order is a starting seat, not a trial order
-2. No code change: `parseLlmAccounts` validates shape fail-visibly (`LLM_ACCOUNTS[i].<field>` in the error); rotation picks the pool up automatically; a new account without a committed reading is capped at ceiling 1 until the next probe
+1. Edit the `LLM_ACCOUNTS` GitHub secret: JSON array of `{id, baseUrl, apiKey, model}` — `id` is the account's stable label and the committed ceilings-file key (non-empty, unique after trimming, never the reserved literal `probedAt`); the dispatch dial starts each call at the next account, so pool order is a starting seat, not a trial order
+2. No code change: `parseLlmAccounts` validates shape fail-visibly (`LLM_ACCOUNTS[i].<field>` in the error, including the id rules); rotation picks the pool up automatically; a new account without a committed reading is capped at ceiling 1 until the next probe
 3. Optionally re-measure: dispatch the probe — it writes `state/judge-ceilings.json` and the probe job commits it (see `.rpiv/guidance/scripts/architecture.md`, "Running the Judge Probe and Applying the Reading")
 4. Failure signature: the exhaustion alarm lists a dead account as `account N (<baseUrl>)` (1-based position)
 </important if>

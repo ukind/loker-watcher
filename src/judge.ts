@@ -60,10 +60,14 @@ const FALLBACK_CALL_BUDGET = 40;
 const WAIT_BUDGET_MS = 180_000;
 /**
  * Parse the LLM_ACCOUNTS pool from an environment record. The value is a
- * JSON array of {baseUrl, apiKey, model} objects, tried in order. Throws
+ * JSON array of {id, baseUrl, apiKey, model} objects, tried in order. Throws
  * with an error naming LLM_ACCOUNTS when the variable is missing, blank,
  * unparsable, not an array, empty, or when any item fails a rule — modeled
- * on the fail-visible rules in src/config-file.ts.
+ * on the fail-visible rules in src/config-file.ts. The id is the account's
+ * stable identity: it keys the committed ceilings file
+ * (state/judge-ceilings.json), so it must be unique after trimming and must
+ * not be the reserved literal "probedAt" (the freshness stamp key the
+ * ceilings reader skips).
  */
 export function parseLlmAccounts(env: Record<string, string | undefined>): LlmAccount[] {
   const raw = env[ENV_NAMES.llmAccounts]?.trim();
@@ -87,10 +91,11 @@ export function parseLlmAccounts(env: Record<string, string | undefined>): LlmAc
   }
 
   const accounts: LlmAccount[] = [];
+  const seenIds = new Set<string>();
   for (const [i, item] of parsed.entries()) {
     if (item === null || typeof item !== "object" || Array.isArray(item)) {
       throw new Error(
-        `judge: ${ENV_NAMES.llmAccounts}[${i}] must be an object with "baseUrl", "apiKey", and "model"`,
+        `judge: ${ENV_NAMES.llmAccounts}[${i}] must be an object with "id", "baseUrl", "apiKey", and "model"`,
       );
     }
     const record = item as Record<string, unknown>;
@@ -101,7 +106,19 @@ export function parseLlmAccounts(env: Record<string, string | undefined>): LlmAc
       }
       return value.trim();
     };
-    accounts.push({ baseUrl: read("baseUrl"), apiKey: read("apiKey"), model: read("model") });
+    const id = read("id");
+    if (id === "probedAt") {
+      throw new Error(
+        `judge: ${ENV_NAMES.llmAccounts}[${i}].id must not be the reserved literal "probedAt" (the ceilings freshness stamp)`,
+      );
+    }
+    if (seenIds.has(id)) {
+      throw new Error(
+        `judge: ${ENV_NAMES.llmAccounts}[${i}].id is duplicated across the pool — ids must be unique after trimming`,
+      );
+    }
+    seenIds.add(id);
+    accounts.push({ id, baseUrl: read("baseUrl"), apiKey: read("apiKey"), model: read("model") });
   }
   return accounts;
 }
