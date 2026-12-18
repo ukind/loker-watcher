@@ -1,7 +1,35 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-18T07:40:16.905Z",
+  "writtenAt": "2026-12-18T08:03:29.105Z",
   "posts": [
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539573891522961408",
+      "text": "🚀 Project Update: Team Expense Management, now Full Stack!\nEarlier I built the backend of this project using Java and Spring Boot. Now I've added a React frontend and connected it to the API.\n💡 What it does:\nA web app that helps teams manage events, members and shared expenses.\n⚙️ Backend (Spring Boot):\n🔹 REST APIs for events, members and expenses\n🔹 Request validation using Jakarta Validation\n🔹 Layered architecture: Controller, Service and Repository\n🔹 Database integration with Spring Data JPA and MySQL\n🔹 Custom exceptions with a global exception handler\n🎨 Frontend (React):\n🔹 Screens to create and view events and their details\n🔹 Screens to create, list and update users and expenses\n🔹 Separate service files for API calls\n🛠️ Tech Stack:\nJava | Spring Boot | Spring Data JPA | MySQL | REST API | Maven | React | JavaScript | Postman | Git\n🔗 GitHub (backend and frontend folders): https://lnkd.in/dRchjKDp\n#Java #SpringBoot #React #FullStackDevelopment #RESTAPI",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539573890881302529",
+      "timestamp": "2026-12-18T06:14:54.248Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539563199382122496",
+      "text": "🚨 IMMEDIATE HIRING | Java Backend Engineer – SAP CDC | AWS\n\nWe are urgently looking for experienced Java Backend Engineers with strong expertise in Java, Spring Boot, Microservices, SAP Customer Data Cloud (SAP CDC/Gigya), and AWS.\n\n📌Position: Java Backend Engineer – SAP CDC\n📌Experience: 6+ Years\n📌Mandatory Skills:\n\nStrong Java / Java EE / Jakarta EE development experience.\nSpring Boot, Microservices, RESTful APIs.\nMinimum 3 years of hands-on experience in SAP Customer Data Cloud (SAP CDC / Gigya).\nOAuth 2.0, OpenID Connect (OIDC), SAML 2.0, SSO and Identity Federation.\nAWS services – S3, DynamoDB, SNS, SES, EC2.\nSQL, PostgreSQL, MySQL, Oracle, JPA and Hibernate.\nDocker, Kubernetes, Git, Jenkins and CI/CD.\nJUnit, Mockito, TDD and Agile Scrum.\n\n⭐ Good to Have:\nDomain-Driven Design (DDD) and Distributed Systems.\nAWS Lambda, API Gateway, SQS, ECS, EKS.\nTerraform / CloudFormation.\nAngular / React / JavaScript.\nRBAC, ABAC and Customer Identity Management.\n\n🎯 Looking for candidates with strong hands-on experience in Java Backend\n\nDevelopment, SAP CDC integration, Customer Identity & Access Management (CIAM), and AWS Cloud.\n\n📩 Interested candidates: Share your updated CV atravali@satconus.com\n\n🤝 Recruitment Partners & Referrals Welcome!\n\n#ImmediateHiring #JavaDeveloper #JavaBackendDeveloper #SpringBoot #Microservices #SAPCDC #Gigya #AWS #RESTAPI #CIAM #OAuth #OpenIDConnect #Kubernetes #Docker #Hiring #ITJobs",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539563198782476289",
+      "timestamp": "2026-12-18T05:32:25.043Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react jakarta"
+        }
+      ]
+    },
     {
       "platform": "linkedin",
       "id": "urn:li:activity:7539559788825735168",
@@ -37,6 +65,20 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539527933141393408",
       "timestamp": "2026-12-18T03:12:17.491Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539502201073950720",
+      "text": "Moving to a new ERP or CRM? Don't just migrate your data. Protect your business knowledge. 🔄\n\nOne of the biggest challenges in replacing an existing business application is moving years of operational data into a new system.\n\nCustomer records, supplier details, product information, inventory, outstanding orders and financial balances all need careful attention.\n\nA simple database transfer is not enough.\n\nA reliable migration strategy should include:\n☑Data assessment: Identify what needs to move and what can be archived.\n☑Data cleansing: Resolve duplicate, incomplete and outdated records.\n☑Field mapping: Match the old system's structure with the new application's data model.\n☑Business rule validation: Preserve important calculations, workflows and relationships.\n☑Testing and reconciliation: Verify record counts, balances and transaction accuracy.\n☑Controlled cutover: Plan the transition, backups and rollback approach before going live.\n\nWith 10+ years of experience developing ERP, CRM and custom business applications, I understand that successful software modernization involves more than writing new code.\n\nIt requires understanding how the business operates and protecting the information it depends on.\n\nI work with businesses and software agencies on .NET, Angular, React, Node.js, database development, system integrations and complete business application solutions.\n\nPlanning an ERP/CRM migration or replacing a legacy application? Let's discuss how to make the transition structured and reliable.\n\n#Breyten #MosselBay #Wellington #Hlabisa #Shakaskraal #Columbus #Tampa #Minneapolis #UrbanExploration #LocalEconomies #ACoruña #Alicante #DonostiaSanSebastian #Cartagena #Cádiz #Cowra #Broadford #Lawson #PointVernon #MossVale #Viborg #Horsens #Vodskov #Trige #Galten #korea #jakarta #AsianCuisine #AsiaNetworking #laos #usahiring #dotnetarchitect #itrecruiter #itstaff #itrecruiting #Bloxwich #Beckenham #Dover #Kenton #Darwen #Tathra #Weston #Worragee #Kingston #SuffolkPark #Pampierstad #Sheepmoor #Namakgale #EastLondon #Witbank #WashingtonDC #Milwaukee #Lasvegas #Baltimore #indianapolis #itstaffingcompanies #freelancework #sydneyrecruitment #dotnethiring #sydneyaustralia #MunicipalityofFuenlabrada #Vitoria-Gasteiz #Urmston #Fulham #Oxford #Frome #EllesmerePort #Vojens #Aars #Struer #Albertslund #Kastrup #AsianCulture #Asia",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539196494361485312",
+      "timestamp": "2026-12-18T01:30:01.913Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -102,6 +144,90 @@
     },
     {
       "platform": "linkedin",
+      "id": "urn:li:activity:7539597207298105344",
+      "text": "On 16 December I spoke at the GO APAC AI Cross-Border Partnership Summit about Indonesia's AI outlook.\n\nThe summit brought together leaders from China's AI ecosystem, from model developers such as Kimi and MiniMax to AI gadget makers like TeeniAI, and internet companies such as Baidu and Kling AI.\n\nMy message was simple. Indonesians already use AI every day, on a scale few countries match. Our job now is to turn that use into capability, so we can build AI here and not only consume it. Our draft National AI Roadmap and draft regulation on AI ethics are meant to help with that.\n\nDuring and after the summit, I had several informal conversations about working together on Indonesian AI models and on bringing AI to more people and sectors. It is still early, but it was encouraging.\n\nThank you to GO APAC for having me. There is still a lot for us to learn, and I am grateful for every one of these conversations.\n\n#AI #Indonesia",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539597206585073664",
+      "timestamp": "2026-12-18T07:47:33.162Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539596900321243136",
+      "text": "We’re Hiring: Mandarin UX Writer / Mandarin Translator!\n\n📍 Location: Central Jakarta, Indonesia\n🏢 Work Arrangement: Work From Office (WFO)\n📄 Employment Type: Contract\n🎓 Education: Bachelor’s Degree (S1)\n💼 Experience: Minimum 1 year\n\nWe are looking for a detail-oriented and language-savvy Mandarin UX Writer / Mandarin Translator to support the development of seamless and user-friendly digital experiences.\n\nIn this role, you will be responsible for creating, translating, and localizing digital content into Mandarin Chinese. You will collaborate closely with UI/UX Designers, Developers, and the BRI team to ensure that all content is clear, engaging, culturally appropriate, and consistent with the brand voice.\n\nResponsibilities\n- Collaborate with UI/UX Designers and Developers to create seamless user experiences through clear and effective Mandarin content.\n- Translate and localize application content, including instructions, button labels, notifications, error messages, and other user interface elements into Mandarin.\n- Develop user-friendly microcopy and UX content that guides users through every interaction within the application.\n\nRequirements\n- Minimum 1 year of experience in Mandarin Translation, UX Writing, Content Writing, Copywriting, Localization, or a related field.\n- Good command of Mandarin Chinese, with strong writing, reading, and translation skills.\n- Ability to translate content between Mandarin Chinese and Indonesian and/or English.\nInterested\n\nIf you are passionate about languages, translation, and digital products, and enjoy creating meaningful user experiences, we would love to hear from you!\n\n📩 liony.michaela@entrustdigital.co.id\n\nApply now by submitting your latest CV.",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539596899528536066",
+      "timestamp": "2026-12-18T07:46:19.973Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539596931594055680",
+      "text": "We’re Hiring: Sales Manager (Indonesia Market) 🚀\n\nAt PT Ally Asia Aluminium, we believe that high-precision aluminium products, façade systems, and window & door solutions deserve strong, structured commercial leadership.\n\nWe are looking for a driven, target-oriented Sales Manager to lead our business development, channel expansion, and key account management across Indonesia—while streamlining our sales operations from quotation through collection.\n\nWhat You’ll Do:\n\n- Develop and execute sales strategies and market expansion plans to deliver assigned targets in Indonesia.\n- Build and maintain long-term partnerships with general contractors, subcontractors, and developers, leading end-to-end negotiation for key projects.\n- Optimize localized sales systems and full-cycle workflows (quotation, order follow-up, contracts, and payment collection).\n- Lead, coach, and train the local sales team while driving cross-functional alignment with project, engineering, warehouse, and finance teams.\n- Track Indonesia’s aluminium, window & door, and façade market trends, manage sales records/reporting, and oversee third-party vendors.\n\nWhat We’re Looking For:\n\n- Diploma or Bachelor’s degree in Business, Marketing, Engineering, or a related field.\n- Minimum 2–4 years of sales experience (preferably in aluminium, construction materials, façade, or window & door industries; combined sales & admin experience is highly preferred).\n- Strong independent business development and negotiation skills, willing to travel for client meetings and site visits.\n- Proficient in Microsoft Office, especially Excel for data analysis and reporting; ability to read basic technical drawings is a plus.\n- Good command of English (Mandarin is an advantage).\n\nReady to drive growth with us—or know someone who would be a great fit? Apply via Email hrd.allyasia@gmail.com with the subject: Sales Manager – Your Name.\n\n#Hiring #SalesManager #Aluminium #Facade #WindowAndDoor #ConstructionMaterials #B2BSales #IndonesiaJobs #PTAllyAsiaAluminium",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539596928825651200",
+      "timestamp": "2026-12-18T07:46:27.429Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539597082551033858",
+      "text": "We’re Hiring: Mandarin UX Writer / Mandarin Translator!\n\n📍 Location: Central Jakarta, Indonesia\n🏢 Work Arrangement: Work From Office (WFO)\n📄 Employment Type: Contract\n🎓 Education: Bachelor’s Degree (S1)\n💼 Experience: Minimum 1 year\n\nWe are looking for a detail-oriented and language-savvy Mandarin UX Writer / Mandarin Translator to support the development of seamless and user-friendly digital experiences.\n\nIn this role, you will be responsible for creating, translating, and localizing digital content into Mandarin Chinese. You will collaborate closely with UI/UX Designers, Developers, and the BRI team to ensure that all content is clear, engaging, culturally appropriate, and consistent with the brand voice.\n\nResponsibilities\n- Collaborate with UI/UX Designers and Developers to create seamless user experiences through clear and effective Mandarin content.\n- Translate and localize application content, including instructions, button labels, notifications, error messages, and other user interface elements into Mandarin.\n- Develop user-friendly microcopy and UX content that guides users through every interaction within the application.\n\nRequirements\n- Minimum 1 year of experience in Mandarin Translation, UX Writing, Content Writing, Copywriting, Localization, or a related field.\n- Good command of Mandarin Chinese, with strong writing, reading, and translation skills.\n- Ability to translate content between Mandarin Chinese and Indonesian and/or English.\nInterested\n\nIf you are passionate about languages, translation, and digital products, and enjoy creating meaningful user experiences, we would love to hear from you!\n\n📩 liony.michaela@entrustdigital.co.id\n\nApply now by submitting your latest CV.",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539597081741512704",
+      "timestamp": "2026-12-18T07:47:03.420Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539594516513837056",
+      "text": "🚀 WE’RE HIRING!\n\nWe are looking for candidates for the following positions:\n1. Data Analyst – Power BI, SQL, SAP\n2. Fullstack Developer – .NET, Angular\n3. Product Owner\n\n📍 Location: Jakarta, Indonesia\n\nInterested? Submit your CV through: https://lnkd.in/gQ-3xT9T\nOr email your updated CV to zidan.maulana@asian-technology.com.\n\nFeel free to share this opportunity!\n\nAsiatek Solusi Indonesia Tri Novi Fakhri Dwi Permana Jihan Fadhilah H. Dhea Ulantari Talitha Syahla Nor Akhila Atsal Nurprayoga Fika Khoirunisa\n\n#Hiring #DataAnalyst #FullstackDeveloper #ProductOwner #ITJobs #JakartaJobs #LowonganKerja",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539594515523854336",
+      "timestamp": "2026-12-18T07:36:51.629Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539590519702720513",
+      "text": "I’m happy to share that I’m starting a new position as Junior Manager - Android Developer at PT Bank Rakyat Indonesia (Persero) Tbk!",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539590518935044096",
+      "timestamp": "2026-12-18T07:20:58.715Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
       "id": "urn:li:activity:7539589859020156928",
       "text": "I recently completed the Communication and Public Speaking Series on MySkill, taught byMuhammad Akbar Nugroho, a seasoned Public Relations and Corporate Communications practitioner with over four years of experience spanning PR agencies and in-house corporate communications at Indonesia's leading game developer, Agate International.\nAs I continue building and advancing my career as a HR ENTHUSIAST, mastering strategic communication is a vital investment. Mr. Nugroho's practical background—ranging from media relations and global cross-cultural campaigns to organizing internal company town halls—offers valuable insights directly applicable to my future work in Talent Acquisition, People Operations, and Employer Branding. Across these nine modules, I explored how structured communication strengthens every stage of the employee lifecycle:\nCommunication Fundamentals: Mastering clear message delivery and active listening during candidate interviews and employee consultations.\nEveryday Communication Skills: Enhancing daily workplace interactions to foster an approachable and supportive environment.\nAssertive Communication: Communicating company policies, role expectations, and performance feedback clearly while maintaining empathy and mutual respect.\nEffective Workplace Communication: Streamlining communication workflows across departments and hierarchies to ensure smooth hiring and HR operations.\nBusiness Writing & Professional Writing: Crafting persuasive, well-structured HR correspondence, from compelling job descriptions to formal offer letters.\nConflict Management Strategies in the Workplace: Mediating workplace disputes objectively through constructive, solution-oriented approaches.\nEffective Cross-Cultural Communication: Adapting communication styles across diverse backgrounds to build an inclusive organizational culture.\nNegotiation & Persuasion: Applying needs-based negotiation techniques to align compensation packages and expectations with top talent.\nPresentation & Storytelling: Presenting HR metrics, recruitment strategies, and employer branding initiatives through structured, impactful storytelling.\nMoving forward in my HR journey, I am excited to apply these competencies to bridge the gap between organizational goals and employee needs—delivering a seamless candidate experience while cultivating a healthy, aligned workplace culture. Thank you, Mr Muhammad Akbar Nugroho, for sharing such practical, industry-grounded lessons.\n\n#HumanResources #TalentAcquisition #HRCareer #CommunicationSkills #PublicSpeaking #EmployerBranding #PeopleOperations #MySkill",
       "author": "linkedin-member",
@@ -130,11 +256,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539585541747675136",
-      "text": "I don't come from construction. 🏗️\nBut if there is one thing I understand, it is how to build a business.\n\nToday we are almost 2,000 people in our construction department.\n\nIf you want to be the fastest man in the world, you look at who is the fastest.\nSo our head of construction comes with 13 years of experience from the biggest developer in Indonesia.\n\nMy part is process optimisation.\n\nWe need 2,000 bore piles. One heavy machine does 20 a day.\nThen you crack the numbers back.\n\nConstruction or marketing, the question is the same: how do we do it faster? If you made a good email, use it again. ✨\n\nWhat process in your business could run twice as fast?\n\nCOCO\nCreating Dreams, Living Them.\n\n#leadership #construction #entrepreneurship #cocodevelopmentgroup",
+      "id": "urn:li:activity:7539585333923930112",
+      "text": "Meet the NICLEE 2027 Scientific Committee | Sari Karmina\n\nHow does culture shape the way students learn together?\nCooperative learning takes place within communities shaped by social norms, relationships, and teaching traditions. Understanding these contexts is central to Sari Karmina’s research on cooperative learning in Indonesia.\nWe’re happy to introduce Sari in the sixth profile of our NICLEE 2027 Scientific Committee series.\nSari is Assistant Professor in the Department of English, Faculty of Letters, at Universitas Negeri Malang, Indonesia, where she also serves as Director of the Office of International Affairs.\n\nRead more at: https://lnkd.in/d6z2KGWa\n\nConnect. Reflect. Create.\nAt NICLEE 2027, we want to bring these perspectives into conversation. How can we learn from implementations across cultures, examine our assumptions, and develop research and educational practices together?\nJoin pioneers, widely cited scholars, and emerging and junior researchers and developers to explore these questions and build lasting professional partnerships.\n📍 13–15 May 2027 · Pécs, Hungary\n📣 The Call for Abstracts is open!\n\n👉 Register for NICLEE 2027 at: https://lnkd.in/dAkKJJSt\n#NICLEE2027 #SariKarmina #CooperativeLearning #InterculturalEducation #EducationalEquity #TeacherEducation #CallForAbstracts",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539585461841743872",
-      "timestamp": "2026-12-18T07:01:11.878Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538570919284379648",
+      "timestamp": "2026-12-18T07:00:22.329Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -144,11 +270,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539585333923930112",
-      "text": "Meet the NICLEE 2027 Scientific Committee | Sari Karmina\n\nHow does culture shape the way students learn together?\nCooperative learning takes place within communities shaped by social norms, relationships, and teaching traditions. Understanding these contexts is central to Sari Karmina’s research on cooperative learning in Indonesia.\nWe’re happy to introduce Sari in the sixth profile of our NICLEE 2027 Scientific Committee series.\nSari is Assistant Professor in the Department of English, Faculty of Letters, at Universitas Negeri Malang, Indonesia, where she also serves as Director of the Office of International Affairs.\n\nRead more at: https://lnkd.in/d6z2KGWa\n\nConnect. Reflect. Create.\nAt NICLEE 2027, we want to bring these perspectives into conversation. How can we learn from implementations across cultures, examine our assumptions, and develop research and educational practices together?\nJoin pioneers, widely cited scholars, and emerging and junior researchers and developers to explore these questions and build lasting professional partnerships.\n📍 13–15 May 2027 · Pécs, Hungary\n📣 The Call for Abstracts is open!\n\n👉 Register for NICLEE 2027 at: https://lnkd.in/dAkKJJSt\n#NICLEE2027 #SariKarmina #CooperativeLearning #InterculturalEducation #EducationalEquity #TeacherEducation #CallForAbstracts",
+      "id": "urn:li:activity:7539585541747675136",
+      "text": "I don't come from construction. 🏗️\nBut if there is one thing I understand, it is how to build a business.\n\nToday we are almost 2,000 people in our construction department.\n\nIf you want to be the fastest man in the world, you look at who is the fastest.\nSo our head of construction comes with 13 years of experience from the biggest developer in Indonesia.\n\nMy part is process optimisation.\n\nWe need 2,000 bore piles. One heavy machine does 20 a day.\nThen you crack the numbers back.\n\nConstruction or marketing, the question is the same: how do we do it faster? If you made a good email, use it again. ✨\n\nWhat process in your business could run twice as fast?\n\nCOCO\nCreating Dreams, Living Them.\n\n#leadership #construction #entrepreneurship #cocodevelopmentgroup",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7538570919284379648",
-      "timestamp": "2026-12-18T07:00:22.329Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539585461841743872",
+      "timestamp": "2026-12-18T07:01:11.878Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -256,15 +382,85 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539552976957272064",
-      "text": "We Are Hiring!\n\nBusiness Analyst – ERP (End-to-End Implementation)\n\nJob Location : Jakarta, Indonesia\nWorkplace Type : On-site\n\nQualifications :\n\n· Bachelor's Degree (S1) in Information Systems, Informatics Engineering, Information Management, Accounting, Management, or other relevant fields.\n  \n· Minimum 3 years of work experience as a Business Analyst, ERP Business Analyst, ERP Functional Consultant, or in a similar role.\n  \n· Experience in end-to-end ERP system implementation or development is a strong advantage.\n  \n· Good understanding of business processes and ERP workflows, particularly in Finance & Accounting, Procurement, Inventory, Sales, or other ERP modules.\n  \n· Familiarity with ERP systems such as SAP, Oracle ERP, Microsoft Dynamics 365, Odoo, NetSuite, or other ERP platforms.\n  \n· Understanding of requirement gathering, business process mapping, gap analysis, fit-gap analysis, and functional documentation.\n  \n· Understanding of the Software Development Life Cycle (SDLC), system integration, System Integration Testing (SIT), and User Acceptance Testing (UAT).\n  \n· SQL skills for data validation, data analysis, and basic database querying are highly preferred.\n  \n· Excellent communication and coordination skills, with the ability to bridge business requirements and technical teams.\n  \n· Strong analytical, problem-solving, and documentation skills, with excellent attention to detail.\n  \n· Ability to work independently and collaboratively within a team, while effectively managing multiple project requirements and priorities.\n  \n· Solution-oriented, proactive, adaptable, and capable of understanding business processes from both operational and technical perspectives.\n\nJob Descriptions :\n\n· Conduct requirement gathering and analyze business needs from users and stakeholders for ERP system implementation and enhancement.\n  \n· Analyze and map business processes (As-Is & To-Be), identifying opportunities for process improvements and system enhancements.\n  \n· Understand end-to-end ERP business processes, covering Finance & Accounting, Procurement, Inventory, Sales, Human Resources, and other related modules.\n  \n· Prepare and maintain business and functional documentation, including Business Requirement Documents (BRD), Functional Specification Documents (FSD), Business Process Flows, Use Cases, and other supporting documents.\n  \n· Act as a bridge between business users, stakeholders, developers, functional consultants, and technical teams to ensure ERP solutions meet business requirements.\n  \n· Coordinate with technical teams regarding system configuration, customization, integration, and ERP feature development.\n  \n· Support System Integration Testing (SIT) and User Acceptance Testing (UAT), and validate the results of system implementation.\n  \n· Identify gaps between existing business processes and standard ERP functionalities (Fit-Gap Analysis), and provide appropriate solution recommendations.\n  \n· Monitor ERP project implementation phases, from planning, requirement analysis, design, development/configuration, and testing to deployment and go-live.\n  \n· Provide user assistance throughout the implementation process, including user documentation preparation, training, and post-go-live support.\n  \n· Identify risks, obstacles, and potential issues during ERP implementation and ensure appropriate follow-up and resolution.\n   \nPlease submit your updated CV to :\n\nEmail : Suriyanto@intikom.co.id\nSubject : Business Analyst (ERP) - [Your Name]\n\n#Hiring #HiringNow #JobVacancy #CareerOpportunity #BusinessAnalyst #ERPBusinessAnalyst #ERPImplementation #ERPConsultant #SAP #OracleERP #MicrosoftDynamics365 #Odoo #NetSuite #ITJobs #TechJobs #IndonesiaJobs #JakartaJobs #Intikom",
+      "id": "urn:li:activity:7539600220037439488",
+      "text": "recruitment.bc@adaro.com",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539552975652880384",
-      "timestamp": "2026-12-18T04:51:47.827Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539600219395760128",
+      "timestamp": "2026-12-18T07:59:31.455Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "developer indonesia"
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539596294567174144",
+      "text": "🚨 𝐖𝐞'𝐫𝐞 𝐇𝐢𝐫𝐢𝐧𝐠: 𝐏𝐫𝐨𝐣𝐞𝐜𝐭 𝐂𝐨𝐧𝐭𝐫𝐨𝐥 𝐄𝐧𝐠𝐢𝐧𝐞𝐞𝐫𝐬 / 𝐏𝐥𝐚𝐧𝐧𝐞𝐫𝐬 (𝟒 𝐏𝐨𝐬𝐢𝐭𝐢𝐨𝐧𝐬) 🚨\n\nEIREC – Energy & Technical Services is looking for Project Control Engineers and Planners to join our projects in Indonesia.\n\n📍 𝐋𝐨𝐜𝐚𝐭𝐢𝐨𝐧: 𝐉𝐚𝐤𝐚𝐫𝐭𝐚 (𝟐) & 𝐇𝐚𝐧𝐝𝐢𝐥 𝐅𝐚𝐛𝐫𝐢𝐜𝐚𝐭𝐢𝐨𝐧 𝐘𝐚𝐫𝐝 (𝟐)\n🧰 𝐄𝐱𝐩𝐞𝐫𝐢𝐞𝐧𝐜𝐞: 𝟓–𝟏𝟎+ 𝐲𝐞𝐚𝐫𝐬\n\n📩 Interested? Send your CV to Bala@ei-rec.com\n🔁 Know someone who fits? Tag them or share this post!\n\n🌐 www.eirec-ets.com\n\n#Hiring #ProjectControls #ProjectControlEngineer #Planner #Planning #Scheduling #Indonesia #Jakarta #Handil #FabricationYard #IndonesiaJobs #EIREC #JobOpening",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539596293699166208",
+      "timestamp": "2026-12-18T07:43:55.550Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539595584463237120",
+      "text": "Building a Sustainable and Agile Aerospace Engineering Ecosystem\n\nA productive discussion between Turkish Aerospace Indonesia (TAID) and Persatuan Insinyur Indonesia (PII), exploring potential collaboration within the aerospace cluster, with a focus on talent scouting, engineering agility, knowledge transfer, and the long-term sustainability of engineering expertise.\n\nBeyond developing technology, building a sustainable aerospace industry requires continuous knowledge sharing, stronger professional networks, and the ability to nurture the next generation of engineers.\n\nWe look forward to strengthening this collaboration and transforming our shared vision into meaningful initiatives that contribute to Indonesia’s aerospace capabilities and global competitiveness.\n\nEngineering the future through collaboration, agility, and knowledge sustainability. 🇮🇩🇹🇷\n\n#TurkishAerospace #TUSASIndonesia #PII #Aerospace #EngineeringExcellence #TalentScouting #EngineeringAgility #KnowledgeSustainability #Collaboration",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539595583670452224",
+      "timestamp": "2026-12-18T07:41:06.248Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539594226490208256",
+      "text": "🚢 URGENT CREW VACANCIES\n1. CONTAINER VESSEL – GT 26,582\n📅 Joining: End of December – Early January\n3rd Engineer (3E): USD 3,500\nOiler (OLR): USD 1,400\n2nd Officer (2O): USD 3,500\nCook: USD 1,900\n2. BULK CARRIER – GT 24,165\n📅 Joining: End of December – Early January\nAB × 2: USD 1,500 each\n3. GENERAL CARGO – GT 11,927\n📅 Joining: 25–30 December\nOiler (OLR): USD 1,300\n📩 Interested candidates, please contact:\nWhatsApp: 087880501986(Veny)\nPT TJENTONG MARITIME INDONESIA\nRecruitment is FREE of charge!",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539594226020274176",
+      "timestamp": "2026-12-18T07:35:42.482Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539592538681311232",
+      "text": "A proud moment for me and for our Engineering team from Indonesia .\nWe have completed our first project: the Mobile EV Charger Verification Unit, now trusted by Legal Metrology, Ministry of Trade, as an official facility for SPKLU calibration testing.\n\nAn engineering solution built in Indonesia, by Indonesian engineers, and dedicated to Indonesia.\n\nThank you to our team for the hard work and dedication, and to all partners who trusted and supported us along the way.\n\nProud of this team. This is only the beginning.\n\n#Engineering #Indonesia #EVCharger #SPKLU",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539592537796145152",
+      "timestamp": "2026-12-18T07:29:00.077Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539592620092686336",
+      "text": "We're Hiring | MIZZTECH Indonesia Technical Engineer🔧\n\nMIZZTECH is looking for a hands-on Technical Engineer to support our mining equipment on site and strengthen our local engineering presence in Indonesia's mining industry.\nIf you have a mechanical or mining engineering background, solid technical and problem-solving skills, and a willingness to travel to mine sites, we'd love to hear from you!\n\nInterested candidates, please send your CV to crystal.cheng@mizztech.com with the email subject: Technical Engineer Indonesia + full name.\n\n#Hiring #Indonesia #Mining #TechnicalEngineer #MiningIndustry",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539592619081883648",
+      "timestamp": "2026-12-18T07:29:19.487Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
         }
       ]
     },
@@ -452,113 +648,57 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539577947448344576",
-      "text": "Hi everyone!\nWe are currently looking for a Fullstack Engineer to join our team for a project in the Islamic Banking Industry.\n\nJob Details:\nIndustry: Islamic Banking\nEmployment Type: Contract 12 Months\nWorking Arrangement: Full Work From Office (WFO) at DKI Jakarta\n\nRequirements:\n- Minimum Bachelor's Degree (S1) in Computer Science, Information Technology, Information Systems, or a related field.\n- 2–3 years of professional experience as a Fullstack Engineer.\n- Strong proficiency in Golang for backend development.\n- Proficient in JavaScript, TypeScript, React, and React Native for frontend development.\n- Experience building and integrating RESTful APIs and Microservices.\n- Familiarity with Docker/Kubernetes, Git, and SQL/Database.\n- Good understanding of SDLC, Agile/Scrum, and software development practices.\n- Experience in banking, fintech, or digital payment industries\n\n📩 Interested?\nSend your updated CV via DM or email to Sheila.Widjaya@accordinnovations.com with the subject: Name – Roles\nOR Apply through the link below:\n🔗https://lnkd.in/gu9Qk6Pt\n\n#fullstack #golang #javascript #typescript #reactjs #reactnative #indonesia #lokerit",
+      "id": "urn:li:activity:7539596470065340416",
+      "text": "https://lnkd.in/ex8VXNSM",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539577946198548480",
-      "timestamp": "2026-12-18T06:31:01.256Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539596469297909760",
+      "timestamp": "2026-12-18T07:44:37.392Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "engineer jakarta"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539576943688585217",
-      "text": "We are currently looking for professional candidates for the following positions:\n \nQC WELDING ENGINEER\n \nRequirement:\n\n- Minimum Bachelor's degree in Engineering.\n- Minimum 7 years of experience in EPCI Oil & Gas projects, including at least 3 years in a similar position.\n- Qualified International Welding Engineer (IWE).\n- Experience in welding procedure development and qualification (WPS/PQR), including welder and welding operator qualification.\n- Strong knowledge of welding processes, welding metallurgy, material weldability, and welding consumables.\n- Experience in welding defect analysis, troubleshooting, and corrective actions.\n- Familiar with applicable international codes and standards (ISO, ANSI, ASME, ASTM, AWS, API, etc.).\n- Having knowledge and experience in offshore pipeline welding, including Engineering Critical Assessment (ECA), are preferred.\n- Fluent in English, spoken and written.\n- Willing to be assigned anywhere/site.\n- Able to join immediately.\n- Domiciled in Indonesia.\n \nPlease send your application to recruitment@meindo.com and put position you apply as subject mail.\n \nIMPORTANT NOTICE – RECRUITMENT FRAUD ALERT\n \nPT. Meindo Elang Indah and all its subsidiaries strictly prohibit any form of payment, gifts, or other benefits being requested or accepted in connection with the recruitment process.\n\nOur recruitment process is entirely free of charge. If you encounter anyone claiming to represent our company and requesting payment or any form of compensation in exchange for recruitment opportunities, please report it immediately through the following official channels:\n-  Email:wbs@meindo.com\n-  Website: meindo.com/wbs\n-  Phone / WhatsApp: +62-21-29675128 / +62-8115984088\n\nWe appreciate your cooperation in helping us maintain a transparent, fair, and fraud-free recruitment process.",
+      "id": "urn:li:activity:7539596294567174144",
+      "text": "🚨 𝐖𝐞'𝐫𝐞 𝐇𝐢𝐫𝐢𝐧𝐠: 𝐏𝐫𝐨𝐣𝐞𝐜𝐭 𝐂𝐨𝐧𝐭𝐫𝐨𝐥 𝐄𝐧𝐠𝐢𝐧𝐞𝐞𝐫𝐬 / 𝐏𝐥𝐚𝐧𝐧𝐞𝐫𝐬 (𝟒 𝐏𝐨𝐬𝐢𝐭𝐢𝐨𝐧𝐬) 🚨\n\nEIREC – Energy & Technical Services is looking for Project Control Engineers and Planners to join our projects in Indonesia.\n\n📍 𝐋𝐨𝐜𝐚𝐭𝐢𝐨𝐧: 𝐉𝐚𝐤𝐚𝐫𝐭𝐚 (𝟐) & 𝐇𝐚𝐧𝐝𝐢𝐥 𝐅𝐚𝐛𝐫𝐢𝐜𝐚𝐭𝐢𝐨𝐧 𝐘𝐚𝐫𝐝 (𝟐)\n🧰 𝐄𝐱𝐩𝐞𝐫𝐢𝐞𝐧𝐜𝐞: 𝟓–𝟏𝟎+ 𝐲𝐞𝐚𝐫𝐬\n\n📩 Interested? Send your CV to Bala@ei-rec.com\n🔁 Know someone who fits? Tag them or share this post!\n\n🌐 www.eirec-ets.com\n\n#Hiring #ProjectControls #ProjectControlEngineer #Planner #Planning #Scheduling #Indonesia #Jakarta #Handil #FabricationYard #IndonesiaJobs #EIREC #JobOpening",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539576940836503552",
-      "timestamp": "2026-12-18T06:27:01.941Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539596293699166208",
+      "timestamp": "2026-12-18T07:43:55.550Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "engineer jakarta"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539576115456237568",
-      "text": "We're Hiring | MIZZTECH Indonesia Technical Engineer🔧\n\nMIZZTECH is looking for a hands-on Technical Engineer to support our mining equipment on site and strengthen our local engineering presence in Indonesia's mining industry.\nIf you have a mechanical or mining engineering background, solid technical and problem-solving skills, and a willingness to travel to mine sites, we'd love to hear from you!\n\nInterested candidates, please send your CV to crystal.cheng@mizztech.com with the email subject: Technical Engineer Indonesia + full name.\n\n#Hiring #Indonesia #Mining #TechnicalEngineer #MiningIndustry",
+      "id": "urn:li:activity:7539590985413058560",
+      "text": "We are looking for an experienced Monitoring Application Support-Data Operation to join our Client.\n\n📌 Job Details:\nIndustry: Banking\nEmployment Type: Contract (1+ Year, Extendable)\nWork Arrangement: Full WFO (Shifting / 24x7)\nLocation: South Jakarta\n\nRequirements:\n- Minimum 3–5 years of experience in Data Monitoring and Operation Support/Data Operation/Data Engineer within the banking industry.\n- Hands-on experience with Big Data and Data Warehouse tools such as Cloudera, Airflow, Flink, Qlik Replicate, Greenplum, Talend, and Tableau.\n- Strong SQL query analysis and troubleshooting skills.\n- Good analytical, problem-solving, and communication skills.\n- Willing to work 24/7 on a shifting schedule.\n\n📩 Interested?\nSend your updated CV via DM or email to lily.kamaliyah@accordinnovations.com\nOR Apply through Whatsapp : 08119931213\n#hiring #Datawarehouse #bigdata #cloudera #sql #talend #tableau #dataengineer",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539576114659258368",
-      "timestamp": "2026-12-18T06:23:44.475Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539590984758779904",
+      "timestamp": "2026-12-18T07:22:49.749Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "engineer jakarta"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539575638102298625",
-      "text": "On the 19th of November, I attended the BRIN Expo. This was truly valuable experience, where I had the opportunity to explore the intersection of research, innovation and sustainability.\n\nOne of my biggest takeaways was recognising that sustainability is not simply about developing environmentally friendly solutions, but about rethinking the way we approach engineering, industry and technological advancement as a whole.\n\nThe expo offered insight into the important role that research institutions such as BRIN play in driving Indonesia's future through scientific development, sustainable technologies and local innovation.\n\nAs an aspiring mechanical engineer, I found it particularly valuable to see how theoretical knowledge, research and practical applications can come together to address real-world challenges.\n\nA few lessons I am taking away from this experience is that innovation requires responsibility, research drives change and collaboration matters!\n\nExperiences like these continue to broaden my understanding of engineering beyond the technical aspects, reminding me that the future of the industry depends not only on what we can build, but on what we choose to build and the impact it leaves behind.\nGrateful for another opportunity to learn, explore and gain a deeper appreciation for Indonesia's growing research and innovation landscape.\n\n#BRIN #BRINExpo #Sustainability #Engineering #Innovation #Indonesia #MechanicalEngineering",
+      "id": "urn:li:activity:7539590635687813120",
+      "text": "#ITBCareerCenter",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539575635103621120",
-      "timestamp": "2026-12-18T06:21:50.665Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539590634928525312",
+      "timestamp": "2026-12-18T07:21:26.368Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539575340327817217",
-      "text": "Happy Friday, everyone! 👋\n\nWe're hiring a Senior Backend Engineer – Banking (Bandung) to join our partner, an IT solutions company supporting one of Indonesia’s leading digital banks.\n\nThis is an exciting opportunity to work on critical banking systems, build scalable backend services, and contribute to digital banking products that support high-volume transactions.\n\nIf you have strong backend engineering experience and are looking to take on new challenges in the digital banking space, we'd love to hear from you!\n\n📍 Location: Bandung, Indonesia\n🔗 Kindly apply here: https://lnkd.in/d6hnD4AV\n\nFeel free to share this opportunity with anyone in your network who might be a great fit!",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539575339484667905",
-      "timestamp": "2026-12-18T06:20:39.670Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539573965686476800",
-      "text": "! WE ARE HIRING !\n\nPosition : Mechanical Engineer (Site Construction Management)\n\n*Key Responsibilities: Construction equipment management and coordination, site construction management, and general project coordination\n\nJob Requirement :\n* Bachelor Degree S1/D4 in Mechanical Engineering, Mechanical and Electrical Engineering, Construction Management or other related disciplines.\n* At least two years of relevant work experience. Candidates with experience in construction projects, MEP installation projects or large-scale industrial projects are preferred.\n* Familiar with the basic operating principles, operational requirements and safety management of common construction equipment. Experience in equipment management or scheduling is preferred.\n* Good communication skills in both Mandarin Chinese and Bahasa Indonesia. Candidates must be able to communicate, report work progress and coordinate on-site activities in Mandarin Chinese.\n* Proficient in Microsoft Word, Excel and other common office applications, with good data processing, documentation and reporting skills.\n* Strong communication, coordination, organisational and execution skills, with the ability to independently follow up on assigned tasks and ensure their completion.\n* Responsible, proactive, detail-oriented and capable of handling on-site issues, with the ability to adapt to a construction site working environment.\n\nSent email to : hr.sandirahmats@gmail.com\nSubject : Name_Mechanical Engineer",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539573964726243328",
-      "timestamp": "2026-12-18T06:15:11.930Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539562696954900481",
-      "text": "Bulk Tahitensis vanilla from Indonesia runs USD 87 to 120 per kg for Gourmet grade and USD 50 to 85 per kg for Extraction grade, ex-warehouse Purbalingga, as of October 2026. Both grades come off the same vine, Vanilla × tahitensis grown in Papua. What separates them is length and moisture, not species. Gourmet is 18 cm and up at 25 to 35% moisture, Gourmet A is 14 to 17.9 cm, and Extraction Grade accepts 10 to 20 cm with splits and dries down to 10 to 25%.\n\nThat part is straightforward. The expensive part starts after the price is agreed.\n\nThe same four failures repeat across bulk orders. An RFQ that says \"Tahitian vanilla, Grade A, best price\" comes back as offers nobody can compare, because it never states the moisture basis or the lab method behind the vanillin figure. A contract with no claims clause leaves a buyer holding a lot that tested under spec with no route to remedy. An allocation gets requested the same week as the shipment, when curing and grading have already been committed elsewhere. And import paperwork that does not match the invoice stops a consignment at the border faster than any quality issue ever will.\n\nThe fix is a ten line RFQ: species and origin, grade and length, moisture range plus the basis of measurement, minimum vanillin with the method, kilograms per shipment and per year, packing, delivery term and destination, documents required, payment term, and who carries the testing cost. Send that and the offers come back comparable, line by line, instead of as a set of numbers you have to reverse engineer.\n\nOne more thing worth settling before you specify. Our Pure Ground Vanilla Powder is 100% Planifolia. If your label has to declare Tahitensis, buy whole beans. A species mismatch is not a shipping problem, it is a labelling problem, and it follows the product all the way to the shelf.\n\nEvery commercial lot ships with a Certificate of Analysis, and the beans are vacuum sealed in food grade bags before they leave Purbalingga.",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539562694690070528",
-      "timestamp": "2026-12-18T05:30:25.255Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539559573276258304",
-      "text": "📢WE ARE HIRING 📢\n\nLowongan Kerja PT Wilmar Nabati Indonesia\n\nPosition: Maintenance Foreman & Process Engineer\nLocation: Gresik\n\nInfo lengkap dan cara melamarnya klik link dibawah ini\nhttps://www.jatimloker.com\n\nJoin Channel WA : https://lnkd.in/g9kjZpaR\n\n#lowongankerja #lokerjatim #lokerterbaru #infoloker #lowongan #jobs #karir #infokarir #hiring #wearehiring #lokergresik",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539559572462657536",
-      "timestamp": "2026-12-18T05:18:00.512Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "engineer jakarta"
         }
       ]
     },
@@ -578,11 +718,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539583251296940032",
-      "text": "*OPEN POSITIONS:* (Yang punya pengalaman offshore) \n*1. Project Control Manager – 2 Positions*\nLocation: Bintan (1) & Jakarta (1)\nExperience: 10+ years\nStrong technical background and excellent communication skills.\nExperience managing project control activities for ongoing projects.\n\n*2. Project Control Engineers / Planners – 4 Positions*\nLocation: Jakarta (2) & Handil Fabrication Yard (2)\nExperience: 5–10+ years\n\n*3. Contract Manager – 1 Position*\nLocation: Jakarta\nExperience: 10+ years\n\n*4. Contract Engineers – 2 Positions*\nLocation: Jakarta\nExperience: 5+ years\n\nBisa titip ke saya cv nya\n#hanyamembantukenalan",
+      "id": "urn:li:activity:7539586938018648064",
+      "text": "🚀 WE’RE HIRING Cloud DevOps Engineer\nHalo teman-teman area Jakarta! Perkenalkan Saya Muhamad Yusuf Alfari Freelance Tech Recruiter MSBU\nMSBU Konsultan sedang membuka lowongan untuk posisi Cloud DevOps Engineer\n📍 Lokasi: Jakarta (WFO) (ITConsultant)\nRole Detail\nRequirements:  \n1. Bachelor's degree (S1) in Informatics Engineering, Computer Science, Telecommunication Engineering, Electrical Engineering, or a related discipline. \n2. Minimum 2 years of experience as a System Engineer, Cloud Engineer, or in a related technical ro \n3. Good knowledge of AWS and Huawei Cloud services and technologies. \n4. Hands-on experience in cloud infrastructure, cloud migration, and cloud managed services is preferred. \n5. Familiar with server, storage, virtualization, data protection, and containerization technologies. \n6. Good understanding of TCP/IP, internet, and networking fundamentals. \n7. Professional-level certification in cloud or datacentre technologies (AWS, Huawei Cloud, CCNP Data Center, VCP-DCV, RHCE, Dell, HPE, or equivalent) is an advantage.   Job Description:  \n1. Perform cloud managed services, including monitoring, operation, maintenance, and troubleshooting of cloud infrastructure. \n2. Execute cloud migration projects, including planning, implementation, and post-migration support. \n3. Implement and maintain cloud infrastructure and services using AWS and Huawei Cloud platforms. \n4. Perform project implementation and maintenance related to servers, storage, virtualization, and cloud infrastructure.\nBenefit\n💼 Tipe Pekerjaan: Kontrak\n🎁 Benefit: BPJS TK, BPJS Kesehatan\nBagi Kandidat Memiliki Kualifikasi Sesuai Diatas\nSilahkan Hubungi Dan Kirim CV Ke Whatsapp+6281511552473 \nKirim CV Pada Link Berikut : https://lnkd.in/eAXbMgdi\n#infoloker #lokerupdate #lokerProductOwner #lokerOfficialmsbu #lokermsbukonsultan #loker2026 #lokerfree #hiringurgent\nMSBU Konsultan\nLoker Jabodetabek - Lowongan Jakarta Bogor Depok Tangerang Bekasi",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539583250730725376",
-      "timestamp": "2026-12-18T06:52:05.792Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539586937159065600",
+      "timestamp": "2026-12-18T07:06:44.775Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -620,20 +760,6 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539583411640786944",
-      "text": "🚀 WE’RE HIRING Product Owner\nHalo teman-teman area Jakarta! Perkenalkan Saya Muhamad Yusuf Alfari Freelance Tech Recruiter MSBU\nMSBU Konsultan sedang membuka lowongan untuk posisi Product Owner\n📍 Lokasi: Jakarta (WFO) \nKey Responsibilities: \n1. Product & Requirement Management \n•⁠  ⁠Gather, analyze, and translate business requirements into functional and technical specifications. \n•⁠  ⁠Develop Product Requirement Documents (PRD) / Functional Specification Documents (FSD), user stories, and acceptance criteria. \n•⁠  ⁠Identify business process gaps and propose effective system solutions. \n•⁠  ⁠Manage and prioritize product backlogs based on business value, urgency, and technical feasibility.\n2. Technical Analysis & Coordination \n•⁠  ⁠Collaborate with Technical Leads and Software Engineers to evaluate technical feasibility and solution approaches. \n•⁠  ⁠Prepare system workflows, data mapping, integration requirements, and impact analysis. \n•⁠  ⁠Identify technical dependencies, risks, and potential impacts on existing systems. \n•⁠  ⁠Ensure requirements are sufficiently detailed and validated before development starts. 3. Development & Delivery Management \n•⁠  ⁠Monitor development progress and coordinate delivery priorities with engineering teams. \n•⁠  ⁠Ensure development output aligns with approved requirements and acceptance criteria. \n•⁠  ⁠Manage requirement changes, scope adjustments, and impact assessments. \n•⁠  ⁠Coordinate SIT, UAT, release readiness, and stakeholder validation. \n•⁠  ⁠Identify opportunities for system improvements, automation, and operational efficiency. \n4. Odoo Technical Experience \n•⁠  ⁠Understand Odoo architecture, framework, module structure, and customization approaches. \n•⁠  ⁠Analyze business requirements against standard Odoo functionalities and identify when custom development is necessary. \n•⁠  ⁠Understand Basic Odoo ORM, Python, PostgreSQL, XML Views, and module development concepts. \n•⁠  ⁠Understand API integration, scheduled actions, automated jobs, and external system connectivity. \n•⁠  ⁠Work closely with System engineer to ensure maintainable and scalable solutions.\n Preferred Qualifications \n•⁠  ⁠Experience with Odoo Enterprise and Community editions. \n•⁠  ⁠Familiarity with Odoo versions 14, 16, 18, 19, or newer. \n•⁠  ⁠Experience with Odoo modules such as CRM, Sales, Purchase, Inventory, Accounting, and HR. \n•⁠  ⁠Understanding of JavaScript, OWL, XML, and QWeb. \n•⁠  ⁠Experience in enterprise system integration and multi-company business processes. \n•⁠  ⁠Previous experience working in automotive, retail, distribution, or ERP-driven business environments. \nBenefit\n💼 Tipe Pekerjaan: Kontrak\n🎁 Benefit: BPJS TK, BPJS Kesehatan\nBagi Kandidat Memiliki Kualifikasi Sesuai Diatas\nSilahkan Hubungi Dan Kirim CV Ke Whatsapp+6281511552473 \nKirim CV Pada Link Berikut : https://lnkd.in/ebpF5KWD\n#infoloker #lokerupdate #lokerProductOwner #lokerOfficialmsbu #lokermsbukonsultan #loker2026 #lokerfree #hiringurgent",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539583410667864064",
-      "timestamp": "2026-12-18T06:52:44.021Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
       "id": "urn:li:activity:7539578270669856768",
       "text": "WE’RE HIRING: SENIOR MOBILE & BACKEND ENGINEER\n\nWe are currently looking for a talented Senior Mobile & Backend Engineer to join our client’s team in the financial technology industry.\n\nIf you have strong expertise in mobile application development and backend engineering, this could be a great opportunity to take ownership of scalable applications and impactful digital products.\n\nJob Details:\nEmployment Type: Permanent (Direct Hire under the client company)\nWork Arrangement: Full Onsite\nLocation: South Jakarta, Indonesia\n\nInterested or know someone who might be a good fit?\n\nFeel free to apply through LinkedIn Easy Apply or send me your updated CV via direct message / send your CV to ahmad.ridho@nityo.com\n\nLet's connect and explore this opportunity!\n\n#Hiring #JobOpening #SeniorEngineer #MobileDeveloper #FlutterDeveloper #ReactNative #BackendDeveloper #Golang #NodeJS #JavaDeveloper #Fintech #JakartaJobs #ITJobs",
       "author": "linkedin-member",
@@ -653,6 +779,20 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539577946198548480",
       "timestamp": "2026-12-18T06:31:01.256Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539583411640786944",
+      "text": "🚀 WE’RE HIRING Product Owner\nHalo teman-teman area Jakarta! Perkenalkan Saya Muhamad Yusuf Alfari Freelance Tech Recruiter MSBU\nMSBU Konsultan sedang membuka lowongan untuk posisi Product Owner\n📍 Lokasi: Jakarta (WFO) \nKey Responsibilities: \n1. Product & Requirement Management \n•⁠  ⁠Gather, analyze, and translate business requirements into functional and technical specifications. \n•⁠  ⁠Develop Product Requirement Documents (PRD) / Functional Specification Documents (FSD), user stories, and acceptance criteria. \n•⁠  ⁠Identify business process gaps and propose effective system solutions. \n•⁠  ⁠Manage and prioritize product backlogs based on business value, urgency, and technical feasibility.\n2. Technical Analysis & Coordination \n•⁠  ⁠Collaborate with Technical Leads and Software Engineers to evaluate technical feasibility and solution approaches. \n•⁠  ⁠Prepare system workflows, data mapping, integration requirements, and impact analysis. \n•⁠  ⁠Identify technical dependencies, risks, and potential impacts on existing systems. \n•⁠  ⁠Ensure requirements are sufficiently detailed and validated before development starts. 3. Development & Delivery Management \n•⁠  ⁠Monitor development progress and coordinate delivery priorities with engineering teams. \n•⁠  ⁠Ensure development output aligns with approved requirements and acceptance criteria. \n•⁠  ⁠Manage requirement changes, scope adjustments, and impact assessments. \n•⁠  ⁠Coordinate SIT, UAT, release readiness, and stakeholder validation. \n•⁠  ⁠Identify opportunities for system improvements, automation, and operational efficiency. \n4. Odoo Technical Experience \n•⁠  ⁠Understand Odoo architecture, framework, module structure, and customization approaches. \n•⁠  ⁠Analyze business requirements against standard Odoo functionalities and identify when custom development is necessary. \n•⁠  ⁠Understand Basic Odoo ORM, Python, PostgreSQL, XML Views, and module development concepts. \n•⁠  ⁠Understand API integration, scheduled actions, automated jobs, and external system connectivity. \n•⁠  ⁠Work closely with System engineer to ensure maintainable and scalable solutions.\n Preferred Qualifications \n•⁠  ⁠Experience with Odoo Enterprise and Community editions. \n•⁠  ⁠Familiarity with Odoo versions 14, 16, 18, 19, or newer. \n•⁠  ⁠Experience with Odoo modules such as CRM, Sales, Purchase, Inventory, Accounting, and HR. \n•⁠  ⁠Understanding of JavaScript, OWL, XML, and QWeb. \n•⁠  ⁠Experience in enterprise system integration and multi-company business processes. \n•⁠  ⁠Previous experience working in automotive, retail, distribution, or ERP-driven business environments. \nBenefit\n💼 Tipe Pekerjaan: Kontrak\n🎁 Benefit: BPJS TK, BPJS Kesehatan\nBagi Kandidat Memiliki Kualifikasi Sesuai Diatas\nSilahkan Hubungi Dan Kirim CV Ke Whatsapp+6281511552473 \nKirim CV Pada Link Berikut : https://lnkd.in/ebpF5KWD\n#infoloker #lokerupdate #lokerProductOwner #lokerOfficialmsbu #lokermsbukonsultan #loker2026 #lokerfree #hiringurgent",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539583410667864064",
+      "timestamp": "2026-12-18T06:52:44.021Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -704,15 +844,43 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539564103560818689",
-      "text": "Lowongan lulusan S1 gaji Rp6-9 juta - Product Designer — PT Jakarta Digital Nusantara, Jakarta Barat\n\nTugas:\n- Collaborating with stakeholders and users to define product requirements, understand user needs, and incorporate business goals.\n- Conducting user research, creating user personas, and developing user flows and wireframes.\n- Creating high-quality visual designs, including mockups, prototypes, and interactive prototypes, using Figma or other design tools.\n- Designing and implementing user interfaces and experiences that are visually appealing, intuitive, and consistent with the brand's visual identity and guidelines.\n- Conducting usability testing and gathering feedback to iterate on designs and improve the user experience.\n- Collaborating with engineers to ensure the feasibility of design implementation and provide design support during the development process.\n- Keeping up-to-date with the latest design trends, tools, and best practices, and applying them to design work.\n- Presenting and communicating design concepts and solutions to stakeholders and incorporating feedback into design iterations.\n\nKualifikasi:\n- Bachelor's degree in Design, Interaction Design, Computer Science or related field. Relevant experience may be considered in lieu of a degree.\n- Proven experience with a strong portfolio that demonstrates expertise in designing optimal solutions for existing problems. Candidates without a portfolio will not be considered.\n- Proficiency in Figma (or other design tools).\n- Strong understanding of user-centered design principles and best practices for creating visually appealing and intuitive user interfaces and experiences.\n- Ability to conduct user research, analyze data, and apply insights to inform design decisions.\n- Excellent visual and communication skills, with the ability to articulate design concepts and solutions clearly and effectively to stakeholders.\n- Experience in designing for both web and mobile platforms (Android and iOS).\n- Ability to work collaboratively in cross-functional teams and adapt to changing priorities and deadlines.\n- Knowledge of front-end web technologies such as HTML, CSS, and JavaScript is a plus.\n- Familiarity with design systems, accessibility guidelines, and user testing methodologies is a plus.\n\n#LowonganKerja #LokerJakartaBarat #DesainerProduk\nEmail lowongan kunjungi https://lnkd.in/dV23883r",
+      "id": "urn:li:activity:7539594516513837056",
+      "text": "🚀 WE’RE HIRING!\n\nWe are looking for candidates for the following positions:\n1. Data Analyst – Power BI, SQL, SAP\n2. Fullstack Developer – .NET, Angular\n3. Product Owner\n\n📍 Location: Jakarta, Indonesia\n\nInterested? Submit your CV through: https://lnkd.in/gQ-3xT9T\nOr email your updated CV to zidan.maulana@asian-technology.com.\n\nFeel free to share this opportunity!\n\nAsiatek Solusi Indonesia Tri Novi Fakhri Dwi Permana Jihan Fadhilah H. Dhea Ulantari Talitha Syahla Nor Akhila Atsal Nurprayoga Fika Khoirunisa\n\n#Hiring #DataAnalyst #FullstackDeveloper #ProductOwner #ITJobs #JakartaJobs #LowonganKerja",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539564102264885250",
-      "timestamp": "2026-12-18T05:36:00.616Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539594515523854336",
+      "timestamp": "2026-12-18T07:36:51.629Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer jakarta"
+          "value": "developer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539592639063650305",
+      "text": "🚀 QA AUTOMATION BOOTCAMP – JANUARY 2027\nInterested in building a career in QA Automation? This is your opportunity to develop your technical skills and gain hands-on experience!\nPT Adi Data Informatika is opening opportunities for IT talents who are eager to learn and grow in QA Automation, with the opportunity to be considered for placement in banking projects.\n\n📌 Qualifications:\n- Bachelor's Degree (S1) in Information Technology, Information Systems, Computer Science, or related fields.\n- Candidates with approximately 3 months – 1 year of experience in QA Manual, QA Automation, QA Performance, or Software Development / Programming will be prioritized.\n- Must have completed the final thesis defense and possess a Certificate of Graduation (SKL).\n- Open to candidates from various technical backgrounds, including QA Manual, QA Automation, Performance Testing, Programmer, and Software Developer.\n- Fresh graduates with relevant internship, academic projects, or programming experience are welcome to apply.\n- Have a basic understanding of programming logic and problem-solving.\n- Familiarity with programming languages, scripting, or software testing concepts is an advantage.\n- Strong interest in learning QA Automation and developing technical skills.\n- Willing to join a 2-day onsite bootcamp in West Jakarta (Kebon Jeruk).\n\n✨ What You Will Get:\nFully sponsored intensive QA Automation Bootcamp (NO FEES!).\nHands-on training in automation testing, especially using Katalon.\nPractical learning based on real banking project requirements.\nOpportunity to be considered for placement with our banking clients.\n\n📩 How to Apply:\nSend your updated CV to:\naudreya.christine@adidata.co.id\nSubject: QA Automation Bootcamp – [Your Name]\n\nDon't miss the opportunity to kickstart or advance your career in IT! 🚀",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539592636316196864",
+      "timestamp": "2026-12-18T07:29:24.010Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539583264609501184",
+      "text": "🚀 Project Completed: FASHION – Fashion E-Commerce Web Application 👗\nI'm excited to share the completion of myFASHION, a customer-side fashion e-commerce web application developed as part of my hands-on learning in Java Full Stack Development.\nThrough this project, I gained practical experience in building a web application from scratch, connecting the frontend with backend functionality, and managing data using a relational database.\n💻 Technologies Used:\nFrontend: HTML, CSS, JavaScript\nBackend: Java, JSP, Jakarta Servlets\nDatabase: MySQL\nDatabase Connectivity: JDBC\nServer: Apache Tomcat\nBuild Tool: Maven\nIDE: Eclipse\n✨ Key Features Implemented:\nCustomer Registration and Login\nProduct Browsing and Product Details\nShopping Cart Management\nCheckout and Order Placement\nMultiple Address Management\nUser Profile and Profile Editing\nOrder History and Order Details\nContact Us Form\n📚 What I Learned:\nImplementing MVC architecture.\nConnecting Java applications with MySQL using JDBC.\nDeveloping dynamic web pages using JSP and Servlets.\nPerforming CRUD operations.\nManaging user sessions and request handling.\nUnderstanding the complete flow of an e-commerce application, from product selection to order placement.\nThis project helped me strengthen my Java development skills and understand how different technologies work together to build a real-world web application.\nA big step forward in my journey as a Java Full Stack Developer! 🌱\n#Java #JavaDevelopment #FullStackDevelopment #JSP #Servlets #JDBC #MySQL #HTML #CSS #JavaScript #WebDevelopment #Ecommerce #ProjectCompletion #LearningByDoing",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539583261522415616",
+      "timestamp": "2026-12-18T06:52:08.966Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer jakarta"
         }
       ]
     },
@@ -769,6 +937,20 @@
         {
           "type": "linkedin",
           "value": "developer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539577555197161472",
+      "text": "I'm happy to finally share that I have completed my internship at HDI Family International: PT. Harmoni Dinamik Indonesia as a Marketing Communication Intern, from 1 July to 30 September 2026!\n\nThroughout these three months, I had the opportunity to explore different aspects of marketing communication, contribute to creative projects, and gain valuable insights into a professional working environment.\n\nSome of the projects and activities I had the chance to work on include:\nProduct Photography, Supporting content creation and visual communication, Designing various graphic materials for social media posts, Digital Storybook-Hariku Sebagai Lebah where I got the chance to illustrate the story and published through @betterwithhdi.\n\nBeyond the projects themselves, this experience taught me so much about creativity, communication, teamwork, and adapting to a professional environment. I gained new perspectives and insights that helped me grow not only as a creative individual but also as a professional.\n\nI would also like to express my sincere gratitude toKartika Firdaus ,ando oskar ,Fatimah Susan ,Wina A. Ramdini, Muhammad Dinan Vireno, Annisa Nurseptianditha ,Arimbi Tyastuti ,Deviany Amanda Rizki ,Faishal Rahmahdi ,Irham Fakhriy and the entire HDI team for their guidance, support, knowledge, and kindness throughout my internship. Thank you for welcoming me, sharing your experiences, and making these three months such a meaningful learning experience.\n\nI'm truly grateful for everything I've learned and everyone I've had the chance to work with. Looking forward to carrying these lessons into my next chapter!\n\nThank you, HDI! 🌟🐝",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539577553846558721",
+      "timestamp": "2026-12-18T06:29:27.736Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "graphic indonesia"
         }
       ]
     },
@@ -872,15 +1054,29 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539415344407461888",
-      "text": "My final publication for 2026!\n\nJust the eBook for now!\n\nBut what a feat! This is no ordinary book.\n\nIt's the key to unlocking an incredible asset we generally overlook - our story.\n\nIt's a creative entrepreneurship business tool and it's BambuSparks' legacy book in celebration of our 5 years in business.\n\nIt's a book that has revived our souls and refined our vision!\n\nIf you are an author or publisher, this one is for you! \n\nGet it now! Link in comments!\n\nThank you to ALL our clients and partners and special permissions thank-you to Aminata Coote, Dave Chesson, and Michael La Ronn for the chapter on marketing.\n\nMEET THE BAMBUSPARKS’ LOCAL AND GLOBAL PRODUCTION PARTNERS\nNovember 2021-2026 | 9 Countries | 41 Creatives\n\n1.      Dr. Zoe Simpson, Editor and Publishing Manager, Jamaica\n2.      Dr. Jean Lee, Editor, Jamaica\n3.      Dr. Sharma Taylor - Editor, Jamaica\n4.      Jahlilee Heath - Virtual Assistant, Jamaica\n5.      Daniel Williams - Virtual Assistant, Jamaica\n6.      Colette Guthrie - Formatter, Jamaica\n7.      Rebecca - Ukraine  - Cover Designer\n8.      Olivia - Cover Designer, Ukraine \n9.      Collin Blake, Website Developer, Jamaica\n10.  Clavia Watson Reid, Cover Designer and Formatter, Jamaica\n11.  Tamara Francis, Formatter and Editor, Jamaica\n12.  Howard McGowan Jr. Book Sales and Bookstore Distributor, Jamaica \n13.  Sean Watson, Cover Designer, Jamaica\n14.  Patricia Lindsay Fletcher - Publishing Manager, Proofreader - Canada\n15.  Shaniece Wauchope Graham, Publishing Manager, USA\n16.  Thelma Porter - Editor, Jamaica\n17. Andrea Marie Dawes - Editor, Jamaica\n18. M. A. Rehman - Cover Designer, Pakistan \n19. Lufti, Illustrator, Indonesia \n20. Nadeem - Illustrator, Pakistan \n21. Inam, Formatter, Pakistan \n22. Anaya - Illustrator, Pakistan\n \t23. Mubeenxheikh - Illustrator, Pakistan -\n24. Ziaur - Formatting, Bangladesh \n25. Sam - Graphic Designer - India \n26. Xodus Prime - ISBN and Barcode Provider, United States\n27. Danuk Studio - Graphic Designer, Italy \n28. Helal Hossain - Graphic Designer, Bangladesh\n29. Amanda Cowan - Illustrator, USA\n30. Janet Morgan - Publishing Manager, Editor, Jamaica\n31. Phyllis Thomas - Publishing Manager and Editor, Jamaica\n32. Candice Barnes  - Audiobook narrator and producer, USA\n33. Neville Gabbidon - Chief bearer and transport officer, Jamaica\nBoard of Directors\n34. Dr. C. Ruth Taylor - CEO, Chief Publishing Consultant, Publishing Trainer and Manager, Jamaica\n35. Racquel Newman - Marketing and Online Business Consultant, Canada/Jamaica\n36. Rohan King - Company Secretary and Chief Financial Officer, Jamaica\n37. Kethjoy Watson - Chief Editor, C.O.O, and Publishing Manager, Jamaica\nCore Publishing Operations/Administrative Team\n38. Tasharae Nicholson - Publishing Lead, Formatter and Video Creator, Jamaica\n39. Natalia Downer - Creative Director and Chief Publishing Lead, Editor and Formatter, Jamaica\n40. Daphne Ellis - Administrative Publishing Lead, Publishing Manager and Editor, Jamaica\n41. Jody-Ann deMercado - Administrative Publishing Lead, Publishing Manager and Editor\n\n#newrelease #newbook #creativeentrepreneurship",
+      "id": "urn:li:activity:7539576630776762368",
+      "text": "Our Design Thinking Can't Be Replaced by AI: Meet Ratu Vienny, Founder of Âme\n\nLast week I had the pleasure of visiting Âme's booth and catching up with Ratu Vienny, a proud JKT48 alumna of our Interior Design program lead by Dr.Katherine Suteja at LaSalle College Jakarta withDr. Ingrid Tedjakumala PD DKV Seeing her brand take shape, from the handcrafted textile display to the \"find your Âme\" identity, is why we do what we do.\n\nWhen we talked about the future of design, Ratu said something I want every student and professional to hear:\n\n\"Our design thinking can't be replaced by AI.\"\n\nShe's right. AI can generate images in seconds. But it can't:\n\n• Understand the people who will live in a space, or use a product\n• Make choices shaped by culture, emotion and lived experience\n• Turn a vague idea into a brand with a soul\n\nThat is design thinking. It's the ability to empathize, question, experiment and create with purpose. At LaSalle College Jakarta, it's at the core of everything we teach. Our students learn to use new technology, including AI, as a tool. Their creative judgment stays at the center.\n\nRatu's story shows where that foundation can lead: from the classroom to founding her own brand while working full time and taking part time Interior design program at the same time and make Mr.Bayu Prasetyo as lecturer proud. \n\nIs this your next step?\n\n• High school students: Turn your creativity into a career with a degree that opens doors.\n• Professionals: Add design thinking to your skill set and become harder to replace.\n• Career changers: It's not too late to start something new. Many of our students begin their creative journey at a turning point.\n\nApplications for the next intake are now open. Message us or visitLaSalle College - Jakarta to book a campus visit or talk with our admissions team.\n\nWhat do you think human creativity brings that AI can't? Share it in the comments.\n\n#LaSalleCollegeJakarta #DesignThinking #InteriorDesign #AlumniStories #CareerChange #CreativeIndustry #FutureOfWork",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539415342960386051",
-      "timestamp": "2026-12-17T19:44:53.670Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539576627618267136",
+      "timestamp": "2026-12-18T06:25:47.337Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "graphic indonesia"
+          "value": "design jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7539576063916552192",
+      "text": "farraz_elka@bita.co.id",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539576062918344705",
+      "timestamp": "2026-12-18T06:23:32.187Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "design jakarta"
         }
       ]
     },
@@ -900,11 +1096,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7539573696127213568",
-      "text": "PT BREXA Raya Indonesia (Formerly PT OS Selnajaya Indonesia)\nWe are Japanese headhunter based in Jakarta and currently assisting our client is 𝐥𝐨𝐨𝐤𝐢𝐧𝐠 𝐟𝐨𝐫 𝐭𝐡𝐞 𝐩𝐨𝐬𝐢𝐭𝐢𝐨𝐧 𝐛𝐞𝐥𝐨𝐰 :\n\n 🔹 𝐏𝐨𝐬𝐢𝐭𝐢𝐨𝐧 : 𝐃𝐑𝐀𝐅𝐓𝐄𝐑 𝐍𝐗 𝐒𝐏𝐄𝐂𝐈𝐀𝐋𝐈𝐒𝐓\n𝐈𝐧𝐝𝐮𝐬𝐭𝐫𝐲 : 𝐌𝐚𝐧𝐮𝐟𝐚𝐜𝐭𝐮𝐫𝐞 𝟐𝐖\n📍 𝐖𝐨𝐫𝐤𝐢𝐧𝐠 𝐋𝐨𝐜𝐚𝐭𝐢𝐨𝐧: East 𝐉𝐚𝐤𝐚𝐫𝐭𝐚\n\n📩 𝐊𝐢𝐧𝐝𝐥𝐲 𝐬𝐞𝐧𝐝 𝐲𝐨𝐮𝐫 𝐂𝐕 𝐭𝐨 dian.ratna@brexa.com\n𝐒𝐮𝐛𝐣𝐞𝐜𝐭 :  𝐃𝐑𝐀𝐅𝐓𝐄𝐑 𝐍𝐗 𝐒𝐏𝐄𝐂𝐈𝐀𝐋𝐈𝐒𝐓\n\n🎯 𝐑𝐞𝐪𝐮𝐢𝐫𝐞𝐦𝐞𝐧𝐭𝐬: \n- Graduated from D3 or S1 from mechanical Engineering\n- Experience at least 4-5 years as a Drafter and using NX Software is a must\n- Able to drawing mechanical design 2D and 3D\n- Capable of creating manufacturing drawings \n- Capable of reviewing and approving drawings is a plus \n- Technical standard ISO/JIS/GD&T\n\n📌 𝐉𝐨𝐛 𝐑𝐞𝐬𝐩𝐨𝐧𝐬𝐢𝐛𝐢𝐥𝐢𝐭𝐢𝐞𝐬:\n- Make 2D and 3D by NX software\n- Make document to attach in drawing\n- Make meeting note in each BD meeting\n- Support order part\n- Measuring part\n\n⚠️ 𝘖𝘯𝘭𝘺 𝘴𝘩𝘰𝘳𝘵𝘭𝘪𝘴𝘵𝘦𝘥 𝘤𝘢𝘯𝘥𝘪𝘥𝘢𝘵𝘦𝘴 𝘸𝘪𝘭𝘭 𝘣𝘦 𝘤𝘰𝘯𝘵𝘢𝘤𝘵𝘦𝘥. \n\nThank you and Good Luck!\n\nSource: Dian Ratna Suminar",
+      "id": "urn:li:activity:7539573568603574274",
+      "text": "📍 Location: Jakarta (On-site)\n📌 Must-Haves: Min. 3 years of experience as a Design Mechanical Engineer for building construction (production facilities, data centers, etc.).\n\n🎯 Key Responsibilities:\n- Design mechanical systems covering HVAC, plumbing & drainage, firefighting, compressed air, and steam boiler systems, starting from concept design to finalized technical specifications.\n- Perform technical calculations for cooling loads, ventilation volumes, duct/pipe sizing, and equipment capacities.\n- Prepare accurate construction drawings, detailed drawings, calculation documents, and technical reports.\n- Coordinate with clients during the design phase, collaborate across disciplines, provide design instructions to subcontractors, and review subcontractor drawings for compliance.\n\n📋 Qualifications:\n- Bachelor’s degree (S1) in Mechanical Engineering or a related field.\n- Minimum 3 years of experience as a Design Mechanical Engineer for building construction (e.g., production facilities, data centers).\n- Strong command of building mechanical systems: HVAC (central chilled-water, VRV, BMS), plumbing/LPG/drainage, firefighting (hydrant, sprinkler, gas suppression), and utility systems (compressed air, steam boilers, water/wastewater treatment).\n- Proficient in AutoCAD and Microsoft Office (Excel, PowerPoint); Autodesk Revit proficiency is a plus.\n- Intermediate-level English proficiency (able to join business meetings and prepare reports/presentations).\n\n💰 Salary: Up to IDR 18,000,000 (THP, based on experience)\n\n🎁 Benefits:\n- THR (Lebaran Allowance): 1 month's salary\n- BPJS Ketenagakerjaan & BPJS Kesehatan\n- Private Medical Insurance (for permanent employees)\n- Bonus / Commission, Transportation, Meal \n---\n📩 HOW TO APPLY\nSend your updated CV to:\n📧 Email: andini@peoplyee.com\n📌 Subject: Design Mechanical Engineer_Jakarta_[Your Name]\n\nSource: Andini Adhwa Nabillah",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539573695376191488",
-      "timestamp": "2026-12-18T06:14:07.662Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539573567588462592",
+      "timestamp": "2026-12-18T06:13:37.258Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -933,34 +1129,6 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7539567728026681344",
       "timestamp": "2026-12-18T05:50:25.108Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539564103560818689",
-      "text": "Lowongan lulusan S1 gaji Rp6-9 juta - Product Designer — PT Jakarta Digital Nusantara, Jakarta Barat\n\nTugas:\n- Collaborating with stakeholders and users to define product requirements, understand user needs, and incorporate business goals.\n- Conducting user research, creating user personas, and developing user flows and wireframes.\n- Creating high-quality visual designs, including mockups, prototypes, and interactive prototypes, using Figma or other design tools.\n- Designing and implementing user interfaces and experiences that are visually appealing, intuitive, and consistent with the brand's visual identity and guidelines.\n- Conducting usability testing and gathering feedback to iterate on designs and improve the user experience.\n- Collaborating with engineers to ensure the feasibility of design implementation and provide design support during the development process.\n- Keeping up-to-date with the latest design trends, tools, and best practices, and applying them to design work.\n- Presenting and communicating design concepts and solutions to stakeholders and incorporating feedback into design iterations.\n\nKualifikasi:\n- Bachelor's degree in Design, Interaction Design, Computer Science or related field. Relevant experience may be considered in lieu of a degree.\n- Proven experience with a strong portfolio that demonstrates expertise in designing optimal solutions for existing problems. Candidates without a portfolio will not be considered.\n- Proficiency in Figma (or other design tools).\n- Strong understanding of user-centered design principles and best practices for creating visually appealing and intuitive user interfaces and experiences.\n- Ability to conduct user research, analyze data, and apply insights to inform design decisions.\n- Excellent visual and communication skills, with the ability to articulate design concepts and solutions clearly and effectively to stakeholders.\n- Experience in designing for both web and mobile platforms (Android and iOS).\n- Ability to work collaboratively in cross-functional teams and adapt to changing priorities and deadlines.\n- Knowledge of front-end web technologies such as HTML, CSS, and JavaScript is a plus.\n- Familiarity with design systems, accessibility guidelines, and user testing methodologies is a plus.\n\n#LowonganKerja #LokerJakartaBarat #DesainerProduk\nEmail lowongan kunjungi https://lnkd.in/dV23883r",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539564102264885250",
-      "timestamp": "2026-12-18T05:36:00.616Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7539563199382122496",
-      "text": "🚨 IMMEDIATE HIRING | Java Backend Engineer – SAP CDC | AWS\n\nWe are urgently looking for experienced Java Backend Engineers with strong expertise in Java, Spring Boot, Microservices, SAP Customer Data Cloud (SAP CDC/Gigya), and AWS.\n\n📌Position: Java Backend Engineer – SAP CDC\n📌Experience: 6+ Years\n📌Mandatory Skills:\n\nStrong Java / Java EE / Jakarta EE development experience.\nSpring Boot, Microservices, RESTful APIs.\nMinimum 3 years of hands-on experience in SAP Customer Data Cloud (SAP CDC / Gigya).\nOAuth 2.0, OpenID Connect (OIDC), SAML 2.0, SSO and Identity Federation.\nAWS services – S3, DynamoDB, SNS, SES, EC2.\nSQL, PostgreSQL, MySQL, Oracle, JPA and Hibernate.\nDocker, Kubernetes, Git, Jenkins and CI/CD.\nJUnit, Mockito, TDD and Agile Scrum.\n\n⭐ Good to Have:\nDomain-Driven Design (DDD) and Distributed Systems.\nAWS Lambda, API Gateway, SQS, ECS, EKS.\nTerraform / CloudFormation.\nAngular / React / JavaScript.\nRBAC, ABAC and Customer Identity Management.\n\n🎯 Looking for candidates with strong hands-on experience in Java Backend\n\nDevelopment, SAP CDC integration, Customer Identity & Access Management (CIAM), and AWS Cloud.\n\n📩 Interested candidates: Share your updated CV atravali@satconus.com\n\n🤝 Recruitment Partners & Referrals Welcome!\n\n#ImmediateHiring #JavaDeveloper #JavaBackendDeveloper #SpringBoot #Microservices #SAPCDC #Gigya #AWS #RESTAPI #CIAM #OAuth #OpenIDConnect #Kubernetes #Docker #Hiring #ITJobs",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7539563198782476289",
-      "timestamp": "2026-12-18T05:32:25.043Z",
       "surfaces": [
         {
           "type": "linkedin",
