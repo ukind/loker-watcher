@@ -1,10 +1,10 @@
 {
-  "nemotron-3.5-super-vl": 1,
+  "nemotron-3.5-super-vl": 32,
   "glm-5.3-flash": 4,
   "glm-5.3-flash-2": 4,
-  "deepseek-v4.1-flash-1017": 16,
-  "deepseek-v4.1-flash": 32,
+  "deepseek-v4.1-flash-1017": 1,
+  "deepseek-v4.1-flash": 16,
   "gpt-6.2-sol": 32,
   "glm-5.3-flash-surplus": 32,
-  "probedAt": 1797620030
+  "probedAt": 1797649745
 }
