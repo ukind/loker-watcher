@@ -4,11 +4,6 @@ on:
   schedule:
     - cron: "*/10 * * * *"
   workflow_dispatch:
-    inputs:
-      force:
-        description: "Re-probe now, ignoring the 8-hour freshness window"
-        type: boolean
-        default: false
 
 concurrency:
   group: watch
@@ -23,118 +18,18 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  probe:
-    if: github.event_name == 'workflow_dispatch'
-    # The probe walks EVERY LLM_ACCOUNTS account (doubling ramp 2→32, ~62
-    # calls worst case each): an auth-dead key or a failed leg fails this
-    # job, so a rotten key in the pool reddens the dispatch run instead of
-    # passing unseen. 429-refused legs are reported as busy, not dead —
-    # throttling is data. The measured per-account ceilings commit to
-    # state/judge-ceilings.json (live-only, before the dead gate) and the
-    # Commit ceilings step pushes them. The watch job NEEDS this job green
-    # on dispatch runs — a fresh maximal reading flows into the same run's
-    # watch; a red gate blocks that dispatch's watch (fail-fast). Scheduled
-    # ticks never gate on it (this job is dispatch-only).
-    # Freshness gate (2026-11-07): the probe runs at most once per 8 hours
-    # from the last successful reading (probedAt in the committed ceilings
-    # file). Inside a fresh window the gate skips the probe steps and the
-    # job stays GREEN, so the watch job's needs.probe.result == 'success'
-    # holds and the dispatch proceeds on committed ceilings - exactly the
-    # schedule-tick path. A red probe commits nothing (Commit ceilings is
-    # skipped on failure), so the next dispatch re-probes. inputs.force
-    # re-probes immediately (rotated keys).
-    permissions:
-      contents: write
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        # The Commit ceilings step rebases onto the checkout branch's remote
-        # head (the same
-        # commit-state-rebase.sh body as the watch job): a shallow clone
-        # cannot find the merge base and add/add-conflicts the whole tree.
-        with:
-          fetch-depth: 0
-
-      - name: Freshness gate (8h)
-        id: freshness
-        # The 8-hour window (28800 s) is a hard-coded workflow literal, not
-        # an env knob (the tuning-values doctrine). The clock is the
-        # probedAt entry the probe script stamps on SUCCESS - a failed
-        # probe commits nothing, so the next dispatch re-probes. The gate
-        # only ever widens the skip: scheduled ticks never run this job.
-        run: |
-          LAST=$(jq -r '.probedAt // 0' state/judge-ceilings.json 2>/dev/null || echo 0)
-          if [ "${{ inputs.force }}" = "true" ]; then
-            echo "probe: force re-probe requested - ignoring the freshness window"
-            LAST=0
-          fi
-          NOW=$(date +%s)
-          if [ "$LAST" != "0" ] && [ $((NOW - LAST)) -lt 28800 ]; then
-            echo "probe: ceilings are $(( (NOW - LAST) / 3600 ))h old (< 8h) - skipping the probe; watch proceeds on committed ceilings"
-            echo "fresh=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "probe: ceilings stale or unmeasured - running the probe"
-            echo "fresh=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
-        if: steps.freshness.outputs.fresh != 'true'
-        with:
-          node-version: 22
-          cache: npm
-
-      - run: npm ci
-        if: steps.freshness.outputs.fresh != 'true'
-
-      - name: Probe judge latency
-        if: steps.freshness.outputs.fresh != 'true'
-        env:
-          LLM_ACCOUNTS: ${{ secrets.LLM_ACCOUNTS }}
-        run: npx tsx scripts/probe-judge.ts
-
-      - name: Commit ceilings
-        # The F021 head shape from the watch job's Commit state step,
-        # minus the jq delta (the ceilings write is whole-file): bot
-        # identity, the ceilings-file-only add, the no-op guard, then the
-        # tested script — rebase, committed-state conflict skips, lease
-        # push, single retry. The [-f] guard covers a probe that died
-        # before its write (the probe step already failed the job; this
-        # step cannot normally run on a red gate).
-        if: steps.freshness.outputs.fresh != 'true'
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if [ -f state/judge-ceilings.json ]; then
-            git add state/judge-ceilings.json
-          fi
-          if git diff --cached --quiet; then
-            echo "ceilings unchanged; nothing to commit"
-            exit 0
-          fi
-          git commit -m "judge: probe-measured ceilings"
-          bash scripts/commit-state-rebase.sh
-
   watch:
-    needs: [probe]
-    if: ${{ !cancelled() && (github.event_name == 'schedule' || needs.probe.result == 'success') }}
     permissions:
       contents: write
     runs-on: ubuntu-latest
-    # Serialization (2026-11-07): on dispatch runs this job WAITS for a
-    # green probe and starts on the ceilings it just committed — the
-    # fresh maximal reading reaches the same run. On schedule ticks the
-    # probe is skipped (dispatch-only), and this if keeps the tick alive:
-    # the run reads the committed state/judge-ceilings.json as before. A
-    # red probe blocks only the dispatch's watch — the digest for that
-    # dispatch is suppressed (accepted cost); scheduled ticks never gate
-    # on the probe.
+    # Watch runs independently of the probe workflow. It reads strict
+    # per-account admission from state/judge-ceilings.json. Missing, legacy,
+    # malformed, partial, or unsupported state fails before Gate 1.
     # Judge width is Σ per-account ceilings (probe-measured, committed to
     # state/judge-ceilings.json — src/judge-ceilings.ts): there is no
     # single concurrency knob anymore. The dispatch spread keeps each
-    # account at its own cap, the 429 rotation stays the correctness net,
-    # and an absent ceilings file floors every account at 1 — correct but
-    # slow until the next probe dispatch commits readings. The 8-minute
+    # account at its own cap, and the 429 rotation stays the correctness
+    # net. The 8-minute
     # cap keeps a hung run under the 10-minute cron interval — it dies
     # before the next tick queues (cancel-in-progress now drops a
     # superseded run instead of queueing it).

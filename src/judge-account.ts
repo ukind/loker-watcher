@@ -9,11 +9,9 @@
 /** One LLM account from the LLM_ACCOUNTS pool (ordered; index 0 is tried first). */
 export interface LlmAccount {
   /**
-   * Stable operator label and the committed ceilings-file key
-   * (state/judge-ceilings.json): one ceiling per id. Validated by
-   * parseLlmAccounts: non-empty after trim, unique post-trim across the
-   * pool, never the reserved literal "probedAt" (the freshness stamp key
-   * the ceilings reader skips).
+   * Stable operator label and the versioned ceilings-file key. The parser
+   * trims the id and requires uniqueness across the pool. During migration,
+   * probedAt, version, and accounts are reserved to avoid ambiguous flat state.
    */
   id: string;
   baseUrl: string;

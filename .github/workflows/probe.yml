@@ -1,0 +1,224 @@
+name: probe
+
+on:
+  schedule:
+    - cron: "0 0 * * *" # 07:00 Asia/Jakarta
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Probe every account even when records are fresh"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    # Cold network time can reach 480 seconds. Setup, commit-back, and blob
+    # verification fit inside 15 minutes with headroom.
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          # Commit-back rebases onto the checkout branch's remote head.
+          fetch-depth: 0
+
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: package-lock.json
+
+      - run: npm ci
+
+      - name: Check eligibility before lock
+        id: eligibility
+        env:
+          LLM_ACCOUNTS: ${{ secrets.LLM_ACCOUNTS }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=(--check-only)
+          if [ "$FORCE" = "true" ]; then
+            args+=(--force)
+          fi
+          set +e
+          npx tsx scripts/probe-judge.ts "${args[@]}"
+          code=$?
+          set -e
+          case "$code" in
+            0)
+              echo "work=false" >> "$GITHUB_OUTPUT"
+              ;;
+            2)
+              echo "work=true" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              exit "$code"
+              ;;
+          esac
+
+      - name: Acquire probe lock
+        id: lock
+        if: steps.eligibility.outputs.work == 'true'
+        run: |
+          set -euo pipefail
+          LOCK_REF=refs/loker-watcher/probe-lock
+          LOCK_STALE_SECONDS=1200
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          skip_locked() {
+            echo "probe: another run holds $LOCK_REF — skipping"
+            echo "acquired=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          }
+
+          if git ls-remote --exit-code --refs origin "$LOCK_REF" > "$RUNNER_TEMP/probe-lock-ref"; then
+            old=$(cut -f1 "$RUNNER_TEMP/probe-lock-ref")
+            if git fetch --no-tags origin "$LOCK_REF:$LOCK_REF"; then
+              lock_epoch=$(git log -1 --format=%ct "$LOCK_REF")
+              now=$(date +%s)
+              if [ "$((now - lock_epoch))" -le "$LOCK_STALE_SECONDS" ]; then
+                skip_locked
+              fi
+              echo "probe: removing stale lock $old"
+              if ! git push --force-with-lease="$LOCK_REF:$old" origin ":$LOCK_REF"; then
+                if git ls-remote --exit-code --refs origin "$LOCK_REF" >/dev/null; then
+                  skip_locked
+                fi
+              fi
+            elif git ls-remote --exit-code --refs origin "$LOCK_REF" >/dev/null; then
+              skip_locked
+            fi
+          fi
+
+          message="probe lock run=$GITHUB_RUN_ID attempt=$GITHUB_RUN_ATTEMPT at=$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          lock_commit=$(printf '%s\n' "$message" | git commit-tree 'HEAD^{tree}' -p HEAD)
+          if git push --force-with-lease="$LOCK_REF:" origin "$lock_commit:$LOCK_REF"; then
+            echo "acquired=true" >> "$GITHUB_OUTPUT"
+            echo "lock_commit=$lock_commit" >> "$GITHUB_OUTPUT"
+          elif git ls-remote --exit-code --refs origin "$LOCK_REF" >/dev/null; then
+            skip_locked
+          elif git push --force-with-lease="$LOCK_REF:" origin "$lock_commit:$LOCK_REF"; then
+            echo "acquired=true" >> "$GITHUB_OUTPUT"
+            echo "lock_commit=$lock_commit" >> "$GITHUB_OUTPUT"
+          elif git ls-remote --exit-code --refs origin "$LOCK_REF" >/dev/null; then
+            skip_locked
+          else
+            echo "::error::failed to acquire the probe lock"
+            exit 1
+          fi
+
+      - name: Recheck eligibility under lock
+        id: locked_eligibility
+        if: steps.lock.outputs.acquired == 'true'
+        env:
+          LLM_ACCOUNTS: ${{ secrets.LLM_ACCOUNTS }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          set -euo pipefail
+          branch=$(git branch --show-current)
+          git fetch --no-tags origin "$branch"
+          git reset --hard FETCH_HEAD
+
+          args=(--check-only)
+          if [ "$FORCE" = "true" ]; then
+            args+=(--force)
+          fi
+          set +e
+          npx tsx scripts/probe-judge.ts "${args[@]}"
+          code=$?
+          set -e
+          case "$code" in
+            0)
+              echo "work=false" >> "$GITHUB_OUTPUT"
+              ;;
+            2)
+              echo "work=true" >> "$GITHUB_OUTPUT"
+              ;;
+            *)
+              exit "$code"
+              ;;
+          esac
+
+      - name: Probe selected accounts
+        id: probe
+        if: steps.locked_eligibility.outputs.work == 'true'
+        # The script writes complete state before it returns a nonzero health
+        # result. Let the publication steps run, then fail the job below.
+        continue-on-error: true
+        env:
+          LLM_ACCOUNTS: ${{ secrets.LLM_ACCOUNTS }}
+          FORCE: ${{ inputs.force }}
+        run: |
+          args=()
+          if [ "$FORCE" = "true" ]; then
+            args+=(--force)
+          fi
+          npx tsx scripts/probe-judge.ts "${args[@]}"
+
+      - name: Commit complete probe state
+        id: commit
+        if: always() && steps.probe.outcome != 'skipped'
+        run: |
+          set -euo pipefail
+          intended=""
+          if [ -f state/judge-ceilings.json ]; then
+            intended=$(git hash-object state/judge-ceilings.json)
+          fi
+          echo "intended=$intended" >> "$GITHUB_OUTPUT"
+          if [ -z "$intended" ]; then
+            echo "probe: no state blob to commit"
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state/judge-ceilings.json
+          if git diff --cached --quiet; then
+            echo "ceilings unchanged; nothing to commit"
+            exit 0
+          fi
+          git commit -m "judge: probe-measured ceilings"
+          bash scripts/commit-state-rebase.sh
+
+      - name: Verify intended ceilings blob
+        id: verify
+        if: always() && steps.commit.outcome == 'success' && steps.commit.outputs.intended != ''
+        env:
+          INTENDED: ${{ steps.commit.outputs.intended }}
+        run: |
+          set -euo pipefail
+          intended="$INTENDED"
+          branch=$(git branch --show-current)
+          local_blob=$(git rev-parse HEAD:state/judge-ceilings.json)
+          if [ "$local_blob" != "$intended" ]; then
+            echo "::error::local ceilings blob $local_blob does not match intended blob $intended"
+            exit 1
+          fi
+          git fetch --no-tags origin "$branch"
+          remote_blob=$(git rev-parse FETCH_HEAD:state/judge-ceilings.json)
+          if [ "$remote_blob" != "$intended" ]; then
+            echo "::error::remote ceilings blob $remote_blob does not match intended blob $intended"
+            exit 1
+          fi
+          echo "probe: verified intended blob $intended"
+
+      - name: Release probe lock
+        if: always() && steps.lock.outputs.acquired == 'true'
+        env:
+          LOCK_COMMIT: ${{ steps.lock.outputs.lock_commit }}
+        run: |
+          set -euo pipefail
+          LOCK_REF=refs/loker-watcher/probe-lock
+          if git ls-remote --exit-code --refs origin "$LOCK_REF" >/dev/null; then
+            git push --force-with-lease="$LOCK_REF:$LOCK_COMMIT" origin ":$LOCK_REF"
+          fi
+
+      - name: Enforce probe result
+        if: always() && steps.probe.outcome == 'failure'
+        run: |
+          echo "::error::probe reported failure; inspect the probe and state publication steps"
+          exit 1

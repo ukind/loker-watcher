@@ -7,7 +7,7 @@ and AGENTS link here instead of restating it.
 | File | Writer | Committed back by | Absent or malformed |
 |---|---|---|---|
 | `state/seen-posts.json` | watch run, after match runs | watch job Commit state step | absent starts fresh; a bad schema version fails visibly |
-| `state/judge-ceilings.json` | probe job | probe job | degrade: every account floors at ceiling 1, one warning per account |
+| `state/judge-ceilings.json` | standalone probe workflow | probe workflow | missing, legacy, malformed, partial, or unsupported state fails the watcher before Gate 1 |
 | `state/judge-health.json` | watch run flush (success path; best-effort on exhaustion) | watch job (Commit state step on success, Commit health step on failure) | reads as everything healthy, never fails a run |
 | `state/glints-leg.json` | watch run fetch stage, change-gated | watch job Commit state step | reads as no episode open, never fails a run |
 | `state/linkedin-posts.json` | always-on PC loop, dedicated clone of main (hosted run only reads it) | PC loop push | absent or stale degrades to a threads-only run with one log line |
@@ -15,7 +15,7 @@ and AGENTS link here instead of restating it.
 ## Architecture
 
 ```
-.github/workflows/  # ci.yml gate + watch.yml: cron */10 → npx tsx src/index.ts → state commit-back via scripts/commit-state-rebase.sh (+ dispatch-only probe job behind an 8h freshness gate) + probe-glints.yml (dispatch-only transport spike: no cron, no state write, requires the GLINTS_SESSION_STATE secret — the authenticated gate; captures uploaded as an artifact)
+.github/workflows/  # ci.yml gate + watch.yml: cron */10 → npx tsx src/index.ts → state commit-back via scripts/commit-state-rebase.sh + probe.yml (standalone daily probe at 07:00 Jakarta, manual force, CAS lock, failure-aware commit, intended-blob proof) + probe-glints.yml (dispatch-only transport spike: no cron, no state write, requires the GLINTS_SESSION_STATE secret — the authenticated gate; captures uploaded as an artifact)
 src/                # the pipeline: fetch (threads Playwright walks + the PC-linked linkedin payload read + the hosted glints walk — anonymous by default, authenticated 'all' when GLINTS_SESSION_STATE resolves: a page-issued searchJobsV3 GraphQL POST per surface + the detail-page enrichment; the acquisition span lives in watcher-acquisition.ts, pair tasks in judge-tasks.ts, the shared capture core in capture-core.ts, the log seam in logger.ts) →
                     #   extract → dedupe → recency → seen → judge (orchestration + prompts + dispatch) →
                     #   notify → persist
@@ -33,7 +33,7 @@ Untracked by decision: `.rpiv/tmp/` scratch and `.codebase-memory/graph.db.zst` 
 Detailed guidance:
 - `.rpiv/guidance/src/architecture.md` — pipeline stages, funnel gates and ordering, DI seams, judge cooldown+park + health circuit, platform fetchers
 - `.rpiv/guidance/tests/architecture.md` — offline suite rules, doubles idioms, coverage map
-- `.rpiv/guidance/.github/workflows/architecture.md` — triggers, permissions, secret mapping, freshness gate, state commit-back (script invocation)
+- `.rpiv/guidance/.github/workflows/architecture.md` — triggers, permissions, secret mapping, standalone probe topology, CAS lock, intended-blob proof, state commit-back (script invocation)
 - `.rpiv/guidance/scripts/architecture.md` — the probe workflow, PC-local scripts, and hook exit-code contracts
 
 ## Commands
@@ -50,7 +50,8 @@ Detailed guidance:
 | `npm run check-deps` | `depcheck` (CI step after knip; fails the job on an unused dependency) |
 | `npm run coverage` | non-gating coverage report (ci.yml runs it with `continue-on-error: true`) |
 | `npm start` | run the watcher locally (needs LLM_* and GMAIL_* env vars; an absent or stale `state/linkedin-posts.json` degrades to a threads-only run with one log line) |
-| `npx tsx scripts/probe-judge.ts` | gate every LLM_ACCOUNTS entry: latency, bulk shape, per-account `ceiling=N`; exit 1 on a dead account (needs LLM_ACCOUNTS) |
+| `npx tsx scripts/probe-judge.ts` | select forced, missing, changed, disabled, or stale accounts; write complete versioned state; exit 1 on a dead account (needs LLM_ACCOUNTS) |
+| `npx tsx scripts/probe-judge.ts --check-only` | read-only eligibility gate: exit 0 for no work, 2 for work, 1 for an error |
 | `npm run fetch-linkedin` / `watch-linkedin` | PC leg: one LinkedIn fetch tick / the always-on loop (tick + wake band from `watcher.config.json`, 60 min default) from a dedicated clone of main |
 | `npm run probe-linkedin` | gate the LinkedIn browser walk: a read-only walk over the configured linkedin keywords in config order until one clears the floor; exit 1 on a checkpoint wall, a dead session, a faulted walk, or fewer than 10 posts |
 | `npm run reset-linkedin` | the operator reset: deletes the cookie file, the browser profile, and the halt latch, in that order |
@@ -63,7 +64,7 @@ Detailed guidance:
 
 ## Business Context
 
-A scheduled GitHub Actions run is the only hosted runtime. Zero-match runs email a status digest (the heartbeat) instead — `HEARTBEAT_ENABLED` unset means enabled. A dark LinkedIn leg (absent or stale `state/linkedin-posts.json` — the PC loop is off) degrades to a threads-only run with one log line; the heartbeat still fires and renders the leg state. A blocked Glints leg (the Cloudflare challenge — the walk is challenged and the explore-capture fallback cannot recover) degrades the run the same way and sends ONE alarm per episode (the committed `state/glints-leg.json` bit; the heartbeat renders the leg line). The first hosted run that turns `platforms.glints` on waits for a green probe-glints dispatch (the live spike, now the AUTHENTICATED gate — it requires the `GLINTS_SESSION_STATE` secret; the hosted run maps the same secret and falls back to the anonymous walk while it is unset); until then the flag stays false and the arm stays empty. Operator configuration lives in `watcher.config.json`; a typo stops the run with an error that names the problem. Repo doctrine: probe-measured values are committed data, not env knobs (per-account judge ceilings in `state/judge-ceilings.json`, freshness stamped with `probedAt`); the operator-configurable keys live in `watcher.config.json` (`keywords`, `surfaces`, `platforms`, `recencyHours`, `reasoningEffort`, `scrollRounds`, `linkedinWakeMinMinutes` / `linkedinWakeMaxMinutes`); the remaining tuning values are hard-coded module constants (`ENRICHMENT_CAP`, `AUTHENTICATED_ALL_MAX_PAGES`, `WAIT_BUDGET_MS`, the 8h freshness window).
+A scheduled GitHub Actions run is the only hosted runtime. Zero-match runs email a status digest (the heartbeat) instead — `HEARTBEAT_ENABLED` unset means enabled. A dark LinkedIn leg (absent or stale `state/linkedin-posts.json` — the PC loop is off) degrades to a threads-only run with one log line; the heartbeat still fires and renders the leg state. A blocked Glints leg (the Cloudflare challenge — the walk is challenged and the explore-capture fallback cannot recover) degrades the run the same way and sends ONE alarm per episode (the committed `state/glints-leg.json` bit; the heartbeat renders the leg line). The first hosted run that turns `platforms.glints` on waits for a green probe-glints dispatch (the live spike, now the AUTHENTICATED gate — it requires the `GLINTS_SESSION_STATE` secret; the hosted run maps the same secret and falls back to the anonymous walk while it is unset); until then the flag stays false and the arm stays empty. Operator configuration lives in `watcher.config.json`; a typo stops the run with an error that names the problem. Repo doctrine: probe-measured values are committed data, not env knobs (per-account judge ceilings in `state/judge-ceilings.json`, per-account freshness stamped with `probedAt`); the operator-configurable keys live in `watcher.config.json` (`keywords`, `surfaces`, `platforms`, `recencyHours`, `reasoningEffort`, `scrollRounds`, `linkedinWakeMinMinutes` / `linkedinWakeMaxMinutes`); the remaining tuning values are hard-coded module constants (`ENRICHMENT_CAP`, `AUTHENTICATED_ALL_MAX_PAGES`, `WAIT_BUDGET_MS`, the 86400-second per-account stale window).
 
 ## Capture retention (canonical)
 
@@ -123,6 +124,6 @@ to reclaim the shared repository loose objects.
 </important if>
 
 <important if="you are running the judge probe or changing judge ceilings">
-1. Run the probe — the probe job commits the readings itself — see `.rpiv/guidance/scripts/architecture.md` ("Running the Judge Probe and Applying the Reading")
-2. Where the ceilings commit lands, the freshness gate, and the measured-evidence convention — see `.rpiv/guidance/.github/workflows/architecture.md` ("The probe job: a freshness-gated walk of every account")
+1. Run the probe — the standalone probe workflow commits the readings itself — see `.rpiv/guidance/scripts/architecture.md` ("Running the Judge Probe and Applying the Reading")
+2. Where the ceilings commit lands, the CAS lock, and the intended-blob proof — see `.rpiv/guidance/.github/workflows/architecture.md` ("The probe workflow: selection, lock, publication, and proof")
 </important if>

@@ -115,15 +115,14 @@ describe("parseLlmAccounts", () => {
     assert.throws(() => parseLlmAccounts({ LLM_ACCOUNTS: dup }), /LLM_ACCOUNTS\[1\]\.id/);
   });
 
-  it("throws naming the id field when id is the reserved probedAt literal", () => {
-    const reserved = JSON.stringify([
-      { id: "probedAt", baseUrl: "https://a", apiKey: "k", model: "m" },
-    ]);
-    assert.throws(() => parseLlmAccounts({ LLM_ACCOUNTS: reserved }), /LLM_ACCOUNTS\[0\]\.id/);
-    const padded = JSON.stringify([
-      { id: " probedAt ", baseUrl: "https://a", apiKey: "k", model: "m" },
-    ]);
-    assert.throws(() => parseLlmAccounts({ LLM_ACCOUNTS: padded }), /LLM_ACCOUNTS\[0\]\.id/);
+  it("throws naming the id field for reserved ceilings literals", () => {
+    for (const id of ["probedAt", "version", "accounts"]) {
+      const reserved = JSON.stringify([{ id, baseUrl: "https://a", apiKey: "k", model: "m" }]);
+      assert.throws(
+        () => parseLlmAccounts({ LLM_ACCOUNTS: reserved }),
+        new RegExp(`LLM_ACCOUNTS\\[0\\]\\.id.*${id}`),
+      );
+    }
   });
 
   it("keeps two same-tuple entries apart when only their ids differ", () => {

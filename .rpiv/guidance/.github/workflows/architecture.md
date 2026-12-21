@@ -1,16 +1,16 @@
 # .github/workflows/ — CI gate + scheduled production run
 
 ## Responsibility
-Three workflows: `ci.yml` verifies changes (typecheck, lint, test — read-only, no secrets); `watch.yml` runs the pipeline every 10 minutes with secrets, then commits `state/seen-posts.json` (+ the health file + the glints leg file) back as `github-actions[bot]`. A dispatch-only `probe` job inside watch.yml measures the LLM endpoint and commits `state/judge-ceilings.json`. `probe-glints.yml` is the dispatch-only Glints transport spike, now the AUTHENTICATED gate (Slice 3): no cron, no state write — it REQUIRES the `GLINTS_SESSION_STATE` secret (a preflight step exits 1 when it is unset; local `npm run probe-glints` keeps the anonymous path, D8), runs the authenticated 'all' walk the hosted leg will use, and uploads `captures/` as an artifact.
+Four workflows: `ci.yml` verifies changes (typecheck, lint, test — read-only, no secrets); `watch.yml` runs the pipeline every 10 minutes with secrets, then commits `state/seen-posts.json` (+ the health file + the glints leg file) back as `github-actions[bot]`; `probe.yml` runs the standalone daily LLM account probe at 07:00 Jakarta, accepts manual `force`, owns the CAS lock, commits complete ceilings state after success or failure, and verifies the intended blob; `probe-glints.yml` is the dispatch-only Glints transport spike, now the AUTHENTICATED gate (Slice 3): no cron, no state write — it REQUIRES the `GLINTS_SESSION_STATE` secret (a preflight step exits 1 when it is unset; local `npm run probe-glints` keeps the anonymous path, D8), runs the authenticated 'all' walk the hosted leg will use, and uploads `captures/` as an artifact.
 
 ## Sync points (break these and the workflow silently misbehaves)
 - Step `env:` keys ↔ `ENV_NAMES` in `src/config.ts` — watch.yml maps 6 of the 8 ENV_NAMES (`HEARTBEAT_ENABLED` via `vars.` — the one non-secret knob; `GLINTS_SESSION_STATE` via `secrets.` — Slice 5 production enable, unset degrades to the anonymous walk, D8); the LinkedIn names (`LINKEDIN_COOKIES_FILE`, `LINKEDIN_PROFILE_DIR`) are deliberately NOT mapped — PC-only, never enter Actions; unset means enabled
 - `jq '.seenPostIds | length'` ↔ `AppState.seenPostIds` in `src/state.ts` — renaming the field would silently read as "0 new"; jq `length` counts KEYS, so it is shape-agnostic across the v2 map (and v1 arrays)
 - `node-version: 22` ↔ `engines.node` in package.json
-- `state/judge-ceilings.json` keys ↔ the pool's account `id`s (`parseLlmAccounts` trims and de-duplicates ids; `resolveCeilings` trims both sides; twins on one baseUrl no longer share a reading)
-- `state/judge-ceilings.json`'s `probedAt` ↔ BOTH its writer and its reader-gate: scripts/probe-judge.ts stamps it on every successful probe, the Freshness gate reads `jq -r '.probedAt // 0'`, and `src/judge-ceilings.ts` skips the key when resolving — renaming either side silently kills the clock
-- `inputs.force` ↔ the typed `workflow_dispatch` input name — the gate reads the literal string
-- `fetch-depth: 0` sits in BOTH commit-back jobs (Commit state, Commit ceilings) — a shallow clone cannot find the merge base and add/add-conflicts the whole tree
+- `state/judge-ceilings.json` keys ↔ the pool's account `id`s (`parseLlmAccounts` trims and de-duplicates ids; the strict watcher requires one record per canonical account; twins on one baseUrl no longer share a reading)
+- `state/judge-ceilings.json`'s per-account `probedAt` ↔ the probe selector: exactly 86,400 seconds is fresh, older or future timestamps are stale, and a timeout reuses the record without refreshing it
+- `inputs.force` ↔ the typed `workflow_dispatch` input name in probe.yml — the eligibility and probe steps read the literal through an env var
+- `fetch-depth: 0` sits in BOTH commit-back workflows (watch.yml and probe.yml) — a shallow clone cannot find the merge base and add/add-conflicts the whole tree
 
 ## Structure
 ```
@@ -20,17 +20,20 @@ ci.yml      # push(main, paths-ignore: state/** — the bot's data commits are n
             #   (non-gating) → knip → check-circular → check-deps → the madge cycles assertion (a nonzero
             #   "Processed N files" count; .madgerc skipTypeImports) → npm audit --audit-level=critical
             #   (dev deps included — the F017 chain is dev-only)
-watch.yml   # cron */10 + dispatch (typed input: force — re-probe ignoring the freshness window)
+watch.yml   # cron */10 + dispatch (no probe input, no probe job, no probe dependency)
             # | permissions: contents: write | concurrency: watch (cancel)
-            # job probe: dispatch-only GATE, timeout 10, behind the Freshness gate (8h)
-            #   → Commit ceilings (state/judge-ceilings.json via scripts/commit-state-rebase.sh; checkout fetch-depth: 0)
-            # job watch: needs probe (serialization) — schedule ticks skip the probe and
-            #   watch's if keeps them alive on the committed ceilings; timeout 8 (< the 10-min cron)
+            # job watch: independent of probe.yml; timeout 8 (< the 10-min cron)
             #   → npm ci (checkout fetch-depth: 0)
             #   → ms-playwright cache (lockfile hash, -full suffix) → playwright install chromium (the FULL
             #   build — the hardened Glints factory launches channel "chromium"; run 48935006517 proved the
             #   headless shell cannot serve it; --with-deps still not needed)
             #   → Run watcher (step-scoped secrets) → Commit health (failure path) → Commit state
+probe.yml   # cron 0 0 * * * (07:00 Jakarta) + dispatch (typed force input)
+            # | permissions: contents: write | no workflow concurrency; CAS lock is the overlap gate
+            # job probe: timeout 15 → checkout fetch-depth 0 → setup-node 22 → npm ci
+            #   → read-only eligibility → CAS lock → fetch/reset → eligibility under lock
+            #   → probe (continue-on-error) → commit complete state (always after probe)
+            #   → verify intended local/remote blob → release lock (always) → re-fail on probe failure
 ```
 
 ## One lane per pipeline; the timeout dies before the next tick
@@ -40,9 +43,7 @@ on:
     - cron: "*/10 * * * *"     # UTC; every duration below is sized against this interval
   workflow_dispatch:
     inputs:
-      force:                   # re-probe now, ignoring the 8-hour freshness window
-        type: boolean
-        default: false
+      # No probe input. The probe workflow owns force.
 permissions:
   contents: write              # ci.yml gets contents: read — the gate never writes
 concurrency:
@@ -76,7 +77,7 @@ README documents an external cron dispatching watch.yml by filename — a wrong-
 ```
 Secrets exist only inside this step; the commit-back steps run secret-free. Playwright installs the FULL chromium build — the hardened Glints factory launches channel "chromium", and run 48935006517 proved the headless shell cannot serve it; the runner image carries the chromium shared libs, so --with-deps is still not needed. The `ms-playwright` cache step (lockfile-hash key, `-full` suffix so shell-only entries cannot hit) sits ahead of the install, which stays UNCONDITIONAL: a miss self-heals, a hit is a fast no-op.
 
-## Commit-back: three invokers (Commit state, Commit ceilings, Commit health); bot identity, no-op guard, deltas, state-set rebase skips, lease push
+## Commit-back: three invokers (Commit state, Commit complete probe state, Commit health); bot identity, no-op guard, deltas, state-set rebase skips, lease push
 ```yaml
 - name: Commit state
   run: |
@@ -121,7 +122,7 @@ Secrets exist only inside this step; the commit-back steps run secret-free. Play
     git commit -m "judge: probe-measured ceilings"
     bash scripts/commit-state-rebase.sh   # second invocation — same body, no jq delta
 ```
-A red gate skips this step (fail-fast): the ceilings file lands only from a green probe run.
+The standalone probe uses the same head shape in probe.yml. Its step runs after success or failure because the probe step has `continue-on-error: true`. A final step re-fails the job when the probe failed.
 
 ```yaml
 - name: Commit health
@@ -152,44 +153,26 @@ Accepted cost (F021): a skipped state conflict means the next run re-judges — 
 
 State history growth: superseded by the root policy — N043, "gc once, document, no schedule" (see `.rpiv/guidance/architecture.md`, "State history policy" and the F001 gc record there). The revisit trigger (150 MiB loose objects or a 30 s checkout) and the escalation options (periodic squash of state/ commits via git-filter-repo, or moving seen-state out of git) live there too.
 
-## The probe job: a freshness-gated walk of every account
+## The probe workflow: selection, lock, publication, and proof
 ```yaml
-probe:
-  if: github.event_name == 'workflow_dispatch'   # never on the cron tick
-  # Walks EVERY LLM_ACCOUNTS account (doubling ramp 2→32; accounts probed CONCURRENTLY — wall time is the
-  # slowest account — while ramp levels stay sequential within one account, and ramp lines carry the
-  # account label): an auth-dead key or a failed leg fails this job, so a rotten key reddens the dispatch
-  # run instead of passing unseen. 429-refused legs are busy, not dead — throttling is data; the watch
-  # job is the real gate for it. The measured ceilings + a probedAt stamp commit to
-  # state/judge-ceilings.json (live-only, BEFORE the dead gate) and Commit ceilings pushes them — the
-  # watch job's spread and THIS freshness gate consume that file.
-  timeout-minutes: 10
-  steps:
-    - uses: actions/checkout@v4
-      with:
-        fetch-depth: 0   # Commit ceilings rebases — the checkout branch's own remote head (the same rule as Commit state)
-    - name: Freshness gate (8h)          # the probe runs at most once per 8h from its last success
-      id: freshness
-      run: |
-        LAST=$(jq -r '.probedAt // 0' state/judge-ceilings.json 2>/dev/null || echo 0)
-        if [ "${{ inputs.force }}" = "true" ]; then LAST=0; fi
-        NOW=$(date +%s)
-        if [ "$LAST" != "0" ] && [ $((NOW - LAST)) -lt 28800 ]; then
-          echo "fresh=true" >> "$GITHUB_OUTPUT"
-        else
-          echo "fresh=false" >> "$GITHUB_OUTPUT"
-        fi
-    # setup-node, npm ci, Probe judge latency, Commit ceilings — ALL FOUR carry
-    #   if: steps.freshness.outputs.fresh != 'true'
-    # Inside a fresh window the job stays GREEN on checkout + gate alone, so needs.probe.result ==
-    # 'success' holds and the dispatch proceeds on committed ceilings (the schedule-tick path applied
-    # to dispatches). The probe stamps probedAt (epoch seconds) on every successful write, so bytes
-    # change even when ceilings match and the Commit no-op guard cannot strand the clock; a red probe
-    # commits nothing, the window never starts, and the next dispatch re-probes. inputs.force zeroes
-    # LAST to force a re-probe.
-    - name: Commit ceilings   # the F021 head shape shown in Commit-back above (bot identity, the
-      run: |                  # [-f]-guarded add of ONLY state/judge-ceilings.json, the no-op guard,
-        ...                   # "judge: probe-measured ceilings") + ONE call to commit-state-rebase.sh
+on:
+  schedule:
+    - cron: "0 0 * * *"   # 07:00 Asia/Jakarta
+  workflow_dispatch:
+    inputs:
+      force:
+        type: boolean
+        default: false
+
+# 1. Read-only eligibility before the lock. Exit 0 means no work. Exit 2 means work.
+# 2. Acquire refs/loker-watcher/probe-lock with an empty-value lease:
+#      git push --force-with-lease="$LOCK_REF:" origin "$lock_commit:$LOCK_REF"
+# 3. Fetch/reset to the latest branch head and repeat eligibility under the lock.
+# 4. Run the probe with continue-on-error so complete state can publish after exit 1.
+# 5. Capture the intended blob, commit only ceilings, and call commit-state-rebase.sh once.
+# 6. Compare the intended blob with local HEAD and fetched remote HEAD.
+# 7. Release the exact lock commit with always() and an explicit lease.
+# 8. Re-fail the job when the probe step failed.
 ```
 
 ## Architectural Boundaries
@@ -214,9 +197,9 @@ probe:
 1. Clone the watch.yml skeleton: triggers → permissions → concurrency → job (timeout + setup prologue) → steps
 2. Pick the cron interval first — everything else is sized against it; always pair with `workflow_dispatch`
 3. Permissions: `contents: read` by default; `write` only if the job commits back (a watch.yml clone needs write)
-4. Shared state or a rate-limited API ⇒ a `concurrency` group with a unique hardcoded name, `cancel-in-progress: false`
+4. Shared state or a rate-limited API with strict-skip semantics ⇒ use a CAS lock without queueing concurrency. Use concurrency only when queueing is the intended behavior.
 5. `timeout-minutes` strictly below the cron interval, with the envelope-arithmetic comment
-5b. Job reads committed measured data (a producer-stamped `probedAt`-style clock)? Add a boolean `workflow_dispatch` input (`force`), a first-step freshness gate (jq read + `GITHUB_OUTPUT`), and `if: steps.<id>.outputs.fresh != 'true'` on every producer-side step — a skipped window must leave the job GREEN for its dependents
+5b. Job reads committed measured data? Add a boolean `workflow_dispatch` input (`force`), a first-step `--check-only` eligibility gate, a CAS lock, and a second eligibility check under the lock. A skipped window must leave the job GREEN.
 6. Setup prologue: checkout → setup-node (22, npm cache) → `npm ci`; add `fetch-depth: 0` only when a later step rebases or pushes; add `playwright install chromium` (lockfile-hash cache ahead, `-full` key suffix) only if a browser is driven — the full build whenever a channel needs it (the Glints precedent)
 7. Pushing state? Keep the YAML head (bot identity, state-file-only add, no-op guard, jq delta commit) and invoke `scripts/commit-state-rebase.sh` exactly once — the single retry lives inside the script; keep the jq path in sync with `AppState`
 8. Verify with a manual dispatch before trusting the cron

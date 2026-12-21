@@ -63,8 +63,8 @@ judge-dispatch.ts  → judge.test.ts, judge-rotation.test.ts   # covered through
 judge-availability.ts → judge-availability.test.ts
 judge-parse.ts     → judge-parse.test.ts     # verdict parsers — pure string-in/string-out
 judge-rotation.ts  → judge-rotation.test.ts  # cooldown, park budget, exhaustion suites
-judge-ceilings.ts  → judge-ceilings.test.ts  # committed ceilings: resolver matrix, never-throw reader
-#                                              #   degrade lattice, atomic writer round-trip
+judge-ceilings.ts  → judge-ceilings.test.ts  # versioned envelope, exact legacy recognition, strict watcher
+#                                              #   admission, fingerprints, selection, atomic no-op writer
 judge-health.ts    → judge-health.test.ts    # committed health: reader degrade matrix, tick-merge matrix,
 #                                              #   byte-stability gate, episode lifecycle, one-alarm gate
 judge-tasks.ts     → judge-tasks.test.ts     # the pair resolver: effective-pair fallback, stamp-order tasks,
@@ -97,9 +97,11 @@ watch-linkedin.ts  → watch-linkedin.test.ts   # cadence transcript (band-injec
 #                                              #   entry-guard pin (importing starts no loop) — the suite
 #                                              #   deliberately supersedes the old NO-TESTS-BY-DESIGN line
 scripts/probe-judge.ts → probe-judge.test.ts  # the entry-seam suite: main(deps) RETURNS its exit code (ProbeJudgeDeps
-#                                              #   injects probeAccount + the ceilings writer), so the write-before-gate
-#                                              #   order and the entry-guard import pin run offline; the ramp decision
-#                                              #   engine stays in src/judge-ramp.ts (suite above)
+#                                              #   injects probeAccount + the ceilings writer), so selection, timeout
+#                                              #   reuse, complete-state saves, and write-before-gate run offline; the ramp
+#                                              #   decision engine stays in src/judge-ramp.ts (suite above)
+probe.yml / watch.yml → probe-workflow.test.ts # static topology, CAS lock, failure-aware commit, intended-blob
+#                                              #   proof, lock release, and removal of the embedded probe
 probe-linkedin.ts  → probe-linkedin.test.ts   # the runProbe rewrite: entry-guard import pin, pass path under
 #                                             #   a pinned clock, the 10-post floor, the TAGGED local gates
 #                                             #   (floor, no-surfaces) disjoint from the walk's halt/leg-dead/
