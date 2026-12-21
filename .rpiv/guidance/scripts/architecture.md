@@ -4,8 +4,8 @@
 Fifteen files, deliberately separate from src/ (the production watcher): `commit-state-rebase.sh` is PRODUCTION RUNTIME — the body of ALL THREE commit-back steps; `probe-judge.ts` measures the LLM endpoint's latency and per-account ceiling, then writes them to `state/judge-ceilings.json`; `fetch-linkedin.ts` + `watch-linkedin.ts` + `probe-linkedin.ts` + `linkedin-chain.ts` are the PC-local LinkedIn leg (tick, loop, gate, chain); `login-linkedin.ts` is the headed cookie harvest; `reset-linkedin.ts` is the operator reset; `replay-linkedin.ts` re-analyzes a capture session offline; `probe-glints.ts` is the Glints transport spike (the live Actions-runner gate) and `replay-glints.ts` replays a glints capture session; `replay-skeleton.ts` (F016) is the shared replay skeleton both replay CLIs ride — the tagged zero-argv gate, the default reader, the { reports } assembly — and `replay-report.ts` (F005) is replay-linkedin's split-out presentation half (`printBodyAnalysis`); `hooks/gate-destructive.js` and `hooks/format-on-edit.js` are Claude Code stdin hooks. Nothing here is imported by src/ — the arrow points one way: scripts → src (the probe is a "zero-edit site" of `judge-prompts.ts`'s API, measuring the EXACT production prompt).
 
 ## Invokers
-- **commit-state-rebase.sh**: THREE invokers, one call each — watch.yml's Commit state step, the probe job's Commit ceilings step, and watch.yml's Commit health step (`bash scripts/commit-state-rebase.sh`, the bare last line; bot identity + the no-op guard stay in YAML). The single retry lives inside the script
-- **probe-judge.ts**: the dispatch-only `probe` GATE job in watch.yml, or locally `npx tsx scripts/probe-judge.ts` (needs `LLM_ACCOUNTS`; loads `watcher.config.json` at startup, so run from the repo root)
+- **commit-state-rebase.sh**: THREE invokers, one call each — watch.yml's Commit state step, probe.yml's Commit complete probe state step, and watch.yml's Commit health step (`bash scripts/commit-state-rebase.sh`, the bare last line; bot identity + the no-op guard stay in YAML). The single retry lives inside the script
+- **probe-judge.ts**: the standalone `probe` workflow in probe.yml, or locally `npx tsx scripts/probe-judge.ts` (needs `LLM_ACCOUNTS`; loads `watcher.config.json` at startup, so run from the repo root). `--check-only` is the read-only eligibility gate.
 - **fetch-linkedin.ts / watch-linkedin.ts / probe-linkedin.ts / login-linkedin.ts**: run via `npm run fetch-linkedin` / `watch-linkedin` / `probe-linkedin` / `login-linkedin` from a DEDICATED clone of main; exit contracts: tick = leg-dead exits 1 after the episode alarm (an all-faulted walk is a tagged no-op exit 0, payload untouched), loop = never exits on leg-dead, probe = gate exit 1, login = exit 1 on timeout/no session; keep-open is the DEFAULT at the CLI — the helper holds for Enter and closes the browser (--auto-close restores fire-and-close)
 - **linkedin-chain.ts**: run via `npm run linkedin-chain` from a DEDICATED clone of main (stage 3's guardCheckout enforces branch main + a clean tree BEFORE any fetch — the chain code itself must be committed first); exit contract: 0 when all three stages ran — a quiet-zero tick (halt latch, halt trip, all-faulted walk, zero surfaces) is a REPORTED NO-OP, still exit 0 (the defb8af rule) — and 1 when any stage throws (the wrapper prints `linkedin-chain: FAILED — <gate and remedy>`); INTERACTIVE: the login hold reads Enter, so a real TTY is required
 - **probe-glints.ts**: the dispatch-only `spike` job in probe-glints.yml (Actions → probe-glints → Run workflow — no cron, no state write, REQUIRES the `GLINTS_SESSION_STATE` secret: the preflight exits 1 when it is unset; the captures upload as an artifact), or locally `npm run probe-glints` (anonymous: no secrets needed; read-only for tracked state — the leg file lands in os.tmpdir(), the blocked alarm cannot send under an empty env)
@@ -22,17 +22,15 @@ commit-state-rebase.sh       # bash, set -e self-owned; OUTSIDE typecheck + lint
                              #   rebases onto the CHECKOUT BRANCH's own remote head (branch --show-current,
                              #   NOT origin/main — run 885: a dispatched non-main branch must commit back
                              #   onto its own remote head or its push fights the sibling job's push)
-probe-judge.ts               # .ts, top-level await; imports loadWatcherConfig (keywords + reasoningEffort for the
-                             #   real payload), buildBulkMessages + resolveJudgeConfig (+ Post type) from src;
-                             #   Promise.allSettled walks ALL ACCOUNTS CONCURRENTLY (ramp levels sequential
-                             #   within an account; ramp lines carry the account label); writes
-                             #   state/judge-ceilings.json (writeCeilingsAtomic + JUDGE_CEILINGS_PATH) with a
-                             #   probedAt stamp — live-only, BEFORE the dead gate, bytes always change; exports
-                             #   main + ProbeJudgeDeps (the entry RETURNS its exit code — probeAccount and the
-                             #   ceilings writer inject; tests/probe-judge.test.ts pins the order offline);
-                             #   per-account identity (2026-12-16): entries key by the account id; an exact
-                             #   duplicate (baseUrl, apiKey, model) tuple writes its readings, then fails the gate
-                             #   naming both seats — never the tuple values; INSIDE typecheck + lint + lint-staged + format
+probe-judge.ts               # .ts, top-level await; imports loadWatcherConfig, buildBulkMessages,
+                             #   resolveJudgeConfig, and the shared judge-ceilings policy. Selects forced,
+                             #   missing, changed, disabled, or stale accounts in canonical order. Probes
+                             #   selected accounts concurrently and writes one complete versioned envelope.
+                             #   Timeout reuses the whole prior record. Hard failure disables the account.
+                             #   Healthy results persist before a nonzero health result. --check-only returns
+                             #   0 for no work, 2 for work, and 1 for an error without probing or writing.
+                             #   exports main + ProbeJudgeDeps; tests/probe-judge.test.ts pins the order offline.
+                             #   INSIDE typecheck + lint + lint-staged + format
 fetch-linkedin.ts            # .ts, entry-guarded (imports fetchTick side-effect free); exports fetchTick /
                              #   pushPayload / handleLegDeadEpisode / guardCheckout; tick = preflight
                              #   (the checkpoint latch, then guardCheckout:
@@ -94,39 +92,21 @@ hooks/format-on-edit.js      #   over "src tests scripts" wholesale — scripts/
                              #   matches .js; hooks are covered by npm run lint + their own tests
 ```
 
-## Probe: refused ≠ failed; the ramp reads the ceiling
+## Probe: per-account selection and complete-state publication
 ```typescript
-type ProbeOutcome = { kind: "ok" } | { kind: "refused"; status: number } | { kind: "failed"; message: string };
-// refused (HTTP 429 etc.) is a concurrency SIGNAL; failed (network error, 2xx without JSON) is a BROKEN endpoint.
-// ALL ACCOUNTS run concurrently — wall time is the slowest account, not the sum; ramp LEVELS stay sequential
-// within one account (each level's verdict gates the next), and `timed()` converts throws to {kind:"failed"},
-// so a level's parallel bulk calls ride Promise.all.
-const settled = await Promise.allSettled(accounts.map((a, i) => probeAccount(i, a)));  // pool-order collector:
-for (const [i, account] of accounts.entries()) {                                       //   settled[index] matches
-  /* per account: a `probe: === ${label} ===` header, the ramp lines `${label} ramp L${level}`, then
-     probe: account N [id] (<baseUrl>, model <model>) — minimal=ok bulk=ok bulkAgain=ok ceiling=8     (probe-judge.ts) */
-  /* rampLevel: `level` parallel bulk calls — the exact production prompt (buildBulkMessages), REAL captured captions */
-  if (result.failed > 0) return 0;            // broken endpoint → ceiling 0 → probe exits 1
-  if (result.ok < level) return level / 2;    // ceiling = last fully-clean level — no floor, no Math.max
-}
-return RAMP_MAX;                             // only a fully clean 2→32 ramp reads 32
-// per account, INSIDE the settled-results loop above: collect one pair per seat —
-//   ceilingPairs.push([account.id, ceiling]);
-// after the loop, BEFORE the freshness stamp: build the whole record —
-//   const ceilings: Record<string, number> = Object.fromEntries(ceilingPairs);
-// the file key is the account id (the parser trims + de-duplicates ids; resolveCeilings trims both sides);
-// an exotic id like "__proto__" still lands as a real own key (a plain-object assignment would drop it)
-// Freshness clock: bytes change even when ceilings are identical, so the Commit ceilings no-op guard
-// cannot strand the gate on a stale window. The COMMIT only lands on a green gate (the step is skipped
-// on failure), so a red probe never starts a window.
-ceilings.probedAt = Math.floor(Date.now() / 1000);
-await writeCeilingsAtomic(ceilings, JUDGE_CEILINGS_PATH);   // live-only, whole file (no merge, no staleness)
-console.log(`probe: committed ${n} ceiling(s) + probedAt to ${JUDGE_CEILINGS_PATH}`);
-if (dead.length > 0) {                        // a red gate skips the Commit ceilings step
-  console.error("probe: DEAD account(s) — failing the gating probe:");   // + one indented cause per account
-  process.exit(1);
-}
-console.log("probe: all accounts verified — gating probe passed");
+type ProbeSelectionReason = "forced" | "missing" | "changed" | "disabled" | "stale";
+// Selection precedence is forced, missing, changed, disabled, then stale. Exactly 86,400 seconds is
+// fresh. A future timestamp is stale. Canonical account indexes never change.
+const selections = selectProbeAccounts(accounts, records, nowSeconds, force);
+// Selected accounts run concurrently. Ramp levels stay sequential within one account. A warm ramp starts
+// at the last successful ceiling and tests one adjacent boundary. A cold ramp keeps 2→4→8→16→32.
+const settled = await Promise.allSettled(selections.map((selection) => probeAccount(selection, config)));
+// Timeout reuses the whole prior record without refreshing timestamp or fingerprint. Hard failure disables
+// the account and keeps a prior measurement only when the fingerprint still matches. Healthy peers persist.
+const next: JudgeCeilingsFile = { version: JUDGE_CEILINGS_VERSION, accounts: Object.fromEntries(pairs) };
+await flushCeilingsIfChanged(next, JUDGE_CEILINGS_PATH);
+// The writer completes before main returns a nonzero account-health result. The workflow commits the
+// complete file after success or failure, then proves the intended blob at local and remote HEAD.
 ```
 
 ## Exit-code contracts are the interface
@@ -136,7 +116,7 @@ commit-state-rebase.sh      exit 0 = pushed; exit 1 = a conflict outside the com
                             state/glints-leg.json) or a second push
                             failure — ALL THREE invokers' step shells consume it with no wrapper; the rebase target is
                             the checkout branch's own remote head
-probe-judge.ts              exit 1 on any failed leg, auth-dead 401/403, or ceiling < 1 — the probe job is a gate, so this reddens the dispatch run; the ceilings write (+ the probedAt stamp) happens BEFORE the gate, so even a red run recorded its readings
+probe-judge.ts              exit 1 on any failed leg, auth-dead 401/403, or invalid ceiling — the complete state write happens BEFORE the gate; --check-only exits 0 for no work, 2 for work, and 1 for an error without probing or writing
 fetch-linkedin.ts           exit 1 on a mis-homed checkout (branch ≠ main or dirty tree — guardCheckout, BEFORE
                             any fetch), on leg-dead (after the ONE episode alarm), or a failed push — the one-off entry;
                             an all-faulted walk is a tagged no-op exit 0 (payload untouched, alarm-free)
@@ -182,18 +162,18 @@ const result = spawnSync(process.execPath, [biomeJsBin, "format", "--write", fil
 ```
 
 **Caveats:**
-- The probe walks EVERY `LLM_ACCOUNTS` entry (the doubling ramp fires ~62 calls worst case each) — a rotten key in the pool fails the gating probe job loudly
-- Weak success check: a 2xx body counts as ok if it merely `includes("{")` — no verdict parsing
+- The probe walks only selected `LLM_ACCOUNTS` entries. A forced or cold run can fire ~62 calls per account.
+- Response gate: a 2xx body must parse as JSON and carry chat-completions choices (JSON-plus-`choices`).
 - Gate regexes are a seatbelt, not a sandbox: `git push -f` evades, `--force-with-lease` is caught, `tee` evades the state-file rule (`truncate` caught since N086, 2026-11-17)
 
 <important if="you are running the judge probe or changing judge ceilings">
 ## Running the Judge Probe and Applying the Reading
-1. Env: `LLM_ACCOUNTS` = JSON array of `{id, baseUrl, apiKey, model}` (every account is walked; each must pass)
-2. Run: Actions → watch → Run workflow (dispatch runs the probe job; check `force` to re-probe inside the 8-hour window), or locally `npx tsx scripts/probe-judge.ts` from the repo root (it loads `watcher.config.json` at startup)
-3. It measures per account: a minimal call, a 10-post bulk call twice (variance; production `buildBulkMessages` + real keywords + reasoningEffort), then the doubling ramp 2→32 (~6–62 calls, stopping at the first refused level) — all accounts are probed concurrently, so wall time is the slowest account, and every ramp line carries the account label
-4. Read each account's output: a `probe: === account N [id] (<baseUrl>, model <model>) ===` header, the ramp lines, then the summary `probe: account N [id] (<baseUrl>, model <model>) — minimal=ok bulk=ok bulkAgain=ok ceiling=N` — no floor; a failed, auth-dead (401/403), or broken-ramp (ceiling 0) account exits 1 under `probe: DEAD account(s) — failing the gating probe:`; 429-refused legs are busy, not dead; exit 0 ends with `probe: all accounts verified — gating probe passed`
-5. Apply: nothing to paste — the probe writes `state/judge-ceilings.json` (whole file + `probedAt`, before the gate; it logs `probe: committed N ceiling(s) + probedAt to …`) and the Commit ceilings step pushes it; a missing entry floors that account at ceiling 1 with one warning naming its id, 1-based index, baseUrl, and model
-6. Semantics downstream: `resolveCeilings` trims both sides when matching keys; a red-gate probe skips the commit, so the file keeps the last green reading; the file never fails a run
+1. Env: `LLM_ACCOUNTS` = JSON array of `{id, baseUrl, apiKey, model}`. The probe selects only accounts that need work.
+2. Run: **Actions → probe → Run workflow**. The schedule runs daily at 07:00 Jakarta. Check `force` to probe every account. Local eligibility: `npx tsx scripts/probe-judge.ts --check-only`. Local probe: `npx tsx scripts/probe-judge.ts`.
+3. The workflow checks eligibility before it creates the lock. A fresh result makes zero LLM calls and zero writes. If work remains, the workflow acquires the CAS lock and checks eligibility again against the latest state.
+4. The probe measures each selected account with a minimal call, two production-shape bulk calls, and a warm or cold ramp. A timeout reuses the complete prior record. A hard failure disables the account. Healthy results persist before exit 1.
+5. The workflow commits `state/judge-ceilings.json` after success or failure. It captures the intended blob with `git hash-object`, calls `scripts/commit-state-rebase.sh` once, and compares the intended blob with local and remote HEAD.
+6. The watcher uses strict admission. Missing, legacy, malformed, partial, or unsupported state fails before Gate 1. Deploy the probe first and verify the remote versioned blob. Roll back the watcher before the probe.
 </important if>
 
 <important if="you are adding a new PC-local script">

@@ -19,6 +19,7 @@ Matches go out as one plain-text email digest.
 - [Pipeline guidance](./.rpiv/guidance/src/architecture.md) — funnel gates and fetchers.
 - [Watcher config](./watcher.config.json)
 - [Watch workflow](./.github/workflows/watch.yml)
+- [Probe workflow](./.github/workflows/probe.yml)
 - [Probe Glints workflow](./.github/workflows/probe-glints.yml)
 
 ## Quick start
@@ -34,7 +35,8 @@ Need Node 22 or more.
    export GMAIL_USER=you@gmail.com GMAIL_APP_PASSWORD=your-app-password
    ```
 
-4. Start watcher: `npm start`. Expected: log shows per-surface counts. Match sends digest email. Zero match sends status digest.
+4. Run the probe once: `npx tsx scripts/probe-judge.ts`. Expected: `state/judge-ceilings.json` has the versioned envelope.
+5. Start watcher: `npm start`. Expected: log shows per-surface counts. Match sends digest email. Zero match sends status digest.
 
 Note: absent or stale `state/linkedin-posts.json` changes run to Threads only. Log shows one line.
 
@@ -68,17 +70,20 @@ LinkedIn leg needs no GitHub secret. Cookies stay on PC. Glints leg needs no sec
 
 ### Judge pool: no tuning
 
-- Dispatch watch once: **Actions → watch → Run workflow**. Probe job measures every account. Probe writes and commits `state/judge-ceilings.json`. Account with no reading stays capped at 1 request.
-- Probe runs at most once per 8 hours from last success. Fresh window: probe skips. Dispatch proceeds on committed ceilings. Dispatch form force checkbox re-probes now. Use force after key rotation.
+- Run **Actions → probe → Run workflow** once. The probe writes and commits `state/judge-ceilings.json`.
+- The probe runs daily at 07:00 Jakarta. It selects only forced, missing, changed, disabled, or stale accounts.
+- Fresh, unchanged, enabled records cause zero LLM calls and zero state writes. Use `force` after key rotation.
+- The watcher rejects missing, legacy, malformed, partial, or unsupported ceilings state. Run the probe before the watcher.
 - `HTTP 429` cools account for 60 seconds. All accounts cool: calls wait up to shared 3-minute budget. Pool exhausted: one alarm email. Run fails.
 - Hard failure marks account in `state/judge-health.json`. Hard failure means HTTP 5xx after retries, HTTP 401/403, or network error. Never HTTP 429. Two consecutive bad runs cap account at 1 request per run. Digest shows `Degraded LLM account(s):` line while account is capped.
 
 ### Smoke run
 
-1. Dispatch **Actions → watch → Run workflow**.
-2. Check log. Expected line per surface: `extract: tag/hiring: N post(s)`
-3. Match run: digest email arrives. Bot commits `state: N new seen post ids` as `github-actions[bot]`.
-4. Run again now. Expected: log shows `no new matches`. Status digest email arrives.
+1. Dispatch **Actions → probe → Run workflow** once. Wait for the ceilings commit and blob verification.
+2. Dispatch **Actions → watch → Run workflow**.
+3. Check log. Expected line per surface: `extract: tag/hiring: N post(s)`
+4. Match run: digest email arrives. Bot commits `state: N new seen post ids` as `github-actions[bot]`.
+5. Run again now. Expected: log shows `no new matches`. Status digest email arrives.
 
 Status digest shows funnel counts. Status digest lists at most 10 closest candidates with permalinks.
 Too many status emails? Set `HEARTBEAT_ENABLED=false`. Default is on.
@@ -145,7 +150,7 @@ Five files. One writer each. Canonical table: [architecture guidance](./.rpiv/gu
 | File | Writer | Committed back by | Absent or malformed |
 |---|---|---|---|
 | `state/seen-posts.json` (schema v3: `seenPostIds` maps post id to first-seen instant; `judgedPairs` records judged pairs per post) | Watch run, after match runs | Watch job, Commit state step | Absent: fresh start. Bad schema version: run fails visibly. |
-| `state/judge-ceilings.json` | Probe job | Probe job | Degrades: every account floors at ceiling 1. One warning. |
+| `state/judge-ceilings.json` | Standalone probe workflow | Probe workflow | Missing, legacy, malformed, partial, or unsupported state fails the watcher before Gate 1. |
 | `state/judge-health.json` | Watch run flush (success path; best-effort on exhaustion) | Watch job: Commit state on success, Commit health on failure | Reads as everything healthy. Never fails run. |
 | `state/glints-leg.json` | Watch run fetch stage, change-gated | Watch job, Commit state step | Reads as no episode open. Never fails run. |
 | `state/linkedin-posts.json` | PC loop, dedicated clone of `main` | PC loop push | Absent or stale: Threads-only run. One log line. Hosted run only reads file. |
@@ -295,4 +300,4 @@ Match symptom. Do fix.
 
 1. Keep schedules alive. Public repos auto-disable schedules after 60 days without repo activity. State commit-backs usually count as activity. Long quiet stretch: run manual dispatch. External cron helps too: cron runs commit state on matches.
 2. Rollback bad run: `git revert` state commit. State writes stay atomic. Crashed run leaves no partial file. Rollback past v3: revert `state/seen-posts.json` in same commit. See [Troubleshooting](#troubleshooting).
-3. Rotate on time. Rotate cron PAT at expiry. Refresh Threads session at about 1 year. Rotate judge keys, then dispatch watch with force checkbox.
+3. Rotate on time. Rotate cron PAT at expiry. Refresh Threads session at about 1 year. Rotate judge keys, then dispatch probe with `force`.

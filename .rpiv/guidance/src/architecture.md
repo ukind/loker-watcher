@@ -41,19 +41,36 @@ email.ts, heartbeat.ts, state.ts         # NOTIFY + PERSIST: digest/alarm/heartb
 // acquireWatcherPosts (src/watcher-acquisition.ts, F003 D10: the arms moved out VERBATIM, one-way edge,
 // no runtime import back into index). BEFORE Gate 1 the health resolve runs — hoisted so the
 // degraded-accounts line rides EVERY email; the recorded trade: malformed LLM_ACCOUNTS now exit-1s even
-// a Gate-1 tick. Candidate selection is TASK-AWARE (src/judge-tasks.ts): resolveJudgeTasks joins each
+// a Gate-1 tick. Strict ceilings admission now runs immediately after account resolution and before
+// health, parked return, or Gate 1. Missing, legacy, malformed, partial, or unsupported state fails the
+// run. Candidate selection is TASK-AWARE (src/judge-tasks.ts): resolveJudgeTasks joins each
 // post's surface stamps to the raw config surfaces — one task per distinct EFFECTIVE keyword pair;
 // pendingJudgeTasks drops pairs state records as judged, so a seen post with an unjudged pair re-enters.
 // skipped counts PENDING PAIRS, never posts. The tick health flush runs right after the judge stage.
-if (!platforms.threads && !platforms.linkedin && !platforms.glints) {   // parked run: all three platform flags false — sits AFTER the
-  return { judged: 0, matches: 0, skipped: 0, saved: false };   // secret + health resolve, BEFORE any state read/heartbeat/write
+if (admission.ceilings.size === 0 && disabledFailures.length === judgeAccounts.length) {
+  throw rotationExhausted(disabledFailures, undefined, judgeAccounts.length);
+}
+if (!platforms.threads && !platforms.linkedin && !platforms.glints) {   // parked run: all three platform flags false
+  return { judged: 0, matches: 0, skipped: 0, saved: false };   // AFTER admission + health, BEFORE Gate 1
 }
 if (candidatePosts.length === 0) {   // Gate 1: no pending pair — heartbeat(stats, riders…) fires (best-effort), NO disk write
   return { judged: 0, matches: 0, skipped: 0, saved: false };   // state stays byte-identical
 }
-if (judgeAccounts.length > 0 && !availability.degraded && failures.length === judgeAccounts.length) {
-  // all-down skip: EVERY account refused the availability pre-check — ONE exhaustion alarm, still a
-  await flushAndSendExhaustionAlarm(judgeAccounts, health, []);   // GREEN exit 0, nothing persisted
+if (enabledAccounts.length > 0 && !availability.degraded && availabilityFailures.length === enabledAccounts.length) {
+  // all-down skip: EVERY enabled account refused availability — ONE exhaustion alarm, still a
+  const exhaustionFailures = [...disabledFailures, ...availabilityFailures].sort(
+    (left, right) => left.account - right.account,
+  );
+  await flushAndSendExhaustionAlarm({
+    accounts: judgeAccounts,
+    health,
+    outcomes: { ok: [], failed: new Map<number, string>() },
+    failures: exhaustionFailures,
+    env,
+    transport: deps.transport,
+    judgeHealthPath,
+    logger,
+  });   // GREEN exit 0, nothing persisted
   return { judged: 0, matches: 0, skipped: pendingTasks.length, saved: false };
 }
 if (matches.length === 0) {          // Gate 2: judged, zero matches — heartbeat, THEN persist (finishAfterJudge:
@@ -74,7 +91,7 @@ contextFactory?: ContextFactory;           // chromiumContextFactory — the Thr
 fetchFn?: typeof fetch;  transport?: Transporter;  statePath?: string;   // fetch | nodemailer | STATE_PATH
 now?: () => number;  sleepFn?: (ms: number) => Promise<void>;          // Date.now | judge sleep
 linkedinFetch?: (payloadPath, now) => Promise<PayloadRead>;  judgeCeilings?;  judgeHealth?;  judgeAvailability?;
-judgeHealthPath?: string;  // PC-leg payload read | ceilings/health/availability readers (degrade, never fail) |
+judgeHealthPath?: string;  // PC-leg payload read | strict ceilings admission; health/availability degrade |
                            //   the health flush target — default dirname(statePath)/judge-health.json
 glintsFetch?: FetchGlintsFn;  logger?: Logger;  // the hosted glints walk (the episode + tagged errors fire INSIDE;
                            //   a dark leg degrades the run, never fails it) | the F007 log seam (default: defaultLogger)
@@ -103,9 +120,10 @@ const state: RotationState = { accounts, cooldownUntil: new Map(), ceilings, inF
 // the exhaustion alarm. 429 → cool + rewind (no backoff); 5xx → same account [1s,2s,4s] via the frame-local
 // pinnedStart seat (the backoff sleep runs with the slot released); transport error → batch deferred whole.
 // Pool width = Σ per-account ceilings (a health-capped account counts 1 until its probe rejoins it). The
-// ceilings come from state/judge-ceilings.json — the committed, degrade-everything reader (src/judge-ceilings.ts
-// loadAccountCeilings: absent/malformed floors every account at ceiling 1 with one warning naming the account
-// id, its 1-based index, baseUrl, and model; it never fails a run, and it skips the probedAt freshness key).
+// The ceilings come from state/judge-ceilings.json — the strict admission reader (src/judge-ceilings.ts
+// loadWatcherAdmission). It returns enabled canonical indexes and disabled canonical indexes from one
+// read. Missing, legacy, malformed, partial, or unsupported state fails before Gate 1. Disabled accounts
+// stay in the canonical array and enter the blocked-index mask.
 // Terminal RETURNED, never thrown in the core; judgePosts drains, then throws AFTER Promise.all: ONE alarm email, exit(1).
 
 Health circuit (the provider-health boundary): RotationState carries healthMarks / probedThisTick /
@@ -263,7 +281,8 @@ function stateTempPath(dir: string, nowMs = Date.now()): string {
 }
 // writeAtomicText (F003): THE one atomic primitive — unique sibling temp + rename + an errorPrefix
 // option naming the caller; writeStateAtomic and six module writers (capture-core, env-file, glints-leg,
-// judge-ceilings, judge-health, linkedin-payload) delegate to it. saveState gate: no new ids and no new
+// judge-ceilings, judge-health, linkedin-payload) delegate to it. The probe writes a complete versioned
+// ceilings envelope and flushes only on a content change. saveState gate: no new ids and no new
 // pair records ⇒ {saved:false}, file untouched.
 ```
 
@@ -303,9 +322,9 @@ function stateTempPath(dir: string, nowMs = Date.now()): string {
 
 <important if="you are adding an LLM account to the judge pool">
 ## Adding an LLM Account
-1. Edit the `LLM_ACCOUNTS` GitHub secret: JSON array of `{id, baseUrl, apiKey, model}` — `id` is the account's stable label and the committed ceilings-file key (non-empty, unique after trimming, never the reserved literal `probedAt`); the dispatch dial starts each call at the next account, so pool order is a starting seat, not a trial order
-2. No code change: `parseLlmAccounts` validates shape fail-visibly (`LLM_ACCOUNTS[i].<field>` in the error, including the id rules); rotation picks the pool up automatically; a new account without a committed reading is capped at ceiling 1 until the next probe
-3. Optionally re-measure: dispatch the probe — it writes `state/judge-ceilings.json` and the probe job commits it (see `.rpiv/guidance/scripts/architecture.md`, "Running the Judge Probe and Applying the Reading")
+1. Edit the `LLM_ACCOUNTS` GitHub secret: JSON array of `{id, baseUrl, apiKey, model}` — `id` is the account's stable label and the committed ceilings-file key (non-empty, unique after trimming, never `probedAt`, `version`, or `accounts`); the dispatch dial starts each call at the next account, so pool order is a starting seat, not a trial order
+2. No code change: `parseLlmAccounts` validates shape fail-visibly (`LLM_ACCOUNTS[i].<field>` in the error, including the id rules); rotation picks the pool up automatically
+3. Run the standalone probe before the watcher. The strict watcher rejects a pool with no committed record for an account (see `.rpiv/guidance/scripts/architecture.md`, "Running the Judge Probe and Applying the Reading")
 4. Failure signature: the exhaustion alarm lists a dead account as `account N (<baseUrl>)` (1-based position)
 </important if>
 
