@@ -94,19 +94,13 @@ export const LINKEDIN_PAYLOAD_PATH = "state/linkedin-posts.json";
 export const LINKEDIN_CAPTURES_ROOT = "captures";
 
 /**
- * Probe-measured per-account judge ceilings (single-writer doctrine, the
- * LINKEDIN_PAYLOAD_PATH shape): the probe job is the ONLY writer — it
- * commits live-only readings before its dead-account gate — and the watch
- * run is the only reader (src/judge-ceilings.ts). A flat {id: ceiling} map
- * keyed by each LLM_ACCOUNTS entry's required id, plus a `probedAt`
- * epoch-seconds stamp: the probe runs dispatch-only, so readings
- * legitimately age for days, and the 429 rotation remains the correctness
- * net (a stale optimistic ceiling costs throughput, never correctness).
- * The watch.yml Freshness gate (8h) reads `probedAt` with
- * `jq -r '.probedAt // 0'`; the resolver skips the key when matching
- * accounts (ids may never take that literal — the parser reserves it). A
- * missing entry floors that account at ceiling 1 with one warning; the
- * file never fails a run (src/judge-ceilings.ts).
+ * Probe-measured per-account judge ceilings. The probe workflow is the only
+ * hosted writer. The probe reads state for selection and migration. The
+ * watcher reads strict admission. The file carries a versioned envelope with
+ * one record per account id. Each record stores ceiling, epoch-seconds
+ * probedAt, SHA-256 fingerprint, and enabled flag. Missing, legacy, malformed,
+ * partial, or unsupported state fails the watcher before Gate 1. The probe
+ * migrates exact legacy flat state once.
  */
 export const JUDGE_CEILINGS_PATH = "state/judge-ceilings.json";
 

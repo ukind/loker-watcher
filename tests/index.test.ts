@@ -31,9 +31,15 @@ import type {
   PageLike,
   ResponseLike,
 } from "../src/fetch-threads.js";
-import { runWatcher, timeStage } from "../src/index.js";
+import {
+  runWatcher as runWatcherBase,
+  timeStage,
+  type WatcherDeps,
+  type WatcherRun,
+} from "../src/index.js";
 import type { LlmAccount } from "../src/judge-account.js";
 import type { AvailabilityResult } from "../src/judge-availability.js";
+import type { WatcherAdmission } from "../src/judge-ceilings.js";
 import { isRotationExhausted } from "../src/judge-rotation.js";
 import type { PayloadRead } from "../src/linkedin-payload.js";
 import { dedupePosts } from "../src/pipeline-helpers.js";
@@ -314,6 +320,14 @@ const availabilityPassAll = async (): Promise<AvailabilityResult> => ({
   failures: [],
   degraded: false,
 });
+
+const admissionPassAll = async (accounts: readonly LlmAccount[]): Promise<WatcherAdmission> => ({
+  ceilings: new Map(accounts.map((_, index) => [index, 1] as const)),
+  disabled: new Map<number, string>(),
+});
+
+const runWatcher = (deps: WatcherDeps = {}): Promise<WatcherRun> =>
+  runWatcherBase({ judgeCeilings: admissionPassAll, ...deps });
 
 // Temp state files (offline rule: OS temp only, cleaned up once).
 let dir: string | undefined;

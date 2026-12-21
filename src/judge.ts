@@ -58,16 +58,16 @@ const FALLBACK_CALL_BUDGET = 40;
  * still dies before the next 10-minute tick queues.
  */
 const WAIT_BUDGET_MS = 180_000;
+
+/** Reserved ids that make legacy flat state ambiguous during migration. */
+const RESERVED_CEILINGS_IDS = new Set(["probedAt", "version", "accounts"]);
+
 /**
  * Parse the LLM_ACCOUNTS pool from an environment record. The value is a
  * JSON array of {id, baseUrl, apiKey, model} objects, tried in order. Throws
  * with an error naming LLM_ACCOUNTS when the variable is missing, blank,
- * unparsable, not an array, empty, or when any item fails a rule — modeled
- * on the fail-visible rules in src/config-file.ts. The id is the account's
- * stable identity: it keys the committed ceilings file
- * (state/judge-ceilings.json), so it must be unique after trimming and must
- * not be the reserved literal "probedAt" (the freshness stamp key the
- * ceilings reader skips).
+ * unparsable, not an array, empty, or when any item fails a rule. The id is
+ * the account's stable identity and keys the versioned ceilings envelope.
  */
 export function parseLlmAccounts(env: Record<string, string | undefined>): LlmAccount[] {
   const raw = env[ENV_NAMES.llmAccounts]?.trim();
@@ -107,9 +107,9 @@ export function parseLlmAccounts(env: Record<string, string | undefined>): LlmAc
       return value.trim();
     };
     const id = read("id");
-    if (id === "probedAt") {
+    if (RESERVED_CEILINGS_IDS.has(id)) {
       throw new Error(
-        `judge: ${ENV_NAMES.llmAccounts}[${i}].id must not be the reserved literal "probedAt" (the ceilings freshness stamp)`,
+        `judge: ${ENV_NAMES.llmAccounts}[${i}].id must not be the reserved literal "${id}"`,
       );
     }
     if (seenIds.has(id)) {

@@ -41,7 +41,7 @@ import { type HeartbeatStats, selectCandidates, sendHeartbeat } from "./heartbea
 import { type JudgedPost, judgePosts, resolveJudgeConfig } from "./judge.js";
 import type { LlmAccount } from "./judge-account.js";
 import { type AvailabilityResult, checkJudgeAvailability } from "./judge-availability.js";
-import { loadAccountCeilings } from "./judge-ceilings.js";
+import { loadWatcherAdmission, type WatcherAdmission } from "./judge-ceilings.js";
 import {
   buildDegradedAccountsLine,
   episodeAlarmDue,
@@ -51,7 +51,7 @@ import {
   loadAccountHealth,
   type TickOutcomes,
 } from "./judge-health.js";
-import { isRotationExhausted } from "./judge-rotation.js";
+import { isRotationExhausted, rotationExhausted } from "./judge-rotation.js";
 import { pairKey, pendingJudgeTasks, resolveJudgeTasks } from "./judge-tasks.js";
 import { type PayloadRead, readPayloadPosts } from "./linkedin-payload.js";
 import { defaultLogger, type Logger } from "./logger.js";
@@ -169,6 +169,38 @@ export async function timeStage<T>(
   return { value, durationMs: Math.max(0, now() - startedAtMs) };
 }
 
+function disabledAccountFailures(
+  accounts: readonly LlmAccount[],
+  disabled: ReadonlyMap<number, string>,
+): AccountFailure[] {
+  const failures: AccountFailure[] = [];
+  for (const [index, reason] of disabled) {
+    const account = accounts[index];
+    if (account === undefined) {
+      throw new Error(`judge: admission returned unknown disabled index ${index}`);
+    }
+    failures.push({ account: index + 1, baseUrl: account.baseUrl, reason });
+  }
+  return failures;
+}
+
+function remapAvailabilityFailures(
+  failures: readonly AccountFailure[],
+  enabledIndexes: readonly number[],
+): AccountFailure[] {
+  return failures.map((failure) => {
+    const canonicalIndex = enabledIndexes[failure.account - 1];
+    if (canonicalIndex === undefined) {
+      throw new Error(`judge: availability returned unknown account ${failure.account}`);
+    }
+    return {
+      account: canonicalIndex + 1,
+      baseUrl: failure.baseUrl,
+      reason: failure.reason,
+    };
+  });
+}
+
 /**
  * Injectable dependencies for one watcher run; every field has the
  * production default the pipeline uses when omitted. This is the unit seam
@@ -195,11 +227,9 @@ export interface WatcherDeps {
     surfaces: readonly GlintsSurface[],
     deps: FetchGlintsDeps,
   ) => Promise<GlintsFetchResult>;
-  /** Judge ceiling resolver (D3 seam, the linkedinFetch shape). Default:
-   *  loadAccountCeilings — the module owns its degrade contract (an absent
-   *  or malformed ceilings file floors every account at ceiling 1 with one
-   *  warning per account; it never fails the run). */
-  readonly judgeCeilings?: (accounts: readonly LlmAccount[]) => Promise<Map<number, number>>;
+  /** Strict judge admission resolver (D2 seam). Default: loadWatcherAdmission.
+   *  Missing, legacy, malformed, partial, or unsupported state fails the run. */
+  readonly judgeCeilings?: (accounts: readonly LlmAccount[]) => Promise<WatcherAdmission>;
   /** Judge health resolver (the judgeCeilings seam shape). Default:
    *  loadAccountHealth — the module owns its degrade contract (an absent
    *  or malformed health file reads as the healthy default and never
@@ -360,6 +390,7 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   // EARLIER: on a no-pending-pair (Gate-1) tick this flips exit 0 (with a
   // heartbeat) into exit 1 before it — a recorded, accepted trade.
   const judgeAccounts = resolveJudgeConfig(env);
+  const admission = await (deps.judgeCeilings ?? loadWatcherAdmission)(judgeAccounts);
   // The READ defaults to the derived path too (not the bare constant): the
   // read/write pair must agree, or once a live run commits the file, repo
   // state leaks into hermetic test runs as phantom degraded lines and caps.
@@ -370,6 +401,10 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
   const degradedLine = buildDegradedAccountsLine(judgeAccounts, health.marks);
   if (degradedLine !== undefined) {
     logger.warn(degradedLine);
+  }
+  const disabledFailures = disabledAccountFailures(judgeAccounts, admission.disabled);
+  if (admission.ceilings.size === 0 && disabledFailures.length === judgeAccounts.length) {
+    throw rotationExhausted(disabledFailures, undefined, judgeAccounts.length);
   }
 
   // All three platforms off: the parked run. The secret resolve above already ran
@@ -484,40 +519,52 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
     `state: ${candidatePosts.length} candidate post(s) (${pendingTasks.length} pending pair(s))`,
   );
 
+  const enabledIndexes: number[] = [];
+  const enabledAccounts: LlmAccount[] = [];
+  for (const [index, account] of judgeAccounts.entries()) {
+    if (admission.ceilings.has(index)) {
+      enabledIndexes.push(index);
+      enabledAccounts.push(account);
+    }
+  }
+  for (const [index, reason] of admission.disabled) {
+    const account = judgeAccounts[index];
+    if (account !== undefined) {
+      logger.log(`admission: account ${index + 1} (${account.baseUrl}) sits out — ${reason}`);
+    }
+  }
+
   const checkAvailability =
     deps.judgeAvailability ??
     ((accounts: readonly LlmAccount[]) => checkJudgeAvailability(accounts, deps.fetchFn));
   const { value: availability, durationMs: availabilityMs } = await timeStage(() =>
-    checkAvailability(judgeAccounts),
+    checkAvailability(enabledAccounts),
   );
+  const availabilityFailures = remapAvailabilityFailures(availability.failures, enabledIndexes);
+  const availableCount = enabledAccounts.length - availabilityFailures.length;
   logger.log(`timing: availability ${availabilityMs}ms`);
-  const availableCount = judgeAccounts.length - availability.failures.length;
-  logger.log(`availability: ${availableCount} of ${judgeAccounts.length} account(s) available`);
-  // One sit-out line per refused account: the run's visibility into who
-  // sits out and why (the mask below carries the same reasons).
-  for (const failure of availability.failures) {
+  logger.log(`availability: ${availableCount} of ${enabledAccounts.length} account(s) available`);
+  for (const failure of availabilityFailures) {
     logger.log(
       `availability: account ${failure.account} (${failure.baseUrl}) sits out — ${failure.reason}`,
     );
   }
-  // The all-down skip (D7): zero survivors on a trustworthy verdict — no
-  // judge calls, pending pairs stay pending, the episode alarm fires at
-  // most once, and the run resolves exit-0 green. A degraded check never
-  // skips: an unfiltered run is the contract (the checker warned once
-  // already).
   if (
-    judgeAccounts.length > 0 &&
+    enabledAccounts.length > 0 &&
     !availability.degraded &&
-    availability.failures.length === judgeAccounts.length
+    availabilityFailures.length === enabledAccounts.length
   ) {
+    const exhaustionFailures = [...disabledFailures, ...availabilityFailures].sort(
+      (left, right) => left.account - right.account,
+    );
     logger.log(
-      `availability: skipping the judge stage — every account refused, ${pendingTasks.length} pending pair(s) stay pending`,
+      `availability: skipping the judge stage — every enabled account refused, ${pendingTasks.length} pending pair(s) stay pending`,
     );
     await flushAndSendExhaustionAlarm({
       accounts: judgeAccounts,
       health,
       outcomes: { ok: [], failed: new Map<number, string>() },
-      failures: availability.failures,
+      failures: exhaustionFailures,
       env,
       transport: deps.transport,
       judgeHealthPath,
@@ -525,26 +572,20 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
     });
     return { judged: 0, matches: 0, skipped: pendingTasks.length, saved: false };
   }
-  // The mask (D2): 1-based failure account numbers become 0-based
-  // RotationState indexes. Survivors dispatch at their committed
-  // ceilings; refused seats never dispatch and never count toward width.
-  const blocked = new Map(
-    availability.failures.map((failure) => [failure.account - 1, failure.reason] as const),
-  );
 
-  const { value: judgeOutcome, durationMs: judgeMs } = await timeStage(async () => {
-    // D3 seam: the ceilings resolver mirrors linkedinFetch — injected in
-    // tests, the fs-reading default in production. Its degrade contract
-    // (never throws) keeps an absent state/judge-ceilings.json a quiet
-    // floor-at-1 run.
-    const ceilings = await (deps.judgeCeilings ?? loadAccountCeilings)(judgeAccounts);
-    return judgePosts(
+  const blocked = new Map<number, string>(admission.disabled);
+  for (const failure of availabilityFailures) {
+    blocked.set(failure.account - 1, failure.reason);
+  }
+
+  const { value: judgeOutcome, durationMs: judgeMs } = await timeStage(() =>
+    judgePosts(
       candidatePosts,
       judgeAccounts,
       config.keywords,
       deps.fetchFn,
       config.reasoningEffort,
-      ceilings,
+      admission.ceilings,
       now,
       sleepFn,
       health.marks,
@@ -552,8 +593,8 @@ export async function runWatcher(deps: WatcherDeps = {}): Promise<WatcherRun> {
       config.negativeKeywords,
       pendingTasks,
       logger,
-    );
-  });
+    ),
+  );
   logger.log(`timing: judge ${judgeMs}ms`);
   // Provider-health flush (best-effort — never throws): the tick's outcomes
   // land in the health file; the episode bit clears only when some account

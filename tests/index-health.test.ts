@@ -28,11 +28,18 @@ import type {
   PageLike,
   ResponseLike,
 } from "../src/fetch-threads.js";
-import { flushAndSendExhaustionAlarm, handleBootstrapFailure, runWatcher } from "../src/index.js";
+import {
+  flushAndSendExhaustionAlarm,
+  handleBootstrapFailure,
+  runWatcher as runWatcherBase,
+  type WatcherDeps,
+  type WatcherRun,
+} from "../src/index.js";
 import type { LlmAccount } from "../src/judge-account.js";
 import type { AvailabilityResult } from "../src/judge-availability.js";
+import type { WatcherAdmission } from "../src/judge-ceilings.js";
 import { type HealthFile, loadAccountHealth } from "../src/judge-health.js";
-import { rotationExhausted } from "../src/judge-rotation.js";
+import { isRotationExhausted, rotationExhausted } from "../src/judge-rotation.js";
 import type { AppState } from "../src/state.js";
 import type { AccountFailure, JudgeVerdict } from "../src/types.js";
 
@@ -185,6 +192,14 @@ const availabilityPassAll = async (): Promise<AvailabilityResult> => ({
   failures: [],
   degraded: false,
 });
+
+const admissionPassAll = async (accounts: readonly LlmAccount[]): Promise<WatcherAdmission> => ({
+  ceilings: new Map(accounts.map((_, index) => [index, 1] as const)),
+  disabled: new Map<number, string>(),
+});
+
+const runWatcher = (deps: WatcherDeps = {}): Promise<WatcherRun> =>
+  runWatcherBase({ judgeCeilings: admissionPassAll, ...deps });
 
 /** Three-account pool for the some-pass, all-down, and degrade scenarios. */
 const THREE_ACCOUNT_ENV: Record<string, string | undefined> = {
@@ -624,6 +639,186 @@ describe("availability pre-check (the entry wiring)", () => {
     const reloaded = await loadAccountHealth(threeAccounts, healthPath);
     await flushAndSendExhaustionAlarm({ ...alarmDeps, health: reloaded });
     assert.equal(subjects.length, 1);
+  });
+});
+
+describe("strict watcher admission (Slice 4)", () => {
+  it("reads admission once before health and rejects damaged state before Gate 1", async () => {
+    const posts = [{ id: id19(60), text: "Hiring: crystal developer, remote" }];
+    const statePath = await tempStatePath("strict-admission-before-gate1.json", {
+      version: 2,
+      seenPostIds: { [id19(60)]: iso(NOW - HOUR) },
+      judgedPairs: {},
+    });
+    const before = await readFile(statePath, "utf8");
+    const { transport, subjects } = recordingTransport();
+    const order: string[] = [];
+    let healthReads = 0;
+
+    await assert.rejects(
+      () =>
+        runWatcher({
+          env: BASE_ENV,
+          config: CONFIG,
+          contextFactory: singlePageContextFactory(graphqlBody(posts)),
+          judgeCeilings: async () => {
+            order.push("admission");
+            throw new Error(
+              "judge: state/judge-ceilings.json is missing — run the probe workflow first",
+            );
+          },
+          judgeHealth: async () => {
+            healthReads += 1;
+            order.push("health");
+            return { marks: new Map(), file: undefined };
+          },
+          judgeAvailability: async () => {
+            throw new Error("availability must not run");
+          },
+          transport,
+          statePath,
+          now: () => NOW,
+        }),
+      /is missing/,
+    );
+
+    assert.deepEqual(order, ["admission"]);
+    assert.equal(healthReads, 0);
+    assert.equal(subjects.length, 0);
+    assert.equal(await readFile(statePath, "utf8"), before);
+  });
+
+  it("skips disabled accounts in availability and remaps local failures to canonical indexes", async (t) => {
+    const logs = t.mock.method(console, "log", console.log.bind(console));
+    const posts = [{ id: id19(61), text: "Hiring: fortran developer, remote" }];
+    const statePath = await tempStatePath("disabled-remap.json");
+    const { transport, subjects } = recordingTransport();
+    const judgeHosts: string[] = [];
+    const fetchFn = (async (url: unknown): Promise<Response> => {
+      judgeHosts.push(new URL(String(url)).host);
+      return ok(JSON.stringify({ [id19(61)]: { relevant: true, locationOk: true } }));
+    }) as unknown as typeof fetch;
+    const order: string[] = [];
+    let admissionReads = 0;
+    let availabilityAccounts: readonly LlmAccount[] = [];
+
+    const run = await runWatcher({
+      env: THREE_ACCOUNT_ENV,
+      config: CONFIG,
+      contextFactory: singlePageContextFactory(graphqlBody(posts)),
+      fetchFn,
+      judgeCeilings: async () => {
+        admissionReads += 1;
+        order.push("admission");
+        return {
+          ceilings: new Map([
+            [0, 2],
+            [2, 3],
+          ]),
+          disabled: new Map([[1, "disabled by probe"]]),
+        };
+      },
+      judgeHealth: async () => {
+        order.push("health");
+        return { marks: new Map(), file: undefined };
+      },
+      judgeAvailability: async (accounts) => {
+        availabilityAccounts = accounts;
+        return {
+          failures: [{ account: 2, baseUrl: "https://three.api/v1", reason: "HTTP 503" }],
+          degraded: false,
+        };
+      },
+      transport,
+      statePath,
+      now: () => NOW,
+    });
+
+    assert.deepEqual(run, { judged: 1, matches: 1, skipped: 0, saved: true });
+    assert.equal(admissionReads, 1);
+    assert.deepEqual(order, ["admission", "health"]);
+    assert.deepEqual(
+      availabilityAccounts.map((account) => account.id),
+      ["acct-one", "acct-three"],
+    );
+    assert.ok(judgeHosts.length > 0);
+    assert.ok(judgeHosts.every((host) => host === "one.api"));
+    const lines = logs.mock.calls.map((call) => call.arguments.join(" "));
+    assert.ok(
+      lines.some((line) =>
+        line.includes("admission: account 2 (https://two.api/v1) sits out — disabled by probe"),
+      ),
+    );
+    assert.ok(
+      lines.some((line) =>
+        line.includes("availability: account 3 (https://three.api/v1) sits out — HTTP 503"),
+      ),
+    );
+    assert.ok(lines.some((line) => line.includes("availability: 1 of 2 account(s) available")));
+    assert.equal(subjects.length, 1);
+  });
+
+  it("fails an all-disabled pool before parked return and sends the canonical exhaustion alarm", async () => {
+    const statePath = await tempStatePath("all-disabled-state.json");
+    const healthPath = await tempHealthPath("all-disabled-health.json");
+    const { transport, subjects } = recordingTransport();
+    let healthReads = 0;
+    let availabilityCalls = 0;
+    const deps = {
+      env: THREE_ACCOUNT_ENV,
+      config: { ...CONFIG, platforms: { linkedin: false, threads: false, glints: false } },
+      judgeCeilings: async (accounts: readonly LlmAccount[]): Promise<WatcherAdmission> => ({
+        ceilings: new Map(),
+        disabled: new Map(accounts.map((_, index) => [index, "disabled by probe"] as const)),
+      }),
+      judgeHealth: async (accounts: readonly LlmAccount[]) => {
+        healthReads += 1;
+        return loadAccountHealth(accounts, healthPath);
+      },
+      judgeHealthPath: healthPath,
+      judgeAvailability: async () => {
+        availabilityCalls += 1;
+        return { failures: [], degraded: false };
+      },
+      transport,
+      statePath,
+      now: () => NOW,
+    };
+
+    let caught: unknown;
+    try {
+      await runWatcher(deps);
+    } catch (error) {
+      caught = error;
+    }
+
+    assert.ok(isRotationExhausted(caught));
+    assert.deepEqual(
+      (caught as { failures: AccountFailure[] }).failures.map((failure) => failure.account),
+      [1, 2, 3],
+    );
+    assert.equal(healthReads, 1);
+    assert.equal(availabilityCalls, 0);
+    await assert.rejects(() => readFile(statePath, "utf8"), /ENOENT/);
+
+    const codes: number[] = [];
+    await assert.rejects(
+      () =>
+        handleBootstrapFailure(caught, {
+          env: THREE_ACCOUNT_ENV,
+          transport,
+          judgeHealthPath: healthPath,
+          exit: (code: number): never => {
+            codes.push(code);
+            throw new Error(`exit ${code}`);
+          },
+        }),
+      /exit 1/,
+    );
+    assert.deepEqual(codes, [1]);
+    assert.deepEqual(subjects, ["LLM judge pool exhausted (3 of 3 accounts failed)"]);
+    const stored = JSON.parse(await readFile(healthPath, "utf8")) as HealthFile;
+    assert.equal(stored.outageOpen, true);
   });
 });
 
