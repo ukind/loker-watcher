@@ -2,26 +2,26 @@
   "version": 1,
   "accounts": {
     "deepseek-v4.1-flash": {
-      "ceiling": 4,
-      "probedAt": 1798091476,
+      "ceiling": 8,
+      "probedAt": 1798263199,
       "fingerprint": "2b0f7ea1adf427e5ad2096819e313283f76f9fa12f7b598bf7a16e6429031f49",
       "enabled": true
     },
     "deepseek-v4.1-flash-1017": {
-      "ceiling": 2,
-      "probedAt": 1798091505,
+      "ceiling": 4,
+      "probedAt": 1798263162,
       "fingerprint": "9282a723fdda004323dbec94362f75cc2c823280e3927aaf1a53bf414e31fe85",
       "enabled": true
     },
     "glm-5.3-flash": {
       "ceiling": 4,
-      "probedAt": 1798091560,
+      "probedAt": 1798263210,
       "fingerprint": "386e2a334e66fbaa2de16b2ea4ea4509a773da3787f4eb1d27597cb783ac4230",
       "enabled": true
     },
     "glm-5.3-flash-2": {
       "ceiling": 4,
-      "probedAt": 1798091526,
+      "probedAt": 1798263211,
       "fingerprint": "426c1a627b71afe16a2aa7a9a27c5acceb4e1c87770ecd4a98060af828ddb05e",
       "enabled": true
     },
@@ -33,7 +33,7 @@
     },
     "gpt-6.2-sol": {
       "ceiling": 32,
-      "probedAt": 1798091494,
+      "probedAt": 1798263156,
       "fingerprint": "6dcbf65f3e07e90b89430974fb8b5eea131c480c8b9e1b5a94767f75fdf12cd9",
       "enabled": true
     }
