@@ -1,14 +1,28 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-28T02:43:18.809Z",
+  "writtenAt": "2026-12-28T03:32:27.409Z",
   "posts": [
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7542940238214733825",
-      "text": "🚀 𝗝𝗮𝘃𝗮𝗦𝗰𝗿𝗶𝗽𝘁 𝗗𝗲𝘃𝗲𝗹𝗼𝗽𝗲𝗿𝘀 | 𝗨𝗽 𝘁𝗼 $𝟲𝟬/𝗛𝗼𝘂𝗿 | 𝟭𝟳 𝗖𝗼𝘂𝗻𝘁𝗿𝗶𝗲𝘀!\n🏢 Company: SME Careers\n💼 Role: JavaScript Engineer – AI Training\n💰 Advertised rate: Up to $60/hour\n🏠 Remote | Contract\n🎓 Experience: 2+ years\nSkills: JavaScript, ES6+, TypeScript, React, Node.js, Asynchronous Programming & Code Review.\n🌍Eligible countries:\nUSA, Germany, India, Brazil, Bangladesh, Bhutan, Cambodia, Indonesia, Malaysia, Nepal, Pakistan, Singapore, Sri Lanka, Thailand, Philippines, Timor-Leste and Vietnam.\nFuture project matching; compensation varies by location.\n🔗 Apply:\nhttps://lnkd.in/gHFQFtUe\n📲 WhatsApp: https://lnkd.in/gKSE7AAT\n🌐 More remote jobs: https://avenhr.com\n#JavaScript #ReactJS #FullStackDeveloper #AITraining #RemoteJobs #AvenHR",
+      "id": "urn:li:activity:7542823965459881984",
+      "text": "Most e-commerce demos treat inventory as a simple integer counter. When you deal with perishable cold-chain products like stirred yogurt (must stay < 5°C, strict shelf life, temperature-sensitive delivery cutoffs), that model breaks immediately.\n\nThat was the engineering challenge behind Callme-Yoghurt — an E-Commerce & Mini-ERP system I architected around a Tri-Core design, polyglot persistence, and defense-in-depth security.\n\n1. Architecture & Request Flow (Tri-Core Engine)\n• Frontend Storefront (Next.js 15, React 19, strict TypeScript, Tailwind CSS, Zustand, Framer Motion, GSAP, Lenis): Handles the multi-flavor storefront (250ml, 500ml & 1L formats), cart state, and return compliance flow.\n• Security & BFF Layer (Next.js API Routes): Acts as a Backend-For-Frontend gateway that validates payloads and injects internal secret headers—preventing browsers from ever talking directly to internal ERP or logistics services.\n• Core ERP Engine (Laravel 11 + Prisma ERP Schema): Structured with Domain-Driven Design bounded contexts (CRM, Inventory, Sales). The PostgreSQL ERP schema models manufacturing recipes (BillOfMaterial / BOMComponent), expiration-tracked StockBatch lots for FEFO (First Expired, First Out) allocation, and an immutable StockMove ledger (RECEIPT, DELIVERY, PRODUCTION, TRANSFER, ADJUSTMENT).\n• Logistics Microservice (Python FastAPI + Pydantic): Dedicated async service computing Haversine distance from origin coordinates (Bambu Apus, East Jakarta) and volumetric weight accumulation (250ml = 0.3 kg, 1L = 1.1 kg, +20% packaging fallback), protected by a circuit-breaker fallback response instead of 500 errors and verified under a <200ms latency test assertion.\n\n2. Polyglot Persistence & Scaling Blueprint\n• PostgreSQL 16: ACID transactions, financial records, and row-locked FEFO stock operations.\n• MongoDB 7: Read-heavy dynamic product catalog and variant metadata.\n• Redis 7.2: Caching, centralized stateless sessions, and BFF rate limiting.\n\n3. Security & QA Discipline\n• AES-256 PII encryption on Laravel Customer fields (name, phone, address), verified via PHPUnit.\n• Local DAST setup with OWASP ZAP (docker-compose.security.yml), Playwright E2E testing on the unboxing-video return gate, and Pytest coverage for logistics logic—backed by cold-chain & DevSecOps SOPs.\n\nDesigning this taught me how business constraints—expiration dates, delivery radius, and PII protection—directly shape service boundaries and database schemas.\n\nExplore the codebase & architecture docs:\nhttps://lnkd.in/g7isU2cb\n\n#SoftwareEngineering #SystemDesign #BackendArchitecture #FullStack #NextJS #Laravel #FastAPI #DevSecOps",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7542940237627404288",
-      "timestamp": "2026-12-27T13:11:33.843Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542823963916193792",
+      "timestamp": "2026-12-27T05:29:32.258Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7543101121725317120",
+      "text": "#FrontendDevelopment",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543101071142043648",
+      "timestamp": "2026-12-27T23:50:51.461Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -18,11 +32,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7542773556150124544",
-      "text": "🚀 I'm excited to share my personal portfolio website!\n\nAs a fresh Informatics Engineering graduate from Universitas Langlangbuana (GPA 3.63, Cum Laude) with a strong interest in full-stack development and cybersecurity, I built this portfolio to showcase my work, experience, skills, and certifications — in both English and Indonesian.\n\nThe website includes:\n💻 Selected Work — software projects I have built, including the MEDALI aircraft maintenance system at PT Dirgantara Indonesia, a Suricata-based Intrusion Prevention System from my undergraduate thesis, a student achievement management app for Biro P3MM UNLA, and a point-of-sale system.\n🧑‍💻 Experience & Education — my internship journey as a Full-Stack Developer at PT Dirgantara Indonesia and Front-End Developer at Biro P3MM, plus my organizational experience on campus.\n🛠️ Skills & Certificates — my technical stack across frontend, backend, database, and security, along with my BNSP Associate Software Developer certification.\n\nWhat makes it different: instead of a static page, I built it as a full-stack application with its own CMS, so I can update my profile, projects, and skills from an admin dashboard without touching the code. The frontend is built with React, TypeScript, Vite, and Tailwind CSS, powered by a Node.js/Express API with MySQL — and deployed on GitHub Pages through GitHub Actions with an automated content-sync workflow.\n\nThis project was also an opportunity to practice building secure, maintainable systems end to end — from database design and role-based access to deployment automation.\n\n🌐 Explore my portfolio:\nhttps://justkee.github.io/\n\nI'm currently open to full-time opportunities as a Junior Software Developer / Full-Stack Developer. I'd be happy to hear your thoughts and feedback!\n\n#Portfolio #OpenToWork #FreshGraduate #SoftwareDeveloper #FullStackDeveloper #WebDevelopment #CyberSecurity",
+      "id": "urn:li:activity:7543137400819015680",
+      "text": "#CONSTRUCTION 🚨 YOUR STEEL FABRICATION WORKSHOP CAN BE RUNNING AT FULL CAPACITY WHILE YOUR BUSINESS LOSES MONEY! 10 TONNES OF STEEL, 300 PRODUCTION HOURS, SKILLED WELDERS👇\nWORKING FLAT OUT… BUT HOW MUCH PROFIT SURVIVES REWORK, DELAYS AND POOR PLANNING? CEOs, WAKE UP!\n\n🤔 I've learnt that a busy workshop isn't necessarily profitable! A 10-tonne steel structure can require 300 production hours and around three weeks with four employees, based on planning assumptions.\n\n♻️ My approach: optimise workflows, secure drawings, control procurement, monitor welding quality and compare actual hours against estimates.\n\n😉 CEOs, COOs, CFOs: productivity means nothing without quality, safety and profitability!\n🔥 Is your workshop producing steel or profit?\n\n👉For read this article in your language, ask your browser to translate\n\n👉Contact me on WhatsApp at +33 7 80 63 89 62 😇 or via direct message. Let’s discuss your needs, or leverage my expertise to structure, improve, and grow your business! 😇\n\n😇 Did this content resonate with you? 💬 Comment • 🔄 Share • React with 👍👏💌🤣, and 👀 visit my profile follow Jean-Marie Acoro\n\n#altrenativeenergy #bankingindustry #branding #bestadvice #careers #ceo #gm #cfo #cto #coo #economics #economy #education #entrepreneurship #expat #digitalmarketing #future #futurism #greentech #humanresources #hr #hiring #innovation #industryconstruction #investing #jobs #jobsinterviews #healthcare #linkedin #leanstartups #manager #management #marketing #macroeconomics #money #markets #motivation #personaldevelopment #personalbranding #professionnalwomen #productivity #resources #sme #socialMedia #socialnetworking #startups #sustainability #technology #technologie #venturecapital #whatinspireme #btp #drh #dirigeant #eti #gerant #pme #daf #coo #pdg #pme #pmi #recrutement #rh #ressourceshumaine\n#angola #agadir #asie #afriquedusud #benin #burkina #brazzaville #burkinafasso #chine #congobrazzaville #congo #cotedivoire #côtedivoire #ci #capvert #comores #casablanca #cameroun #drc #france #gambie #grenadille #guinée #gabon #jamaique #kenya #kinshassa #lubumbashi #nc #nouvellecaledonie #nocibe #namibie #maroc #madagascar #mali #mauritanie #maurice #maldives #marrakech #ouganda #pointenoire #rdcongo #rdc #rwanda #rabat #saintvincent #surinam #seychelles #sierraleone #saintvincent #togo #tchad #tanger #trinidad #tobago #tanzanie #vietnam #venezuela #zambie\n#africa #asia #australia #argentina #barbados #belgium #cyprus #corsica #cambodgia #cameroon #china #caraibbean #costarica #centralamerica #colombia #dominica #ethiopia #espagna #equator #europa #european #ghana #guyana #hawaii #india #indonesia #ivorycoast #nigeria #morocco #mauritania #malaysia #mauritus #malta #saintlucia #senegal #sudafrica #southafrica #singapore #southamerica #swiss #tanzania #thailand #tonga #tunisia #reunionisland #westafrica #zimbabwe #unitedarabemirates #unitedkingdom #egypt #zambia",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7542773553461612544",
-      "timestamp": "2026-12-27T02:09:13.742Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543088462766194688",
+      "timestamp": "2026-12-28T02:15:01.071Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -32,11 +46,25 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543139542422376448",
-      "text": "No item below is a discovery, a new field onstream or a drilling start; the tape runs on ownership, plant capacity and trade rules. Lloyds Metals has been confirmed as sole developer and operator of the long-closed Panguna copper-gold mine in Bougainville, Papua New Guinea. NMMC has broken ground on a $729.7 million hydrometallurgical plant for Muruntau in Uzbekistan. Syensqo and Xingfa have signed a China-for-China mining reagents joint venture, and Talisman Metals has signed a letter of intent for the Tichka project in Morocco. OX2 has started construction on the 148MW Korsberga hybrid in Sweden, Harbour Energy is selling its Andaman Sea licences to Posco International, and Trump has ordered a 100% duty on most anthracite coal imports into the US from 11 January 2027.\n\n**Daily briefing**\n🇵🇬 **Papua New Guinea** — Lloyds Metals sole developer of Panguna copper-gold mine in Bougainville\n🇺🇿 **Uzbekistan** — NMMC breaks ground on $729.7 million Muruntau hydrometallurgical plant\n🇨🇳 **China** — Syensqo and Xingfa sign China-for-China mining reagents joint venture\n🇲🇦 **Morocco** — Talisman Metals signs LoI for the Tichka copper-gold-silver project\n🇸🇪 **Sweden** — OX2 starts building the 148MW Korsberga solar and battery hybrid\n🇮🇩 **Indonesia** — Harbour Energy sells Andaman Sea licences to Posco International for $120 million\n🇺🇸 **USA** — Trump orders 100% duty on most anthracite coal imports from 11 January 2027\n🌐 **Macro** — Brent $87.721, WTI $80.597, Henry Hub $2.272\n\nComment \"OIL\" below for the daily briefing.\n\n---\n*Headlines sourced from World Oil (worldoil.com), Drilling Contractor (drillingcontractor.org), International Mining (im-mining.com), NS Energy (nsenergybusiness.com) and other Tier1 sources listed in global-news-en.md. Oil price (Brent, WTI) from Sina Finance (hq.sinajs.cn, hf_OIL/hf_CL); Natural Gas (Henry Hub) from Sina HQ (hf_NG). Views are the author's own. Not investment advice.*\n---",
+      "id": "urn:li:activity:7543133626973028352",
+      "text": "#CONSTRUCTION 🚨 YOUR ASPHALT PLANT CAN RUN AT FULL CAPACITY WHILE YOUR COMPANY LOSES MONEY! PRODUCING 600 TONNES MEANS NOTHING IF TRUCKS ARE QUEUING, THE PAVER STOPS 👇\n\n👉AND NOBODY CONTROLS COSTS. CEOs, COOs AND CFOs: ARE YOU MANAGING PRODUCTION OR PROFITABILITY?\n\n🤔 I've learnt that a productive asphalt plant doesn't guarantee a profitable project. Surfacing 5,000 m² requires 600 tonnes, 30 truckloads and 6 trucks at 80 t/h. Poor coordination can destroy efficiency!\n\n♻️ My approach: align production, logistics and paving, anticipate disruptions and monitor cost per tonne.\n\n😉 CEOs, COOs, CFOs: profitability starts before production!\n\n🔥 Who's really protecting your margins?\n\n👉For read this article in your language, ask your browser to translate\n\n👉Contact me on WhatsApp at +33 7 80 63 89 62 😇 or via direct message. Let’s discuss your needs, or leverage my expertise to structure, improve, and grow your business! 😇\n\n😇 Did this content resonate with you? 💬 Comment • 🔄 Share • React with 👍👏💌🤣, and 👀 visit my profile follow Jean-Marie Acoro\n\n#altrenativeenergy #bankingindustry #branding #bestadvice #careers #ceo #gm #cfo #cto #coo #economics #economy #education #entrepreneurship #expat #digitalmarketing #future #futurism #greentech #humanresources #hr #hiring #innovation #industryconstruction #investing #jobs #jobsinterviews #healthcare #linkedin #leanstartups #manager #management #marketing #macroeconomics #money #markets #motivation #personaldevelopment #personalbranding #professionnalwomen #productivity #resources #sme #socialMedia #socialnetworking #startups #sustainability #technology #technologie #venturecapital #whatinspireme #btp #drh #dirigeant #eti #gerant #pme #daf #coo #pdg #pme #pmi #recrutement #rh #ressourceshumaine\n#angola #agadir #asie #afriquedusud #benin #burkina #brazzaville #burkinafasso #chine #congobrazzaville #congo #cotedivoire #côtedivoire #ci #capvert #comores #casablanca #cameroun #drc #france #gambie #grenadille #guinée #gabon #jamaique #kenya #kinshassa #lubumbashi #nc #nouvellecaledonie #nocibe #namibie #maroc #madagascar #mali #mauritanie #maurice #maldives #marrakech #ouganda #pointenoire #rdcongo #rdc #rwanda #rabat #saintvincent #surinam #seychelles #sierraleone #saintvincent #togo #tchad #tanger #trinidad #tobago #tanzanie #vietnam #venezuela #zambie\n#africa #asia #australia #argentina #barbados #belgium #cyprus #corsica #cambodgia #cameroon #china #caraibbean #costarica #centralamerica #colombia #dominica #ethiopia #espagna #equator #europa #european #ghana #guyana #hawaii #india #indonesia #ivorycoast #nigeria #morocco #mauritania #malaysia #mauritus #malta #saintlucia #senegal #sudafrica #southafrica #singapore #southamerica #swiss #tanzania #thailand #tonga #tunisia #reunionisland #westafrica #zimbabwe #unitedarabemirates #unitedkingdom #egypt #zambia",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543139541440905216",
-      "timestamp": "2026-12-28T02:23:31.669Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543083342666059776",
+      "timestamp": "2026-12-28T02:00:01.316Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7543150838987526145",
+      "text": "🚀 WE ARE HIRING | MIDDLE BACKEND DEVELOPER (JAVA) 🇮🇩\nWe are urgently looking for an experienced Middle Backend Developer to join our team for an exciting project opportunity in Indonesia!\n📍Location: Tangerang, Banten, Indonesia (On-site / WFO)\n💼Employment Type: PKWT (Contract)\n📅Project Duration: 5 Months (Extendable)\n👨‍💻Experience: 4+ Years\n🇮🇩Eligibility: Indonesian Citizens Only\n⚡Availability: Immediate Joiners Only – ASAP Start!\n\n🔹 Key Technical Requirements:\nStrong expertise in Java 21+ and Spring Boot 4.\nHands-on experience with PostgreSQL and MongoDB.\nProduction experience with Redis and Apache Kafka.\nExperience with WebSockets and real-time messaging systems.\nStrong understanding of Microservices Architecture, concurrency, and distributed systems.\nExperience with Spring Security, OAuth2/JWT, RBAC, or ABAC.\nFamiliarity with Docker, Kubernetes/ECS, CI/CD pipelines, and AWS/GCP.\nExperience with JUnit, Testcontainers, and integration testing.\nStrong troubleshooting and production support skills.\n🔹 Key Responsibilities:\nDesign, develop, and maintain scalable backend services using Java and Spring Boot.\nBuild event-driven architectures using Kafka.\nDevelop and maintain WhatsApp Business API integrations.\nImplement real-time messaging and scalable communication services.\nIntegrate chatbot, VoIP, and third-party vendor platforms.\nEnsure application security, performance, scalability, and reliability.\nCollaborate with frontend, QA, BA, and vendor teams.\n⭐ Nice to Have:\nWhatsApp Business Platform experience (Twilio, Infobip, Qiscus, Mekari Qontak).\nContact center, CRM, customer service, or live chat platform experience.\nHigh-volume MongoDB message storage experience.\nSIP/WebRTC, VoIP, or chatbot integration experience.\n\n📩 Interested candidates, please share your updated CV:\n✉️ Email: nookaraju.lenka@accordinnovations.com\n📞 WhatsApp: +91 9642049367\nKnow someone who would be a great fit? Please share this opportunity with your network or tag them in the comments!\n\nLet's connect and grow together! 🚀\n#Hiring #UrgentHiring #BackendDeveloper #JavaDeveloper #JavaJobs #SpringBoot #Microservices #Kafka #Redis #PostgreSQL #MongoDB #SoftwareEngineer #BackendEngineering #TangerangJobs #IndonesiaJobs #JakartaJobs #IndonesianTalent #ITJobs #ImmediateJoiner #PKWT",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543150837951500288",
+      "timestamp": "2026-12-28T03:08:24.980Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -46,43 +74,15 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543134987219316736",
-      "text": "https://lnkd.in/gkRz8sbY",
+      "id": "urn:li:activity:7543147787014651904",
+      "text": "Hiring in Indonesia shouldn't feel like a project. It should feel like a service.\nEvery open role restarts the clock:\n→ The best candidates are already employed and rarely browse job boards.\n→ One mis-hire in a key role can slow a team for months.\n→ As you grow, payroll, BPJS, tax and contracts pile up before you have an HR team.\nThat's why we built HaaS Talent: Hiring as a Service.\nOne partner that plugs into your team whenever you need people, to find them, deploy them, or employ them for you.\n🔹 FIND: Headhunting\nPermanent hires from staff to C-level, including confidential searches for leadership and sensitive roles. Our target is a first shortlist of 3 CVs within 1 week of an approved brief. The fee is paid only after your candidate joins.\n🔹 DEPLOY: Outsourcing\nReady-to-work talent on your team, with contracts, payroll, PPh 21 and BPJS handled by us. Strongest in IT roles (developers, QA, data, project managers, business analysts), open to other roles. One monthly fee per talent.\n🔹 EMPLOY: Employer of Record\nYou lead the work, we handle the employer side: payroll, BPJS, tax, contracts and onboarding. Built for startups that need to hire now, before building an HR back office. Scope is confirmed per role and location.\nBefore you meet anyone, every candidate goes through four checks:\n1. Interview: experience, motivation and team fit\n2. Skills test: proof they can do the job\n3. Psychometric test: how they think and handle pressure\n4. Reference check: verified feedback from past managers\nAnd if it doesn't work out, we stay on it. Headhunting placements come with a 90-day guarantee (terms apply).\nWhy Indonesia? A wider talent pool across tech and non-tech roles, and a local partner who knows the hiring landscape and guides you from brief to onboarding.\nBehind HaaS Talent is a founder with 8+ years of recruitment experience across Indonesia and international markets.\nHiring in Indonesia, or planning to? DM me.\n#Hiring #Recruitment #Indonesia #EmployerOfRecord #Headhunting",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543134985940164608",
-      "timestamp": "2026-12-28T02:05:25.624Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543147785198661632",
+      "timestamp": "2026-12-28T02:56:17.333Z",
       "surfaces": [
         {
           "type": "linkedin",
           "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7543133689195544577",
-      "text": "Ever stood in front of a menu you can't read and just pointed at something? | ADA '26\nThat's the problem we built Fdoo to solve.\n\nFdoo is an iOS app that lets culinary-adventurous travelers explore food independently. Point your camera at a menu and every dish is translated and color-coded by how well it fits your dietary profile. Tap a dish to see what it is, how to pronounce it, its cultural background, and allergens.\n\nWhat started as a team project atApple Developer Academy | Indonesia turned into a real product:\n🍜 Demoed to 200+ people at the Academy showcase\n🎤 Pitched to 30+ people from the BPIFK community in Bali\n🚀 Submitted to theRevenueCat Shipathon, reaching 20k+ views on Instagram  \n📱 Live and charted in the top 100 in#Travel on the Indonesian App Store\n\nThe biggest lesson was that shipping is a different skill from building. We learned how to design and implement a paywall, and then watched strangers actually pay for something we made. Nothing teaches product thinking faster.\n\nHuge thanks to my teammates, the Academy mentors, and everyone who tested and gave feedback along the way.\nBrent Allen Deverman, Luisa H., William Gozali, Ketut Agus Cahyadi Nanda\n#iOSDevelopment #SwiftUI #AppStore #Travel #AppleDeveloperAcademy",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543084707337617409",
-      "timestamp": "2026-12-28T02:00:16.151Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7543140903171817472",
-      "text": "𝗔 𝟮𝟬𝟮𝟲 𝗥𝗲𝗰𝗮𝗽 | 𝗔 𝗬𝗲𝗮𝗿 𝗼𝗳 𝗚𝗿𝗼𝘄𝘁𝗵 𝗮𝗻𝗱 𝗕𝗲𝗰𝗼𝗺𝗶𝗻𝗴\n\nIf I could describe 2026 in one sentence, it would be a year of becoming the person I once aspired to be, while discovering how much further I still want to go.\n\nEngineering has given me far more than a career. It has shaped my perspectives, principles, aspirations and sense of purpose.\n\n🔹 𝗣𝗿𝗼𝗳𝗲𝘀𝘀𝗶𝗼𝗻𝗮𝗹 𝗠𝗶𝗹𝗲𝘀𝘁𝗼𝗻𝗲\nAchieved my Professional Engineer (Civil) registration with the Board of Engineers Malaysia (BEM) & Corporate Membership of IEM (MIEM), a milestone I had put on hold for 3.5 years.\n\nMy heartfelt appreciation to my boss, Ir. Jeffrey Yu Tong Lea, & my IEM mentors, Ir. Yau Chau Fong, Ir. Siow Chun Lim, Ir. Haji Salimi, Ir. Azalea Badrulshah, CEng MIMechE, MIEM, Ir Rusnida Talib and Ir.Syuhaida Ismail for consistently encouraging and pushing me to complete this journey.\n\nReceiving the final approval was one of my greatest birthday gifts.\n\n🔹 𝗟𝗲𝗮𝗱𝗲𝗿𝘀𝗵𝗶𝗽 𝗝𝗼𝘂𝗿𝗻𝗲𝘆\nConcluded my leadership chapter as Chairlady of the IEM Young Engineers Section Pahang, carrying forward invaluable experiences, friendships and lessons.\n\n🔹 𝗩𝗶𝘀𝗶𝗼𝗻 𝗶𝗻𝘁𝗼 𝗥𝗲𝗮𝗹𝗶𝘁𝘆\nAlthough my tenure as Chairlady had ended, one initiative remained. A vision conceived in 2024 finally became a reality in April 2026 as I served as co-director of the East Coast Engineering Summit (ECoES).\n\n🔹 𝗖𝗼𝗻𝘁𝗶𝗻𝘂𝗲𝗱 𝗖𝗼𝗻𝘁𝗿𝗶𝗯𝘂𝘁𝗶𝗼𝗻 & 𝗜𝗻𝘁𝗲𝗿𝗻𝗮𝘁𝗶𝗼𝗻𝗮𝗹 𝗘𝗻𝗴𝗮𝗴𝗲𝗺𝗲𝗻𝘁\nContinued serving the engineering fraternity through IEM GETD and the AFEO Geotechnical Working Group. Represented IEM at CAFEO 44 in Bandung, Indonesia, as a delegate and technical speaker.\n\n🔹 𝗚𝗹𝗼𝗯𝗮𝗹 𝗜𝗻𝗻𝗼𝘃𝗮𝘁𝗶𝗼𝗻\nBauma China 2026 in Shanghai, exploring emerging construction technologies, advanced machinery and foundation engineering innovations.\n\n🔹 𝗔 𝗡𝗲𝘄 𝗖𝗵𝗮𝗽𝘁𝗲𝗿\nPleased to be joining the SYGeoSS Committee for the 2027–2028 term. Having actively contributed to the engineering fraternity in Malaysia, I look forward to extending my contributions to the geotechnical engineering community in Singapore, fostering knowledge exchange, strengthening professional networks and supporting the development of young engineers.\n\n🔹 𝗧𝗲𝗰𝗵𝗻𝗶𝗰𝗮𝗹 𝗘𝘅𝗰𝗲𝗹𝗹𝗲𝗻𝗰𝗲\nContinued advancing foundation optimisation, innovative pile load testing and sustainable deep foundation solutions. The longer I remain in engineering, the more I realise how much I have yet to learn.\n\nAlhamdulillah, for every achievement, challenge and lesson. Thank you to everyone who has been part of this journey.\n\nAs I step into 2027, my focus is less on proving what I am capable of and more on what I can contribute.\n\n𝟮𝟬𝟮𝟲 𝘄𝗮𝘀 𝗮 𝗺𝗶𝗹𝗲𝘀𝘁𝗼𝗻𝗲, 𝗻𝗼𝘁 𝗮 𝗱𝗲𝘀𝘁𝗶𝗻𝗮𝘁𝗶𝗼𝗻.\nHere’s to another year of learning, contributing and becoming.\n\n#2026Recap #ProfessionalEngineer #WomenInEngineering #GeotechnicalEngineering #IEM #SYGeoSS",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543140901179678720",
-      "timestamp": "2026-12-28T02:28:56.097Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
         }
       ]
     },
@@ -96,17 +96,17 @@
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "developer indonesia"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543138178296188928",
-      "text": "Hi, everyone! 👋\n\nI'm currently looking for a Webinar Speaker / Practitioner in the Solar Energy Industry ☀️\nWe're planning to host an introductory webinar about solar panel technology and renewable energy in Indonesia.\n\nWe're looking for someone who:\n- Has experience or expertise in solar energy / solar PV.\n- Is passionate about sharing knowledge.\n- Has experience in public speaking or knowledge sharing (a plus!).\n\nIf you happen to be a solar energy practitioner, consultant, engineer, or know someone who might be a great fit, I'd really appreciate your recommendations!\nFeel free to drop your recommendations or connect with me via DM.\n\nThank you! Let's make more people understand the potential of solar energy🌱\n#hiring #solarpanel #CleanEnergyDay",
+      "id": "urn:li:activity:7543149196351123456",
+      "text": "Complete weaving solutions for Indonesian textile mills 🇮🇩\nJinshui Machinery Co., Ltd. offers both Air Jet Looms and Water Jet Looms, plus Industrial Air Compressors — a full solution for your weaving mill.\n✅ Air Jet Loom: ultra-high-speed weaving, wide fabric versatility (cotton, polyester, blends), lower energy consumption, higher productivity\n✅ Water Jet Loom: ideal for filament yarns (polyester, nylon, viscose), outstanding fabric smoothness, higher weaving speed, cost-effective for mass production\n✅ Industrial Air Compressors to complete your weaving setup\n📩 Contact us for a quotation:\n📱 Phone / WhatsApp: +86-15666799503\n💬 WeChat: Habibi_Love_Habibi\n✉️ Email: arif_muhammad@126.com\n📍 Qingdao, Shandong, China\n#TextileMachinery #AirJetLoom #WaterJetLoom #Indonesia #Jakarta #Bandung #Textile #Weaving",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543138177616662528",
-      "timestamp": "2026-12-28T02:18:06.436Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543149195604537345",
+      "timestamp": "2026-12-28T03:01:53.345Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -116,11 +116,25 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543141341229277184",
-      "text": "Hallo Top Talents!\nOur holding company, operating across the coal mining, coal trading, and hospitality industries, is currently looking for talented professionals to join our team.\nWe are hiring for the following positions :\n\nA. Placement : Head Office\n1. Finance, Accounting & Tax Supervisor, mining industry experience is required.\n2. Finance, Accounting & Tax Staff\n3. Business Development Staff\n4. Finance & Accounting Intern\nWork location : Head Office at SCBD, South Jakarta.\n\nB. Placement : Hotel Ebony Batulicin (https://lnkd.in/gXkDGczA)\n1. HR Coordinator\n2. CDP Pastry\nWork location : Batulicin, South Kalimantan\n\nC. Placement : PT. ANZAWARA SATRIA, a Coal Mining Company\n1. Mineplan Engineer\n2. Enviro Officer\n3. QC Officer\n4. Cost Control Supervisor\nWork location : Angsana, South Kalimantan\n\nD. Placement : PT. Mandiri Alam Sejahtera, a Coal Mining Company\n1. HSE Department Head\n2. HSE Supervisor\n3. Mineplan Supervisor\n4. Surveyor\nWork location : West Kutai, East Kalimantan\n\nPlease send your updated CV to :\ntalentacquisition@anzawarasatria.com\nSubject : Position\n\nWe look forward to receiving your application!\nGood luck and thank you.\n\n#Loker #LowonganKerja #Info #Infoloker #Job #Jobs #Hiring #Recruitment #Vacancy #Jakarta #Kalimantan #Kalsel #Kaltim #Coal #Mining #Tambang #Engineering #LokerTambang #TalentReady #OpentoWork #Hospitality #PHRI #Hotel #Hotelier #OHS #HSE #Health #Safety #Quality #Surveyor #Mineplan #MineEngineer",
+      "id": "urn:li:activity:7543147768551399424",
+      "text": "Indonesia Oil & Gas & Construction Job Vacancies 2026 | Multiple Positions – Batam, Indonesia\n\nHVAC Commissioning Engineer\nElectrical & Instrumentation (E&I) Offshore Commissioning Engineer\nPiping Superintendent\nPiping Engineer\nPiping Supervisor\nWelder Supervisor (Pipe & Structure)\nStructural Supervisor\nPipe Fitter, Foreman\nInstrument Supervisor\nElectrical Supervisor\nMaintenance Technician\nDFDE Technician\nProcess Panel Operator\nOperations Manager\nSupervisor\nSite Engineer\nQuantity Surveyor\nCivil Inspector\n\nClick the following link to Apply 👉 https://lnkd.in/dBwZJU6f\n🔗 Connect with us:\nTelegram: https://bit.ly/4Am5Tvs\nWhatsApp Channel: https://bit.ly/4D4J2r6",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543141340596027393",
-      "timestamp": "2026-12-28T02:30:40.538Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543147767863357441",
+      "timestamp": "2026-12-28T02:56:12.931Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7543146261219291137",
+      "text": "Have you ever thought about what could be automated in an F&B business?\n\nPicture the stock count typed twice. The sales report that arrives after the decision has been made. The one wrong digit that takes someone an afternoon to find.\n\nMaison Feerie is looking for anAI Automation Engineer to work on exactly this.\n\nWhat you'll do:\n1. Sit with our teams and find the repetitive work worth automating\n2. Build AI-assisted workflows that save time and reduce errors\n3 .Get reports and data to people on time, and accurately\n4. Test what you build, fix what breaks, and teach the team to use it\n\nWhat you'll need:\n- Strong prompt engineering skills, with something you've built to show for it\n- The patience to understand a messy process before automating it\n- The ability to explain your work to people who don't care about AI\n\nLocation: Surabaya, with occasion travel to Jakarta\n\nTo apply, send your CV tomichael.wijaya@maisonfeerie.com or DM me here. \n\nIf you have a portfolio, or anything you've automated, send that too. Small and slightly ugly is fine, as long as it works.\n\nKatherine W Vincent Colin Lukito\n\n#jobpost #jobvacancy #AIjobs #AIengineer #automation",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543146260384399360",
+      "timestamp": "2026-12-28T02:50:13.555Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -130,11 +144,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543136722952445952",
-      "text": "https://lnkd.in/geqnWQa9",
+      "id": "urn:li:activity:7543148750362394624",
+      "text": "tim.hrd@varley-indonesia.com",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543136721329205248",
-      "timestamp": "2026-12-28T02:12:19.455Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543148749435490304",
+      "timestamp": "2026-12-28T03:00:07.013Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -144,25 +158,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543133682006642689",
-      "text": "𝗜𝗡𝗗𝗢𝗡𝗘𝗦𝗜𝗔 𝗢𝗡𝗟𝗬!\n\n🚀 MSBU Konsultan is #UrgentHiring: SYSTEM ENGINEER ODOO (Ref: CL138 - R020)\n📍 Location: Jakarta | WFO\n💼 Contract: 12 Months | Industry: Automotive\n👔 Level: 1–2 Years Exp (SE & Odoo) | ASAP Joiner | ⚡Urgent Hiring\n\nWe are hiring a System Engineer Odoo to design, customize, and maintain Odoo ERP modules, write Python code, integrate server-side logic and data storage, and translate business needs into technical designs for our automotive client in Jakarta.\n\n📌Key Requirements: \n• Education: Bachelor's (S1) or Diploma (D3) in Engineering, Computer Science, or equivalent experience. \n• Experience: 1–2 years as a System Engineer or similar role with hands-onOdoo & SE exposure. \n•Technical Skills: Strong knowledge of Odoo (Functional & Framework), Python, and programming fundamentals. \n• Profile: Detail-oriented, strong problem-solving skills, ASAP joiner, ready for WFO inJakarta.\n\n📋 Key Responsibilities: \n• Design, develop, test, customize, and maintain Odoo modules and ERP/business applications. \n• Write scalablePython code, integrate server-side logic with UI elements and data storage, and perform debugging/bug fixing. \n• Analyze customer needs into technical proposals/system designs and coordinate with users, partners, stakeholders, and engineers on website/project delivery.\n\n⚠️MSBU Konsultan Recruitment Notes: \n• 100% FREE: No fees charged throughout the recruitment process. \n• Only qualified candidates will be processed. \n• All MSBU Konsultan openings are strictly in the IT sector.\n\n📩 Apply Here (SelectCL138 - R020 System Engineer Odoo):\n\n👉 https://lnkd.in/g-tV-y9s\n\n#UrgentHiring #Odoo #OdooDeveloper #SystemEngineer #Python #ERP #AutomotiveIT #JakartaJobs #ITJobs #MSBUKonsultan",
+      "id": "urn:li:activity:7543142093213405184",
+      "text": "🚀 ADI Consulting Indonesia #HIRING – Senior Back-End Developer\n\nPT ADI Consulting Indonesia is currently looking for a talented Back-End Developer to join our team and support our client's technology initiatives.\n\n📍Location: West Jakarta\n 👩‍💻 Employment Type: Contract – 15 Months (Extendable)\n 💼 Industry: Mining\n\nRequirements:\nBachelor's degree in IT or related fields\nMinimum 5 years of experience in Back-End Developer.\nHas experience in the Mining Sector\nExperienced with Go (Fiber/Echo) & Python (FastAPI/Flask), PostgreSQL, Redis, RabbitMQ Docker, Kubernetes Git, CI/CD API Design, Microservices, System Architecture\nStrong troubleshooting and problem-solving skills.\nCan Join January 2027\n\n📩 Interested candidates are welcome to apply!\n📧 Email: src10@adiconsulting.co\n📱 WhatsApp: +62 838-7258-9890\n🔗 Link: https://lnkd.in/gy2xhTNZ\n\n#LokerJakarta #LokerIndonesia #LokerIT #Golang #Azure",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7542955995577311232",
-      "timestamp": "2026-12-28T02:00:14.437Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7543140020635877376",
-      "text": "‼️Hi Everyone! ‼️😊 \nUrgently I'm hiring for IT Roles (Full WFO - Jakarta) - Indonesia Citizen Local\n\n✍ Mandatory : Middle Level (Min. 3-5 YOE)\n\n🗒️ Job Positions : \n💠IT Business Analyst (Banking Project)\n💠QA Manual (Banking Project)\n💠AI Engineer \n💠Next Js + Python Developer\n💠Cyber Security VAPT \n\nIf you are interested of this job vacancy, please send your updated CV trough my email at ayu.suminar@intikom.co.id with subject: Job Position - Name\n\nThank you everyone! 😊\n\n#ITJob #Jobvacancy #Jobseeker #Hiring #ITRoles #Lowongankerja #ITLoker #Lamarkerja #Software #Engineer #Developer #SDLC #Bank #Banking #System #Openhiring #Opentowork #Recruitment #Computer #Jakarta #Indonesia",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543140020098973696",
-      "timestamp": "2026-12-28T02:25:25.684Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543142092592648192",
+      "timestamp": "2026-12-28T02:33:39.825Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -172,11 +172,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543131857283039232",
-      "text": "🌏 12 MW OF DATA CENTER CAPACITY. ACCESS TO 240+ NETWORK PROVIDERS. WHICH NUMBER MATTERS MORE?\n\nWe constantly hear about the size of new data center developments.\n\n100 MW. 200 MW. Even larger hyperscale campuses.\n\nBut here’s an interesting question.\n\nIs capacity really the most important factor when determining the value of a data center?\n\n🇮🇩 NTT DATA recently opened its JKT2A facility in Jakarta, adding 12 MW of IT capacity.\n\nThe facility connects into an established campus ecosystem offering access to more than 240 network service providers, internet exchanges and major connectivity infrastructure.\n\nAnd that highlights something important.\n\nA data center isn’t valuable simply because of how much power it can consume.\n\nIts ability to connect customers, cloud platforms, networks and digital services is equally important.\n\nConsider what customers actually need:\n\n🌐 Reliable, low-latency network connectivity.\n\n⚡ Resilient power infrastructure.\n\n❄️ Efficient and dependable cooling.\n\n🔒 Security and operational reliability.\n\n🤝 Access to multiple carriers and cloud providers.\n\n📈 Flexibility to expand as demand grows.\n\nA massive data center located far from established networks may serve a different purpose from a smaller, highly connected urban facility.\n\nAnd both can be essential to Southeast Asia’s digital infrastructure development.\n\nPerhaps we should stop judging every new data center announcement by the number of megawatts alone.\n\n💬 HERE’S THE QUESTION FOR OUR COMMUNITY:\n\nIf you were selecting a new data center for your business, what would influence your decision most?\n\nA. Power capacity and future expansion.\n\nB. Network connectivity and latency.\n\nC. Reliability and operational track record.\n\nD. Location and commercial costs.\n\nE. A balance of all four.\n\nAnd for those working in colocation, hyperscale or enterprise infrastructure, how have customer priorities changed in recent years?\n\nWe’d love to hear perspectives from network engineers, developers, operators, IT infrastructure professionals and consultants across Southeast Asia.\n\n🌏 Join Data Center in Southeast Asia — an independent community connecting professionals and sharing experiences across our industry.\n\n#DataCenter #SoutheastAsia #Indonesia #Jakarta #NetworkConnectivity #Colocation #Hyperscale #DigitalInfrastructure #NTTDATA #CloudComputing #DataCenterOperations #Engineering #Singapore #Malaysia #Thailand #ASEAN",
+      "id": "urn:li:activity:7543138188282970112",
+      "text": "https://wa.link/ee6k4i",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:activity:7543131857283039232",
-      "timestamp": "2026-12-28T01:52:59.389Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543138187716538368",
+      "timestamp": "2026-12-28T02:18:08.817Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -186,53 +186,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7542959493345779712",
-      "text": "I've been working on strengthening my Java backend development skills, and I'm excited to share my latest project: a Servlet-based CRUD Application!\nThe project focuses on implementing the core CRUD operations (Create, Read, Update, and Delete) using Java Servlets and the Jakarta Servlet API.\nThrough this project, I explored how backend applications handle HTTP requests and responses, manage user data, and organise application logic into separate layers.\nKey features include:\n• Creating and retrieving user records.\n• Fetching individual users by ID.\n• Updating existing user details.\n• Deleting users by ID.\n• Handling HTTP status codes and error responses.\n• Returning user data in JSON format.\nTechnologies used:\nJava, Jakarta Servlet API, Maven, Apache Tomcat 10.1, and Postman.\nOne of the most valuable parts of this project was understanding how different components work together, from handling client requests to processing business logic and returning appropriate responses.\nI'm looking forward to building more projects and exploring advanced concepts in Java backend development.\nGitHub Repository:\nhttps://lnkd.in/dUCmYFFD\nWhat are some important concepts you think every Java backend developer should explore after learning Servlets?\n#JavaDevelopment #BackendDevelopment #JavaServlets #Maven #LearningByBuilding",
+      "id": "urn:li:activity:7543148780368404481",
+      "text": "Happy to share something I’ve been working on lately! 👋\nI’m currently looking for an internship opportunity in graphic design, social media content creation, or digital marketing, and I’m excited to share my latest creative portfolio!\n\nOver the past few years as a digital marketing student at Universitas Negeri Jakarta, I’ve loved turning ideas and creative briefs into visuals that actually connect. Inside this deck, you’ll get a peek at what I’ve been working on, from building my own art brand (@fluffywo0z) and designing campus event visuals to editing short-form videos for Reels & TikTok.\n\nIf you’re looking for a creative intern who’s eager to learn, easy to collaborate with, and comfortable with Canva, Figma, CapCut, and ibisPaint. I’d love to chat!\nDrop any feedback below, or reach out via DM / hey.itssherin@gmail.com if you think we’d be a good fit. 😊\n\n#OpenToWork #Internship #GraphicDesign #SocialMediaContent #DigitalMarketing #CreativePortfolio #VideoEditing",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7542959492104151040",
-      "timestamp": "2026-12-27T14:28:04.624Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "developer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7543143929131712513",
-      "text": "LPS EXCLUSIVE INTERVIEW：\nELLE RESORT & BEACH CLUB 🇮🇩 - MR. CHAD W. EGAN\n\nLPS Shanghai 2026 attracted an impressive turnout, with over 13,200 investors and 150 exhibitors from 50+ countries participating, accompanied by over 220 official show partners. To exhibit, contact LPS: contact@lps-china.com\n\n#LPS# #上海国际高端房产盛会 # #LPSshanghai# #LPS上海# #印尼# #巴厘岛# #度假村##别墅 #度假##上海展览中心 #采访 #海边 #海景 #elleresort #indonesia #bali #resort #club #beach #interview",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543143785233358848",
-      "timestamp": "2026-12-28T02:40:57.542Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7543144026514931713",
-      "text": "Blood transfusion plays a vital role in Indonesia’s healthcare system, supporting emergency treatments, critical surgeries, and patients requiring regular transfusions. Ensuring a reliable blood supply is essential to saving lives and strengthening healthcare services nationwide.\n\nOn December 10, 2026, SINE collaborated with UPD RS Fatmawati and the Management of Cyber 2 Tower to organize a blood donation event, bringing together 102 registered participants, with 91 eligible donors. This initiative reflects our shared commitment to supporting Indonesia’s healthcare system through compassion, collaboration, and collective action.\n\nTogether, we can make every drop count! ❤️\n\nOur sincere appreciation goes to all partners, donors, and everyone who made this meaningful initiative possible.\n\n#SysmexIndonesia #BloodDonation",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543144025554612225",
-      "timestamp": "2026-12-28T02:41:20.760Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7543141403380539392",
-      "text": "Two different submarine cables can still fail together.\n\nFor Singapore–Jakarta connectivity, the biggest design challenge is often on land. Jakarta's roadworks, flooding, land subsidence and aerial fibre infrastructure can create common failure domains. Fibres on opposite sides of the same road, or two submarine cables sharing a landing station or backhaul, may fail together.\n\nTelkomGroup's 2025 Sustainability Report lists fibre-backbone disruption frequency at 6,686 versus 23 for submarine wet plant. These are group-wide figures, not Jakarta-specific rates, but they reinforce why terrestrial resilience deserves attention.\n\nOn this corridor, Indosat operates JAKABARE and participates in INDIGO. Different cable systems are not necessarily independent end-to-end routes.\n\nConsider 160G of peak traffic after one independent path fails:\n• 2 × 100G: 100G survives.\n• 3 × 100G: 200G survives.\n• 4 × 100G: 300G survives.\n\nFor 2 × 100G of protected capacity, HPOP prefers four physically diverse 100G paths wherever feasible. Unlike 2 × 200G over two routes, four independent paths can retain 200G after two route failures, assuming effective rerouting.\n\nCarrier-neutral design is our core competence. Within the customer's budget, we prioritise proven route quality and full end-to-end diversity. If necessary, we combine more cost-effective cables to preserve redundancy rather than maximise on-net utilisation.\n\nPlanning capacity between Singapore and Jakarta? Follow HPOP and send us a message for a route-by-route comparison of diversity, performance and indicative pricing per 100G.\n\n——————\n\n買兩條不同的海纜，就真的夠安全嗎？\n\n在雅加達做跨境連線，最頭痛的往往不是海底那段，而是上岸之後的本地光纖。道路施工、雨季水浸、地面沉降，甚至一根架空光纖的電訊桿被撞倒，都可能令幾條線同時出問題。\n\nTelkomGroup 2025 年的公開報告中，骨幹光纖故障頻次為 6,686，海纜濕段則為 23。這是集團整體數據，不是單計雅加達，但也說明陸地段不能忽略。\n\n以新加坡至雅加達為例，Indosat 有 JAKABARE，也參與了 INDIGO。即使用兩條不同海纜，如果最後共用登陸站或本地回傳網絡，其實仍可能一起斷線。\n\n假設客戶的高峰流量是 160G，當一條獨立路由出問題：\n• 2 × 100G：只剩 100G\n• 3 × 100G：還有 200G\n• 4 × 100G：還有 300G\n\n所以當客戶需要 2 × 100G 的保護容量，我們通常會盡量建議用四條真正獨立的 100G 路由，而不是兩條 200G。只要路由獨立、切換有效，即使其中兩條出問題，仍可保留 200G。\n\n這也是 HPOP 的核心優勢。我們不會因為某條線是自己的資源，就一定推薦給客戶。預算充足，我們會盡量選高品質、真正獨立的路由；預算有限，寧願搭配性價比高的線路，也盡量保留足夠冗餘。\n\n想了解新加坡至雅加達有哪些組網方案？歡迎追蹤 HPOP，私訊我們了解各條路由的性能、多樣性及每 100G 的參考價格。\n\nSource / 資料來源：TelkomGroup Sustainability Report 2025, Table 47\nhttps://lnkd.in/gex9y4P3\n\n#SubmarineCables #WholesaleConnectivity #NetworkResilience #ASEAN #海纜 #網絡韌性",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543141402235564032",
-      "timestamp": "2026-12-28T02:30:55.356Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7542502582850805760",
+      "timestamp": "2026-12-28T03:00:14.167Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -242,11 +200,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543133682006642689",
-      "text": "𝗜𝗡𝗗𝗢𝗡𝗘𝗦𝗜𝗔 𝗢𝗡𝗟𝗬!\n\n🚀 MSBU Konsultan is #UrgentHiring: SYSTEM ENGINEER ODOO (Ref: CL138 - R020)\n📍 Location: Jakarta | WFO\n💼 Contract: 12 Months | Industry: Automotive\n👔 Level: 1–2 Years Exp (SE & Odoo) | ASAP Joiner | ⚡Urgent Hiring\n\nWe are hiring a System Engineer Odoo to design, customize, and maintain Odoo ERP modules, write Python code, integrate server-side logic and data storage, and translate business needs into technical designs for our automotive client in Jakarta.\n\n📌Key Requirements: \n• Education: Bachelor's (S1) or Diploma (D3) in Engineering, Computer Science, or equivalent experience. \n• Experience: 1–2 years as a System Engineer or similar role with hands-onOdoo & SE exposure. \n•Technical Skills: Strong knowledge of Odoo (Functional & Framework), Python, and programming fundamentals. \n• Profile: Detail-oriented, strong problem-solving skills, ASAP joiner, ready for WFO inJakarta.\n\n📋 Key Responsibilities: \n• Design, develop, test, customize, and maintain Odoo modules and ERP/business applications. \n• Write scalablePython code, integrate server-side logic with UI elements and data storage, and perform debugging/bug fixing. \n• Analyze customer needs into technical proposals/system designs and coordinate with users, partners, stakeholders, and engineers on website/project delivery.\n\n⚠️MSBU Konsultan Recruitment Notes: \n• 100% FREE: No fees charged throughout the recruitment process. \n• Only qualified candidates will be processed. \n• All MSBU Konsultan openings are strictly in the IT sector.\n\n📩 Apply Here (SelectCL138 - R020 System Engineer Odoo):\n\n👉 https://lnkd.in/g-tV-y9s\n\n#UrgentHiring #Odoo #OdooDeveloper #SystemEngineer #Python #ERP #AutomotiveIT #JakartaJobs #ITJobs #MSBUKonsultan",
+      "id": "urn:li:activity:7543142093213405184",
+      "text": "🚀 ADI Consulting Indonesia #HIRING – Senior Back-End Developer\n\nPT ADI Consulting Indonesia is currently looking for a talented Back-End Developer to join our team and support our client's technology initiatives.\n\n📍Location: West Jakarta\n 👩‍💻 Employment Type: Contract – 15 Months (Extendable)\n 💼 Industry: Mining\n\nRequirements:\nBachelor's degree in IT or related fields\nMinimum 5 years of experience in Back-End Developer.\nHas experience in the Mining Sector\nExperienced with Go (Fiber/Echo) & Python (FastAPI/Flask), PostgreSQL, Redis, RabbitMQ Docker, Kubernetes Git, CI/CD API Design, Microservices, System Architecture\nStrong troubleshooting and problem-solving skills.\nCan Join January 2027\n\n📩 Interested candidates are welcome to apply!\n📧 Email: src10@adiconsulting.co\n📱 WhatsApp: +62 838-7258-9890\n🔗 Link: https://lnkd.in/gy2xhTNZ\n\n#LokerJakarta #LokerIndonesia #LokerIT #Golang #Azure",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7542955995577311232",
-      "timestamp": "2026-12-28T02:00:14.437Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543142092592648192",
+      "timestamp": "2026-12-28T02:33:39.825Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -256,11 +214,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543138531725193216",
-      "text": "Selamat Pagi ☀️🚀 \n\nWe are pleased to recognize Badan Pusat Statistik - BPS Statistical Computing Center Jakarta, Indonesia on achieving their Tier III Certification of Constructed Facility.\n\nThis accomplishment underscores a commitment to resilient, high-performance digital infrastructure that meets the rigorous global standards.\n\nCongratulations & kudos to BPS & CNI Team on this significant achievement!! 🎉👏\n\nBenyamin Naibaho |Yunianto W |Moan Napitupulu\nPatrick Chan |Laurensius Susanto Then |Agustama Romanus Sipayung\nHak Lim Chng |Titi Setiawan |Uptime Institute\n\n#Tier #TierStandards\n#TCDD #TCCF #TCOS\n#Uptime #UptimeInstitute\n#GlobalStandards\n#Design #Resiliency #Sustainability #Availability\n#DigitalTransformation\n#DataCenters #DataCenterInfrastructure\n#DigitalInfrastructure #DataCenterIndustry\n#APAC #SAPAC #INDONESIA",
+      "id": "urn:li:activity:7543133663421669376",
+      "text": "📣 Calling All \"Creative Enthusiast\"\n\nDermaesthetics Group, is currently opening exciting career opportunities for those who are eager to grow and shape your future with us.\n\n📌 Open Positions: \n- Multimedia Designer\n- Graphic Designer\n- Content Creator\nPlacement: Head Office, Central Jakarta\n\nIf you are interested in joining our team, please submit your CV or application through:\n📩 talentacquisition.sectionhead@dermaster-indonesia.com\nEmail subject : Position – Name\nExample: Multimedia Design - Ayu\n\nBe part of our growing team and take your career to the next level with Dermaesthetics Group 🚀\n\n#Dermaesthetics\n#GrowwithDermaesthetics",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543138530269650944",
-      "timestamp": "2026-12-28T02:19:30.700Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7541857680022261760",
+      "timestamp": "2026-12-28T02:00:10.006Z",
       "surfaces": [
         {
           "type": "linkedin",
