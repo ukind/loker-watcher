@@ -3,25 +3,25 @@
   "accounts": {
     "deepseek-v4.1-flash": {
       "ceiling": 32,
-      "probedAt": 1798427545,
+      "probedAt": 1798428350,
       "fingerprint": "2b0f7ea1adf427e5ad2096819e313283f76f9fa12f7b598bf7a16e6429031f49",
       "enabled": true
     },
     "deepseek-v4.1-flash-1017": {
-      "ceiling": 16,
-      "probedAt": 1798427549,
+      "ceiling": 32,
+      "probedAt": 1798428363,
       "fingerprint": "9282a723fdda004323dbec94362f75cc2c823280e3927aaf1a53bf414e31fe85",
       "enabled": true
     },
     "glm-5.3-flash": {
       "ceiling": 4,
-      "probedAt": 1798427582,
+      "probedAt": 1798428408,
       "fingerprint": "386e2a334e66fbaa2de16b2ea4ea4509a773da3787f4eb1d27597cb783ac4230",
       "enabled": true
     },
     "glm-5.3-flash-2": {
       "ceiling": 4,
-      "probedAt": 1798426974,
+      "probedAt": 1798428485,
       "fingerprint": "426c1a627b71afe16a2aa7a9a27c5acceb4e1c87770ecd4a98060af828ddb05e",
       "enabled": true
     },
@@ -30,12 +30,6 @@
       "probedAt": 1798427568,
       "fingerprint": "58b548531d610f78b7d3af7fa0b6835fa9ee8c296116876bdb889c40c3997c55",
       "enabled": true
-    },
-    "nemotron-3.5-super-vl": {
-      "ceiling": 0,
-      "probedAt": 0,
-      "fingerprint": "d19272c914d86923ccb26ec7588a13c843cdc4a6b69c2228f0abe60265e9dff1",
-      "enabled": false
     }
   }
 }
