@@ -82191,7 +82191,12 @@
     "urn:li:activity:7543843364975235073": "2026-12-30T01:12:36.460Z",
     "urn:li:activity:7543843367290552320": "2026-12-30T01:12:36.460Z",
     "urn:li:activity:7543834258809864192": "2026-12-30T01:12:36.460Z",
-    "urn:li:activity:7543778267363897344": "2026-12-30T01:12:36.460Z"
+    "urn:li:activity:7543778267363897344": "2026-12-30T01:12:36.460Z",
+    "urn:li:activity:7543843368737497088": "2026-12-30T01:23:03.731Z",
+    "urn:li:activity:7543843369060519936": "2026-12-30T01:23:03.731Z",
+    "urn:li:activity:7543843408172343296": "2026-12-30T01:23:03.731Z",
+    "urn:li:activity:7543843426740482048": "2026-12-30T01:23:03.731Z",
+    "urn:li:activity:7543843503701753856": "2026-12-30T01:23:03.731Z"
   },
   "judgedPairs": {
     "4060732883136560504": {
@@ -328797,6 +328802,21 @@
     },
     "urn:li:activity:7543778267363897344": {
       "[[\"graphic designer\",\"graphic design\",\"desainer grafis\",\"ui designer\",\"ux designer\",\"product designer\",\"visual designer\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-30T01:12:36.460Z"
+    },
+    "urn:li:activity:7543843368737497088": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-30T01:23:03.731Z"
+    },
+    "urn:li:activity:7543843369060519936": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-30T01:23:03.731Z"
+    },
+    "urn:li:activity:7543843408172343296": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-30T01:23:03.731Z"
+    },
+    "urn:li:activity:7543843426740482048": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-30T01:23:03.731Z"
+    },
+    "urn:li:activity:7543843503701753856": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-30T01:23:03.731Z"
     }
   }
 }
