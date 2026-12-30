@@ -82168,7 +82168,8 @@
     "urn:li:activity:7543612681312911361": "2026-12-30T00:43:42.215Z",
     "urn:li:activity:7543593581723238401": "2026-12-30T00:43:42.215Z",
     "urn:li:activity:7543592769642987520": "2026-12-30T00:43:42.215Z",
-    "urn:li:activity:7543590779802337280": "2026-12-30T00:43:42.215Z"
+    "urn:li:activity:7543590779802337280": "2026-12-30T00:43:42.215Z",
+    "urn:li:activity:7543718379187081216": "2026-12-30T00:53:10.023Z"
   },
   "judgedPairs": {
     "4060732883136560504": {
@@ -328705,6 +328706,9 @@
     },
     "urn:li:activity:7543590779802337280": {
       "[[\"graphic designer\",\"graphic design\",\"desainer grafis\",\"ui designer\",\"ux designer\",\"product designer\",\"visual designer\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-30T00:43:42.215Z"
+    },
+    "urn:li:activity:7543718379187081216": {
+      "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-30T00:53:10.023Z"
     }
   }
 }
