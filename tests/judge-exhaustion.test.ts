@@ -17,8 +17,8 @@ import { resolveBlockedPick } from "../src/judge-exhaustion.js";
 import type { RotationState } from "../src/judge-rotation.js";
 
 const ACCOUNTS: LlmAccount[] = [
-  { baseUrl: "https://one.api/v1", apiKey: "k1", model: "m1" },
-  { baseUrl: "https://two.api/v1", apiKey: "k2", model: "m2" },
+  { id: "acct-one", baseUrl: "https://one.api/v1", apiKey: "k1", model: "m1" },
+  { id: "acct-two", baseUrl: "https://two.api/v1", apiKey: "k2", model: "m2" },
 ];
 
 const NOW = Date.UTC(2026, 10, 19, 5, 0, 0);

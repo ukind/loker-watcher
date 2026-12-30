@@ -25,8 +25,8 @@ import {
 
 /** Two accounts with distinct hosts — the capped/streak cases need both. */
 const ACCOUNTS: LlmAccount[] = [
-  { baseUrl: "https://account-one.api/v1", apiKey: "key-1", model: "model-1" },
-  { baseUrl: "https://account-two.api/v1", apiKey: "key-2", model: "model-2" },
+  { id: "acct-one", baseUrl: "https://account-one.api/v1", apiKey: "key-1", model: "model-1" },
+  { id: "acct-two", baseUrl: "https://account-two.api/v1", apiKey: "key-2", model: "model-2" },
 ];
 
 /** Envelope builder: marks keyed by trimmed baseUrl, episode bit explicit. */
@@ -68,8 +68,8 @@ describe("resolveAccountHealth", () => {
 
   it("gives twin accounts sharing one baseUrl the same streak silently", () => {
     const twins: LlmAccount[] = [
-      { baseUrl: "https://twin.api/v1", apiKey: "key-a", model: "model-a" },
-      { baseUrl: "https://twin.api/v1", apiKey: "key-b", model: "model-b" },
+      { id: "twin-a", baseUrl: "https://twin.api/v1", apiKey: "key-a", model: "model-a" },
+      { id: "twin-b", baseUrl: "https://twin.api/v1", apiKey: "key-b", model: "model-b" },
     ];
     const marks = resolveAccountHealth(twins, file({ "https://twin.api/v1": 2 }));
     assert.deepEqual(

@@ -58,12 +58,16 @@ const FALLBACK_CALL_BUDGET = 40;
  * still dies before the next 10-minute tick queues.
  */
 const WAIT_BUDGET_MS = 180_000;
+
+/** Reserved ids that make legacy flat state ambiguous during migration. */
+const RESERVED_CEILINGS_IDS = new Set(["probedAt", "version", "accounts"]);
+
 /**
  * Parse the LLM_ACCOUNTS pool from an environment record. The value is a
- * JSON array of {baseUrl, apiKey, model} objects, tried in order. Throws
+ * JSON array of {id, baseUrl, apiKey, model} objects, tried in order. Throws
  * with an error naming LLM_ACCOUNTS when the variable is missing, blank,
- * unparsable, not an array, empty, or when any item fails a rule — modeled
- * on the fail-visible rules in src/config-file.ts.
+ * unparsable, not an array, empty, or when any item fails a rule. The id is
+ * the account's stable identity and keys the versioned ceilings envelope.
  */
 export function parseLlmAccounts(env: Record<string, string | undefined>): LlmAccount[] {
   const raw = env[ENV_NAMES.llmAccounts]?.trim();
@@ -87,10 +91,11 @@ export function parseLlmAccounts(env: Record<string, string | undefined>): LlmAc
   }
 
   const accounts: LlmAccount[] = [];
+  const seenIds = new Set<string>();
   for (const [i, item] of parsed.entries()) {
     if (item === null || typeof item !== "object" || Array.isArray(item)) {
       throw new Error(
-        `judge: ${ENV_NAMES.llmAccounts}[${i}] must be an object with "baseUrl", "apiKey", and "model"`,
+        `judge: ${ENV_NAMES.llmAccounts}[${i}] must be an object with "id", "baseUrl", "apiKey", and "model"`,
       );
     }
     const record = item as Record<string, unknown>;
@@ -101,7 +106,19 @@ export function parseLlmAccounts(env: Record<string, string | undefined>): LlmAc
       }
       return value.trim();
     };
-    accounts.push({ baseUrl: read("baseUrl"), apiKey: read("apiKey"), model: read("model") });
+    const id = read("id");
+    if (RESERVED_CEILINGS_IDS.has(id)) {
+      throw new Error(
+        `judge: ${ENV_NAMES.llmAccounts}[${i}].id must not be the reserved literal "${id}"`,
+      );
+    }
+    if (seenIds.has(id)) {
+      throw new Error(
+        `judge: ${ENV_NAMES.llmAccounts}[${i}].id is duplicated across the pool — ids must be unique after trimming`,
+      );
+    }
+    seenIds.add(id);
+    accounts.push({ id, baseUrl: read("baseUrl"), apiKey: read("apiKey"), model: read("model") });
   }
   return accounts;
 }

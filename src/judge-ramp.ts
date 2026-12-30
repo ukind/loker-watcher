@@ -1,36 +1,34 @@
 /**
  * The probe's ramp decision machinery (N080): the per-call outcome
- * classifier, the IO probe call, the parallel ramp level, and the doubling
- * ceiling walk — moved out of scripts/probe-judge.ts so they are
- * unit-testable offline (the judge-ceilings.ts precedent: the probe's
- * writer lives in src/ for exactly this reason). fetchFn is a trailing
- * injected parameter (the judge.ts fetchFn idiom) so the offline suite
- * scripts responses; nothing in the ramp path sleeps — a refused level IS
- * the ceiling signal, and the 120s AbortSignal stays verbatim. Phase 4
- * lands the module with ENTRY-ONLY exports (probeFetch,
- * findConcurrencyCeiling, ProbeOutcome — the script's imports); Phase 5's
- * ramp suite adds `export` to classifyResponse, rampLevel, and RAMP_MAX
- * when it starts importing them (knip flags exports with zero importers).
- * classifyResponse owns the N065 success gate: a completion PARSES as JSON
- * and carries a chat-completions "choices" array; anything else is a
- * failed leg.
+ * classifier, the IO probe call, the parallel ramp level, and the ceiling
+ * walk. The probe uses a 60-second timeout. A warm walk tests the prior
+ * ceiling first, then one adjacent boundary. A cold walk keeps the fixed
+ * 2->4->8->16->32 ramp. fetchFn and timing are trailing injected parameters
+ * so the offline suite scripts responses and clocks without network or
+ * sleeps. Every level drains all peers before classification.
  */
 import type { LlmAccount } from "./judge-account.js";
 import { normalizeEndpoint, readChoices } from "./judge-shared.js";
 
-/** One probe call's classified outcome (verbatim from scripts/probe-judge.ts). */
+/** One probe call's classified outcome. */
 export type ProbeOutcome =
   | { kind: "ok" }
   | { kind: "refused"; status: number }
+  | { kind: "timeout" }
   | { kind: "failed"; message: string };
 
+/** Clock and timeout-factory seams for deterministic offline tests. */
+export interface ProbeTiming {
+  readonly now?: (() => number) | undefined;
+  readonly timeoutSignal?: ((milliseconds: number) => AbortSignal) | undefined;
+}
+
+/** The probe-call timeout. Production judge calls use the same duration. */
+export const PROBE_TIMEOUT_MS = 60_000;
+
 /**
- * N065: classify one probe response. The old gate — a bare substring
- * brace check — matched any brace-carrying text, so a refusal
- * rendered as prose with one brace read OK. A real completion PARSES as
- * JSON and carries a chat-completions "choices" array; anything else is a
- * failed leg (a refusal-as-data body with valid error JSON still fails the
- * choices check).
+ * N065: classify one probe response. A real completion parses as JSON and
+ * carries a chat-completions "choices" value. Anything else fails the leg.
  */
 export function classifyResponse(status: number, body: string): ProbeOutcome {
   if (status < 200 || status >= 300) return { kind: "refused", status };
@@ -45,22 +43,32 @@ export function classifyResponse(status: number, body: string): ProbeOutcome {
   }
 }
 
+function isTimeoutError(error: unknown, signal: AbortSignal | undefined): boolean {
+  const name =
+    typeof error === "object" && error !== null && "name" in error
+      ? (error as { name?: unknown }).name
+      : undefined;
+  return name === "TimeoutError" || (signal?.aborted === true && name === "AbortError");
+}
+
 /**
  * One probe call: fetch + classify, with the per-call attributable log
- * line (every line carries the account label, so interleaved peer output
- * stays attributable). Body verbatim from scripts/probe-judge.ts's timed
- * with fetchFn threaded and the endpoint normalization riding
- * judge-shared's normalizeEndpoint — called BARE: it returns the FULL
- * endpoint URL (the F006 drift-proofing export's documented shape).
+ * line. The timeout outcome stays distinct from transport and response
+ * failures so Slice 3 can reuse the whole prior account record.
  */
 export async function probeFetch(
   label: string,
   payload: unknown,
   account: LlmAccount,
   fetchFn: typeof fetch = fetch,
+  timing: ProbeTiming = {},
 ): Promise<ProbeOutcome> {
-  const started = Date.now();
+  const now = timing.now ?? Date.now;
+  const timeoutSignal = timing.timeoutSignal ?? ((ms: number) => AbortSignal.timeout(ms));
+  const started = now();
+  let signal: AbortSignal | undefined;
   try {
+    signal = timeoutSignal(PROBE_TIMEOUT_MS);
     const response = await fetchFn(normalizeEndpoint(account.baseUrl), {
       method: "POST",
       headers: {
@@ -68,10 +76,10 @@ export async function probeFetch(
         Authorization: `Bearer ${account.apiKey}`,
       },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(120_000),
+      signal,
     });
     const body = await response.text();
-    const elapsed = Date.now() - started;
+    const elapsed = now() - started;
     const outcome = classifyResponse(response.status, body);
     if (outcome.kind === "refused") {
       console.log(`probe: ${label} — ${elapsed}ms — HTTP ${response.status} REFUSED`);
@@ -82,7 +90,11 @@ export async function probeFetch(
     }
     return outcome;
   } catch (error) {
-    const elapsed = Date.now() - started;
+    const elapsed = now() - started;
+    if (isTimeoutError(error, signal)) {
+      console.log(`probe: ${label} — ${elapsed}ms — TIMEOUT`);
+      return { kind: "timeout" };
+    }
     const message = error instanceof Error ? error.message : String(error);
     console.log(`probe: ${label} — ${elapsed}ms — FAILED: ${message}`);
     return { kind: "failed", message };
@@ -92,16 +104,23 @@ export async function probeFetch(
 /**
  * Safety cap for the doubling ramp: the probe never fires more than 32
  * concurrent calls per account, even against an endpoint that never
- * refuses. Overrides the earlier stop-at-4 quota economy (2026-11-07
- * operator decision: maximal per-account concurrency requested). Worst
- * case is 2+4+8+16+32 = 62 verified calls per account per probe.
+ * refuses. Worst case is 2+4+8+16+32 = 62 verified calls per cold probe.
  */
 export const RAMP_MAX = 32;
 
+interface RampLevelResult {
+  readonly count: number;
+  readonly ok: number;
+  readonly refused: number;
+  readonly timeout: number;
+  readonly failed: number;
+  readonly authRefused: number;
+  readonly ms: number;
+}
+
 /**
- * Fire `count` bulk calls at once and classify each outcome; each call's
- * label names the account ("<account label> ramp L<count>") so interleaved
- * peer output stays attributable. Body verbatim with probeFetch.
+ * Fire `count` bulk calls at once and classify each outcome. Promise.all
+ * drains every peer before the caller classifies the level.
  */
 export async function rampLevel(
   count: number,
@@ -109,51 +128,169 @@ export async function rampLevel(
   account: LlmAccount,
   label: string,
   fetchFn: typeof fetch = fetch,
-): Promise<{ ok: number; refused: number; failed: number; ms: number }> {
-  const started = Date.now();
-  const results = await Promise.all(
+  timing: ProbeTiming = {},
+): Promise<RampLevelResult> {
+  const now = timing.now ?? Date.now;
+  const started = now();
+  const outcomes = await Promise.all(
     Array.from({ length: count }, () =>
-      probeFetch(`${label} ramp L${count}`, payload, account, fetchFn),
+      probeFetch(`${label} ramp L${count}`, payload, account, fetchFn, timing),
     ),
   );
   return {
-    ok: results.filter((result) => result.kind === "ok").length,
-    refused: results.filter((result) => result.kind === "refused").length,
-    failed: results.filter((result) => result.kind === "failed").length,
-    ms: Date.now() - started,
+    count,
+    ok: outcomes.filter((outcome) => outcome.kind === "ok").length,
+    refused: outcomes.filter((outcome) => outcome.kind === "refused").length,
+    timeout: outcomes.filter((outcome) => outcome.kind === "timeout").length,
+    failed: outcomes.filter((outcome) => outcome.kind === "failed").length,
+    authRefused: outcomes.filter(
+      (outcome) => outcome.kind === "refused" && (outcome.status === 401 || outcome.status === 403),
+    ).length,
+    ms: now() - started,
   };
 }
 
+/** Detailed result consumed by Slice 3. Timeout carries no new ceiling. */
+export type CeilingProbeResult =
+  | { readonly kind: "ok"; readonly ceiling: number }
+  | { readonly kind: "timeout" }
+  | { readonly kind: "failed"; readonly message: string };
+
+export interface CeilingProbeOptions {
+  readonly priorCeiling?: number | undefined;
+  readonly timing?: ProbeTiming | undefined;
+}
+
+type LevelVerdict =
+  | { readonly kind: "clean" }
+  | { readonly kind: "refused" }
+  | { readonly kind: "timeout" }
+  | { readonly kind: "failed"; readonly message: string };
+
+function classifyLevel(result: RampLevelResult): LevelVerdict {
+  if (result.failed > 0) {
+    return { kind: "failed", message: "one or more ramp calls failed" };
+  }
+  if (result.authRefused > 0) {
+    return { kind: "failed", message: "one or more ramp calls returned HTTP 401/403" };
+  }
+  if (result.timeout > 0) return { kind: "timeout" };
+  if (result.ok < result.count) return { kind: "refused" };
+  return { kind: "clean" };
+}
+
+async function runLevel(
+  count: number,
+  payload: unknown,
+  account: LlmAccount,
+  label: string,
+  fetchFn: typeof fetch,
+  timing: ProbeTiming,
+): Promise<RampLevelResult> {
+  const result = await rampLevel(count, payload, account, label, fetchFn, timing);
+  console.log(
+    `probe: ${label} — concurrency ${count} — ${result.ok}/${count} ok, ${result.refused} refused, ${result.timeout} timeout, ${result.failed} failed in ${result.ms}ms`,
+  );
+  return result;
+}
+
+function failedResult(verdict: LevelVerdict): CeilingProbeResult | undefined {
+  if (verdict.kind === "failed" || verdict.kind === "timeout") return verdict;
+  return undefined;
+}
+
+async function coldCeiling(
+  payload: unknown,
+  account: LlmAccount,
+  label: string,
+  fetchFn: typeof fetch,
+  timing: ProbeTiming,
+): Promise<CeilingProbeResult> {
+  for (let level = 2; level <= RAMP_MAX; level *= 2) {
+    const result = await runLevel(level, payload, account, label, fetchFn, timing);
+    const verdict = classifyLevel(result);
+    const terminal = failedResult(verdict);
+    if (terminal !== undefined) return terminal;
+    if (verdict.kind === "refused") {
+      console.log(`probe: ${label} — concurrency ceiling is below ${level}`);
+      return { kind: "ok", ceiling: Math.max(1, level / 2) };
+    }
+  }
+  return { kind: "ok", ceiling: RAMP_MAX };
+}
+
+function normalizePriorCeiling(value: number | undefined): number | undefined {
+  if (value === undefined || !Number.isSafeInteger(value) || value < 1) return undefined;
+  return Math.min(value, RAMP_MAX);
+}
+
+async function warmCeiling(
+  priorCeiling: number,
+  payload: unknown,
+  account: LlmAccount,
+  label: string,
+  fetchFn: typeof fetch,
+  timing: ProbeTiming,
+): Promise<CeilingProbeResult> {
+  const start = priorCeiling;
+  const first = await runLevel(start, payload, account, label, fetchFn, timing);
+  const firstVerdict = classifyLevel(first);
+  const firstTerminal = failedResult(firstVerdict);
+  if (firstTerminal !== undefined) return firstTerminal;
+
+  if (firstVerdict.kind === "clean") {
+    if (start === RAMP_MAX) return { kind: "ok", ceiling: RAMP_MAX };
+    const above = Math.min(start * 2, RAMP_MAX);
+    const second = await runLevel(above, payload, account, label, fetchFn, timing);
+    const secondVerdict = classifyLevel(second);
+    const secondTerminal = failedResult(secondVerdict);
+    if (secondTerminal !== undefined) return secondTerminal;
+    if (secondVerdict.kind === "clean") return { kind: "ok", ceiling: above };
+    console.log(`probe: ${label} — concurrency ceiling remains ${start}`);
+    return { kind: "ok", ceiling: start };
+  }
+
+  if (start === 1) return { kind: "ok", ceiling: 1 };
+  const below = Math.max(1, Math.floor(start / 2));
+  const second = await runLevel(below, payload, account, label, fetchFn, timing);
+  const secondVerdict = classifyLevel(second);
+  const secondTerminal = failedResult(secondVerdict);
+  if (secondTerminal !== undefined) return secondTerminal;
+  if (secondVerdict.kind === "clean") return { kind: "ok", ceiling: below };
+  console.log(`probe: ${label} — concurrency ceiling is below ${below}`);
+  return { kind: "ok", ceiling: Math.max(1, Math.floor(below / 2)) };
+}
+
 /**
- * Doubling ramp 2 -> 4 -> 8 -> 16 -> 32 (RAMP_MAX): each level fires
- * `level` concurrent verified bulk calls and the walk stops at the first
- * level that is not fully clean, so the ceiling reads as high as the
- * endpoint actually allows.
- * A refused level reads the ceiling below it; a failed call means a
- * broken endpoint, not a ceiling (return 0). The walk never fires a
- * level the previous one ruled out.
+ * Four-argument calls keep the current numeric caller contract. Calls with
+ * CeilingProbeOptions return the detailed result used by Slice 3.
  */
+export function findConcurrencyCeiling(
+  payload: unknown,
+  account: LlmAccount,
+  label: string,
+  fetchFn?: typeof fetch,
+): Promise<number>;
+export function findConcurrencyCeiling(
+  payload: unknown,
+  account: LlmAccount,
+  label: string,
+  fetchFn: typeof fetch | undefined,
+  options: CeilingProbeOptions,
+): Promise<CeilingProbeResult>;
 export async function findConcurrencyCeiling(
   payload: unknown,
   account: LlmAccount,
   label: string,
   fetchFn: typeof fetch = fetch,
-): Promise<number> {
-  for (let level = 2; level <= RAMP_MAX; level *= 2) {
-    const result = await rampLevel(level, payload, account, label, fetchFn);
-    console.log(
-      `probe: ${label} — concurrency ${level} — ${result.ok}/${level} ok, ${result.refused} refused, ${result.failed} failed in ${result.ms}ms`,
-    );
-    if (result.failed > 0) {
-      console.log(
-        `probe: ${label} — a ramp call failed — broken endpoint, not a concurrency ceiling`,
-      );
-      return 0;
-    }
-    if (result.ok < level) {
-      console.log(`probe: ${label} — concurrency ceiling is below ${level}`);
-      return level / 2;
-    }
-  }
-  return RAMP_MAX;
+  options?: CeilingProbeOptions,
+): Promise<number | CeilingProbeResult> {
+  const timing = options?.timing ?? {};
+  const priorCeiling = normalizePriorCeiling(options?.priorCeiling);
+  const result =
+    priorCeiling === undefined
+      ? await coldCeiling(payload, account, label, fetchFn, timing)
+      : await warmCeiling(priorCeiling, payload, account, label, fetchFn, timing);
+  if (options === undefined) return result.kind === "ok" ? result.ceiling : 0;
+  return result;
 }

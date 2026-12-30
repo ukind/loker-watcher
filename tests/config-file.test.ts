@@ -733,10 +733,17 @@ describe("per-surface keyword lists", () => {
       "product designer",
       "visual designer",
     ];
-    for (const value of ["graphic indonesia", "design jakarta"]) {
+    for (const value of ["design jakarta"]) {
       const surface = config.surfaces.find((s) => s.value === value);
       assert.deepEqual(surface?.keywords, design);
       assert.equal(surface !== undefined && "negativeKeywords" in surface, false);
     }
+    // The narrow `graphic indonesia` design surface was replaced (a1738165)
+    // by the broad generic `indonesia` surface: it exists and carries no
+    // per-surface keyword list.
+    const replacement = config.surfaces.find((s) => s.value === "indonesia");
+    assert.notEqual(replacement, undefined);
+    assert.equal(replacement !== undefined && "keywords" in replacement, false);
+    assert.equal(replacement !== undefined && "negativeKeywords" in replacement, false);
   });
 });

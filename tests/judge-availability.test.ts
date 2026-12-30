@@ -152,8 +152,8 @@ describe("checkJudgeAvailability", () => {
 
   it("the probe URL normalizes a bare base URL and tolerates a full endpoint", async () => {
     const accounts: LlmAccount[] = [
-      { baseUrl: "https://one.api/v1", apiKey: "k1", model: "m1" },
-      { baseUrl: "https://two.api/v1/chat/completions", apiKey: "k2", model: "m2" },
+      { id: "acct-one", baseUrl: "https://one.api/v1", apiKey: "k1", model: "m1" },
+      { id: "acct-two", baseUrl: "https://two.api/v1/chat/completions", apiKey: "k2", model: "m2" },
     ];
     const { fetchFn, urls } = fetchByHost({ api: () => ok("ok") });
     const result = await checkJudgeAvailability(accounts, fetchFn);

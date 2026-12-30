@@ -8,6 +8,12 @@
 
 /** One LLM account from the LLM_ACCOUNTS pool (ordered; index 0 is tried first). */
 export interface LlmAccount {
+  /**
+   * Stable operator label and the versioned ceilings-file key. The parser
+   * trims the id and requires uniqueness across the pool. During migration,
+   * probedAt, version, and accounts are reserved to avoid ambiguous flat state.
+   */
+  id: string;
   baseUrl: string;
   apiKey: string;
   model: string;
