@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-30T09:05:29.483Z",
+  "writtenAt": "2026-12-30T09:29:07.838Z",
   "posts": [
     {
       "platform": "linkedin",
@@ -32,11 +32,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543849071686397952",
-      "text": "We're hiring a Full-stack Engineer at Nopini.\nNopini is an AI agent that answers customer chats and phone calls for businesses in Indonesia. When a conversation needs a person, their team can take over at any time.\n\nYou'll work directly with the founder and take features from idea to production.\nWhat you'll work on:\n• The team inbox, WhatsApp broadcasts, and AI agent settings\n• Integrations with the WhatsApp API, payment, and e-commerce platforms\n• APIs and webhooks that stay reliable as message volume grows\n\nWhat we're looking for:\n• Experience building and maintaining web apps used by real users\n• Strong TypeScript, React, and Node.js\n• Good understanding of PostgreSQL, REST APIs, and webhooks\n• Experience with automated tests and Git\n• WhatsApp Business API, LLM features, or React Native experience is a plus\n\nFull-time, remote from anywhere in Indonesia.\n\nTo apply, email careers@nopini.com with the subject \"Full-stack Engineer - [Your full name]\". Include your CV, a link to something you've built, and a short note on your part in it.\nKnow someone who would be a good fit? Tag them or share this post.\n#Nopini #Hiring",
+      "id": "urn:li:activity:7543893494210383872",
+      "text": "📢📢Open Position📢📢\n*PT Samjin Research Indonesia* is building a new software development center in Jakarta, and you could be one of its founding engineers. We are growing a team to own the software behind the ThingsOne smart-home range: AIoT hubs, sensors, IP cameras and trackers, plus the on-device AI, firmware and mobile apps that make them smart. If you want to shape an engineering center from day one and ship software that runs inside real devices in people's homes, we would like to meet you.\n*Mobile App Developer (IoT)*\nDivision: R&D, PT Samjin Research Indonesia \n· Experience: 1-6 years (Fresh Graduate welcome to apply)\n· Location: Menara Batavia, Central Jakarta \n· Type: Full-time \nMake our devices easy to set up and a pleasure to use. You will build the mobile experiences that connect ThingsOne hubs, cameras, sensors and trackers to people's phones and to the Matter, Apple and Google ecosystems.\n*What you will do*\n•\tDevelop and maintain iOS and Android features for device onboarding, control, status and notifications\n•\tImplement BLE and Wi-Fi provisioning flows and Matter commissioning so a new device is set up in minutes\n•\tBuild camera features: live view, event clips, AI detection alerts (person, pet, baby cry) and settings\n•\tBuild tracker features: finding a device on a map, ring and alert, and lost-mode flows tied to Apple Find My and Google Find My Device\n•\tDeliver in-app firmware (OTA) update flows and clear device error and recovery states\n•\tWork with embedded, AI and server engineers to define APIs, then test on real devices and a wide range of phones\n*Requirements*\n•\t2-6 years of mobile app development experience, with at least one shipped app on iOS or Android\n•\tProficiency in Kotlin or Swift (or Flutter or React Native with solid native knowledge)\n•\tExperience with Bluetooth Low Energy on mobile: scanning, pairing, GATT communication and background behavior\n•\tExperience with REST or MQTT APIs, push notifications and secure local storage of credentials\n•\tExperience with IoT products or connected-device apps, including onboarding and device state sync\n•\tBachelor's degree in Computer Science or a related field, or equivalent experience\n*Preferred*\n•\tExperience with smart-home platform integration, Matter or Thread commissioning, or Apple Home and Google Home\n•\tExperience with video streaming (WebRTC or RTSP) or camera apps\n•\tExperience with location, maps and tracker or finding-network features\n•\tExperience with CI/CD, automated UI testing and app store release management\n•\tStrong attention to UX: you can improve a setup flow by watching where users get stuck\n*Why join*\nYour work reaches users directly: setup quality and app reliability decide how our products are rated, and you will see the effect in real feedback.",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543849070524817408",
-      "timestamp": "2026-12-30T01:22:56.628Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543893493065199616",
+      "timestamp": "2026-12-30T04:19:27.783Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -46,11 +46,39 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543963196508880896",
-      "text": "Global investment in clean energy technologies is continuing to expand, with investment expected to reach approximately US$2.2 trillion in 2026, almost twice the amount invested in fossil fuels. However, investment in mining and exploration projects supplying critical minerals is not increasing at the same pace, potentially creating future supply shortages for battery storage, hydrogen, electric vehicles, and other clean technologies. The growing gap between mineral demand and investment in new production capacity presents opportunities for mining companies and exploration developers, particularly those supplying lithium, copper, nickel, and other strategic materials. Nevertheless, financing constraints, commodity price volatility, and lengthy project development timelines remain significant challenges for the mining sector.\n\nhttps://lnkd.in/gjARit5v?",
+      "id": "urn:li:activity:7543873536193585153",
+      "text": "Can satellite data and algorithms help us see forest fire surges coming before the haze hits? \n\nThat was the question my teammates (Moh Daviansyah Muhidin Kala, Muhamad Haidar Varian Mappasere, Yardan Akmal Jiddan Aulia, Muhammad Najwan Azhim Muntazhar) and I explored for our final project in Introduction to Data Science, hands down one of my favorite classes in my 5th semester!\n\nOur paper, \"Forecasting Monthly Wildfire Hotspots in Indonesia: A Comparison of Count Models and Machine Learning Using Satellite Data,\" evaluates how accurately different statistical and machine learning models can forecast fire hotspots one month ahead, judged primarily using one key yardstick:RMSE (Root Mean Squared Error), an accuracy metric that heavily penalizes big prediction misses (which matter most during severe fire spikes).\n\nData: We combined 12+ years of monthly NASA satellite fire detections (VIIRS) with satellite rainfall records (CHIRPS) across all 33 Indonesian provincial units from 2014 to 2025, 4,752 province-months in total.\n\nMethodology: Using only information known before each target month (past hotspot counts and rainfall from 1 to 3 months prior), we pitted traditional statistical count models (Poisson andNegative Binomial) and machine learning (Decision Tree andRandom Forest) against simple rules of thumb (like assuming next month looks just like last month). We trained on 2014–2021, tuned on 2022–2023, and tested on unseen 2024–2025 data.\n\nFindings\nFires cluster sharply: Just six regions in Sumatra and Kalimantan account for 60.5% of all national hotspots, and 70.1% happen between August and October.\nSimpler statistics held their own against ML: APoisson model incorporating past rainfall achieved the lowest validation RMSE (589) and beat simple rules of thumb on test RMSE (565 vs. 629), matching the 500-treeRandom Forest (565.3), though much of that edge came from how well it handled post-surge drop-offs in West Kalimantan.\nRain and momentum matter: Last month’s hotspot count was the strongest signal overall, while rainfall over the previous three months significantly reduced expected fire counts.\n\nLimitations\nReactive to sudden spikes: Because the models only look backward at recent months without forward-looking climate forecasts (like El Niño indices), they react after an abnormal surge begins and tended to overpredict during calmer years (2024–2025).\nHotspots aren't total fires: Satellites detect active heat pixels (which clouds can block), not exact burned area, and our test window covered only two relatively mild fire years.\n\nHuge thanks to Pak Arip Muttaqien,M.Sc., Ph.D. for an unforgettable semester bringing data science to life! Full paper attached below.\n\n#DataScience #MachineLearning #WildfireForecasting #SatelliteData #EnvironmentalEconomics #ClimateData #FEBUI",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543963195774947328",
-      "timestamp": "2026-12-30T08:56:26.106Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543873534670876672",
+      "timestamp": "2026-12-30T03:00:09.421Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7543684992518823936",
+      "text": "Front-End Developer\n\n⚡ Ditangkap di postingan rekrutmen LinkedIn — sebelum mencapai papan pekerjaan.\n\n📍 Indonesia\n💰 USD 18360-24840/year\n\nClient memerlukan pengembang front-end untuk mendukung inisiatif teknologi, fokus pada pengembangan antarmuka dengan React Js dan Vite Js. Kandidat harus memiliki pengalaman dengan PostgreSQL, Redis, RabbitMQ, Docker, Kubernetes, Git, CI/CD, API Design, Microservices, dan System Architecture.\n\n✍️ Your application is already drafted — review & send in one click.\n🔗 Apply free (first one's on us): https://lnkd.in/gfeTuJT3\n\nHundreds of fresh remote tech roles land on Freelanly every day — caught from LinkedIn hiring posts before the boards. Be first: freelanly.com\n\nTelegram: https://t.me/PCFTI\n🇪🇸 Síguenos en español: https://lnkd.in/dthNCFqz\n🇸🇦 تابعنا بالعربية: https://lnkd.in/dvfsy_Rd\n🇮🇳 हिंदी में फॉलो करें: https://lnkd.in/dxavg7Wj",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543684991839346688",
+      "timestamp": "2026-12-29T14:30:57.106Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7543963999265214464",
+      "text": "As Mensa Collaborates Across Borders, Mensa PH's Jan So Cracks the Global Mensa Challenge for the Philippines\n\nWhat happens when eight national Mensa chapters team up to build a cross-border puzzle hunt? You get an international test of logic, teamwork, and curiosity.\n\nThe results of the Global Mensa Challenge are officially in. Across eight countries, 45 participants took on the holiday brainteaser. The field was nearly an even split between Mensa members at 51.1% and members of the public at 48.9%.\n\nTo bring this worldwide initiative to life, participants had to solve seven distinct puzzles hosted by Mensa chapters in Italy, Bosnia and Herzegovina, Germany, Indonesia, Spain, Canada, and India to gather secret letters. Solvers then used Mensa Philippines' special clue to arrange those letters into the right sequence and unlock the final password.\n\nSpain led global participation with 33.3% of all entries, followed by Italy at 22.2%. Canada and Indonesia each contributed 15.6%. Bosnia and Herzegovina and Germany followed at 4.4% each, while India and the Philippines rounded out the tally at 2.2% apiece.\n\nEach participating country set out to recognize its first member and non-member solvers. With no non-member entries recorded from the Philippines, Mensa Philippines member Jan So emerged as our sole national winner. While member winners do not receive a physical prize beyond the thrill of solving the puzzle, Jan earns our highest accolades and recognition.\n\nProfessionally, Jan works as an IT consultant and developer who builds applications and systems for companies. Outside of work, he enjoys gaming, traveling, camping, and hiking.\n\nJan shared that seeing the challenge online sparked an immediate interest because it invited him to solve puzzles alongside the general public. The experience brought back memories of solving and winning newspaper puzzle contests in the past. \n\nAs a dedicated puzzle fan, the format also reminded him of the Netflix strategy series The Devil's Plan. Imagining himself as a contestant on the show motivated him to see the challenge through to the finish.\n\nThank you to every solver and partner chapter who made this international collaboration a success. Follow Mensa Philippines to see where our curiosity takes us next!\n\n#MensaPhilippines #GlobalMensaChallenge #Mensa #ProblemSolving #GlobalCollaboration",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543963996136341504",
+      "timestamp": "2026-12-30T08:59:37.498Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -60,11 +88,25 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543959290823241728",
-      "text": "AI / ML Engineer @Accenture @Hyderabad – Apply: https://lnkd.in/e7wiRPJf\n\nLead Software Engineer - Python @EPAM @Office in India: Telangana, Hyderabad, Karnataka, Bengaluru, Maharashtra, Pune, Tamil Nadu, Chennai, Haryana, Gurugram – Apply: https://lnkd.in/ebjhmA8Z\n\nLLM Model Developer @Accenture @Hyderabad – Apply: https://lnkd.in/e-87iXXF\n\nRD Optics Manufacturing Test Engineering Manager @Nokia @India – Apply: https://lnkd.in/ekQw5tH2\n\nPersonal Banker - Friendship Heights @Wellsfargo @WASHINGTON, District of Columbia – Apply: https://lnkd.in/eYX8V2VN\n\nSecurity Engineer, Corporate Security @Coinbase @Remote - USA – Apply: https://lnkd.in/eRdPY7XV\n\nXfinity Sales Professional @Comcast @Harrisburg, Dauphin County, PA – Apply: https://lnkd.in/eAtApw9y\n\nPersonal Banker Bethel @Wellsfargo @BETHEL, Alaska – Apply: https://lnkd.in/exmMAXJ8\n\nProduct Manager - Veeva RIM @Veeva @Remote – Apply: https://lnkd.in/e76MpiVW\n\nConsultant Lead @NielsenIQ @United Kingdom – Apply: https://lnkd.in/ePuAfU5r\n\nOperator 3, Master Control @Comcast @Centennial, CO – Apply: https://lnkd.in/eBBFyaFH\n\nSenior Premier Banker, North Austin, DeNovo @Wellsfargo @GEORGETOWN, Texas – Apply: https://lnkd.in/eXYQb56d\n\nSenior Data Analyst - Emerging Payments & AirKey @CapitalOne @New York, NY – Apply: https://lnkd.in/ePasGiQU\n\nBusiness Banker (LO) Encinitas, CA @Wellsfargo @ENCINITAS, California – Apply: https://lnkd.in/esKVFbCg\n\nPrincipal AI Software Engineer (CORA AI) @Palo Alto Networks @Petach Tikva, Israel – Apply: https://lnkd.in/eRJkNRXF\n\nXfinity Retail Sales Consultant @Comcast @Key Largo, FL – Apply: https://lnkd.in/eC3Ep5X8\n\nPersonal Banker Prescott Valley @Wellsfargo @PRESCOTT VALLEY, Arizona – Apply: https://lnkd.in/egqSH83d\n\nAssociate - Global Energy & Materials @McKinsey & Co @Osaka – Apply: https://lnkd.in/eK29YgXv\n\nPersonal Banker Hibbing Main @Wellsfargo @HIBBING, Minnesota – Apply: https://lnkd.in/eghcvdb9\n\nManager, Product Management - Enterprise Model Platforms @CapitalOne @McLean, VA – Apply: https://lnkd.in/ecQSJ87M\n\nSoftware Engineer (Flight TDM) @Traveloka @BSD City, Indonesia – Apply: https://lnkd.in/e_kTvrkg\n\n#NowHiring #Hiring #Jobs #JobAlert #TechJobs #Careerya\n\n104494 Job Posts Successfully Shared!\n\n📢 Get more job opportunities through our Telegram channel: https://t.me/careerya_jfjs",
+      "id": "urn:li:activity:7543956563204517888",
+      "text": "URGENT HIRING – IT PROFESSIONALS !!\n\nTalenvyra is expanding its talent search!\nWe are currently looking for experienced IT professionals to join an exciting project in the Banking & Financial Services industry.\n\nOPEN POSITIONS:\n- iOS Developer\n- Android Developer\n\nGENERAL QUALIFICATIONS:\n- Minimum 3 years of relevant professional experience.\n- Bachelor's Degree (S1/D4) in a relevant field.\n- Strong technical knowledge and experience relevant to the applied position.\n- Good analytical, problem-solving, and communication skills.\n\n📍 Placement: Jakarta, Indonesia\n\nReady for your next career opportunity?\n\nSubmit your updated CV through the following link:https://lnkd.in/gBsD4xe5",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543959289347088384",
-      "timestamp": "2026-12-30T08:40:54.918Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543895289359814656",
+      "timestamp": "2026-12-30T08:30:04.603Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7543960552251969536",
+      "text": "As 2026 comes to a close, one shift in global PC manufacturing has become impossible to ignore: supply chains are no longer just about exporting finished boxes.\nThis year, working closely with local brands, system integrators, and OEM partners across Southeast Asia, South Asia, and Europe, three clear lessons stood out:\n1. Localization is the new baseline, not a bonus.\nFrom TKDN requirements in Indonesia to Make in India and agile CTO assembly in Europe, partners don’t just need a hardware vendor—they need SKD/CKD kits, barebones, and clean BOM documentation built for smooth local production lines.\n2. Speed beats perfection when margins are tight.\nWinning a tender or capturing a seasonal window rarely waits for a 6-month development cycle. Having in-house motherboard R&D—turning board design into mass production in ~50 days, with custom BIOS and thermal tuning—has turned out to be the real competitive moat.\n3. Stability is the ultimate product feature.\nWhether it’s a silent Mini-PC mounted behind a 24/7 digital signage wall or an AIO deployed in schools and government offices, customers remember the supplier whose machines simply don’t fail.\nLooking ahead to 2027, our focus at Shenzhen Wandong Electronics remains simple:\nDeeper Intel & AMD multi-platform roadmaps for AIO PCs and compact Mini-PCs.\nSmarter SKD/CKD and barebone architectures designed to lower total landed and assembly costs.\nFaster engineering collaboration—from BIOS customization to compliance readiness (CE/ErP/BIS).\nGrateful to every partner, engineer, and buyer who trusted us in 2026.\nHere’s to building more resilient hardware together in 2027. Happy New Year!\n\n#Manufacturing #OEM #SKD #CKD #MiniPC #AllInOnePC #SupplyChain #MakeInIndia #TKDN #HardwareEngineering #2027Outlook",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543960551522234368",
+      "timestamp": "2026-12-30T08:45:55.666Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -74,11 +116,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543952773575401472",
-      "text": "recruitment-staff@everprox.com",
+      "id": "urn:li:activity:7543953854690705408",
+      "text": "Hi LinkedIn!\n\nNEMKO INDONESIA is currently looking for a motivated EMC Junior Test Engineer to join our team!\n\n📍 Placement: Cikarang, Indonesia\n📅 Application Deadline: January 15, 2027\n👇 Position details are available below.\n\nInterested candidates are welcome to apply!\n\n#Hiring #NemkoIndonesia #EMCJuniorTestEngineer #EMCTesting #EngineeringJobs #CareerOpportunity #Cikarang",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7542801635547430912",
-      "timestamp": "2026-12-30T08:15:01.085Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543953853973667840",
+      "timestamp": "2026-12-30T08:19:18.843Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -88,11 +130,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543951258076868609",
-      "text": "DFT Design Engineer @Altera @Bengaluru, Karnataka, India – Apply: https://lnkd.in/eNsqWWaN\n\nM365 Solution Designer @Nokia @India – Apply: https://lnkd.in/eBCiHmT2\n\nFinancial Plan & Analysis Senior Analyst @Accenture @Hyderabad – Apply: https://lnkd.in/eSptQ9xg\n\nCustom Software Engineer @Accenture @Hyderabad – Apply: https://lnkd.in/eJ-cebJu\n\nCustom Software Engineer @Accenture @Hyderabad – Apply: https://lnkd.in/exBaRmfG\n\nCustom Software Engineer @Accenture @Hyderabad – Apply: https://lnkd.in/ejKu6YQR\n\nSr. Developer @Cognizant @Chennai, Tamil Nadu, India – Apply: https://lnkd.in/eh3U-EPJ\n\nDevelopment Engineer 3 (BUS-F0172) @Comcast @Chennai, Tamil Nadu – Apply: https://lnkd.in/eZXuKzNt\n\nVariable Schedule Team Member @DoorDash @Houston, TX – Apply: https://lnkd.in/exxgGnbK\n\nLab Head, In Vivo Pharmacology, Immunology @Novartis @Basel (City) – Apply: https://lnkd.in/eUAExts7\n\nPersonal Banker New Hope Road @Wellsfargo @GASTONIA, North Carolina – Apply: https://lnkd.in/etgaq4hq\n\nSite Activation Leader @Parexel @Lithuania,  Remote – Apply: https://lnkd.in/e9qQfmFp\n\nProduct Design Manager @CapitalOne @New York, NY – Apply: https://lnkd.in/eTynYe_v\n\nDirector of Engineering, Database Excellence @Gitlab @Remote – Apply: https://lnkd.in/eaVpT-bP\n\nMaster Thesis in the field of Electrical Systems Engineering (d/f/m) @Airbus @Hamburg - Finkenwerder – Apply: https://lnkd.in/eScMBkQq\n\nPersonal Banker Winter Park Aloma @Wellsfargo @WINTER PARK, Florida – Apply: https://lnkd.in/e2KHW2-g\n\nResidential Installation & Service Technician @Comcast @Springfield, IL – Apply: https://lnkd.in/erR_w2yq\n\nPricing Senior Data Analyst @Traveloka @BSD City, Indonesia – Apply: https://lnkd.in/etnztyQs\n\nSite Quality Head (Associate Director) @Novartis @Carlsbad – Apply: https://lnkd.in/eSszUx3C\n\nSr. Engineering Manager - (Console) @Palo Alto Networks @San Francisco, California, United States of America – Apply: https://lnkd.in/eHBS8CrH\n\nFull-stack Engineer 4 @CapitalOne @San Francisco, CA – Apply: https://lnkd.in/eMStGq3v\n\n#NowHiring #Hiring #Jobs #JobAlert #TechJobs #Careerya\n\n104473 Job Posts Successfully Shared!\n\n🔥 Looking for more opportunities? Visit Careerya: https://lnkd.in/degWp46R",
+      "id": "urn:li:activity:7543952131070935040",
+      "text": "EQUINOX NUSANTARA VENTURES IS HIRING!\n\nPT Equinox Nusantara Ventures (PTENV) is an Indonesian offshore energy Operations & Maintenance (O&M) joint venture between FPSO Ventures (Malaysia) and PT Perusahaan Pelayaran Equinox (PPE), with a primary focus on operating and maintaining FLNG Alam Guyub, Indonesia’s first FLNG unit in West Papua.\n\nAVAILABLE POSITION:\n1. Marine Superintendent\n2. Marine Supervisor\n3. Marine Panel Operator\n4. Rotating Equipment Engineer\n5. Instrument Equipment Engineer\n6. Inspection Engineer\n7. Marine Engineer\n8. Hull & Marine Planner\n9. Fitter/Welder\n10. Oiler/Greaser\n11. ICSS Technician\n\nGENERAL REQUIREMENTS:\n1. Have relevant experience in the LNG industry\n2. Proven technical knowledge & experience relevant to the applied position.\n3. Fluent in English both spoken & written.\n4. Must hold valid professional certifications relevant to the position.\n\nSubmit your CV to: recruitment@equinoxventures.co.id\nSubject Email: Position_Full Name\n\n#LNGCareer #FLNG #WestPapua #Indonesia #oilandgas",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543951256214503439",
-      "timestamp": "2026-12-30T08:08:59.762Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543952130500546560",
+      "timestamp": "2026-12-30T08:12:27.900Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -116,11 +158,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543926163409219585",
-      "text": "🚨 URGENT #HIRING: QA Engineer (Join ASAP) 📍South Jakarta (Jaksel) | \n👉Apply here: https://bit.ly/IYKRATech\n\nWe’re urgently looking for a detail-oriented QA Engineer who understands banking workflows and can ensure product quality from test design through UAT sign-off.\n\nKey Responsibilities:\nCreate and organize manual and automated test scenarios\nTranslate business requirements from documents such as BRDs\nPrepare and manage testing artifacts, including Evidence Documents and UAT sign-off minutes (BA UAT)\nBuild automated test scripts using Selenium orKatalon\nReport bugs and track defects through resolution\nCollaborate closely with engineering and development teams\n\nRequirements:\nBachelor’s degree in Informatics, Computer Science, Mathematics, Statistics, or Electrical Engineering (min. GPA 2.75)\nAt least 12 months of experience in programming or QA\nStrong understanding of banking business processes and transaction flows\nStrong plus: Proven hands-on experience in thebanking or financial services sector\nAble to join in thesecond or third week of January 2026\n\n👉 Apply here: https://bit.ly/IYKRATech\n#UrgentHiring #Hiring #QAEngineer #QualityAssurance #SoftwareTesting #TestAutomation #Selenium #Katalon #Fintech #BankingTech #TechCareers #SouthJakarta #Jaksel #IYKRA",
+      "id": "urn:li:activity:7543921433005993984",
+      "text": "WE ARE HIRING] DRAFTER\n\nPT Bakrie Metal Industries is looking for a Drafter to join our Engineering Team.\n\nKey Qualifications:\n• Minimum Diploma (D3) or Bachelor's (S1) Degree in Civil Engineering, Drafting, or a related discipline.\n• Minimum 2-5 years of drafting experience in civil and structural projects.\n• Proficient in AutoCAD and/or Tekla Structures.\n• Familiar with engineering drawings, drafting standards, and BIM workflows.\n• Good understanding of reinforced concrete and structural steel detailing.\n• Experience in GA Drawings, Shop Drawings, Reinforcements Drawings, and As-Built Drawings.\n• Familiar with engineering document control and drawing revision management.\n• Good knowledge of construction detailing and fabrication requirements.\n• Able to coordinate effectively with engineers, project teams, and document control personnel.\n• Willing to work at either Head Office or Project Site as required.\n• Preferably residing in the Greater Jakarta area (Jabodetabek)\n\nHow to Apply:\nPlease submit your updated CV along with your Portfolio (PDF format) to:\n📩hrd.bmi@bakriemetal.co.id\nSubject Email: Drafter - [Your Name]\n\nPlacement: PT Bakrie Metal Industries & Site Projects\n\nDeadline: January 08th 2027\n\n#LokerTerbaru #LokerDrafter #LokerTeknikSipil #LowonganKerja #HiringNow #RecruitmentIndonesia #CivilEngineeringJobs #CivilStructural #Construction #Infrastructure #EngineeringJobs #Recruitment #EngineeringJobs #OilAndGasIndustry #PTBakrieMetalIndustries",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543926160632524800",
-      "timestamp": "2026-12-30T06:29:16.727Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543921431546486784",
+      "timestamp": "2026-12-30T06:10:28.911Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -172,11 +214,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543965327458705408",
-      "text": "Indonesia intensifies its fight against IUU fishing in 2026—detaining 154 vessels through September, expanding marine protected areas to 31.6M hectares, and securing new regional reporting and hot-pursuit agreements under RPOA-IUU in Jakarta. https://buff.ly/sIC0JAa",
+      "id": "urn:li:activity:7543971000720412672",
+      "text": "IFG Progress Macroeconomic Monitor | December 2026\n\nClosing 2026, Looking Ahead to 2027: The Rising Cost of Economic Resilience\nAs we approach 2027, the economic question is not simply how fast Indonesia will grow, but how much it will cost to sustain that growth. Our December edition highlights four developments worth closer attention.\n1. Similar growth expectations, but different views on financial conditions.\nMost institutions project Indonesia's economic growth at around 5.0–5.3% in 2027. Yet BI-Rate forecasts range from 5.25% to 6.75%, while rupiah projections range from Rp17,800 to Rp18,900 per US dollar. For businesses, uncertainty surrounding borrowing costs and exchange rates may matter more than marginal differences in GDP growth projections.\n2. Stronger manufacturing activity may not necessarily translate into stronger profitability.\nIndonesia's Manufacturing PMI reached 54.8 in November 2026, its highest since October 2021. However, wholesale inflation reached 7.2%, against consumer inflation of around 3.0%. Manufacturers appear to be absorbing part of the rising production costs. Stronger industrial activity could therefore coexist with narrower corporate margins in 2027.\n3. Indonesia's fiscal flexibility could become increasingly constrained.\nThe 2027 state budget assumes oil prices of US$75 per barrel and an exchange rate of Rp17,500 per US dollar. Some simulations suggest that oil at US$90 and a rupiah of Rp18,500 could push the fiscal deficit to 2.96% of GDP. Projected interest payments of Rp650.3 trillion are almost equivalent to the entire planned fiscal deficit.\n4. Financial and insurance sector risks may extend beyond conventional macroeconomic indicators.\nInvestment credit grew by 19.33% YoY in November, against consumer credit growth of 4.44%, while the guarantee industry's claims ratio reached 96.01% in Q2 2026. Higher borrowing costs could put pressure on credit quality, while rupiah depreciation could increase insurance claims costs even when headline inflation remains contained. Claims inflation and borrower cash flows deserve closer attention in 2027.\n\nThis report was prepared by Mohammad Alvin Prabowosunu, Nada Serpina and me fromIndonesia Financial Group (IFG) Progress,Emil Muhamad fromBahana TCW Investment Management, Razqi Kurniawan fromBahana Sekuritas, and Ranadya Ainaya Putri our research assistant at IFG Progress from FEBUI.\n\nLink to the report:https://lnkd.in/gxjjFGKh\n\nThe views expressed are solely those of the authors and do not represent the official positions of their respective institutions. This report is intended for research and informational purposes and does not constitute investment advice. All errors and omissions remain the responsibility of the authors.\n\nThank you, 2026, for the lessons and experiences. We welcome 2027 with greater optimism and renewed expectations, despite the challenges and uncertainties that lie ahead.",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543965326577778688",
-      "timestamp": "2026-12-30T09:04:54.164Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543970999118262274",
+      "timestamp": "2026-12-30T09:27:26.775Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -186,15 +228,15 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543965017247870976",
-      "text": "Happy New Year to all of you! ✨ Looking back on some of the highlights of 2026, it was another special year of progress for Novonesis and biosolutions. We expanded our global footprint, invested in our capabilities and continued to deliver on our promises to customers.\n\nWe wish you all the very best for the new year.❤🥂\n\nHere are some of the things we will remember 2026 for: \n\n▪️ Reached a milestone, running our operations on 100% renewable electricity.\n\n▪️ Recognized as the top innovation company in Denmark with 178 patent applications in the past year. \n\n▪️ Expanded our global production capacity through the acquisition of a new production facility in Rayong, Thailand.\n\n▪️ Ranked among top employers in Denmark, India and the U.S.\n\n▪️ Named among 50 companies highlighted by Fortune Magazine on their 'Change the World 2026' list.\n\n▪️ Improved water restoration and recycling in global operations, raising our ambitions to save 15% more water and restore 20 billion litres of water by 2030. \n\n▪️ Acquired yeast innovation company MicroBiogen and welcomed new colleagues in Australia.\n\n▪️ Invested €600 million in Patalganga, India, building a next-generation enzyme production facility.\n\n▪️ Reached six out of six of our sustainability targets, including reducing scope 1 and 2 GHG emissions by 67% from a 2018 baseline. \n\n▪️ Bringing our expanded production site in West Allis, Wisconsin into operation, significantly increasing our capacity to service a growing dairy market. \n\n▪️ Celebrated the opening of our new office in Jakarta, Indonesia for further growth in the APAC region.\n\n#biosolutions #novonesis #happynewyear",
+      "id": "urn:li:activity:7543959462089412608",
+      "text": "2026, city by city.\n\nCyberSecAsia spent the year with the cybersecurity community across Southeast Asia: Manila, Kuala Lumpur, Jakarta, Bangkok and Ho Chi Minh City.\n\nThis is a year review told as a route, not as one room.\n\nIn February, CyberSecPhil Conference 2026 met in Manila under the theme Security That Accelerates Innovation. The post-event report records 250+ delegates, 431 overall attendees, 47 speakers and 23 sessions. Days later, the Asia AI Infrastructure Malaysia Summit 2026 brought over 200 senior leaders to Kuala Lumpur, where the discussion tied AI leadership to infrastructure, sovereignty, and trust, identity and governance.\n\nIn May, CyberSecMalaysia Conference 2026 gathered 430 delegates and 644 overall attendees in Kuala Lumpur. The programme covered AI security and governance, cyber resilience, digital trust and identity, cloud security, and critical infrastructure protection.\n\nIn July, CyberSecIndonesia Summit 2026 welcomed 387 overall attendees, including 289 delegates, in Jakarta, under the theme Cyber Defense That Accelerates Digital Velocity. Financial services and banking were the largest classified delegate segment, at 30.4%.\n\nIn October, CyberSecThailand Summit 2026 welcomed 249 total attendees in Bangkok, under Resilience by Design: Securing Thailand’s AI-Driven Digital Economy. The report records 203 delegates from more than 20 industries.\n\nCyberSecVietnam Summit 2026 is part of the same series, in Ho Chi Minh City.\n\nThe figures stay with the event that reported them. Delegate counts and overall attendance are not the same measure, so they are not added into one total.\n\nWhat carried across the route was practical: security as a condition for innovation, AI that has to be governed, infrastructure and identity, and cyber defence that keeps pace with digital change. The rooms drew banking and finance, insurance, government, healthcare, energy, manufacturing, telecommunications and technology.\n\nThe route continues in 2027, across CyberSecAsia and Enterprise AI:\nCyberSecPhil Conference 2027 · 17–18 February · Manila\nAsia AI Infrastructure Malaysia Summit 2027 · 24 March · Kuala Lumpur\nEnterprise AI Summit Indonesia 2027 · 22 April · Jakarta\nCyberSecMalaysia Conference 2027 · 26–27 May · Kuala Lumpur\nCyberSecIndonesia Summit 2027 · 14 July · Jakarta\nEnterprise AI Summit Philippines 2027 · 5 August · Manila\nCyberSecThailand Summit 2027 · 8 September · Bangkok\nEnterprise AI Summit Malaysia 2027 · 24 September · Kuala Lumpur\nCyberSecVietnam Summit 2027 · 4 November · Ho Chi Minh City\nEnterprise AI Summit Singapore 2027 · 18 November · Singapore\n\n#CyberSecAsia #Cybersecurity #SoutheastAsia",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543965015071154177",
-      "timestamp": "2026-12-30T09:03:40.204Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543959458901786624",
+      "timestamp": "2026-12-30T08:41:35.751Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "indonesia"
+          "value": "design jakarta"
         }
       ]
     },
@@ -214,25 +256,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543942016301461504",
-      "text": "We're hiring! 🔎\nI'm looking for candidates for these urgent roles in Indonesia:\n1️⃣ Database Administrator – Jakarta\n• Bachelor's degree; 2+ years of experience preferred\n• PostgreSQL, Oracle, MySQL, SQL Server, SingleStore and SQL tuning\n• Backup and recovery, replication, clustering and Google Cloud SQL\n\n2️⃣ IT Security Support (Junior) – Jakarta\n• 1–2 years in IT security recommended\n• Endpoint security, patch management and SOC alert mitigation\n• Fortigate, CrowdStrike, Aruba NAC and F5; immediate joiners only\n\n3️⃣ UI/UX Designer (Insurance Core System) – Jakarta\n• 5+ years of experience, Bachelor's degree (IT preferred)\n• Figma or similar, wireframes, prototypes and accessibility (WCAG)\n• Integrated Core System design and insurance process knowledge\n\n4️⃣ Site Reliability Engineer (SRE) – West Jakarta\n• 3+ years handling 24/7 high-availability production systems\n• Linux, Docker, Kubernetes, Terraform and AWS or GCP\n• CI/CD, Prometheus, Grafana and high-traffic systems\n\n5️⃣ Odoo System Engineer – Jakarta\n• 1–2 years of experience; Diploma, Bachelor's or equivalent experience\n• Strong Odoo (functional and framework) and Python skills\n• Odoo module development and customization; immediate joiners\n\n📍 Fully on-site\n📄 12-month contract\nInterested? Send your CV (PDF) to 08987081243 or DM me with the role and your notice period.\nKnow someone who'd be a great fit? Tag them in the comments 🙏\n#Hiring #ITJobs #JakartaJobs #DatabaseAdministrator #CyberSecurity #UIUX #SRE #Odoo",
+      "id": "urn:li:activity:7543933902487465984",
+      "text": "📑✏️ The hardest part of mapping a High-Level Design (HLD) for banking DC-DRC migration and disaster recovery. \n\nFor Indonesian banks, it is rarely about the backup tools or replication links. What sits on the line is operational continuity, OJK audit readiness, and reliable payment services.\n\nFrom what I see with local banking IT teams, most migration headaches start before any workload moves. Defining orchestration layers, secure inter-DC links across sites separated by risk and regulatory needs (like Jakarta to Cibitung), and clear recovery flows upfront lets teams make grounded calls instead of guessing under pressure.\n\nA solid HLD aligns engineering plans with boardroom confidence. When a live migration, annual DR drill, or sudden outage hits, your team executes a tested plan instead of scrambling to react.\n\nClear architecture cuts uncertainty before it turns into downtime.\n\nIn local banking projects, that upfront blueprint is often what separates a smooth cutover from a stressful audit finding. Planning a DC-DRC migration or reviewing your failover setup ahead of your next OJK or BI audit? Send me a DM and let's talk.",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543942015613521920",
-      "timestamp": "2026-12-30T07:32:16.351Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7543950802437099520",
-      "text": "🚀 We Are Hiring!\n\n📌 Position : PRESALES\n💼 Status   : Full Time\n📍 Location : DKI Jakarta\n\n✅ Minimum Prerequisites:\n• Experience : Min. 5 years\n• Education  : Bachelor degree\n\n📋 Role Description:\nWe are looking for an experienced Presales professional who can understand customer needs and turn them into practical, compelling, and implementable IT solutions.\n\nYou will work closely with customers, Sales, and technical teams to shape solutions, prepare proposals, conduct presentations and demos, support POCs, and participate in tender processes.\n...\n\n🎯 Role Responsibilities:\n• Understand customer requirements and translate them into appropriate IT solutions.\n• Design and develop solution architectures based on customer needs and business objectives.\n• Prepare technical proposals, presentations, product demos, and Proof of Concepts (POCs).\n• Work closely with Sales, Solution, and Delivery teams to develop feasible and competitive solutions.\n• Support technical discussions, clarification sessions, and tender processes.\n• Communicate technical solutions clearly to both technical and non-technical stakeholders.\n\n📝 Role Requirements:\n• Minimum 4 years of experience in Presales, Solution Engineering, Solution Architecture, or a related role.\n• Experience in client-facing and consultative solution development.\n• Broad understanding of enterprise IT, with exposure to areas such as infrastructure, cloud, and applications.\n• Experience preparing technical proposals and solution architecture.\n• Experience supporting product demonstrations, POCs, or technical validations.\n• Strong analytical and problem-solving skills, with the ability to manage multiple opportunities and priorities effectively.\n...\n\n🛠 Skill Set Requirements:\n• Solution Design & Architecture\n• Requirement Gathering & Solution Mapping\n• Technical Proposal Development\n• Presentation & Technical Communication\n• Product Demo & POC\n• Analytical & Problem Solving\n• Technical Stakeholder Engagement\n• Enterprise IT Knowledge\n\n📨 How to Apply:\nApply here 👉 https://lnkd.in/gjpVJRRY\n\n#hiring #recruitment #karir #loker",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543950800478326785",
-      "timestamp": "2026-12-30T08:07:11.129Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543901692862517248",
+      "timestamp": "2026-12-30T07:00:01.867Z",
       "surfaces": [
         {
           "type": "linkedin",
