@@ -167,7 +167,7 @@
    "linkedinWakeMaxMinutes":45,
    "platforms":{
       "linkedin":true,
-      "threads":true,
+      "threads":false,
       "glints":false
    },
    "reasoningEffort":"high",
