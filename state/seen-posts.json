@@ -77414,7 +77414,10 @@
     "urn:li:activity:7544160399345041408": "2026-12-31T00:22:56.810Z",
     "urn:li:activity:7544153057547452416": "2026-12-31T00:22:56.810Z",
     "urn:li:activity:7544185492997840896": "2026-12-31T00:22:56.810Z",
-    "urn:li:activity:7544175517126639616": "2026-12-31T00:22:56.810Z"
+    "urn:li:activity:7544175517126639616": "2026-12-31T00:22:56.810Z",
+    "urn:li:activity:7544098737967497217": "2026-12-31T00:33:14.764Z",
+    "urn:li:activity:7544118734462930944": "2026-12-31T00:33:14.764Z",
+    "urn:li:activity:7544029168783482880": "2026-12-31T00:33:14.764Z"
   },
   "judgedPairs": {
     "4061796632718645360": {
@@ -309706,6 +309709,15 @@
     },
     "urn:li:activity:7544175517126639616": {
       "[[\"frontend\",\"front-end\",\"front end\",\"web developer\",\"web dev\",\"react\",\"vue\",\"next.js\",\"nextjs\",\"nuxt\",\"angular\",\"svelte\",\"typescript\",\"javascript\",\"software engineer\",\"full stack\",\"node js\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-31T00:22:56.810Z"
+    },
+    "urn:li:activity:7544098737967497217": {
+      "[[\"graphic designer\",\"graphic design\",\"desainer grafis\",\"ui designer\",\"ux designer\",\"product designer\",\"visual designer\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-31T00:33:14.764Z"
+    },
+    "urn:li:activity:7544118734462930944": {
+      "[[\"graphic designer\",\"graphic design\",\"desainer grafis\",\"ui designer\",\"ux designer\",\"product designer\",\"visual designer\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-31T00:33:14.764Z"
+    },
+    "urn:li:activity:7544029168783482880": {
+      "[[\"graphic designer\",\"graphic design\",\"desainer grafis\",\"ui designer\",\"ux designer\",\"product designer\",\"visual designer\"],[\"internship\",\"fresher candidate\",\"msbu\",\"accord\",\"Job from India\",\"Dikshatek\",\"remote india\",\"Liferay\",\"QA Quality Assurance\",\"techjobs360\",\"pay per hour\"]]": "2026-12-31T00:33:14.764Z"
     }
   }
 }
