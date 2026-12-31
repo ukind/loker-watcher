@@ -3,31 +3,31 @@
   "accounts": {
     "deepseek-v4.1-flash": {
       "ceiling": 32,
-      "probedAt": 1798527184,
+      "probedAt": 1798696672,
       "fingerprint": "2b0f7ea1adf427e5ad2096819e313283f76f9fa12f7b598bf7a16e6429031f49",
       "enabled": true
     },
     "deepseek-v4.1-flash-1017": {
-      "ceiling": 8,
-      "probedAt": 1798527146,
+      "ceiling": 2,
+      "probedAt": 1798696557,
       "fingerprint": "9282a723fdda004323dbec94362f75cc2c823280e3927aaf1a53bf414e31fe85",
       "enabled": true
     },
     "glm-5.3-flash": {
       "ceiling": 4,
-      "probedAt": 1798527308,
+      "probedAt": 1798696678,
       "fingerprint": "386e2a334e66fbaa2de16b2ea4ea4509a773da3787f4eb1d27597cb783ac4230",
       "enabled": true
     },
     "glm-5.3-flash-2": {
       "ceiling": 4,
-      "probedAt": 1798527259,
+      "probedAt": 1798696635,
       "fingerprint": "426c1a627b71afe16a2aa7a9a27c5acceb4e1c87770ecd4a98060af828ddb05e",
       "enabled": true
     },
     "glm-5.3-flash-surplus": {
       "ceiling": 32,
-      "probedAt": 1798527167,
+      "probedAt": 1798696622,
       "fingerprint": "58b548531d610f78b7d3af7fa0b6835fa9ee8c296116876bdb889c40c3997c55",
       "enabled": true
     }
