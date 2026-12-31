@@ -1,49 +1,7 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-31T08:23:28.331Z",
+  "writtenAt": "2026-12-31T08:47:29.476Z",
   "posts": [
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7544055668698415104",
-      "text": "🚀 Project Update: My Helpdesk & Ticket Management System is Now Full Stack!\nI'm excited to share another milestone in my development journey!\nAfter completing the backend of my Helpdesk & Ticket Management System using Java and Spring Boot, I've now developed the frontend using React and successfully brought the application together as a full-stack project. 🎉\n💻 Key Features Implemented:\n✅ Interactive Tickets Dashboard with summary cards.\n✅ Ticket Creation and Management.\n✅ Ticket Filtering by Status and Priority.\n✅ Ticket Assignment to Support Agents.\n✅ Ticket Status and Priority Updates.\n✅ Ticket Comments Management.\n✅ User, Team, and Category Management through an Admin Panel.\n✅ Pagination and API Error Handling.\n🛠️ Technology Stack\nBackend:\nJava 25\nSpring Boot 4.x\nSpring Data JPA\nHibernate\nPostgreSQL\nJakarta Validation\nSpringdoc OpenAPI (Swagger)\nFrontend:\nReact 19\nVite\nAxios\nReact Router DOM\nCSS3\nAPI Testing: Bruno\n📚What I Learned\nThis project gave me practical experience in connecting a React frontend with Spring Boot REST APIs, handling API responses and errors, managing application data, and building a more complete full-stack application.\nIt also helped me strengthen my understanding of frontend-backend communication and real-world application development.\n🔮 What's Next?\nI'm planning to implement Spring Security, JWT-based authentication, and role-based authorization to make the application more secure.\n🔗 GitHub Repositories:\nBackend:\nhttps://lnkd.in/dHnnYKuQ\nFrontend:\nhttps://lnkd.in/dyyKnwC9\nThis has been an important learning milestone, and I'm excited to keep improving my skills as a Java Full Stack Developer!\nFeedback and suggestions are always welcome! 🙌\n#Java #SpringBoot #ReactJS #FullStackDevelopment #JavaDeveloper #RESTAPI #PostgreSQL #FrontendDevelopment #BackendDevelopment #WebDevelopment #LearningJourney",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544055667922374657",
-      "timestamp": "2026-12-30T15:03:53.194Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "react jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7543982469222531072",
-      "text": "Indonesia's Metallurgical Coke Takeover\n\nFive years ago, Indonesia barely registered on the global metallurgical coke map. Today, it is the undisputed king of the seaborne trade. \n\nIn 2021, Indonesia exported just ~240 KT of met coke. By 2026, shipments surged past 9.1 million tonnes, dethroning long-standing global heavyweights China, Poland, Colombia, and Japan to capture the #1 spot and rewrite the global steel supply chain playbook over night. \n\nHow did a country with virtually no history of merchant cokeries pull off one of the fastest industrial takeovers in modern commodity history? \n\nIt comes down to three forces colliding at record speed:\n\n1. The Great Chinese Coking Pivot\nAs Beijing tightened domestic emission caps, energy controls, and capacity limits, Chinese coking and steel titans - Risun, Tsingshan, Nanjing, and Delong - didn't retreat. They poured over $3 billion into building 16+ million tonnes of state-of-the-art capacity in Central Sulawesi, moving from groundbreaking to first coke in just 24 to 30 months.\n\n2. Pro-Industrialisation Policy Tailwinds\nJakarta rolled out the red carpet for downstream industrial buildouts. Streamlined licensing, strategic industrial zone incentives, tax holidays, and aggressive infrastructure backing turned Sulawesi from remote coastline into a global heavy-industry powerhouse at breakneck pace. \n\n3. The Industrial Park Moat\nPlacing these mega-plants inside Indonesia Morowali Industrial Park (IMIP) created an unbeatable structural edge:\na. Plug-and-play scale: Shared power grids and dedicated deep-water berths slashed CAPEX far below Western or even Asian (except China) benchmarks and eliminated inland logistics bottlenecks. \nb. Circular economics: Coke oven gas, coal tar, steam, and chemical by-products are monetised right inside park's ecosystem, lowering net production costs. \nc. Freight agility: Positioned right on major shipping lanes, Indonesian suppliers pivoted effortlessly between India, Europe, and Latin America, adapting to tariffs, quotas, and shifting demand faster than legacy producers could react. \n\nThe lesson for global heavy industry is clear. Competitive advantage no longer belongs solely to the countries sitting on raw materials. It belongs to those who can pair capital, execution speed, and integrated industrial ecosystems. \n\nIs there something from the Indonesian model for the Indian domestic merchant cokeries or for that matter the new steel plants which are projected to come up in the future?\n\n#MetallurgicalCoke #SteelIndustry #GlobalTrade #SupplyChain #Industrialisation #Indonesia #Commodities #Manufacturing #SeaborneTrade",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543982468513558529",
-      "timestamp": "2026-12-30T10:13:01.079Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "react jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7544190719058677760",
-      "text": "A software integration should connect more than two applications. It should connect your entire business workflow.\n\nImagine an insurance business managing policy information, customer records, renewals, claims and partner operations across multiple applications.\n\nWhen these systems don't communicate properly, employees may need to enter the same information repeatedly, reconcile different records and manually track important updates.\nThis is where well-planned application integration makes a difference.\n\nA connected software ecosystem can help businesses:\n✶ Synchronize customer and business information across applications.\n✶ Connect ERP, CRM and third-party platforms through REST APIs.\n✶ Automate policy, renewal and approval workflows.\n✶ Maintain consistent records across multiple systems.\n✶ Improve data access with appropriate security and permissions.\n✶ Build centralized dashboards for operational visibility.\n\nThe key is to understand the existing architecture, business rules and data flow before designing the integration.\n\nThat is the engineering approach I believe in: build solutions around real business requirements.\n\nWith 10+ years of software development experience across insurance, ERP, CRM, manufacturing, inventory and other business applications, I work with:\n✌ 𝐁𝐚𝐜𝐤𝐞𝐧𝐝: C#, ASP.NET Core, .NET, Node.js and NestJS\n✌ 𝐅𝐫𝐨𝐧𝐭𝐞𝐧𝐝: Angular and React\n✌ 𝐃𝐚𝐭𝐚𝐛𝐚𝐬𝐞𝐬: SQL Server and MySQL\n✌ 𝐂𝐥𝐨𝐮𝐝 & 𝐃𝐞𝐯𝐎𝐩𝐬: Azure, AWS and CI/CD\n✌ 𝐀𝐫𝐜𝐡𝐢𝐭𝐞𝐜𝐭𝐮𝐫𝐞: REST APIs, SaaS platforms and application integrations\n\nAs aTechnology Partner / Software Consultant, I collaborate with business owners and software agencies worldwide, providing individual remote developers, dedicated teams and complete frontend/backend development support.\n\nAre you looking for a reliable technology partner to integrate your existing applications or develop your next business solution?\n\nLet's connect and explore the possibilities.\n\nBuilding Business Solutions Through Technology.\n\n#VirtualOffice #ITCommunity #TechProfessionals #careers #homeoffice #remotejobs #trenityconsultant #jobopportunity #Rybnik #luxuryhotelsaustria #automation #KremsanderDonau #resume #JobSearchUSA #LondonTechCompany #SiliconValleyVibes #CulturalExchange #Boston #DeveloperExperience #HiringDevelopers #CRMDevelopment #singaporejobsearch #driver #singaporeans #SGInnovation #SingaporeIsland #UKITjobs #ITExperts #Taunton #managedservices #itworks #cabling #CorporateSwitzerland #SwitzerlandTourism #outsourcing #DotNetDeveloper #FreelanceProjects #FullStackLife #CodingLife #indonesia #php #itsolutions #ProjectConsulting #ContractualDisputes #ShortTermWork #TechInSydney #Weston #EntrepreneurshipJourney #RevenueGrowth #dotnetcommunity #DanishCulture #DenmarkInvestment #Hobro #dotnetdevelopment #fresher #java #visualstudio #ITCanada #Zaragoza #ValueCreation #DigitalMarketing",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544025125801652224",
-      "timestamp": "2026-12-31T00:00:31.709Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "react indonesia"
-        }
-      ]
-    },
     {
       "platform": "linkedin",
       "id": "urn:li:activity:7544056922358923264",
@@ -54,17 +12,31 @@
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "react indonesia"
+          "value": "react jakarta"
         }
       ]
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543982469222531072",
-      "text": "Indonesia's Metallurgical Coke Takeover\n\nFive years ago, Indonesia barely registered on the global metallurgical coke map. Today, it is the undisputed king of the seaborne trade. \n\nIn 2021, Indonesia exported just ~240 KT of met coke. By 2026, shipments surged past 9.1 million tonnes, dethroning long-standing global heavyweights China, Poland, Colombia, and Japan to capture the #1 spot and rewrite the global steel supply chain playbook over night. \n\nHow did a country with virtually no history of merchant cokeries pull off one of the fastest industrial takeovers in modern commodity history? \n\nIt comes down to three forces colliding at record speed:\n\n1. The Great Chinese Coking Pivot\nAs Beijing tightened domestic emission caps, energy controls, and capacity limits, Chinese coking and steel titans - Risun, Tsingshan, Nanjing, and Delong - didn't retreat. They poured over $3 billion into building 16+ million tonnes of state-of-the-art capacity in Central Sulawesi, moving from groundbreaking to first coke in just 24 to 30 months.\n\n2. Pro-Industrialisation Policy Tailwinds\nJakarta rolled out the red carpet for downstream industrial buildouts. Streamlined licensing, strategic industrial zone incentives, tax holidays, and aggressive infrastructure backing turned Sulawesi from remote coastline into a global heavy-industry powerhouse at breakneck pace. \n\n3. The Industrial Park Moat\nPlacing these mega-plants inside Indonesia Morowali Industrial Park (IMIP) created an unbeatable structural edge:\na. Plug-and-play scale: Shared power grids and dedicated deep-water berths slashed CAPEX far below Western or even Asian (except China) benchmarks and eliminated inland logistics bottlenecks. \nb. Circular economics: Coke oven gas, coal tar, steam, and chemical by-products are monetised right inside park's ecosystem, lowering net production costs. \nc. Freight agility: Positioned right on major shipping lanes, Indonesian suppliers pivoted effortlessly between India, Europe, and Latin America, adapting to tariffs, quotas, and shifting demand faster than legacy producers could react. \n\nThe lesson for global heavy industry is clear. Competitive advantage no longer belongs solely to the countries sitting on raw materials. It belongs to those who can pair capital, execution speed, and integrated industrial ecosystems. \n\nIs there something from the Indonesian model for the Indian domestic merchant cokeries or for that matter the new steel plants which are projected to come up in the future?\n\n#MetallurgicalCoke #SteelIndustry #GlobalTrade #SupplyChain #Industrialisation #Indonesia #Commodities #Manufacturing #SeaborneTrade",
+      "id": "urn:li:activity:7544230129825275904",
+      "text": "🚀 WE’RE HIRING System Analyst\nHalo teman-teman area Jakarta! Perkenalkan Saya Muhamad Yusuf Alfari Freelance Tech Recruiter MSBU\nMSBU Konsultan sedang membuka lowongan untuk posisi System Analyst\n📍 Lokasi: Jakarta (WFO) (Banking) (Kandidat Khusus Indonesia)\n  Skill Requirements:\n1. Business Requirement Analysis \n2. System Requirement Analysis \n3. Middle Experience \n4. Create BRD & Create FSD / TFD \n5. Create QA Scenario form \n6. System Integration Testing \n7. Communication with User \n8. Database Design and Query (ERD) \n9. MySQL \n10. Postgre \n11. DB2 \n12. SQL Server \n13. Knowledge Code Development (PHP, React JS, Python ect) \n14. Microservices \n15. Agile Methodology \n16. ERP Business Operation \n17. Minimal IPK 3.5  \n18. CV wajib ada foto \n19. Based on Jabodetabek (Offline Interview) \n20. Prefer women\nBenefit\n💼 Tipe Pekerjaan: Kontrak\n🎁 Benefit: BPJS TK, BPJS Kesehatan\nBagi Kandidat Memiliki Kualifikasi Sesuai Diatas\nSilahkan Hubungi Dan Kirim CV Ke Whatsapp+6281511552473\nAtau \nSilahkan Kirim CV Melalui Link Berikut : https://lnkd.in/gAyZq-YN\n#infoloker #lokerupdate #lokerSystemAnalyst #lokerOfficialmsbu #lokermsbukonsultan #loker2026 #lokerfree #hiringurgent",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543982468513558529",
-      "timestamp": "2026-12-30T10:13:01.079Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544230129149947905",
+      "timestamp": "2026-12-31T02:37:07.968Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7544230677886586880",
+      "text": "https://lnkd.in/gZZ3TX5x",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544230677269872640",
+      "timestamp": "2026-12-31T02:39:18.636Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -74,11 +46,39 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544307002148184064",
-      "text": "As 2026 comes to an end, I’ve been looking back at some of the developments that caught my attention throughout December.\n\nThere has been quite a lot going on in the ESG and sustainable finance space. New regulations, evolving reporting standards, climate and nature-related developments, assurance requirements, and interesting sustainable finance transactions across different markets.\n\nI find it interesting how quickly this landscape is evolving. Some developments may seem like technical regulatory updates, but many of them could have real implications for how businesses operate, manage risks, allocate capital, and make decisions.\n\nSo, I decided to put together 23 developments from December that I thought were worth keeping an eye on both globally and in Indonesia.\nThis is also my way of keeping track of where things are heading as we move into 2027.\n\nSharing my December roundup. Hopefully, you’ll find something interesting or useful in it too.\n\n#ESG #SustainableFinance #SustainabilityReporting #ClimateRisk #ISSB",
+      "id": "urn:li:activity:7544088130442739713",
+      "text": "https://lnkd.in/g4fqvJVT",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544306999388393472",
-      "timestamp": "2026-12-31T07:42:35.758Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544088083114369024",
+      "timestamp": "2026-12-30T17:12:52.677Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7544029267421167616",
+      "text": "I’m happy to share that I’ve obtained a new certification: Belajar Fundamental Aplikasi Web dengan React from Dicoding Indonesia!",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544029266653655040",
+      "timestamp": "2026-12-30T13:18:58.639Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7544301159042392066",
+      "text": "December 31, 2026: Tender issued by PT PLN Nusantara Power, for the EPC construction of the 300 MW #Andowia Gas Turbine Power Plant in North Konawe, Southeast#Sulawesi\n\nFor Private Equity, Venture Capital, and infrastructure developers looking at Indonesia, it’s a blueprint for how large-scale industrial power and grid-anchored capital are moving right now:\n\n1. Geopolitical & Supply Chain Filtering (The #OECD Mandate):\n\nBy explicitly requiring heavy-duty turbines (56–118 MW units) manufactured in OECD countries, PLN Nusantara Power has locked in Tier-1 Western and Japanese OEMs (#GEVernova, #SiemensEnergy, #MitsubishiPower) while opening the door to OECD Export Credit Agency #ECA buyer-credit financing.\n\n2. The ECA-Backed Balance-Sheet Playbook:\n\nUnlike traditional IPP non-recourse project finance, this deal pairs PLN NP’s internal liquidity with 80:20 to 85:15 ECA-backed debt and international MLAs. With 12–15 year tenors and#SOFR + 110–165 bps pricing on covered tranches, speed of execution—not just cost of capital—becomes the primary differentiator.\n\n3. Reclaiming Industrial Load in Critical Mineral Corridors:\n\nNorth Konawe sits at the heart of Indonesia’s#nickel and#HPAL #smelter boom. Rather than ceding industrial growth solely to captive power, PLN is moving aggressively to deploy fast-ramping, dual-fuel baseload and peaking capacity directly into high-growth industrial zones—a playbook equally critical for Indonesia's rapidly expanding AI & hyperscale data center corridors.\n\n4. Execution is Won in the Consortium:\n\nWith bid submissions closing in May 2027, winning requires tightly integrated consortiums uniting OECD turbine OEMs, Tier-1 international EPCs, and local Indonesian#BUMN Karya/private partners who know how to navigate#TKDN compliance, PLN#gridinterconnection, & remote-site mobilization.\n\n5. Likely Lending Financial Institutions\nExport Credit Agencies (ECAs):\n\n#JBIC /#NEXI (Japan – if#Mitsubishi Power / Japanese trading houses win)\n\n#KEXIM /#KSURE (South Korea – if Korean EPCs like#Samsung/$Hyundai/#Doosan lead)\n\n#USEXIM (if GE Vernova supplies the turbines)\n\n#EulerHermes (Germany – if Siemens Energy leads)\n\n6. Leading Local Indonesian Partners\n\nBecause the tender requires at least one 100+ MW thermal/turbine EPC reference within the last 15 years plus OECD turbines, bidders will form OEM + International EPC + Local BUMN Karya consortiums\n\nPT Wijaya Karya#WIKA\nPT Pembangunan Perumahan #PTPP\nPT Hutama Karya\nPT Tripatra Engineers\nPT Rekayasa Industri #Rekind\n\n7. Grid Stability & Fast-Track Dispatch:\n\nThese Open-cycle gas turbines will provide rapid-ramping peaking and baseload support to the #Sulawesi grid (interconnecting with the 500/150 kV Andowia Substation) while acting as a flexible transition bridge alongside intermittent renewables\n\n#Indonesia #Jakarta #EnergyTransition #Infrastructure #PrivateEquity #VentureCapital #ProjectFinance #DataCenters #PowerGeneration #PLN #Danantara #APAC #COO #Leadership #VaibhavSahu",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544301157838442496",
+      "timestamp": "2026-12-31T07:19:22.653Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -88,11 +88,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544295944033406976",
-      "text": "63 events, 6 cities, 1 year. Here’s my 2026 Wrapped ✨\n\n🤝 49 Intimate Events & Founder Meetups with ConnectX\n🎓 6 Google Experience Days across campuses with PointStar Indonesia andGoogle\n🚀 4 Main Events, including Superstar Affiliate Revolution 2026, The Next Business Era by Mekari Qontak with ConnectX, ConnectX 1st Anniversary, and AI Build Lab by ConnectX withGoogle for Developers\n🛍️ 2 TikTok Shop Bootcamps with Superstar Agency in Malang and Surabaya\n💼 2 Executive Sessions: an Iftar withJumpCloud by PointStar Indonesia in Jakarta and Takara Omotenashi Series withTakara standard Co.,Ltd. by BridgeIndo in Bali\n\nBehind every number are conversations, new connections, and lessons I’m taking into the new year. Thank you to all the partners, universities, founders, speakers, teams, and attendees who made it happen. 🙏\nWhich of these events did we share? See you in 2027!\n\n#2026Wrapped #YearInReview #EventRecap #FounderCommunity #Networking #Collaboration #Event",
+      "id": "urn:li:activity:7544294498701598720",
+      "text": "𝐓𝐨𝐝𝐚𝐲, 31𝐭𝐡 𝐃𝐞𝐜𝐞𝐦𝐛𝐞𝐫, 𝐥𝐚𝐬𝐭 𝐝𝐚𝐲 𝐨𝐟 2026, 𝐚𝐧𝐝 𝐈’𝐦 𝐭𝐡𝐢𝐧𝐤𝐢𝐧𝐠 𝐚 𝐥𝐨𝐭. \n\nIndonesia 🇮🇩🇮🇩🇮🇩 was one of my main focuses this year, and by Q4, things finally felt on track. Our local team has grown up, with a clear and stable structure. Local clients trusted us with creator campaigns, performance projects, AI video\n\nIn between, we were busy pitching and visiting clients. A funny lesson: after many office visits, I finally understood why so many clients in Jakarta prefer online meetings. The answer is very short: traffic. 😅\n\nQ4 also we went to Istanbul 🇹🇷🇹🇷🇹🇷 and joined Mobidictum Conference 2026. The mobile gaming scene is amazing, and we learned a lot, including from some of the developer studios.\n\n𝐀 𝐪𝐮𝐢𝐜𝐤 𝐥𝐨𝐨𝐤 𝐛𝐚𝐜𝐤 𝐚𝐭 𝐦𝐲 2026 🇮🇩 \n\nThis year I moved to JKT, and our team grew from 3 to 20 people. It’s about numbers, and it’s about growth. When I received the KPI for the whole of 2026, I asked myself: how, and what should I do? Day by day we just kept going. We changed direction many times, plan A, B, C… and finally, we got it!\n\nOur minds never stop: new things, new challenges, and how to solve them. Now 2026 is ending and the new number for 2027 is here. What’s on my mind? New! New services, new markets, new clients.\n\nAnd two years ago, sellers asked me about AI livestream. I didn’t have an answer then. In 2027, at BlueMedia Indonesia, we do. ✨✨✨  \n\n𝑨𝒏𝒅 𝒕𝒐 𝒐𝒖𝒓 𝒑𝒂𝒓𝒕𝒏𝒆𝒓𝒔 𝒂𝒏𝒅 𝒄𝒍𝒊𝒆𝒏𝒕𝒔 𝒘𝒉𝒐 𝒉𝒂𝒗𝒆 𝒕𝒓𝒖𝒔𝒕𝒆𝒅 𝒖𝒔 𝒇𝒐𝒓 𝒎𝒂𝒏𝒚 𝒚𝒆𝒂𝒓𝒔: 𝒕𝒉𝒂𝒏𝒌 𝒚𝒐𝒖 𝒔𝒐 𝒎𝒖𝒄𝒉 𝒇𝒐𝒓 𝒃𝒆𝒊𝒏𝒈 𝒘𝒊𝒕𝒉 𝒖𝒔. 𝑾𝒆’𝒓𝒆 𝒂𝒍𝒘𝒂𝒚𝒔 𝒉𝒆𝒓𝒆, 𝒘𝒆’𝒍𝒍 𝒕𝒓𝒚 𝒐𝒖𝒓 𝒃𝒆𝒔𝒕 𝒕𝒐 𝒔𝒖𝒑𝒑𝒐𝒓𝒕 𝒚𝒐𝒖, 𝒂𝒏𝒅 𝒍𝒆𝒕’𝒔 𝒈𝒓𝒐𝒘 𝒕𝒐𝒈𝒆𝒕𝒉𝒆𝒓!\n\n𝑯𝒂𝒑𝒑𝒚 𝑵𝒆𝒘 𝒀𝒆𝒂𝒓! 🎉🎉🎉 𝑺𝒆𝒆 𝒚𝒐𝒖 𝒏𝒆𝒙𝒕 𝒚𝒆𝒂𝒓!!! \n\nBest, \nStella!",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544295940996710400",
-      "timestamp": "2026-12-31T06:58:39.298Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544294495685857280",
+      "timestamp": "2026-12-31T06:52:54.704Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -102,15 +102,15 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544292726582996992",
-      "text": "https://lnkd.in/gr2pXDSs",
+      "id": "urn:li:activity:7544319400242511872",
+      "text": "#FoundryIndonesia",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544292725777473536",
-      "timestamp": "2026-12-31T06:45:52.198Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544319356256653313",
+      "timestamp": "2026-12-31T08:31:51.694Z",
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "developer indonesia"
+          "value": "engineer indonesia"
         }
       ]
     },
@@ -130,39 +130,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544308138569695232",
-      "text": "INDONESIA OFFSHORE & FLNG JOBS\n\nAVAILABLE POSITIONS\nMarine & Offshore Operations\nMarine Superintendent\nMarine Supervisor\nMarine Panel Operator\nMarine Engineer\nHull & Marine Planner\nEngineering & Technical\nRotating Equipment Engineer\nInstrument Equipment Engineer\nInspection Engineer\nICSS Technician\nMaintenance & Support\nFitter / Welder\nOiler / Greaser\nGENERAL REQUIREMENTS\nCandidates must meet the following requirements:\n• Relevant working experience in the LNG industry.\n• Proven technical knowledge and experience related to the applied position.\n• Fluency in English, both spoken and written.\n• Valid professional certifications relevant to the position.\n• Ability to work in offshore LNG operations and maintenance \n\nClick the following link to Apply 👉 www.oilgasjob.online\n🔗 Connect with us:\nTelegram: https://bit.ly/4Am5Tvs\nWhatsApp Channel: https://bit.ly/4D4J2r6",
+      "id": "urn:li:activity:7544301159042392066",
+      "text": "December 31, 2026: Tender issued by PT PLN Nusantara Power, for the EPC construction of the 300 MW #Andowia Gas Turbine Power Plant in North Konawe, Southeast#Sulawesi\n\nFor Private Equity, Venture Capital, and infrastructure developers looking at Indonesia, it’s a blueprint for how large-scale industrial power and grid-anchored capital are moving right now:\n\n1. Geopolitical & Supply Chain Filtering (The #OECD Mandate):\n\nBy explicitly requiring heavy-duty turbines (56–118 MW units) manufactured in OECD countries, PLN Nusantara Power has locked in Tier-1 Western and Japanese OEMs (#GEVernova, #SiemensEnergy, #MitsubishiPower) while opening the door to OECD Export Credit Agency #ECA buyer-credit financing.\n\n2. The ECA-Backed Balance-Sheet Playbook:\n\nUnlike traditional IPP non-recourse project finance, this deal pairs PLN NP’s internal liquidity with 80:20 to 85:15 ECA-backed debt and international MLAs. With 12–15 year tenors and#SOFR + 110–165 bps pricing on covered tranches, speed of execution—not just cost of capital—becomes the primary differentiator.\n\n3. Reclaiming Industrial Load in Critical Mineral Corridors:\n\nNorth Konawe sits at the heart of Indonesia’s#nickel and#HPAL #smelter boom. Rather than ceding industrial growth solely to captive power, PLN is moving aggressively to deploy fast-ramping, dual-fuel baseload and peaking capacity directly into high-growth industrial zones—a playbook equally critical for Indonesia's rapidly expanding AI & hyperscale data center corridors.\n\n4. Execution is Won in the Consortium:\n\nWith bid submissions closing in May 2027, winning requires tightly integrated consortiums uniting OECD turbine OEMs, Tier-1 international EPCs, and local Indonesian#BUMN Karya/private partners who know how to navigate#TKDN compliance, PLN#gridinterconnection, & remote-site mobilization.\n\n5. Likely Lending Financial Institutions\nExport Credit Agencies (ECAs):\n\n#JBIC /#NEXI (Japan – if#Mitsubishi Power / Japanese trading houses win)\n\n#KEXIM /#KSURE (South Korea – if Korean EPCs like#Samsung/$Hyundai/#Doosan lead)\n\n#USEXIM (if GE Vernova supplies the turbines)\n\n#EulerHermes (Germany – if Siemens Energy leads)\n\n6. Leading Local Indonesian Partners\n\nBecause the tender requires at least one 100+ MW thermal/turbine EPC reference within the last 15 years plus OECD turbines, bidders will form OEM + International EPC + Local BUMN Karya consortiums\n\nPT Wijaya Karya#WIKA\nPT Pembangunan Perumahan #PTPP\nPT Hutama Karya\nPT Tripatra Engineers\nPT Rekayasa Industri #Rekind\n\n7. Grid Stability & Fast-Track Dispatch:\n\nThese Open-cycle gas turbines will provide rapid-ramping peaking and baseload support to the #Sulawesi grid (interconnecting with the 500/150 kV Andowia Substation) while acting as a flexible transition bridge alongside intermittent renewables\n\n#Indonesia #Jakarta #EnergyTransition #Infrastructure #PrivateEquity #VentureCapital #ProjectFinance #DataCenters #PowerGeneration #PLN #Danantara #APAC #COO #Leadership #VaibhavSahu",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544308137634426880",
-      "timestamp": "2026-12-31T07:47:06.702Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7544303982031081472",
-      "text": "A Milestone Achieved. A Recognition Earned. | Batang Hydropower Project, Indonesia\nWe are pleased to receive a letter of appreciation from the Batang Project Department of Sinohydro Corporation Limited, recognizing Nengshida Electric Co., Ltd.'s contribution to the successful commissioning of all four generating units by the end of December 2026.\nProject Overview\nFor the Batang Hydropower Project, Nengshida supplied excitation systems for all four generating units, along with technical support covering installation guidance, commissioning and on-site services.\nBeyond Equipment Supply: Our On-Site Contribution\nOur excitation engineer, Mr. Fu Qingyun, received special recognition for his dedication and professionalism. He provided hands-on support throughout the critical testing phase, including during the serious flooding in 2025, when he continued working with the project team on post-disaster inspections and recovery preparations.\nHis commitment reflects the professionalism and sense of responsibility that Nengshida engineers bring to overseas projects.\nLooking Ahead: Our Engineers in the Field\nThe successful commissioning of all four units was made possible through close cooperation among all project participants. We sincerely appreciate this recognition and the trust placed in our team.\nAt Nengshida, our commitment goes beyond equipment supply. We continue to support hydropower projects through engineering services, commissioning, maintenance and technical upgrades.\nComing soon, we will share a new article series featuring our senior engineers' recent technical service mission at Murum Hydroelectric Plant in Malaysia, Sarawak's second-largest hydropower facility with an installed capacity of 944 MW.\nStay tuned for more stories from our engineers in the field!\nReliable Control. Integrated Solutions. Supporting the Future of Hydropower.\n#NengshidaElectric #Hydropower #Indonesia #BatangHydropower #ExcitationSystem #Commissioning #TechnicalService #MurumHydropower",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544224483880984576",
-      "timestamp": "2026-12-31T07:30:35.706Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7544296290113929216",
-      "text": "🚀 Now hiring: 8 new opportunities in Nigeria\n\nLooking for your next role? Here are the latest openings on Jobberway.\n\n1. Regional Sales Specialist Kano\n🏢 MTN Nigeria\n📍 Nigeria\n👉 Apply: https://lnkd.in/gCi-MFvr\n\n2. Associate, Subsidiaries Monitoring & Reporting\n🏢 FirstBank\n📍 Nigeria\n👉 Apply: https://lnkd.in/g-6zzdRZ\n\n3. Time Management Officer\n🏢 Dangote\n📍 Okpella Plant\n👉 Apply: https://lnkd.in/g9UtBc6u\n\n4. Recruitment Officer Contract\n🏢 Sahara Group\n📍 Lagos, Nigeria\n👉 Apply: https://lnkd.in/gpui-ksz\n\n5. Regional Sales Manager – Africa\n🏢 vertiv\n📍 Lagos, Nigeria\n👉 Apply: https://lnkd.in/gbYUHRyk\n\n6. QA/QC Engineer & Coordinator NewAA\n🏢 Bureau Veritas\n📍 Lagos, Nigeria Jakarta Barat, Indonesia\n👉 Apply: https://lnkd.in/ga3xJJHQ\n\n7. Contract Manager\n🏢 DP World\n📍 Lagos, Nigeria\n👉 Apply: https://lnkd.in/gT8NqeHC\n\n8. Maintenance Manager\n🏢 Ofi\n📍 Lagos, Nigeria\n👉 Apply: https://lnkd.in/gyDMCFRF\n\n🔎 See all openings: https://jobberway.com\n\n♻️ Know someone who is job hunting? Share this post with them.\n\n#JobsInNigeria #Hiring #NigeriaJobs #Careers #Jobberway",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544296289199616000",
-      "timestamp": "2026-12-31T07:00:01.810Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544301157838442496",
+      "timestamp": "2026-12-31T07:19:22.653Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -172,11 +144,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544277004981043200",
-      "text": "🌍 2026: Different Countries. Different Minds. One Shared Vision.\nEight cities. Multiple countries. Hundreds of engineers. One shared vision: The future of industrial automation. 🌍\nAs 2026 comes to a close, I find myself reflecting on an incredible journey of learning, collaboration, and knowledge sharing.\nFromMumbai, Istanbul, Jakarta, São Paulo, Cairo, and Riyadh toBengaluru and Hyderabad, I've had the privilege of connecting with automation professionals across different regions, industries, and engineering backgrounds.\nAnd a particularly rewarding experience was engaging with the next generation of engineers at SJCE, Mysore, where 25 enthusiastic students explored the possibilities of software-defined automation.\nThroughout this journey, I've had the opportunity to train approximately 280 engineers, system integrators, and students on EcoStruxure Automation Expert (EAE), IEC 61499, and the principles of Open Software Defined Automation.\nBut looking back, the most valuable takeaway isn't the number of participants or the destinations covered.\nIt's what I learned along the way.\n✅ Technology transformation begins with people.\nRegardless of geography or experience, I witnessed a common curiosity and willingness to embrace new ways of engineering automation systems.\n✅ Hands-on experience changes perspectives.\nExplaining software-defined automation is one thing. Watching engineers discover its potential through practical exercises is something entirely different.\n✅ Learning is never one-directional.\nEvery training session brought new questions, different perspectives, and real-world challenges. As much as I shared my knowledge, I returned from each session having learned something myself.\n✅ The future starts with the next generation.\nInteracting with students at SJCE reminded me why investing in young engineering talent is just as important as enabling experienced professionals.\nOne thing became increasingly clear throughout 2026:\nThe future of industrial automation isn't just about adopting new technologies. It's about building the knowledge, confidence, and capabilities to use them effectively.\nA heartfelt thank you to all the participants, Alliance Partners, colleagues, and teams who made this journey possible. Your curiosity, enthusiasm, and willingness to challenge conventional approaches made every session meaningful.\nAs I close this chapter of 2026, I look forward to continuing this journey in 2027.\n\n2026 was about building the foundation. 2027 is about pushing the boundaries. The next chapter of advanced automation engineering starts now! 🚀\n\n#SchneiderElectric #EcoStruxureAutomationExpert #EAE #IEC61499 #UniversalAutomation #IndustrialAutomation #OpenSoftwareDefinedAutomation #EngineeringExcellence #LearningAndDevelopment",
+      "id": "urn:li:activity:7544295337507844096",
+      "text": "🚀 URGENTLY HIRING \n1. System Engineer Odoo\n2. Tech Lead Odoo or .NET Dynamics 365\n 📍 Lokasi : Jakarta - WFO  [Automotive Industry]\n\nHi warga LinkedIn & Tech People. Saya Freelence Recruiter MSBU Konsultan mencari Scrum Master berpengalaman untuk bergabung dengan tim klien kami di Industri Otomotif! 🌟\n\n1. System Engineer Odoo\n Qualification: \n- Bachelor’s/Diploma's degree in Engineering, Computer Science (or equivalent experience). \n- Strong knowledge of Odoo (Functional & Framework), Python and programming. \n- Attention to detail and problem-solving skills. \n- Prior experience as a System Engineer or in a similar position : 1-2 years of experience (SE & Odoo)\n\n2. Tech Lead Odoo or .NET Dynamics 365\nResponsibility :\n- Mandatory having experience of Odoo or .NET Dyanamics 365 for minimal 3 years \n- Evaluating current IT systems, including hardware, software, and network features.\n- Communicating with management and employees to determine system requirements.\n- Planning new systems that address any issues with the current systems. \n- Formal Education : Minimum of Bachelor’s degree in information technology \n- Prior experience as a systems analyst or in a similar position : 3-5 years of experience\n- Collaborating with the IT team to implement your plan. \n- Testing the new systems to validate that they are working as expected. \n- Reporting back on all improvements made, as well as any setbacks. \n\nInterest? Please, submit CV :https://lnkd.in/gfJZ9Bif\n\nFeel free to share or tag someone who might be a good fit!\n\n#OdooDeveloper #TechLeadOdoo",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544277001830977536",
-      "timestamp": "2026-12-31T05:43:23.876Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544295336144695296",
+      "timestamp": "2026-12-31T06:56:14.691Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -186,25 +158,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544248884445986816",
-      "text": "After nearly 8 wonderful years with my previous team, I am excited to share that I am now open to new opportunities!\n\nI am currently looking for my next role and am open to both on-site and hybrid arrangements in theJakarta and Bandung areas.\n\nWith12 years as a Sales Consultant and6+ years as a Sales Engineer in the IT sector, I bring a blend of business acumen and technical proficiency—backed by a Master’s in Business Strategy & Innovation from Ukrida.\n\nMy core areas of expertise include:\nIT Sales Consulting & Business Growth: Driving revenue through consultative selling and strategic account management.\nSales Engineering & Technical Support: Bridging the gap between complex IT solutions and client needs with hands-on technical support.\nBusiness Strategy & Planning: Crafting robust, innovative business plans aligned with market opportunities.\nNegotiation & Deal Closing: Building long-term client relationships and navigating high-value negotiations.\n\nIf you know of any openings, teams, or projects looking for a strategic, technically grounded sales professional, I would love to connect. Feel free to send me a DM or reach out directly. And thank you in advance for any leads or shares!\n\n#OpenToWork #ITSales #SalesEngineering #SalesConsultant #BusinessStrategy #JakartaJobs #BandungJobs #HiringIndonesia #TechSales",
+      "id": "urn:li:activity:7544295944033406976",
+      "text": "63 events, 6 cities, 1 year. Here’s my 2026 Wrapped ✨\n\n🤝 49 Intimate Events & Founder Meetups with ConnectX\n🎓 6 Google Experience Days across campuses with PointStar Indonesia andGoogle\n🚀 4 Main Events, including Superstar Affiliate Revolution 2026, The Next Business Era by Mekari Qontak with ConnectX, ConnectX 1st Anniversary, and AI Build Lab by ConnectX withGoogle for Developers\n🛍️ 2 TikTok Shop Bootcamps with Superstar Agency in Malang and Surabaya\n💼 2 Executive Sessions: an Iftar withJumpCloud by PointStar Indonesia in Jakarta and Takara Omotenashi Series withTakara standard Co.,Ltd. by BridgeIndo in Bali\n\nBehind every number are conversations, new connections, and lessons I’m taking into the new year. Thank you to all the partners, universities, founders, speakers, teams, and attendees who made it happen. 🙏\nWhich of these events did we share? See you in 2027!\n\n#2026Wrapped #YearInReview #EventRecap #FounderCommunity #Networking #Collaboration #Event",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544248881677737984",
-      "timestamp": "2026-12-31T03:51:39.418Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7544294498701598720",
-      "text": "𝐓𝐨𝐝𝐚𝐲, 31𝐭𝐡 𝐃𝐞𝐜𝐞𝐦𝐛𝐞𝐫, 𝐥𝐚𝐬𝐭 𝐝𝐚𝐲 𝐨𝐟 2026, 𝐚𝐧𝐝 𝐈’𝐦 𝐭𝐡𝐢𝐧𝐤𝐢𝐧𝐠 𝐚 𝐥𝐨𝐭. \n\nIndonesia 🇮🇩🇮🇩🇮🇩 was one of my main focuses this year, and by Q4, things finally felt on track. Our local team has grown up, with a clear and stable structure. Local clients trusted us with creator campaigns, performance projects, AI video\n\nIn between, we were busy pitching and visiting clients. A funny lesson: after many office visits, I finally understood why so many clients in Jakarta prefer online meetings. The answer is very short: traffic. 😅\n\nQ4 also we went to Istanbul 🇹🇷🇹🇷🇹🇷 and joined Mobidictum Conference 2026. The mobile gaming scene is amazing, and we learned a lot, including from some of the developer studios.\n\n𝐀 𝐪𝐮𝐢𝐜𝐤 𝐥𝐨𝐨𝐤 𝐛𝐚𝐜𝐤 𝐚𝐭 𝐦𝐲 2026 🇮🇩 \n\nThis year I moved to JKT, and our team grew from 3 to 20 people. It’s about numbers, and it’s about growth. When I received the KPI for the whole of 2026, I asked myself: how, and what should I do? Day by day we just kept going. We changed direction many times, plan A, B, C… and finally, we got it!\n\nOur minds never stop: new things, new challenges, and how to solve them. Now 2026 is ending and the new number for 2027 is here. What’s on my mind? New! New services, new markets, new clients.\n\nAnd two years ago, sellers asked me about AI livestream. I didn’t have an answer then. In 2027, at BlueMedia Indonesia, we do. ✨✨✨  \n\n𝑨𝒏𝒅 𝒕𝒐 𝒐𝒖𝒓 𝒑𝒂𝒓𝒕𝒏𝒆𝒓𝒔 𝒂𝒏𝒅 𝒄𝒍𝒊𝒆𝒏𝒕𝒔 𝒘𝒉𝒐 𝒉𝒂𝒗𝒆 𝒕𝒓𝒖𝒔𝒕𝒆𝒅 𝒖𝒔 𝒇𝒐𝒓 𝒎𝒂𝒏𝒚 𝒚𝒆𝒂𝒓𝒔: 𝒕𝒉𝒂𝒏𝒌 𝒚𝒐𝒖 𝒔𝒐 𝒎𝒖𝒄𝒉 𝒇𝒐𝒓 𝒃𝒆𝒊𝒏𝒈 𝒘𝒊𝒕𝒉 𝒖𝒔. 𝑾𝒆’𝒓𝒆 𝒂𝒍𝒘𝒂𝒚𝒔 𝒉𝒆𝒓𝒆, 𝒘𝒆’𝒍𝒍 𝒕𝒓𝒚 𝒐𝒖𝒓 𝒃𝒆𝒔𝒕 𝒕𝒐 𝒔𝒖𝒑𝒑𝒐𝒓𝒕 𝒚𝒐𝒖, 𝒂𝒏𝒅 𝒍𝒆𝒕’𝒔 𝒈𝒓𝒐𝒘 𝒕𝒐𝒈𝒆𝒕𝒉𝒆𝒓!\n\n𝑯𝒂𝒑𝒑𝒚 𝑵𝒆𝒘 𝒀𝒆𝒂𝒓! 🎉🎉🎉 𝑺𝒆𝒆 𝒚𝒐𝒖 𝒏𝒆𝒙𝒕 𝒚𝒆𝒂𝒓!!! \n\nBest, \nStella!",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544294495685857280",
-      "timestamp": "2026-12-31T06:52:54.704Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544295940996710400",
+      "timestamp": "2026-12-31T06:58:39.298Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -214,11 +172,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544267629956485120",
-      "text": "Can we use an Apple Watch as a game controller?\n\nThis was the idea I wanted to explore during Game Jam 2 at Apple Developer Academy @ UC, Jakarta.\n\nInspired by Nintendo's classic Duck Hunt, I developed Soda Sniper, a shooting game where players use their Apple Watch to aim and perform a recoil-like wrist gesture to shoot.\n\nWhat interested me most was the technical side of making it work. I spent time learning how to acquire and interpret IMU data, apply filtering techniques to reduce noise and stabilize the crosshair, detect shooting gestures, and transmit motion data between Apple Watch and iPhone using WatchConnectivity.\n\nFor me, this game jam was an opportunity to explore motion sensors and signal processing outside the usual context of robotics and IoT, while experimenting with a different way of interacting with games.\n\n#AppleDeveloperAcademyUCJakarta2026",
+      "id": "urn:li:activity:7544269189629542400",
+      "text": "WE'RE HIRING | DATABASE ADMINISTRATOR\nNational Career Hiring (NCH), in collaboration with a recruitment partner specializing in HR and Talent Acquisition Services, is looking for a Database Administrator for an automotive industry project\n\nWork Location: Jakarta (WFO)\nEmployment Type: 12-month contract\n\nRequirements:\nMinimum S1 degree\nMinimum GPA of 3.5\nMinimum 2 years of experience in Database Administration is preferred\nKnowledge of PostgreSQL, SingleStore, Oracle, MySQL, and SQL Server\nFamiliar with Google Cloud SQL and Compute Engine\nUnderstanding of SQL tuning, indexing, and partitioning\nKnowledge of replication, clustering, failover, backup, and disaster recovery\nFamiliar with Linux and Windows Server\nKnowledge of Python, shell scripting, or PowerShell\nFamiliar with monitoring tools such as Grafana, Prometheus, or Google Cloud Monitoring\nUnderstanding of ITIL, incident management, change management, and information security\nOnly Indonesian citizens (WNI) are eligible to apply\n\nJob Responsibilities:\nConfigure and maintain databases across development, testing, staging, and production environments\nPerform database performance tuning, backup, and recovery\nManage database security, access, replication, clustering, and disaster recovery\nHandle capacity planning, database upgrades, patches, and migrations\nEnsure data integrity and manage database incidents\nSupport database architecture, design, and developer requirements\nManage change processes and automate database health checks and maintenance\nOptimize cloud database costs and maintain technical documentation\n\nRoutine Activities:\nDaily database monitoring\nWeekly performance reviews\nMonthly reporting\nQuarterly recovery tests\nAnnual disaster recovery exercises\n\nApply via email: nationalcareerhiring@gmail.com\nSubject: Database Administrator - Jakarta\n\n#Hiring #DatabaseAdministrator #DBA #DatabaseJobs #JakartaJobs #AutomotiveJobs #NationalCareerHiring",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544267497991000065",
-      "timestamp": "2026-12-31T05:06:08.696Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544269186827636736",
+      "timestamp": "2026-12-31T05:12:20.551Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -228,11 +186,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544265569450106880",
+      "id": "urn:li:activity:7544265568640610304",
       "text": "Sales Manager – Electronic Equipment\n\nLocation: Jakarta, Indonesia Working Arrangement: Remote Reporting to: Regional Management\n\nWe are looking for a commercially driven Sales Manager with an established network within the real estate and hospitality industries to drive business growth in Indonesia.\n\nJob Description\n* Develop and execute sales strategies to achieve revenue and business growth targets.\n* Identify and secure new business opportunities within the real estate and hospitality sectors.\n* Build and maintain strong relationships with developers, hotel operators and key decision-makers.\n* Manage the end-to-end sales process, including proposals, negotiations and contract closures.\n* Monitor market trends, competitor activities and potential business opportunities.\n* Provide regular sales forecasts, pipeline updates and performance reports to regional management.\n\nRequirements\n* Minimum 7–8 years of relevant sales management experience selling equipment or technical solutions to the real estate and hospitality industries (mandatory).\n* Strong and established business network within both industries (mandatory).\n* Proven track record in achieving sales targets, business development and commercial negotiations.\n* Good English proficiency, both written and spoken, for regional communication and reporting.\n* Self-driven and able to work independently in a remote working environment with minimal supervision.\n\nReasons to Apply\n* Opportunity to work in an international business environment with regional exposure.\n* Flexible remote working arrangement with a high degree of autonomy.\n* Opportunity to drive market expansion and make a significant business impact in Indonesia.\nHow to Apply\n\nInterested candidates are invited to submit their CV to:\n\nEmail: t.arief@peoplesearchinternational.com Subject: Sales Manager (Electronic Equipment - Jakarta)",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544265566677520384",
-      "timestamp": "2026-12-31T04:57:57.433Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544265565855555584",
+      "timestamp": "2026-12-31T04:57:57.240Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -242,11 +200,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544316802072444928",
-      "text": "Celebrating the New Year with a renewed spirit of hope, positivity, and new beginnings as we welcome 2027.\n\nMay the coming year be filled with positivity, happiness, and precious moments.\n\nWishing everyone a happy, prosperous, and fulfilling New Year filled with happiness and new achievements! 🎉✨\n\n#HappyNewYear #NewYear2027 #MapsandGlobeSpecialist #MapsAdvertising #MapsIndustries",
+      "id": "urn:li:activity:7544323217998434304",
+      "text": "𝟐𝟎𝟐𝟔: 𝐀 𝐘𝐞𝐚𝐫 𝐨𝐟 𝐒𝐡𝐚𝐫𝐞𝐝 𝐌𝐨𝐦𝐞𝐧𝐭𝐬, 𝐌𝐞𝐚𝐧𝐢𝐧𝐠𝐟𝐮𝐥 𝐉𝐨𝐮𝐫𝐧𝐞𝐲𝐬 𝐚𝐧𝐝 𝐇𝐞𝐚𝐥𝐭𝐡𝐢𝐞𝐫 𝐁𝐞𝐠𝐢𝐧𝐧𝐢𝐧𝐠𝐬\nWhat a wonderful year it has been! As we look back on 2026, our hearts are filled with gratitude for the beautiful memories, meaningful connections and inspiring moments we have shared with you.\nThrough every health talk, community initiative and event, we have come together to learn, grow and discover the importance of understanding our bodies, prioritising our well-being and making healthier choices in our everyday lives.\nAnd the journey doesn't end here. Better health is not a race, but a lifelong journey. Every little effort matters, every positive change counts, and every small step brings us closer to a healthier tomorrow. Let's continue moving forward together, one step at a time.\nTo our dear patients and visitors, thank you for your unwavering trust in Gleneagles Hospital Penang. Beyond providing care, it has been our privilege to walk alongside you through moments of uncertainty, witness your strength in overcoming challenges and share in the joy of your recovery and return to the things you love.\nAs we welcome a new year, Gleneagles Hospital Penang remains committed to striving for excellence in healthcare, delivering quality and compassionate care, and making a meaningful difference in the lives of those we serve.\nHere's to a healthier, happier and brighter 2027, together! \n\n------------------------------- ​\nGleneagles Hospital Penang is a premier medical centre in Malaysia, catering to local as well as international needs. ​\n​\nFor more information or to make an appointment, please visit ​\nVisit our official website ​\nWhatsApp: +6016 498 9089 ​\nWA (Indonesia): +62 21 2789 9822 ​\n​\n#GleneaglesHospitalPenang #HealthcareMalaysia #Malaysia #GPG2026",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544316801082597376",
-      "timestamp": "2026-12-31T08:21:32.242Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544323124528562176",
+      "timestamp": "2026-12-31T08:47:01.918Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -256,11 +214,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544316505136566272",
-      "text": "2026, what a ride! 🌏\n\nNew markets. New challenges. New people. New perspectives.\n\nFrom North America to Southeast Asia, from exploring retail locations and building brand partnerships to leading a team in Jakarta, 2026 has been a year of stepping outside my comfort zone.\n\nSome plans worked out beautifully. Some didn't. And some of the best experiences came completely unplanned.\n\nThis year reminded me of a few things:\n\n• Stay curious about the world.\n• Be comfortable being a beginner again.\n• Invest in people and genuine relationships.\n• Make time for life beyond work.\n• And never underestimate the power of a good conversation over coffee. ☕\n\nI'm grateful for every city I've explored, every challenge I've faced, and every person I've had the pleasure of meeting along the way.\n\nFor 2027, I'm bringing more curiosity, more courage, and hopefully a little more balance.\n\nMore meaningful work. More adventures. More good food. More time with good people.\n\nWishing everyone a happy, healthy, and exciting 2027!\n\nMay the new year take us to places we've always dreamed of — and a few wonderful places we never expected.\n\nCheers to the next chapter, wherever it takes us. 🥂\n\n📍Jakarta, Indonesia | December 31, 2026\n\n#HappyNewYear #2027#YearInReview #LifeBeyondWork #GlobalPerspectives",
+      "id": "urn:li:activity:7544322870634733568",
+      "text": "https://lnkd.in/grWUrMYY",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544316503387553792",
-      "timestamp": "2026-12-31T08:20:21.447Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544322869548261376",
+      "timestamp": "2026-12-31T08:45:39.100Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -270,11 +228,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544298982211117056",
-      "text": "We're Hiring\nJob Title: Java Developer\nExperience: 6+ years\nLocation: Bengaluru\nEmployment Type: C2H\n\nRoles & Responsibility\n\nMandatory Skills, Knowledge &amp; Experience\nJava &amp; Backend Engineering\n- Minimum 6 years of hands-on experience in enterprise web application development\nusing Java and Java EE/Jakarta EE technologies.\n- Strong expertise in Object-Oriented Analysis and Design (OOAD), SOLID principles,\ndesign patterns, data structures, algorithms, and clean code practices.\n- Strong experience with Java application development frameworks and technologies,\nincluding Spring, Spring Boot, Apache Tomcat, Jetty, Google Guice, JSON, and XML.\n- Minimum 2 years of experience designing and developing microservices-based\napplications using Spring Boot and RESTful APIs.\n- Experience with Domain-Driven Design (DDD), API design, and service-oriented\narchitecture.\n- Strong understanding of Java concurrency, multithreading, and complex data\nstructures.\n   Customer Identity &amp; Access Management\n- Minimum 3 years of hands-on experience with SAP Customer Data Cloud (SAP CDC,\nformerly Gigya).\n- Experience integrating SAP CDC with enterprise applications and digital platforms.\n- Strong understanding of authentication and authorization concepts, including Single\nSign-On (SSO), identity federation, and token-based authentication.\n- Working knowledge of identity and security standards, including OAuth 2.0, OpenID\nConnect (OIDC), and SAML 2.0.\n- Understanding of secure identity management practices, access control, and customer\nidentity lifecycle management.\n- Minimum 2 years of hands-on experience developing and deploying applications on\nAmazon Web Services (AWS).\n- Experience with AWS services such as Amazon S3, DynamoDB, SNS, SES, and EC2.\n- Understanding of cloud-native application development, distributed systems,\nscalability, resilience, and fault tolerance.\n- Experience defining and implementing non-functional requirements related to security,\nperformance, reliability, and cloud cost optimization.\n- Minimum 3 years of experience working with relational and/or NoSQL databases such\nas PostgreSQL, MySQL, Oracle, and DynamoDB.\n- Strong understanding of SQL, data modeling, database design, and query\noptimization.\n- Experience with persistence frameworks such as JPA and Hibernate.\n- Minimum 1 year of hands-on experience with Git/GitHub, Docker, Kubernetes, and\nCI/CD tools such as Jenkins or equivalent platforms.\n- Strong experience with automated testing frameworks such as JUnit and Mockito.\n- Experience with test-driven development (TDD), integration testing, and test\nautomation.\n- Understanding of secure software development practices, application monitoring,\nlogging, and production troubleshooting.\n- Minimum 3 years of experience working within Agile Scrum software development\nteams.\n\nPreferred Skills, Knowledge &amp; Experience\n\n- Experience designing and architecting large-scale, highly available, multi-tenant\ndistributed systems.\n- Experience with customer tenancy, role-based access control (RBAC), attribute-based\naccess control (ABAC), subscription management, and digital product entitlement\nplatforms.\n- Experience with event-driven architectures, asynchronous messaging, and distributed\nintegration patterns.\n- Experience with additional AWS services such as Lambda, API Gateway, SQS, ECS,\nEKS, CloudWatch, and IAM.\n- Experience with Infrastructure as Code (IaC) tools such as Terraform, AWS\nCloudFormation, or Ansible.\n- Familiarity with observability practices, including centralized logging, distributed\ntracing, monitoring, and alerting.\nPlease share your CVs at this email Address:\nsaima.zaidi@codersbrain.com",
+      "id": "urn:li:activity:7544308525666193409",
+      "text": "We are #hiring for the following positions! \n\n📍Location: Kelapa Gading, North Jakarta (Full WFO)\n🕘Working Hours: Monday – Friday | 08.30 – 17.30\n\n1. Social Media Specialist\nRequirements:\n2–3 years of experience in Digital Marketing or Social Media in B2B or service-based industries.\nBachelor's degree in Marketing, Graphic Design, or a related field.\nProficient in Photoshop, Adobe Illustrator, Canva, and CapCut.\nCreative, detail-oriented, and able to work independently.\nJob Description:\nManage the company's social media accounts and content creation.\nPlan, create, and publish marketing content across social media platforms.\nManage the company website and support SEM activities.\nDesign company merchandise.\n\n2. Social Media Intern\nRequirements:\nFresh graduates or final-year students in Marketing, Communication, Graphic Design, or a related field are welcome.\nFamiliar with social media platforms such as LinkedIn, Instagram, and TikTok.\nBasic skills in Canva and CapCut.\nCreative, detail-oriented, and interested in social media and content creation.\nWilling to learn and able to work in a team.\nJob Description:\nSupport content creation and daily social media activities.\nAssist with photo and video production, including content shooting and editing.\n\n📩 Submit your application to\nplacement@auroragroup.id\n\nThank you!\n\n#lokerjakarta #infoloker #lokersosmed #digitalmarketing #infomagang #infointernship",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544298979526651904",
-      "timestamp": "2026-12-31T07:10:43.656Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544308524990976000",
+      "timestamp": "2026-12-31T07:48:38.993Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -284,11 +242,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544296105396568064",
-      "text": "We're #Hiring for a Senior System Analyst.\n\n📍 Placement: Jakarta Selatan (WFO)\n🔗 Apply now:https://lnkd.in/ge9FsjWA\n\nJob Requirements:\n• Minimum Bachelor's Degree (S1) or equivalent.\n• Minimum 5 years of experience in a related field.\n• Adequate knowledge and skills in system development mapping processes.\n\nJob Responsibilities:\n• Bridge business needs with technology and innovation solutions.\n• Analyze requirements and design system solutions aligned with organizational objectives.\n\nPlease ensure that you meet the qualifications before applying.\n\nOnly shortlisted candidates will be contacted.\n\nThank you and good luck!\n\n#SystemAnalyst #SeniorSystemAnalyst #SystemsAnalysis #SystemDevelopment #SystemDesign #BusinessAnalysis #RequirementAnalysis #TechnologySolutions #ITInnovation #ITJobs #TechnologyJobs #JakartaJobs #LowonganKerjaJakarta #JakartaHiring #Hiring #TalentReady #MGS",
+      "id": "urn:li:activity:7544296319348264960",
+      "text": "API-First Banking in Indonesia: Build Around Services, Not Separate Apps\n\nFor years, banks modernized by swapping apps, updating servers, or moving to the cloud. Many roadmaps still miss one rule:\nDesign the API first. Build the app second.\n\nFrom talking with Jakarta IT leaders, the teams moving fastest flip one question.\nInstead of: \"Which app owns this feature?\" \nThey ask: \"Which service should every channel reuse?\"\n\nWhy this works: \n✔ Faster launches with reusable services \n✔ Easier links to fintechs, QRIS, and BI-FAST \n✔ Less reliance on rigid legacy cores \n✔ Consistent logic across mobile, web, and branches \n✔ Stronger base for hybrid cloud and AI\n\nStill, API design alone cannot carry banking traffic. Without resilient IT infrastructure underneath, APIs still slow down or drop.\n\nFor Indonesian banks, API-first relies on:\n- Direct private cloud links (AWS, Azure, GCP) to on-prem cores instead of lagging VPNs\n- In-country data centers and tested DRC failover for OJK compliance, plus data controls for UU PDP\n- Scalable bandwidth and power for QRIS and BI-FAST spikes\n- 24/7 network monitoring, clear ownership, and API versioning\n\nBanking's next stage depends on how reliably core services run across your network and cloud setup.\n\nWhat IT infrastructure bottleneck slows API-first most in your bank today?\n\nMany solid API plans stall when cloud latency, data center limits, or multi-vendor sprawl hit. Facing this gap? Send me a DM to discuss a more resilient setup.",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544296104687878144",
-      "timestamp": "2026-12-31T06:59:17.770Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544265644523999232",
+      "timestamp": "2026-12-31T07:00:08.780Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -298,11 +256,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544280215145943040",
-      "text": "Bosch is hiring globally (50 new on-site roles on WorkRaze).\n\nCHINA\n• 嵌入式软件工程师_PT (Hangzhou, Zhejiang)\n• 产品研发工程师_PT (Hangzhou, Zhejiang)\n• 认证工程师_PT (Hangzhou, Zhejiang)\n• 央国企大用户销售代表 / Key User Sales Rep (SOE)_PT (Hangzhou, Zhejiang)\n• 项目研发工程师_PT (Hangzhou, Zhejiang)\n• 项目经理_PT (Hangzhou, Zhejiang)\n• 电机设计工程师_PT (Hangzhou, Zhejiang)\n• 决策规划算法专家_XC (Suzhou, Jiangsu)\n• 底盘制动系统机械设计专家_VM (Suzhou, Jiangsu)\n• QNX BSP开发工程师_XC (Suzhou, Jiangsu)\n• 驱制一体产品系统工程师_VM (Suzhou, Jiangsu)\n• 基础软件开发工程师_XC (Suzhou, Jiangsu)\n• 横向规划算法工程师_XC (Suzhou, Jiangsu)\n• 可靠性工程师（制动ECU）_ME (Suzhou, Jiangsu)\n• UX/User Researcher_PT (Shanghai)\n• Product Manager_PT (Shanghai)\n• Regional Process Manager_PT (Shanghai)\n• 大客户销售代表_PT (Wuhan, Hubei)\n• 大客户销售代表_PT (Changsha, Hunan)\n• 大客户销售代表_PT (Xi'an, Shaanxi)\n• 热管理集成模块设计师 / Thermal Design Engineer_PS-TS (Changsha)\n• 电液工程师_DCCC (Changzhou, Jiangsu)\n\nGERMANY, VIETNAM & OTHER LOCATIONS\n• Kaufmännischer Sachbearbeiter (Leipzig, Germany)\n• Masterarbeit, Smart Temperature Estimation in Brake Systems (Abstatt, Germany)\n• Elektroniker / MSR-Techniker (Erfurt, Germany)\n• Elektrotechniker / Elektromeister Konstruktion (Erfurt, Germany)\n• Praktikum in der Logistikplanung (Ludwigsburg, Germany)\n• [SX/EIT-MM] Data & AI / AI Agent Engineer Intern (Ho Chi Minh City, Vietnam)\n• [SX/BSV-VN] SAP PP Senior Consultant (Ho Chi Minh City, Vietnam)\n• [EPM] Cloud Native Platform Engineer, IJR (Ho Chi Minh City, Vietnam)\n• Section Manager, Logistic Planning Value Stream Lead (Bayan Lepas, Penang, Malaysia)\n• Sales Admin Intern (South Jakarta, Indonesia)\n• Mid-Level / Senior SharePoint On-Premises Administrator (Campinas, SP, Brazil)\n\nApply & see the full list: https://lnkd.in/ggJMWFFa\n\n#Bosch #Hiring #ChinaJobs #GermanyJobs #VietnamJobs #Automotive #EngineeringJobs #WorkRaze",
+      "id": "urn:li:activity:7544290092400701440",
+      "text": "#Gramedia",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544280214286225408",
-      "timestamp": "2026-12-31T05:56:09.239Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544290091389734913",
+      "timestamp": "2026-12-31T06:35:24.160Z",
       "surfaces": [
         {
           "type": "linkedin",
