@@ -1,14 +1,14 @@
 {
   "version": 2,
-  "writtenAt": "2026-12-31T02:35:09.876Z",
+  "writtenAt": "2026-12-31T03:13:21.336Z",
   "posts": [
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543996111028609024",
-      "text": "We are hiring: Senior Full Stack Engineer – LOS & Credit Decisioning Engine\nFull-time | WFO in South Jakarta | Fintech industry\n\nWe are looking for an experienced Senior Full Stack Engineer to lead the architecture and development of scalable lending platforms, including Loan Origination Systems (LOS) and Credit Decisioning Engines (CDE).\n\nKey Requirements:\n- 7+ years of software engineering experience.\n- Strong backend development experience (Go, Java/Kotlin, Node.js/TypeScript, or Python).\n- 3+ years of frontend development experience (React/Next.js, Vue, or Angular).\n- Experience in system architecture, API development, and cloud infrastructure.\n- Background in fintech, banking, lending, or payment systems is highly preferred.\n- Proficient in English.\n\nInterested or know someone who might be a good fit? Feel free to reach out or share your updated CV below or email shania.salsabila@nityo.com.\n#Hiring #SeniorFullStackEngineer #FullStackDeveloper #SoftwareEngineering #FintechJobs #TechHiring #JakartaJobs",
+      "id": "urn:li:activity:7544055668698415104",
+      "text": "🚀 Project Update: My Helpdesk & Ticket Management System is Now Full Stack!\nI'm excited to share another milestone in my development journey!\nAfter completing the backend of my Helpdesk & Ticket Management System using Java and Spring Boot, I've now developed the frontend using React and successfully brought the application together as a full-stack project. 🎉\n💻 Key Features Implemented:\n✅ Interactive Tickets Dashboard with summary cards.\n✅ Ticket Creation and Management.\n✅ Ticket Filtering by Status and Priority.\n✅ Ticket Assignment to Support Agents.\n✅ Ticket Status and Priority Updates.\n✅ Ticket Comments Management.\n✅ User, Team, and Category Management through an Admin Panel.\n✅ Pagination and API Error Handling.\n🛠️ Technology Stack\nBackend:\nJava 25\nSpring Boot 4.x\nSpring Data JPA\nHibernate\nPostgreSQL\nJakarta Validation\nSpringdoc OpenAPI (Swagger)\nFrontend:\nReact 19\nVite\nAxios\nReact Router DOM\nCSS3\nAPI Testing: Bruno\n📚What I Learned\nThis project gave me practical experience in connecting a React frontend with Spring Boot REST APIs, handling API responses and errors, managing application data, and building a more complete full-stack application.\nIt also helped me strengthen my understanding of frontend-backend communication and real-world application development.\n🔮 What's Next?\nI'm planning to implement Spring Security, JWT-based authentication, and role-based authorization to make the application more secure.\n🔗 GitHub Repositories:\nBackend:\nhttps://lnkd.in/dHnnYKuQ\nFrontend:\nhttps://lnkd.in/dyyKnwC9\nThis has been an important learning milestone, and I'm excited to keep improving my skills as a Java Full Stack Developer!\nFeedback and suggestions are always welcome! 🙌\n#Java #SpringBoot #ReactJS #FullStackDevelopment #JavaDeveloper #RESTAPI #PostgreSQL #FrontendDevelopment #BackendDevelopment #WebDevelopment #LearningJourney",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543996110315409408",
-      "timestamp": "2026-12-30T11:07:13.539Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544055667922374657",
+      "timestamp": "2026-12-30T15:03:53.194Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -18,11 +18,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543933902487465984",
-      "text": "📑✏️ The hardest part of mapping a High-Level Design (HLD) for banking DC-DRC migration and disaster recovery. \n\nFor Indonesian banks, it is rarely about the backup tools or replication links. What sits on the line is operational continuity, OJK audit readiness, and reliable payment services.\n\nFrom what I see with local banking IT teams, most migration headaches start before any workload moves. Defining orchestration layers, secure inter-DC links across sites separated by risk and regulatory needs (like Jakarta to Cibitung), and clear recovery flows upfront lets teams make grounded calls instead of guessing under pressure.\n\nA solid HLD aligns engineering plans with boardroom confidence. When a live migration, annual DR drill, or sudden outage hits, your team executes a tested plan instead of scrambling to react.\n\nClear architecture cuts uncertainty before it turns into downtime.\n\nIn local banking projects, that upfront blueprint is often what separates a smooth cutover from a stressful audit finding. Planning a DC-DRC migration or reviewing your failover setup ahead of your next OJK or BI audit? Send me a DM and let's talk.",
+      "id": "urn:li:activity:7543982469222531072",
+      "text": "Indonesia's Metallurgical Coke Takeover\n\nFive years ago, Indonesia barely registered on the global metallurgical coke map. Today, it is the undisputed king of the seaborne trade. \n\nIn 2021, Indonesia exported just ~240 KT of met coke. By 2026, shipments surged past 9.1 million tonnes, dethroning long-standing global heavyweights China, Poland, Colombia, and Japan to capture the #1 spot and rewrite the global steel supply chain playbook over night. \n\nHow did a country with virtually no history of merchant cokeries pull off one of the fastest industrial takeovers in modern commodity history? \n\nIt comes down to three forces colliding at record speed:\n\n1. The Great Chinese Coking Pivot\nAs Beijing tightened domestic emission caps, energy controls, and capacity limits, Chinese coking and steel titans - Risun, Tsingshan, Nanjing, and Delong - didn't retreat. They poured over $3 billion into building 16+ million tonnes of state-of-the-art capacity in Central Sulawesi, moving from groundbreaking to first coke in just 24 to 30 months.\n\n2. Pro-Industrialisation Policy Tailwinds\nJakarta rolled out the red carpet for downstream industrial buildouts. Streamlined licensing, strategic industrial zone incentives, tax holidays, and aggressive infrastructure backing turned Sulawesi from remote coastline into a global heavy-industry powerhouse at breakneck pace. \n\n3. The Industrial Park Moat\nPlacing these mega-plants inside Indonesia Morowali Industrial Park (IMIP) created an unbeatable structural edge:\na. Plug-and-play scale: Shared power grids and dedicated deep-water berths slashed CAPEX far below Western or even Asian (except China) benchmarks and eliminated inland logistics bottlenecks. \nb. Circular economics: Coke oven gas, coal tar, steam, and chemical by-products are monetised right inside park's ecosystem, lowering net production costs. \nc. Freight agility: Positioned right on major shipping lanes, Indonesian suppliers pivoted effortlessly between India, Europe, and Latin America, adapting to tariffs, quotas, and shifting demand faster than legacy producers could react. \n\nThe lesson for global heavy industry is clear. Competitive advantage no longer belongs solely to the countries sitting on raw materials. It belongs to those who can pair capital, execution speed, and integrated industrial ecosystems. \n\nIs there something from the Indonesian model for the Indian domestic merchant cokeries or for that matter the new steel plants which are projected to come up in the future?\n\n#MetallurgicalCoke #SteelIndustry #GlobalTrade #SupplyChain #Industrialisation #Indonesia #Commodities #Manufacturing #SeaborneTrade",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543901692862517248",
-      "timestamp": "2026-12-30T07:00:01.867Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543982468513558529",
+      "timestamp": "2026-12-30T10:13:01.079Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -32,11 +32,25 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544056922358923264",
-      "text": "I’m exploring new opportunities in Frontend / Full Stack Engineering, Application Support, and Technical Lead roles.\n\nOver the past seven years, I’ve worked across education, healthcare, and banking integration projects—building applications, maintaining systems, investigating issues, and coordinating with users and vendors.\n\nA few highlights of my experience:\n• At ICE Institute, I develop and maintain learning platforms using Python and Django, translating operational needs into application improvements.\n• My frontend experience includes working at Alodokter and building a Next.js QR-ordering application with Midtrans payment integration for a Yoshinoya outlet.\n• Through freelance banking projects, I’ve developed middleware, gateways, and dashboards connecting applications with banking systems.\n• As Project Leader for a microcredential program, I coordinated 10 universities, 6 staff, and 20+ lecturers, supporting 1,000+ participants.\n\nMy technical background includes JavaScript, React/Next.js, Python/Django, Go, REST APIs, PostgreSQL, and MySQL.\n\nI’m looking for a team where I can contribute hands-on, solve operational problems, and take greater responsibility for delivery and coordination.\n\n📍 Based in South Jakarta, Indonesia\n🌏 Open to opportunities in Indonesia and relocation to Southeast Asia, Australia or Japan\n💼 Open to full-time roles and relevant freelance projects\n\nIf your team is hiring—or you know someone looking for this combination of experience—I’d welcome a conversation. Please feel free to message me for my CV or to discuss an opportunity.\n\nThank you to everyone who shares this post or makes an introduction.\n#OpenToWork #FrontendDeveloper #FullStackDeveloper #ApplicationSupport #SoftwareEngineer",
+      "id": "urn:li:activity:7543893494210383872",
+      "text": "📢📢Open Position📢📢\n*PT Samjin Research Indonesia* is building a new software development center in Jakarta, and you could be one of its founding engineers. We are growing a team to own the software behind the ThingsOne smart-home range: AIoT hubs, sensors, IP cameras and trackers, plus the on-device AI, firmware and mobile apps that make them smart. If you want to shape an engineering center from day one and ship software that runs inside real devices in people's homes, we would like to meet you.\n*Mobile App Developer (IoT)*\nDivision: R&D, PT Samjin Research Indonesia \n· Experience: 1-6 years (Fresh Graduate welcome to apply)\n· Location: Menara Batavia, Central Jakarta \n· Type: Full-time \nMake our devices easy to set up and a pleasure to use. You will build the mobile experiences that connect ThingsOne hubs, cameras, sensors and trackers to people's phones and to the Matter, Apple and Google ecosystems.\n*What you will do*\n•\tDevelop and maintain iOS and Android features for device onboarding, control, status and notifications\n•\tImplement BLE and Wi-Fi provisioning flows and Matter commissioning so a new device is set up in minutes\n•\tBuild camera features: live view, event clips, AI detection alerts (person, pet, baby cry) and settings\n•\tBuild tracker features: finding a device on a map, ring and alert, and lost-mode flows tied to Apple Find My and Google Find My Device\n•\tDeliver in-app firmware (OTA) update flows and clear device error and recovery states\n•\tWork with embedded, AI and server engineers to define APIs, then test on real devices and a wide range of phones\n*Requirements*\n•\t2-6 years of mobile app development experience, with at least one shipped app on iOS or Android\n•\tProficiency in Kotlin or Swift (or Flutter or React Native with solid native knowledge)\n•\tExperience with Bluetooth Low Energy on mobile: scanning, pairing, GATT communication and background behavior\n•\tExperience with REST or MQTT APIs, push notifications and secure local storage of credentials\n•\tExperience with IoT products or connected-device apps, including onboarding and device state sync\n•\tBachelor's degree in Computer Science or a related field, or equivalent experience\n*Preferred*\n•\tExperience with smart-home platform integration, Matter or Thread commissioning, or Apple Home and Google Home\n•\tExperience with video streaming (WebRTC or RTSP) or camera apps\n•\tExperience with location, maps and tracker or finding-network features\n•\tExperience with CI/CD, automated UI testing and app store release management\n•\tStrong attention to UX: you can improve a setup flow by watching where users get stuck\n*Why join*\nYour work reaches users directly: setup quality and app reliability decide how our products are rated, and you will see the effect in real feedback.",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544056921633411072",
-      "timestamp": "2026-12-30T15:08:52.090Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543893493065199616",
+      "timestamp": "2026-12-30T04:19:27.783Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "react jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7544088130442739713",
+      "text": "https://lnkd.in/g4fqvJVT",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544088083114369024",
+      "timestamp": "2026-12-30T17:12:52.677Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -46,11 +60,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7543967242359840768",
-      "text": "🚨 #Leadership 💣 €12 MILLION IN REVENUE, JUST €300,000 IN PROFIT… AND A BUSI-NESS THAT COULD STILL RUN OUT OF CASH! 😱 CEOs, CFOs, COOs AND MANAGERS: WHAT IF YOUR BIGGEST FINANCIAL THREAT ISN’T A LACK OF CUSTOMERS, BUT A LACK OF CONTROL?\n\n🤔 While preparing my business budgeting presentation, I wanted to highlight a critical lesson: revenue is not profit, and profit is not cash!\n\n📊 A hypothetical example: \n💰 Revenue: €12M \n📉 Direct costs: €10.2M \n💸 Overheads: €1.5M \n✅ Operating profit: just €300K (2.5%)\n⚠️ Working capital requirement: €650K!\n\n♻️ My approach: realistic budgets, clear accountability, monthly variance reviews and proactive cash-flow management.\n\n😉 A budget is not paperwork. It is a management weapon against financial surprises!\n\n🔥 CEOs, CFOs, COOs: are you managing profitability or simply discovering losses too late?\n\n👉Contact me on WhatsApp at +33 7 80 63 89 62 😇 or via direct message. Let’s discuss your needs, or leverage my expertise to structure, improve, and grow your business! 😇\n\n😇 Did this content resonate with you? 💬 Comment • 🔄 Share • React with 👍👏💌🤣, and 👀 visit my profile follow Jean-Marie Acoro\n\n#altrenativeenergy #bankingindustry #branding #bestadvice #careers #ceo #gm #cfo #cto #coo #economics #economy #education #entrepreneurship #expat #digitalmarketing #future #futurism #greentech #humanresources #hr #hiring #innovation #industryconstruction #investing #jobs #jobsinterviews #healthcare #linkedin #leanstartups #manager #management #marketing #macroeconomics #money #markets #motivation #personaldevelopment #personalbranding #professionnalwomen #productivity #resources #sme #socialMedia #socialnetworking #startups #sustainability #technology #technologie #venturecapital #whatinspireme\n#btp #drh #dirigeant #eti #gerant #pme #daf #coo #pdg #pme #pmi #recrutement #rh #ressourceshumaine\n\n#angola #agadir #asie #afriquedusud #benin #burkina #brazzaville #burkinafasso #chine #congobrazzaville #congo #cotedivoire #côtedivoire #ci #capvert #comores #casablanca #cameroun #drc #france #gambie #grenadille #guinée #gabon #jamaique #kenya #kinshassa #lubumbashi #nc #nouvellecaledonie #nocibe #namibie #maroc #madagascar #mali #mauritanie #maurice #maldives #marrakech #ouganda #pointenoire #rdcongo #rdc #rwanda #rabat #saintvincent #surinam #seychelles #sierraleone #saintvincent #togo #tchad #tanger #trinidad #tobago #tanzanie #vietnam #venezuela #zambie\n\n#africa #asia #australia #argentina #barbados #belgium #cyprus #corsica #cambodgia #cameroon #china #caraibbean #costarica #centralamerica #colombia #dominica #ethiopia #espagna #equator #europa #european #ghana #guyana #hawaii #india #indonesia #ivorycoast #nigeria #morocco #mauritania #malaysia #mauritus #malta #saintlucia #senegal #sudafrica #southafrica #singapore #southamerica #swiss #tanzania #thailand #tonga #tunisia #reunionisland #westafrica #zimbabwe #unitedarabemirates #unitedkingdom #egypt #zambia",
+      "id": "urn:li:activity:7544029267421167616",
+      "text": "I’m happy to share that I’ve obtained a new certification: Belajar Fundamental Aplikasi Web dengan React from Dicoding Indonesia!",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7543967186780991488",
-      "timestamp": "2026-12-30T09:12:30.712Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544029266653655040",
+      "timestamp": "2026-12-30T13:18:58.639Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -60,11 +74,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544028718852186113",
-      "text": "I’m happy to share that I’ve obtained a new certification: Belajar Membuat Aplikasi Web dengan React from Dicoding Indonesia!",
+      "id": "urn:li:activity:7543964726201040896",
+      "text": "Looking back at WanderVista, one of my early projects, reminds me where my web development journey started.\nIt is a travel website built with HTML and CSS. It has an Explore Your Travel banner with a search form for destination, time and travel type, a Popular Tours section, and a destination gallery with places like Maldives, Indonesia, Sri Lanka, North America, Kashmir, Bangladesh and Bandarban. It also has sections for handpicked hotels, world class service and best price guarantee.\nThere is no framework in this project. That is exactly why it still teaches me something. Before React, Next.js and the MERN stack, I had to learn layout, spacing, image grids and responsive design with plain CSS. When a section looked wrong, there was no component library to hide behind. I had to understand the box, the width and the flow of the page myself.\nThat foundation still helps me today. Frameworks make me faster, but CSS fundamentals decide whether a page actually looks right on a phone and on a desktop.\nI am a Junior Full-Stack / MERN developer from Dhaka, and I keep my early projects public because they show real progress, not only polished results.\nGitHub: https://lnkd.in/gjX5XYNm\n#WebDevelopment #HTML #CSS #MERN #JavaScript",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544028718168625152",
-      "timestamp": "2026-12-30T13:16:47.850Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7543964723386564608",
+      "timestamp": "2026-12-30T09:02:30.813Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -74,11 +88,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544218955121618946",
-      "text": "🚨 WE’RE HIRING — GENERAL MANAGER / SENIOR MANAGER – B2B PROJECT SALES\n📍 Location: South Jakarta\n📄 Employment Type: Permanent\n\nOur client, a leading multinational electronics company, is looking for an experienced General Manager / Senior Manager – B2B Project Sales to lead and develop its B2B Project Sales business in Indonesia.\n\nJob Description:\nLead and develop the overall B2B Project Sales business strategy to drive business growth and market expansion in Indonesia.\nIdentify, develop, and secure new business opportunities across commercial, residential, hospitality, office, and other project-based sectors.\nEstablish and maintain strong relationships with key stakeholders, including property developers, contractors, consultants, architects, interior designers, and project owners.\nDevelop strategic partnerships and manage key accounts to strengthen market presence and expand business opportunities.\nDrive specification selling activities by positioning products and solutions during project planning and development stages.\nOversee the end-to-end project sales process, including project identification, specification, tender management, commercial negotiations, and contract closing.\nBuild and maintain a strong project pipeline, ensuring effective monitoring of project progress and sales performance.\nDevelop market strategies, analyze industry trends, and identify potential business opportunities to achieve business targets.\n\nRequirements:\nBachelor's degree in Business, Engineering, Marketing, or a related field.\nMinimum 10 years of relevant experience in B2B Sales, Project Sales, Business Development, or related commercial roles.\nStrong experience in project-based sales, preferably within the HVAC, Commercial AC, LED Signage, building solutions, or related industries.\nEstablished network and strong relationships with property developers, contractors, consultants, architects, and project owners.\nProven track record in developing strategic accounts, securing project-based business, and driving revenue growth.\nStrong understanding of specification selling, tender processes, commercial negotiations, and project management.\nPrevious leadership or business development management experience is highly preferred.\nStrong strategic thinking, commercial acumen, negotiation, and stakeholder management skills.\nFluent in English, both written and spoken.\nAge range: 30–45 years old.\n\n📩 Interested or know someone who might be a great fit?\nSend your updated CV to: gita@businessedge.asia\n\n#Hiring #WereHiring #GeneralManager #SeniorManager #B2BSales #ProjectSales #BusinessDevelopment #SalesLeadership #CommercialSales #HVAC #CommercialAC #LEDSignage #BuildingSolutions #KeyAccountManagement #StrategicSales #JakartaJobs #SouthJakartaJobs #BusinessEdge",
+      "id": "urn:li:activity:7544222018238365696",
+      "text": "Wind turbine foundations in Indonesia | At what diameter does the base start to lose contact?\n\nA 20 m circular footing carries an average compressive pressure of 79.58 kPa in this example. At one edge, the same calculation predicts −9.55 kPa. How can both results be true?\n\nThe average reflects the vertical force. The overturning moment shifts compression towards one side of the footing. A tender comparison based on average pressure alone can miss the point at which the assumed contact area becomes physically impossible.\n\nModel and assumptions\n\nConsider a rigid circular base with a linear distribution of contact pressure. At the underside of the footing, take a vertical resultant N = 25 MN and an overturning moment M = 70 MN·m acting together. Hold both constant across the alternatives to isolate diameter. Assume the soil can carry compression only.\n\nFor radius R and diameter D = 2R, the area A = πR² and section modulus W = πR³/4. The trial edge pressures are\n\nq_min = N/A − M/W\nq_max = N/A + M/W\n\nSetting q_min to zero gives a useful test. The eccentricity e = M/N equals W/A = D/8 when one edge first reaches zero pressure. Here e = 2.80 m, so the transition occurs at D = 8 × 2.80 = 22.4 m.\n\nTwo diameters, one load case\n\nD = 20 m. A = 314.16 m². The average pressure is 79.58 kPa and bending contributes ±89.13 kPa. The trial range is −9.55 to 168.70 kPa. The negative value signals loss of contact in the model. Recalculate the compressed area and pressure distribution before using any peak value for design.\n\nD = 24 m. A = 452.39 m². The average falls to 55.26 kPa and bending contributes ±51.58 kPa. Both edges remain in compression, from 3.68 to 106.84 kPa.\n\nWhy the difference matters\n\nIncreasing diameter by 20% enlarges the footprint by 44%. Average pressure varies with 1/D² while the bending component varies with 1/D³. This different rate of change explains why the lightly loaded edge can regain compression even as the average pressure falls.\n\nFor an Indonesian wind developer, the 22.4 m result is a threshold for one assumed load pair. It cannot establish a design diameter. A real change in diameter also changes self-weight, earthworks and potentially the groundwater uplift force. Each bidder should reconcile the turbine supplier’s concurrent loads at a common elevation and identify which combinations govern.\n\nAsk for the contact model, settlement and rotation estimates, foundation stiffness and fatigue checks alongside concrete quantities. The tender comparison should show how the preferred design responds to site-specific ground conditions and the turbine supplier’s operating limits.\n\nWhich load combination governs your footing diameter, and how does the answer change if the base partly lifts?\n\nPT Rexline Engineering Indonesia\nIllustrative calculation with reference footage.\n\nReferences\nIEC 61400-6 (2020), Amendment 1 (2025), Tower and foundation design requirements.\nLi et al., Buildings 14 (2024), 193. DOI 10.3390/buildings14010193.",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544218952349106176",
-      "timestamp": "2026-12-31T01:52:43.711Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544221978023383040",
+      "timestamp": "2026-12-31T02:04:54.015Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -88,11 +102,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544213250041896960",
-      "text": "𝐀 𝐥𝐨𝐭 𝐡𝐚𝐩𝐩𝐞𝐧𝐞𝐝 𝐢𝐧 𝟐𝟎𝟐𝟔. ✨\n\nLooking back, 2026 was a year filled with competitions, projects, new responsibilities, and plenty of opportunities to meet people and try new things. Here's a look at some of the highlights.\n\n🏆 Some competition highlights:\n🥈 Silver Medal – Combinatorics Open 2026 (14/20), also selected as part of the Combinatorics Open Team (Indonesia).\n🥇1st Place – Codeavour 7.0 National Competition with Vitanest.\n🏅Best Presentation Award – Codeavour 7.0.\n🥈Silver Medal – Indonesia Regional Competition (IRC), Computer Category.\n\nOutside of competitions, I kept busy with a few projects of my own and some collaborations.\n\nFor myHarvard CS50x final project, I developed DNA Error Lab, a C-based terminal puzzle game where players solve challenges involving DNA sequences, mutations, transcription, and protein translation.\n\nI also got involved in Euno, a project for the 2026 Hwa Chong Asia-Pacific Young Leaders Summit (HC-APYLS), helping a BINUS SCHOOL Education team develop its website. I took on the role of Technical Lead and main developer, working with another student developer to bring the project together under a tight deadline.\n\nThen there's Vitanest, our Codeavour project. We developed an elderly-care platform featuring interactive exercise games, cognitive training activities, an emergency detection system, and a smart medication dispenser. Our team won 1st Place at the Codeavour 7.0 National Competition, as well as the Best Presentation Award at the regional round.\n\n💻 I also participated in several hackathons, including Campfire Jakarta 2026. Some of my favourite parts were meeting new people, exchanging ideas, and making connections that eventually brought new members to our school club.\n\nSpeaking of the club, I continued contributing to Stingr(), the coding and engineering club I co-founded at school, helping members explore coding, electronics, CAD, and 3D printing.\n\nI also took on a new role at Garuda Hacks, moving from Design Coordinator to Design Department Director. Looking forward to working with the team in this new capacity.\n\n📚 University preparation took up quite a bit of my time too. Between researching engineering programmes, preparing application documents, and taking standardized tests, there was plenty to figure out.\n\nAlong the way, I completed Harvard's CS50x andMATLAB Onramp, and continued exploring other technical topics independently.\n\nOf course, there were plenty of smaller moments and experiences that won't fit into one post. I'm grateful to everyone I met, worked with, and learned from throughout the year.\n\n👀 There's another project in the works, and this time, I'm taking on a technical leadership role. More on that in 2027.\n\nThat's a wrap for 2026. Here's to what's next in 2027! 🚀\n\n#2026Recap #YearInReview #Engineering #Technology #Hackathon",
+      "id": "urn:li:activity:7544227913307639808",
+      "text": "🚀 WE’RE HIRING Database Administrator\nHalo teman-teman area Jakarta! Perkenalkan Saya Muhamad Yusuf Alfari Freelance Tech Recruiter MSBU,MSBU Konsultan sedang membuka lowongan untuk posisi Database Administrator\n📍 Lokasi: Jakarta (WFO) (Otomotif) (Kandidat Khusus Indonesia)\nJobdesk:\n1. Administration: Configure and maintain databases across development, testing, staging and production environments.\n2. Performance tuning: Analyze slow queries, execution plans and indexes. Resolve bottlenecks during peak periods and month-end closing.\n3. Backup and recovery: Schedule backups, enforce retention rules, verify completion and test data restoration.\n4. Security: Manage access rights, encryption, audit logs and remediation of database vulnerabilities.\n5. Availability and disaster recovery: Maintain replication and clustering. Test failover against agreed recovery time and data loss limits.\n6. Capacity planningz: Track storage, CPU and memory usage. Forecast resource needs as transaction volumes grow.\n7. Modernization: Plan upgrades, patches and migrations. Track end-of-life dates and coordinate remediation.\n8. Data integrity: Check referential integrity and investigate discrepancies across integrated systems with application teams.\n9. Incident management: Restore service, document root causes and track corrective actions to prevent recurrence.\n10. Architecture and design: Review schemas, data models, partitioning and indexing strategies for scalability.\n11. Developer support: Help developers optimize SQL, stored procedures and database access patterns.\n12. Change management: Review deployment scripts, schema changes and rollback procedures before production releases.\n13. Automation: Automate health checks, alerts and preventive maintenance.\n14. Cloud costs: Review cloud usage, adjust resource allocations and identify opportunities to reduce operating costs.\n15. Documentation: Maintain inventories, architecture diagrams, operating procedures, configuration records and audit evidence.\nKualifikasi \n1. S1 education  \n2. Min. 2 year experience is preferred \n3. Min IPK 3.5\nBenefit \n💼 Tipe Pekerjaan: Kontrak\n🎁 Benefit: BPJS TK, BPJS Kesehatan\nBagi Kandidat Memiliki Kualifikasi Sesuai Diatas\nSilahkan Hubungi Dan Kirim CV Ke Whatsapp+6281511552473\nAtau \nSilahkan Kirim CV Melalui Link Berkut : https://lnkd.in/gDqCTFrF\n#infoloker #lokerupdate #lokerDatabaseAdministrator\n#lokerOfficialmsbu #lokermsbukonsultan #loker2026 #lokerfree #hiringurgent",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544083217214201856",
-      "timestamp": "2026-12-31T01:30:03.514Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544227912426692608",
+      "timestamp": "2026-12-31T02:28:19.509Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -102,15 +116,57 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544208562252578816",
-      "text": "My CV is short. My shipped work says more.\nI did not study computer science. I studied automotive electronics at vocational school in Indonesia.\nSo I learned by building.\nToday, I have two AI apps live on the App Store: Nuju and RegretCam. I also build web apps and share my code on GitHub.\nFor 7 years, I have worked as a planning analyst for Bekasi city government. That job taught me to work with real data, real deadlines, and real people.\nNow I am looking for a remote web app developer role or contract. I am based in Bekasi (UTC+7), I can overlap in the evening with Europe and the US, and I can start soon.\nMy English is intermediate, but my work is clear and I communicate in writing every day.\nWhat do you trust more when hiring a developer: a CV, or shipped work you can click and try?\n#WebDevelopment #RemoteWork #BuildInPublic\nSaran gambar: kolase screenshot halaman App Store Nuju + RegretCam, atau tampilan regretcam.com.\nKomentar pertama:\nYou can see my work here:\nRegretCam: https://regretcam.com\nNuju: https://nuju.app\nGitHub: https://lnkd.in/gXTVYDxi",
+      "id": "urn:li:activity:7544209916270428160",
+      "text": "Real Assets Journey \nWhat Happens When the Lease Runs Out?\n\nA 99-year lease tells me when the term ends. Before I invest, I want to know what happens the day after.\n\nIn Singapore, a State lease can run its full term and the property returns to the State. Where a private developer grants a lease and retains the freehold, the property can return to the developer or whoever holds that interest at expiry.\n\nIn Hong Kong, eligible government leases can be extended for 50 years without an additional upfront premium. Annual government rent is 3% of the prevailing rateable value.\n\nIn Indonesia, I start with the land certificate and the agreement. A registered building right (HGB) on State land may run for up to 30 years, with a possible 20-year extension and a further 30-year renewal. A private lease for a villa in Bali follows the terms agreed with the landowner. Even a clause that allows an extension can leave the price open for future negotiation.\n\nIn Selangor, Malaysia, some residential owners can qualify for a nominal upfront payment, with conditions that can affect what they pay when they sell.\n\nWhether I’m looking at a warehouse in Greater Jakarta or a hotel in Bali, I ask the same three questions. Who can grant the next term? What will it cost? Do the numbers work within the years we’ve already secured?\n\nIf you’re evaluating a development site or exploring a JV in Indonesia, I’d be glad to connect and compare notes. I share more lessons from building and investing in my Family Biz Insider series.\n\nVolume 1 · Building Success\nhttps://lnkd.in/gJwMBgZx\n\nVolume 2 · Leading With Balance\nhttps://lnkd.in/gDuu2Dxf\n\nVolume 3 · Success Built to Last\nhttps://lnkd.in/g9-Gt7TR\n\n#RealAssetsJourney #RealEstateInvestment #PropertyDevelopment #CapitalStewardship #FamilyBusiness #LongTermThinking\n\nSee my posts #AɴᴅʀᴇHsu\n#AɴᴅʀᴇHsuBiz\n#AɴᴅʀᴇHsuSeriousBiz\n#strategy #business #LBFalumni",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544208561560633344",
-      "timestamp": "2026-12-31T01:11:25.858Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544209913305190400",
+      "timestamp": "2026-12-31T01:16:48.681Z",
       "surfaces": [
         {
           "type": "linkedin",
           "value": "developer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7544236505318264832",
+      "text": "📢 New Opening 2027 | Engineering Opportunities\n\nHi All! We are currently hiring for multiple engineering positions supporting an FPSO construction and fabrication project.\n\nOPEN POSITIONS:\nLead Engineering Positions\n1️⃣ Lead Structural / Outfitting Engineer\n2️⃣ Lead Electrical Engineer\n3️⃣ Lead Instrument Engineer\n4️⃣ Lead Mechanical Engineer\n5️⃣ Lead Piping Engineer\n\nOther Engineering Positions\n6️⃣ Senior Telecom Engineer – Construction / Commissioning\n7️⃣ Topside Construction Engineer / QAQC Engineer\n8️⃣ Project Engineer\n\nWhat we're looking for:\n✅ Relevant engineering experience within offshore oil & gas projects.\n✅Hands-on exposure to FPSO construction, conversion, fabrication or integration.\n✅Experience supporting site execution, construction or commissioning activities.\n✅Ability to coordinate with multidisciplinary engineering and construction teams.\n✅Experience: 8–20 years, depending on position.\n\nLocation: Pasir Gudang, Johor, with selected opportunities in Indonesia.\n\n📌 Candidates with FPSO topside module fabrication and integration experience are particularly encouraged to apply. Indonesian candidates are welcome!\n\n📩 Interested candidates may share their updated CV via email ats.ahmarafiee@brunel.net (Aisyah Rafiee), indicating their preferred position.\n\nPlease also include yourCurrent/Expected Salary, Notice Period, and Current Location.",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544236504643145728",
+      "timestamp": "2026-12-31T03:02:28.004Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7544231877382127616",
+      "text": "As 2026 comes to an end, I’d like to take a moment to reflect on my journey this year.\n\nI’m truly happy to have joined the modified plastics machinery industry in 2026. Being a Sales Engineer has turned out to be a really interesting experience. There’s a special sense of achievement in developing win-win projects and creating value for both customers and our company.\n\nFor me, a project is never just about signing a contract. It starts when a customer shares a requirement, continues through discussions, solutions, and technical details, and reaches a new milestone when the machine is successfully installed and running smoothly in the customer's factory.\n\nThe connection we build with customers goes far beyond the day a contract is signed. And that's one of the things I enjoy most about this job.\n\nIn the second half of 2026, I had the opportunity to attend three international plastics exhibitions:\n\n🇻🇳 VietnamPlas– It gave me a glimpse of the tremendous potential of the Vietnamese market.\n\n🇮🇩 Plastics & Rubber Indonesia– It helped me better understand Indonesia's important and well-established position in Southeast Asia's modified plastics industry.\n\n🇹🇷 Plast Eurasia Istanbul– One of the most international and largest plastics exhibitions I’ve ever attended. It was an incredible opportunity to connect with people from different parts of the world.\n\nAlthough our factory is based in China, our ambition goes beyond borders. We hope to build more partnerships and work with customers and industry professionals around the world.\n\nMy international sales journey has only just begun, and I'm genuinely grateful to everyone who has connected with me on Facebook.\n\nA special thank-you to those of you working in the same industry! I'm especially eager to learn from your experience, exchange ideas, and hear your perspectives. There is still so much for me to learn, and I look forward to growing together with you.\n\nIn 2027, I hope to meet more customers, make more friends, and build more meaningful connections around the world.\n\nWishing everyone a successful, healthy, and wonderful New Year!\n\nSee you in 2027!\n\n#ModifiedPlastics #PlasticsIndustry #PlasticsMachinery #SalesEngineer #GlobalPartnerships #VietnamPlas #PlasticsRubberIndonesia #PlastEurasia",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544231874462941184",
+      "timestamp": "2026-12-31T02:44:04.618Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7544227600336920577",
+      "text": "WE ARE HIRING! TRANSMISSION LINE ENGINEER 属地工程师（线路）English Speaker\nLocation: Indonesia\nIndustry: Power Infrastructure / Electrical Engineering\n\nKEY RESPONSIBILITIES : \n- Support engineering and field activities for overhead transmission line projects.\n- Conduct surveys and sagging measurements using Total Station and Theodolite.\n- Review technical drawings and ensure compliance with PLN standards.\n- Monitor transmission line construction activities and technical requirements.\n- Coordinate with project teams, contractors, and external stakeholders.\n- Support land compensation and other field-related coordination.\n- Prepare technical reports and project documentation.\nQUALIFICATIONS : \n- Bachelor's degree in Electrical Engineering, preferably in Power Transmission.\n- Minimum2 years of experience in overhead transmission line projects.\n- Experience handling 150 kV or higher transmission line projects.\n- Proficient in Total Station and Theodolite for surveying and sagging measurements.\n- Fluent in English and able to read technical drawings and understand PLN standards.\n- Willing to work in the field and handle external coordination, including land compensation.\n- Must have a personal laptop for work.\n\n📩 Interested candidates are welcome to send their updated CV!\nEmail : aipassaezra831@gmail.com\n#Hiring #TransmissionLineEngineer #ElectricalEngineering #PowerTransmission #150kV #PLN #PowerInfrastructure #EngineeringJobs #EnglishSpeaker #IndonesiaJobs",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544227599527591936",
+      "timestamp": "2026-12-31T02:27:04.891Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "engineer indonesia"
         }
       ]
     },
@@ -124,35 +180,7 @@
       "surfaces": [
         {
           "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7544220014036582400",
-      "text": "Hi, LinkedIn connections! I'm currently looking for experienced QA Automation and QA Manual with details:\n\n1. QA Automation Engineer\n- Minimum 5 years of experience in Quality Assurance.\n- Hands-on experience with Katalon Studio and JMeter.\n- Good English communication skills.\n- Placement in Financial Services Industry\n\n2. QA Manual\n- Minimum 3 years of experience in Quality Assurance.\n- Strong experience in manual testing, including test case creation, test execution, and defect tracking.\n- Good understanding of software testing methodologies and QA processes.\n- Placement in Banking Industry\n\nIf you’re interested, submit your updated CV to: https://lnkd.in/gQqZtiiJ\n\n*Notes: Only for Indonesia Citizen\n\n#Techjobs",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544220013285752832",
-      "timestamp": "2026-12-31T01:56:56.176Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7544218342556090368",
-      "text": "Air Products – Multiple Job Vacancies Worldwide | International Recruitment 2026\nAir Products is inviting applications from qualified and experienced professionals for multiple career opportunities across various international locations.\nCandidates with experience in engineering, operations, maintenance, process technology, construction, instrumentation, electrical, and mechanical disciplines are encouraged to apply.\nSaudi Arabia\nProcess Safety Engineer - SAIS-SAF Compliance\nProcess Controls Engineer - Cyber Coordination\nDocument Controller - Regulatory Compliance\nProject Engineer - Security Infrastructure Delivery\nProject Engineer -- Safety Infrastructure\nSenior Principal Engineer - Electrical\nSenior Principal Process Systems Engineer (Contractor)\nProcess Safety Engineer (Contractor)\nNetherland\nTurnaround Planner Mechanical\nTurnaround Planner E&I\nChina\nDistribution Safety Specialist\nControls and Instrumentation Engineer\nPlant Manager (Helium)\nConstruction Quality Engineer\nSnr Process Tech\nOperations Technician\nQC Supervisor (NESG)\nProduction Engineer (NESG)\nProduction Engineer (H2)\nMaintenance Engineer - I&C\nUzbekistan\nMaintenance Static Engineer\nMechanical Technician\nUS\nSenior Process Controls Engineer - Allentown, PA or LaPorte, TX\nMaintenance Coordinator\nProcess Controls Engineer (PA-Hybrid)\nPlant Engineer\nSr Eng - Project\nSenior Mechanical Designer - Turbomachinery\nSite Supervisor-Gen Gas\nPipeline Product Supply Coordinator\nFitter\nQuality Control Specialist\nWelder\nWelding Specialist\nConstruction Technician (Talent Pooling)\nGen Gas Site Supervisor\nUK\nPlant Operator\nIndonesia\nProcess Technician\nProcess Technician\nSouth korea\nElectrical Engineer\nPlant Project Engineer\nASU Technician\nProduction Engineer\nPHG Engineer\nPCASU TechnicianS Engineer\n\nClick the following link to Apply 👉 https://cutt.ly/wyXx1UWG",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544218341528301568",
-      "timestamp": "2026-12-31T01:50:17.664Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "engineer indonesia"
+          "value": "engineer jakarta"
         }
       ]
     },
@@ -186,11 +214,11 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544218955121618946",
-      "text": "🚨 WE’RE HIRING — GENERAL MANAGER / SENIOR MANAGER – B2B PROJECT SALES\n📍 Location: South Jakarta\n📄 Employment Type: Permanent\n\nOur client, a leading multinational electronics company, is looking for an experienced General Manager / Senior Manager – B2B Project Sales to lead and develop its B2B Project Sales business in Indonesia.\n\nJob Description:\nLead and develop the overall B2B Project Sales business strategy to drive business growth and market expansion in Indonesia.\nIdentify, develop, and secure new business opportunities across commercial, residential, hospitality, office, and other project-based sectors.\nEstablish and maintain strong relationships with key stakeholders, including property developers, contractors, consultants, architects, interior designers, and project owners.\nDevelop strategic partnerships and manage key accounts to strengthen market presence and expand business opportunities.\nDrive specification selling activities by positioning products and solutions during project planning and development stages.\nOversee the end-to-end project sales process, including project identification, specification, tender management, commercial negotiations, and contract closing.\nBuild and maintain a strong project pipeline, ensuring effective monitoring of project progress and sales performance.\nDevelop market strategies, analyze industry trends, and identify potential business opportunities to achieve business targets.\n\nRequirements:\nBachelor's degree in Business, Engineering, Marketing, or a related field.\nMinimum 10 years of relevant experience in B2B Sales, Project Sales, Business Development, or related commercial roles.\nStrong experience in project-based sales, preferably within the HVAC, Commercial AC, LED Signage, building solutions, or related industries.\nEstablished network and strong relationships with property developers, contractors, consultants, architects, and project owners.\nProven track record in developing strategic accounts, securing project-based business, and driving revenue growth.\nStrong understanding of specification selling, tender processes, commercial negotiations, and project management.\nPrevious leadership or business development management experience is highly preferred.\nStrong strategic thinking, commercial acumen, negotiation, and stakeholder management skills.\nFluent in English, both written and spoken.\nAge range: 30–45 years old.\n\n📩 Interested or know someone who might be a great fit?\nSend your updated CV to: gita@businessedge.asia\n\n#Hiring #WereHiring #GeneralManager #SeniorManager #B2BSales #ProjectSales #BusinessDevelopment #SalesLeadership #CommercialSales #HVAC #CommercialAC #LEDSignage #BuildingSolutions #KeyAccountManagement #StrategicSales #JakartaJobs #SouthJakartaJobs #BusinessEdge",
+      "id": "urn:li:activity:7544220207448281088",
+      "text": "https://lnkd.in/gvEg5zrb",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544218952349106176",
-      "timestamp": "2026-12-31T01:52:43.711Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544220206588547072",
+      "timestamp": "2026-12-31T01:57:42.289Z",
       "surfaces": [
         {
           "type": "linkedin",
@@ -200,15 +228,57 @@
     },
     {
       "platform": "linkedin",
-      "id": "urn:li:activity:7544152581980266496",
-      "text": "OPEN TO WORK | IT STAFF | IT SUPPORT | SYSTEM ADMINISTRATOR | ICT STAFF\n\nHello, LinkedIn Network!\n\nMy name is Rafael Antonius Nababan, a Diploma III graduate in Information Management from Politeknik Negeri Medan. I am currently seeking professional opportunities in Jakarta and surrounding areas, particularly in Information Technology and Information Systems.\n\nI have practical experience in managing Learning Management Systems (LMS), system administration, database management, and web-based application development.\n\nMy professional experience includes:\n\n1. LMS Developer & Super Administrator – MO (2024–Present)\n- Managing and maintaining LMS platforms.\n- Handling user accounts, access permissions, and system administration.\n- Monitoring system functionality and resolving technical issues.\n- Supporting the development and optimization of digital learning systems.\n\n2. Information Systems & Data Analyst Intern – Inspectorate of North Sumatra Province (January–March 2026)\n- Supporting information system development.\n- Assisting with asset data management.\n- Participating in the development of a web-based decision support system.\n- Processing and organizing data to support organizational operations.\n\nTechnical Skills:\n- Laravel & PHP\n- MySQL & PostgreSQL\n- Database Management\n- Microsoft Excel\n- RESTful API\n- System Administration\n- IT Support & Troubleshooting\n- LMS Management\n\nCareer Opportunities I Am Seeking:\n\n- IT Staff\n- IT Support\n- ICT Staff\n- System Administrator\n- LMS Administrator\n- Junior Web Developer\n- Database Administrator (Junior)\n- Information Systems Staff\n\nI am particularly interested in joining an organization where I can contribute to IT operations, system maintenance, application development, database management, and digital transformation initiatives.\n\nI bring a strong willingness to learn, attention to detail, responsibility, and the ability to work independently or collaboratively within a team.\n\nI am available to explore career opportunities in Jakarta and surrounding areas.\n\nIf your company is currently recruiting for positions related to my background, I would welcome the opportunity to connect, share my CV, and discuss how I could contribute to your organization.\n\nContact:\nWhatsApp: +62 852 7486 8615\nEmail: rafaelantoniusnababan@email.com\nLinkedIn: https://lnkd.in/gNaJ8DbZ\nLocation Preference: Jakarta & Greater Jakarta (Jabodetabek)\n\nThank you for your time and consideration.\n\nReady to Contribute • Willing to Learn • Grow Together\n\n#OpenToWork #ITStaff #ITSupport #ICTStaff #SystemAdministrator #LMSAdministrator #JuniorWebDeveloper #InformationTechnology #JakartaJobs #JabodetabekJobs #Hiring #CareerOpportunity. #OpenToWork",
+      "id": "urn:li:activity:7544213250041896960",
+      "text": "𝐀 𝐥𝐨𝐭 𝐡𝐚𝐩𝐩𝐞𝐧𝐞𝐝 𝐢𝐧 𝟐𝟎𝟐𝟔. ✨\n\nLooking back, 2026 was a year filled with competitions, projects, new responsibilities, and plenty of opportunities to meet people and try new things. Here's a look at some of the highlights.\n\n🏆 Some competition highlights:\n🥈 Silver Medal – Combinatorics Open 2026 (14/20), also selected as part of the Combinatorics Open Team (Indonesia).\n🥇1st Place – Codeavour 7.0 National Competition with Vitanest.\n🏅Best Presentation Award – Codeavour 7.0.\n🥈Silver Medal – Indonesia Regional Competition (IRC), Computer Category.\n\nOutside of competitions, I kept busy with a few projects of my own and some collaborations.\n\nFor myHarvard CS50x final project, I developed DNA Error Lab, a C-based terminal puzzle game where players solve challenges involving DNA sequences, mutations, transcription, and protein translation.\n\nI also got involved in Euno, a project for the 2026 Hwa Chong Asia-Pacific Young Leaders Summit (HC-APYLS), helping a BINUS SCHOOL Education team develop its website. I took on the role of Technical Lead and main developer, working with another student developer to bring the project together under a tight deadline.\n\nThen there's Vitanest, our Codeavour project. We developed an elderly-care platform featuring interactive exercise games, cognitive training activities, an emergency detection system, and a smart medication dispenser. Our team won 1st Place at the Codeavour 7.0 National Competition, as well as the Best Presentation Award at the regional round.\n\n💻 I also participated in several hackathons, including Campfire Jakarta 2026. Some of my favourite parts were meeting new people, exchanging ideas, and making connections that eventually brought new members to our school club.\n\nSpeaking of the club, I continued contributing to Stingr(), the coding and engineering club I co-founded at school, helping members explore coding, electronics, CAD, and 3D printing.\n\nI also took on a new role at Garuda Hacks, moving from Design Coordinator to Design Department Director. Looking forward to working with the team in this new capacity.\n\n📚 University preparation took up quite a bit of my time too. Between researching engineering programmes, preparing application documents, and taking standardized tests, there was plenty to figure out.\n\nAlong the way, I completed Harvard's CS50x andMATLAB Onramp, and continued exploring other technical topics independently.\n\nOf course, there were plenty of smaller moments and experiences that won't fit into one post. I'm grateful to everyone I met, worked with, and learned from throughout the year.\n\n👀 There's another project in the works, and this time, I'm taking on a technical leadership role. More on that in 2027.\n\nThat's a wrap for 2026. Here's to what's next in 2027! 🚀\n\n#2026Recap #YearInReview #Engineering #Technology #Hackathon",
       "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544152580885626880",
-      "timestamp": "2026-12-30T21:28:59.121Z",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544083217214201856",
+      "timestamp": "2026-12-31T01:30:03.514Z",
       "surfaces": [
         {
           "type": "linkedin",
           "value": "developer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7544217739368812546",
+      "text": "As we close out 2026, let's take a look at this exciting career opportunity! 🚀\n\n🚨 WE’RE HIRING — B2B PROJECT SALES (COMMERCIAL AC / HVAC & LED SIGNAGE)\n📍 Location: South Jakarta\n📄 Employment Type: Permanent\n\nOur client, a leading multinational electronics company, is looking for experienced B2B Project Sales professionals to join its growing team for the following positions:\nB2B Project Sales – Commercial AC (HVAC)\nB2B Project Sales – LED Signage Product\n\nJob Description:\nIdentify and develop new B2B project sales opportunities across commercial, residential, hospitality, office, and mixed-use developments.\nBuild and maintain strong business relationships with property developers, contractors, consultants, architects, interior designers, project owners, and other key stakeholders.\nPromote commercial AC (HVAC) or LED Signage solutions based on clients' project requirements.\nConduct project prospecting, product presentations, demonstrations, and specification selling activities.\nManage the end-to-end project sales process, including product specifications, tender submissions, commercial negotiations, and contract management.\nDevelop and execute effective B2B project sales strategies to achieve sales targets and expand market presence.\nMonitor market trends, competitor activities, and potential business opportunities within the assigned industry.\nMaintain sales pipelines, monitor project progress, and prepare regular sales forecasts and reports.\nCoordinate with internal teams to ensure smooth project execution and customer satisfaction.\nIdentify new business opportunities and contribute to the growth of the company's B2B Project Sales business in Indonesia.\n\nRequirements:\nMinimum 2 years of experience in B2B Project Sales, Business Development, or Key Account Management.\nExperience in Commercial AC (HVAC), LED Signage, or related industries/products is highly preferred.\nStrong understanding of project-based sales processes and B2B business development.\nProven experience handling relationships with developers, contractors, consultants, architects, or project owners.\nStrong communication, negotiation, presentation, and relationship-building skills.\nFluent in English, both written and spoken.\n\n📩 Interested or know someone who might be a great fit?\nSend your updated CV to: gita@businessedge.asia\n\n#Hiring #WereHiring #B2BSales #ProjectSales #CommercialAC #HVAC #LEDSignage #BusinessDevelopment #KeyAccountManagement #TechnicalSales #SalesJobs #JakartaJobs #SouthJakartaJobs #EngineeringJobs #BusinessEdge",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544217736566964225",
+      "timestamp": "2026-12-31T01:47:53.853Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "developer jakarta"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7544239104364957696",
+      "text": "Merry Christmas and Happy New Year 2027\n\n#roatexindonesiatollsystem #MLFF #GNSS #happynewyear #ritsyearendgathering",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544239063311142912",
+      "timestamp": "2026-12-31T03:12:47.665Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "indonesia"
+        }
+      ]
+    },
+    {
+      "platform": "linkedin",
+      "id": "urn:li:activity:7544238779457323008",
+      "text": "Pearl value shouldn't rest on prestige labels alone, it belongs on biology, disclosure, and traceable provenance.\n\nI'm sharing Indonesia's Living Gems: The Collector's and Buyer's Guide to Indonesian South Sea Pearls (ISBN: 978-981-94-7360-1), written for collectors, buyers, gem professionals, and designers working with Pinctada maxima. Inside: practical frameworks for evaluating lustre, colour, and surface, verifying treatments, and documenting chain of custody across the archipelago.\n\nOrder on Google Play Books: https://lnkd.in/gCgRp4mJ\n\nIf you'd like to discuss sourcing, education, or collaborations, feel free to connect or reach out at +65 8917 0889.\n\n#SouthSeaPearls #Gemmology #LuxuryProvenance #IndonesiaPearls #ChowPearls",
+      "author": "linkedin-member",
+      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544238777490370560",
+      "timestamp": "2026-12-31T03:11:30.201Z",
+      "surfaces": [
+        {
+          "type": "linkedin",
+          "value": "indonesia"
         }
       ]
     },
@@ -233,20 +303,6 @@
       "author": "linkedin-member",
       "permalink": "https://www.linkedin.com/feed/update/urn:li:ugcPost:7544215388255928320",
       "timestamp": "2026-12-31T01:38:33.545Z",
-      "surfaces": [
-        {
-          "type": "linkedin",
-          "value": "design jakarta"
-        }
-      ]
-    },
-    {
-      "platform": "linkedin",
-      "id": "urn:li:activity:7544202274877927424",
-      "text": "📢 WE ARE HIRING – PIPING MATERIAL ENGINEER\n\n📍 Location: Duri Kosambi, West Jakarta\n🏗️ Project: Wastewater Treatment Plant (EPC)\n📄 Employment Type: Project-Based\n\nWe are seeking an experienced Piping Material Engineer to join our team for a wastewater treatment plant construction project in West Jakarta. The successful candidate will be responsible for comprehensive piping system design, engineering, and implementation, including 3D modeling coordination, pipe support design, material management, and vendor coordination.\n\n📩 How to Apply:\nInterested candidates are welcome to submit their updated CV to:\ndebby-claudia@jwwtpmezone6.id\n\nPlease use ”[Position Title] – [Your Name]” as the email subject.\n\nFeel free to share this opportunity with anyone who might be interested!\n\n#Hiring #JobVacancy #Recruitment #EPCProject #ConstructionJobs #JakartaJobs #Piping #PipingEngineer #Construction #Jakarta #EPC",
-      "author": "linkedin-member",
-      "permalink": "https://www.linkedin.com/feed/update/urn:li:share:7544202274164752385",
-      "timestamp": "2026-12-31T00:46:26.831Z",
       "surfaces": [
         {
           "type": "linkedin",
