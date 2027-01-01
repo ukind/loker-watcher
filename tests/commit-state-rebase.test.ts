@@ -16,7 +16,7 @@ import { fileURLToPath } from "node:url";
 // PATH bash wins only when `uname -s` answers MINGW/MSYS on win32 — the
 // WSL launcher answers Linux and is the impostor to reject. Fallback:
 // derive the Git-for-Windows bash from `git --exec-path` (…/mingw64/libexec
-// /git-core → two levels up lands in mingw64, where bin/bash.exe lives).
+// /git-core → two levels up lands in mingw64 and the install root, and a candidate must pass the same MINGW/MSYS gate).
 // Neither: every test registers an explicit skip naming the problem
 // (node:test options-skip; `npm test` still exits 0). Windows probe
 // retired 2026-11-01 on the dev box: strategy 1 passed (MINGW64 answered;
@@ -61,10 +61,34 @@ function probeBash(): string | null {
       windowsHide: true,
     });
     if (execPath.status === 0 && typeof execPath.stdout === "string") {
-      // .../mingw64/libexec/git-core: two levels up lands in mingw64,
-      // where bin/bash.exe lives.
+      // .../mingw64/libexec/git-core: two levels up lands in mingw64
+      // and one more level up is the install root. Git for Windows
+      // ships its MSYS2 bash under usr/bin (bin at the install root
+      // also works); mingw64/bin holds the git tools, not bash, so
+      // every candidate must pass the same MINGW/MSYS gate before
+      // it counts. No candidate verifies: fall through to null and
+      // the explicit skip, never a status-null spawn failure.
       const root = join(execPath.stdout.trim(), "..", "..");
-      return join(root, "bin", "bash.exe");
+      const candidates = [
+        join(root, "..", "usr", "bin", "bash.exe"),
+        join(root, "..", "bin", "bash.exe"),
+        join(root, "bin", "bash.exe"),
+      ];
+      for (const candidate of candidates) {
+        const probe = spawnSync(candidate, ["-c", "uname -s"], {
+          env: cleanEnv(),
+          encoding: "utf8",
+          timeout: 15_000,
+          windowsHide: true,
+        });
+        if (
+          probe.status === 0 &&
+          typeof probe.stdout === "string" &&
+          /MINGW|MSYS/.test(probe.stdout.trim())
+        ) {
+          return candidate;
+        }
+      }
     }
   }
   return null;
